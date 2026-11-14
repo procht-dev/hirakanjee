@@ -2,14 +2,24 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { HashRouter as Router, Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
 import Sidebar from './components/Sidebar';
 import KanjiDrawingPad from './components/KanjiDrawingPad';
+import CharacterScriptsPage from './pages/CharacterScriptsPage';
 import HiraganaPage from './pages/HiraganaPage';
 import KatakanaPage from './pages/KatakanaPage';
 import KanjiPage from './pages/KanjiPage';
 import CharacterPracticePage from './pages/CharacterPracticePage';
 import N5LessonPage from './pages/N5LessonPage';
 import ListenPage from './pages/ListenPage';
+import AiSentenceCoachPage from './pages/AiSentenceCoachPage';
+import AiConversationDrawer from './components/AiConversationDrawer';
 import { n5Curriculum, allN5Lessons, n5LevelExamLesson } from './data/n5/n5Curriculum';
 import Placeholders, { PlaceholderLesson } from './pages/Placeholders';
+import {
+  speakJapanese,
+  getVoiceSettings,
+  setVoiceSettings,
+  getAvailableWebVoices,
+  checkVoicevoxServer,
+} from './utils/audio';
 import {
   AiOutlineFire,
   AiOutlineCheckCircle,
@@ -20,6 +30,7 @@ import {
   AiOutlineLock,
   AiOutlineThunderbolt,
   AiOutlinePlayCircle,
+  AiOutlineMessage,
 } from 'react-icons/ai';
 import {
   n4StudyComponents,
@@ -53,7 +64,12 @@ import {
 } from './utils/progression';
 import ConfirmModal from './components/ConfirmModal';
 import { ConfirmProvider } from './context/ConfirmContext';
-import { speakJapanese } from './utils/audio';
+import { getLessonPreviewExample } from './utils/lessonPreview';
+import SkillTreeView from './components/lesson/SkillTreeView';
+import JlptDomainReadiness from './components/analytics/JlptDomainReadiness';
+import SpotlightSearchModal from './components/SpotlightSearchModal';
+import UnifiedReviewModal from './components/srs/UnifiedReviewModal';
+import { getMistakeBank } from './utils/mistakeBank';
 import './App.css';
 
 const accentMap = {
@@ -95,9 +111,9 @@ function HomePage() {
         </div>
 
         <div className="dashboard-hero-actions">
-          <Link to="/practice" className="srs-due-badge">
+          <Link to="/learn/hiragana" className="srs-due-badge">
             <AiOutlineArrowRight size={18} />
-            <span>Practice Canvas</span>
+            <span>Character Practice</span>
           </Link>
           <Link to="/learn" className="btn-primary">
             Browse Lessons
@@ -269,6 +285,8 @@ function DashboardPage() {
   const [history, setHistory] = useState([]);
   const [weakChars, setWeakChars] = useState([]);
   const [srsQueue, setSrsQueue] = useState([]);
+  const [lessonProgress, setLessonProgress] = useState({});
+  const [mistakes, setMistakes] = useState(() => getMistakeBank());
 
   const loadDashboardData = () => {
     if (window.db) {
@@ -276,6 +294,9 @@ function DashboardPage() {
       window.db.getStreakHistory().then(setHistory).catch(() => {});
       window.db.getWeakCharacters(8).then(setWeakChars).catch(() => {});
       window.db.getSRSQueue(5).then(setSrsQueue).catch(() => {});
+      if (window.db.getLessonProgress) {
+        window.db.getLessonProgress().then((lp) => setLessonProgress(lp || {})).catch(() => {});
+      }
     } else {
       setStats({
         totalTracked: 0,
@@ -291,13 +312,19 @@ function DashboardPage() {
       setHistory([]);
       setWeakChars([]);
       setSrsQueue([]);
+      setLessonProgress({});
     }
+    setMistakes(getMistakeBank());
   };
 
   useEffect(() => {
     loadDashboardData();
     window.addEventListener('hirakanjee_global_reset', loadDashboardData);
-    return () => window.removeEventListener('hirakanjee_global_reset', loadDashboardData);
+    window.addEventListener('hirakanjee_mistake_bank_updated', loadDashboardData);
+    return () => {
+      window.removeEventListener('hirakanjee_global_reset', loadDashboardData);
+      window.removeEventListener('hirakanjee_mistake_bank_updated', loadDashboardData);
+    };
   }, []);
 
   return (
@@ -318,6 +345,15 @@ function DashboardPage() {
         </div>
 
         <div className="dashboard-hero-actions">
+          <button
+            type="button"
+            className="btn-primary"
+            onClick={() => window.dispatchEvent(new CustomEvent('hirakanjee_open_unified_review'))}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}
+          >
+            <AiOutlineThunderbolt size={18} />
+            <span>Multi-Modal SRS Review</span>
+          </button>
           {srsQueue.length > 0 ? (
             <Link
               to={`/learn/practice/${srsQueue[0].script}/${encodeURIComponent(srsQueue[0].char)}?from=dashboard`}
@@ -325,16 +361,53 @@ function DashboardPage() {
               className="srs-due-badge"
             >
               <AiOutlineCheckCircle size={18} />
-              <span>Review Now ({stats.dueReviews} Due)</span>
+              <span>Canvas Review ({stats.dueReviews} Due)</span>
             </Link>
           ) : (
-            <Link to="/practice" className="srs-due-badge">
+            <Link to="/learn/hiragana" className="srs-due-badge">
               <AiOutlineArrowRight size={18} />
               <span>Free Practice</span>
             </Link>
           )}
         </div>
       </div>
+
+      {/* Ghost Reviews Card (Mistake Bank) */}
+      {mistakes.length > 0 && (
+        <div
+          className="dashboard-section-card"
+          style={{
+            background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(234, 88, 12, 0.06))',
+            borderColor: 'rgba(139, 92, 246, 0.3)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '16px',
+            flexWrap: 'wrap',
+          }}
+        >
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+              <span style={{ fontSize: '1.3rem' }}>👻</span>
+              <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--text-primary)' }}>
+                Ghost Review Queue ({mistakes.length} Weak Points)
+              </h3>
+            </div>
+            <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--text-muted)' }}>
+              Questions you recently missed have been automatically queued. Drill them now to clear them from your Mistake Bank!
+            </p>
+          </div>
+          <button
+            type="button"
+            className="btn-primary"
+            onClick={() => window.dispatchEvent(new CustomEvent('hirakanjee_open_unified_review'))}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}
+          >
+            <span>Clear Mistakes</span>
+            <AiOutlineArrowRight size={14} />
+          </button>
+        </div>
+      )}
 
       {/* SRS Stages Grid */}
       <div className="srs-stages-grid">
@@ -359,6 +432,9 @@ function DashboardPage() {
           <span className="stage-desc">Stage 8 • Mastered permanently</span>
         </div>
       </div>
+
+      {/* Dynamic JLPT Domain Readiness Radar */}
+      <JlptDomainReadiness stats={stats} lessonProgress={lessonProgress} targetLevel="N5" />
 
       {/* Practice Activity Heatmap */}
       <div className="dashboard-section-card">
@@ -398,6 +474,7 @@ function LearnPage() {
   const [lessonProgress, setLessonProgress] = useState({});
   const [activeLevel, setActiveLevel] = useState('N5');
   const [progressionVer, setProgressionVer] = useState(0);
+  const [viewMode, setViewMode] = useState('list'); // 'list' | 'tree'
 
   const progData = useMemo(() => getStoredProgression(), [progressionVer]);
 
@@ -495,7 +572,7 @@ function LearnPage() {
           const isCompleted = isLessonCompleted(lesson.id, progData);
           const prog = lessonProgress[lesson.id];
           const quizScore = prog?.quizScore ?? progData.lessons?.[lesson.id]?.quizScore ?? 0;
-          const firstEx = lesson.sections?.[0]?.examples?.[0];
+          const firstEx = getLessonPreviewExample(lesson);
 
           return (
             <div
@@ -506,7 +583,7 @@ function LearnPage() {
                 <span className="grammar-badge">{lesson.category}</span>
                 {isCompleted ? (
                   <span className="n5-score-pill completed">
-                    <AiOutlineCheckCircle size={13} /> {quizScore}% Score
+                    <AiOutlineCheckCircle size={13} /> Completed
                   </span>
                 ) : !unlocked ? (
                   <span className="n5-score-pill locked">
@@ -587,7 +664,7 @@ function LearnPage() {
           const isCompleted = isLessonCompleted(lesson.id, progData);
           const prog = lessonProgress[lesson.id];
           const quizScore = prog?.quizScore ?? progData.lessons?.[lesson.id]?.quizScore ?? 0;
-          const firstEx = lesson.sections?.[0]?.examples?.[0];
+          const firstEx = getLessonPreviewExample(lesson);
 
           return (
             <div
@@ -598,7 +675,7 @@ function LearnPage() {
                 <span className="grammar-badge">{lesson.category}</span>
                 {isCompleted ? (
                   <span className="n5-score-pill completed">
-                    <AiOutlineCheckCircle size={13} /> {quizScore}% Score
+                    <AiOutlineCheckCircle size={13} /> Completed
                   </span>
                 ) : !unlocked ? (
                   <span className="n5-score-pill locked">
@@ -682,6 +759,53 @@ function LearnPage() {
       <h1>Learn Japanese</h1>
       <p>Master Japanese with structured lessons, handwriting stroke practice, grammar guides, and interactive quizzes.</p>
 
+      {/* AI Intelligence Suite */}
+      <section className="learn-section" style={{ marginTop: '24px' }}>
+        <div style={{
+          background: 'linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%)',
+          border: '1px solid #fed7aa',
+          borderRadius: '16px',
+          padding: '24px 28px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '20px',
+          flexWrap: 'wrap'
+        }}>
+          <div>
+            <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '8px' }}>
+              <span style={{
+                backgroundColor: '#ea580c',
+                color: '#fff',
+                fontSize: '0.75rem',
+                fontWeight: 800,
+                padding: '3px 8px',
+                borderRadius: '9999px',
+                textTransform: 'uppercase'
+              }}>Offline Local AI</span>
+              <span style={{ color: '#9a3412', fontSize: '0.8rem', fontWeight: 600 }}>Qwen 2.5 1.5B</span>
+            </div>
+            <h2 style={{ margin: '0 0 6px 0', fontSize: '1.4rem', color: '#0f172a' }}>AI Japanese Sentence Coach</h2>
+            <p style={{ margin: 0, color: '#475569', fontSize: '0.9rem', maxWidth: '650px' }}>
+              Draft your own Japanese sentences and get real-time grammatical breakdowns, particle analysis, and native phrasing refinements completely offline.
+            </p>
+          </div>
+          <div style={{ display: 'flex', gap: '10px' }}>
+            <Link to="/learn/sentence-coach" className="btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+              <AiOutlineThunderbolt size={18} /> Open Sentence Coach
+            </Link>
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={() => window.dispatchEvent(new CustomEvent('hirakanjee_open_ai_dialogue'))}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}
+            >
+              <AiOutlineMessage size={18} /> Conversational Practice
+            </button>
+          </div>
+        </div>
+      </section>
+
       {/* 1. Basic Handwriting Scripts on Top */}
       <section className="learn-section" style={{ marginTop: '28px' }}>
         <h2>Basic Handwriting Scripts</h2>
@@ -733,8 +857,50 @@ function LearnPage() {
         </div>
       </div>
 
+      {/* 2.5 View Toggle (Curriculum List vs Thematic Skill Tree) */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
+        <div style={{ display: 'flex', gap: '6px', background: 'var(--bg-card)', padding: '4px', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
+          <button
+            type="button"
+            onClick={() => setViewMode('list')}
+            style={{
+              padding: '6px 14px',
+              fontSize: '0.84rem',
+              fontWeight: 600,
+              borderRadius: '8px',
+              background: viewMode === 'list' ? 'var(--primary, #3b82f6)' : 'transparent',
+              color: viewMode === 'list' ? '#ffffff' : 'var(--text-muted)',
+              border: 'none',
+              cursor: 'pointer',
+              transition: 'all 0.15s ease',
+            }}
+          >
+            📋 Curriculum List View
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode('tree')}
+            style={{
+              padding: '6px 14px',
+              fontSize: '0.84rem',
+              fontWeight: 600,
+              borderRadius: '8px',
+              background: viewMode === 'tree' ? 'var(--primary, #3b82f6)' : 'transparent',
+              color: viewMode === 'tree' ? '#ffffff' : 'var(--text-muted)',
+              border: 'none',
+              cursor: 'pointer',
+              transition: 'all 0.15s ease',
+            }}
+          >
+            🌳 Thematic Skill Tree
+          </button>
+        </div>
+      </div>
+
       {/* 3. Level Curriculum Content */}
-      {activeLevel === 'N5' ? (
+      {viewMode === 'tree' ? (
+        <SkillTreeView level={activeLevel} progData={progData} lessonProgress={lessonProgress} />
+      ) : activeLevel === 'N5' ? (
         <div className="learn-sections">
           {/* Render MLC Japanese N5 Curriculum Sections (1-8) */}
           {n5Curriculum.map((section) => {
@@ -762,6 +928,8 @@ function LearnPage() {
                     const prog = lessonProgress[lesson.id];
                     const quizScore = prog?.quizScore ?? progData.lessons?.[lesson.id]?.quizScore ?? 0;
 
+                    const lessonPreviewEx = getLessonPreviewExample(lesson);
+
                     return (
                       <div
                         key={lesson.id}
@@ -771,7 +939,7 @@ function LearnPage() {
                           <span className="n5-lesson-num">Lesson {lesson.number}</span>
                           {isCompleted ? (
                             <span className="n5-score-pill completed">
-                              <AiOutlineCheckCircle size={13} /> {quizScore}% Score
+                              <AiOutlineCheckCircle size={13} /> Completed
                             </span>
                           ) : !unlocked ? (
                             <span className="n5-score-pill locked">
@@ -784,18 +952,18 @@ function LearnPage() {
                         <h3 className="n5-card-title">{lesson.shortTitle}</h3>
                         <p className="n5-card-desc">{lesson.subtitle}</p>
 
-                        {lesson.sections?.[0]?.examples?.[0] && (
+                        {lessonPreviewEx && (
                           <div className="grammar-example-preview">
                             <div className="example-text">
-                              <span className="example-jp">{lesson.sections[0].examples[0].jp}</span>
-                              <span className="example-en">{lesson.sections[0].examples[0].en}</span>
+                              <span className="example-jp">{lessonPreviewEx.jp}</span>
+                              <span className="example-en">{lessonPreviewEx.en}</span>
                             </div>
                             <button
                               type="button"
                               className="example-audio-btn"
-                              onClick={() => speakJapanese(lesson.sections[0].examples[0].jp)}
+                              onClick={() => speakJapanese(lessonPreviewEx.jp)}
                               title="Pronounce example"
-                              aria-label={`Pronounce ${lesson.sections[0].examples[0].jp}`}
+                              aria-label={`Pronounce ${lessonPreviewEx.jp}`}
                             >
                               <AiOutlineSound size={16} />
                             </button>
@@ -1378,6 +1546,7 @@ function LearnPage() {
 // Reporting Page
 function ReportingPage() {
   const [stats, setStats] = useState(null);
+  const [lessonProgress, setLessonProgress] = useState({});
 
   useEffect(() => {
     const fetchReportingStats = () => {
@@ -1385,6 +1554,9 @@ function ReportingPage() {
         window.db.getStats().then(setStats).catch(() => {});
       } else {
         setStats(null);
+      }
+      if (window.db?.getLessonProgress) {
+        window.db.getLessonProgress().then((lp) => setLessonProgress(lp || {})).catch(() => {});
       }
     };
     fetchReportingStats();
@@ -1395,35 +1567,39 @@ function ReportingPage() {
   return (
     <div className="page-content">
       <h1>Performance & Mastery Reporting</h1>
-      <p>Review comprehensive statistics on your Japanese handwriting performance.</p>
+      <p>Review comprehensive statistics on your Japanese handwriting performance, JLPT domain readiness, and review consistency.</p>
 
       {stats && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px', marginTop: '20px' }}>
-          <div className="dashboard-section-card">
-            <h3>Total Characters Tracked</h3>
-            <div style={{ fontSize: '32px', fontWeight: 800, color: '#1e3a8a', marginTop: '8px' }}>
-              {stats.totalTracked}
+        <>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px', marginTop: '20px' }}>
+            <div className="dashboard-section-card">
+              <h3>Total Characters Tracked</h3>
+              <div style={{ fontSize: '32px', fontWeight: 800, color: '#1e3a8a', marginTop: '8px' }}>
+                {stats.totalTracked}
+              </div>
+            </div>
+            <div className="dashboard-section-card">
+              <h3>Total Reviews Completed</h3>
+              <div style={{ fontSize: '32px', fontWeight: 800, color: '#2563eb', marginTop: '8px' }}>
+                {stats.totalReviews}
+              </div>
+            </div>
+            <div className="dashboard-section-card">
+              <h3>Overall AI Grading Accuracy</h3>
+              <div style={{ fontSize: '32px', fontWeight: 800, color: '#16a34a', marginTop: '8px' }}>
+                {stats.accuracy}%
+              </div>
+            </div>
+            <div className="dashboard-section-card">
+              <h3>Current Study Streak</h3>
+              <div style={{ fontSize: '32px', fontWeight: 800, color: '#ea580c', marginTop: '8px' }}>
+                {stats.currentStreak} Days
+              </div>
             </div>
           </div>
-          <div className="dashboard-section-card">
-            <h3>Total Reviews Completed</h3>
-            <div style={{ fontSize: '32px', fontWeight: 800, color: '#2563eb', marginTop: '8px' }}>
-              {stats.totalReviews}
-            </div>
-          </div>
-          <div className="dashboard-section-card">
-            <h3>Overall AI Grading Accuracy</h3>
-            <div style={{ fontSize: '32px', fontWeight: 800, color: '#16a34a', marginTop: '8px' }}>
-              {stats.accuracy}%
-            </div>
-          </div>
-          <div className="dashboard-section-card">
-            <h3>Current Study Streak</h3>
-            <div style={{ fontSize: '32px', fontWeight: 800, color: '#ea580c', marginTop: '8px' }}>
-              {stats.currentStreak} Days
-            </div>
-          </div>
-        </div>
+
+          <JlptDomainReadiness stats={stats} lessonProgress={lessonProgress} targetLevel="N5" />
+        </>
       )}
     </div>
   );
@@ -1452,11 +1628,38 @@ function SettingsPage({ settings, onUpdateSetting, onResetProgress }) {
     }
   };
 
+  const [voiceConfig, setVoiceConfigState] = useState(() => getVoiceSettings());
+  const [webVoices, setWebVoices] = useState([]);
+  const [voicevoxOnline, setVoicevoxOnline] = useState(null);
+  const [isTestingVoice, setIsTestingVoice] = useState(false);
+
+  useEffect(() => {
+    setWebVoices(getAvailableWebVoices());
+    if (voiceConfig.engine === 'voicevox') {
+      checkVoicevoxServer(voiceConfig.voicevoxUrl).then(setVoicevoxOnline);
+    }
+  }, [voiceConfig.engine, voiceConfig.voicevoxUrl]);
+
+  const updateVoiceSetting = (key, val) => {
+    const updated = { ...voiceConfig, [key]: val };
+    setVoiceConfigState(updated);
+    setVoiceSettings(updated);
+    if (key === 'voicevoxUrl' || key === 'engine') {
+      checkVoicevoxServer(updated.voicevoxUrl).then(setVoicevoxOnline);
+    }
+  };
+
+  const handleTestVoice = () => {
+    setIsTestingVoice(true);
+    speakJapanese('こんにちは！一緒に日本語を勉強しましょう！');
+    setTimeout(() => setIsTestingVoice(false), 2200);
+  };
+
   return (
     <div className="page-content settings-page">
       <div className="settings-header">
         <h1>Settings & Preferences</h1>
-        <p>Configure app appearance, theme, and persistent learning defaults.</p>
+        <p>Configure app appearance, theme, audio voiceover, and persistent learning defaults.</p>
       </div>
 
       <section className="settings-card">
@@ -1474,6 +1677,158 @@ function SettingsPage({ settings, onUpdateSetting, onResetProgress }) {
               {darkMode ? 'Enabled' : 'Disabled'}
             </button>
           </div>
+        </div>
+      </section>
+
+      <section className="settings-card">
+        <h2>Voiceover & Speech Pronunciation</h2>
+        <p>Configure speech synthesis engines, anime personas, pitch, and local AI voice models.</p>
+
+        <div className="setting-row">
+          <div>
+            <label className="setting-label">Speech Synthesis Engine</label>
+            <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '2px' }}>
+              Choose built-in system speech or local neural anime TTS engine (VOICEVOX / Style-Bert-VITS2)
+            </div>
+          </div>
+          <select
+            value={voiceConfig.engine}
+            onChange={(e) => updateVoiceSetting('engine', e.target.value)}
+            className="setting-select"
+          >
+            <option value="web_speech">Web Speech API (Built-in / Fast)</option>
+            <option value="voicevox">VOICEVOX / Local Anime Neural Server</option>
+          </select>
+        </div>
+
+        {voiceConfig.engine === 'web_speech' ? (
+          <>
+            <div className="setting-row">
+              <div>
+                <label className="setting-label">Voice Persona Preset</label>
+                <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '2px' }}>
+                  Adjusts tone, pitch cadence, and speech speed for natural or anime character stylings
+                </div>
+              </div>
+              <select
+                value={voiceConfig.persona}
+                onChange={(e) => updateVoiceSetting('persona', e.target.value)}
+                className="setting-select"
+              >
+                <option value="natural">Natural Human (Default)</option>
+                <option value="anime_cheerful">Anime Cheerful / Heroine (High Pitch)</option>
+                <option value="anime_calm">Anime Calm / Kuudere (Composed)</option>
+                <option value="slow_study">Beginner Slow & Articulated</option>
+              </select>
+            </div>
+
+            {webVoices.length > 0 && (
+              <div className="setting-row">
+                <label className="setting-label">Installed Japanese Voice</label>
+                <select
+                  value={voiceConfig.selectedWebVoice}
+                  onChange={(e) => updateVoiceSetting('selectedWebVoice', e.target.value)}
+                  className="setting-select"
+                >
+                  <option value="">System Default / Best Match</option>
+                  {webVoices.map((v) => (
+                    <option key={v.name} value={v.name}>
+                      {v.name} {v.isNatural ? '✨ (Natural)' : ''}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+          </>
+        ) : (
+          <>
+            <div className="setting-row">
+              <div>
+                <label className="setting-label">Server Endpoint URL</label>
+                <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '2px' }}>
+                  Local REST API port (VOICEVOX: 50021, Style-Bert-VITS2 / AivisSpeech: 10101)
+                </div>
+              </div>
+              <input
+                type="text"
+                value={voiceConfig.voicevoxUrl}
+                onChange={(e) => updateVoiceSetting('voicevoxUrl', e.target.value)}
+                className="setting-input"
+                style={{
+                  padding: '8px 12px',
+                  borderRadius: '8px',
+                  border: '1px solid var(--border-color)',
+                  background: 'var(--bg-card)',
+                  color: 'var(--text-primary)',
+                  width: '220px',
+                }}
+              />
+            </div>
+
+            <div className="setting-row">
+              <div>
+                <label className="setting-label">Anime Character / Speaker</label>
+                <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '2px' }}>
+                  Select official character persona
+                </div>
+              </div>
+              <select
+                value={voiceConfig.voicevoxSpeaker}
+                onChange={(e) => updateVoiceSetting('voicevoxSpeaker', parseInt(e.target.value, 10))}
+                className="setting-select"
+              >
+                <option value="3">Zundamon (ずんだもん - Normal)</option>
+                <option value="1">Zundamon (Sweet / あまあま)</option>
+                <option value="7">Zundamon (Tsundere / ツンツン)</option>
+                <option value="2">Shikoku Metan (四国めたん - Normal)</option>
+                <option value="0">Shikoku Metan (Sweet / あまあま)</option>
+                <option value="8">Kasukabe Tsumugi (春日部つむぎ)</option>
+                <option value="11">Namahage Satoru (玄野武宏 - Male)</option>
+              </select>
+            </div>
+
+            <div className="setting-row">
+              <label className="setting-label">Server Status</label>
+              <span
+                style={{
+                  fontSize: '13px',
+                  fontWeight: 600,
+                  padding: '4px 10px',
+                  borderRadius: '999px',
+                  background: voicevoxOnline ? 'rgba(34, 197, 94, 0.15)' : 'rgba(239, 68, 68, 0.15)',
+                  color: voicevoxOnline ? '#16a34a' : '#dc2626',
+                }}
+              >
+                {voicevoxOnline === null ? 'Checking...' : voicevoxOnline ? '● Server Online & Ready' : '○ Offline (Fallback active)'}
+              </span>
+            </div>
+          </>
+        )}
+
+        <div className="setting-row">
+          <div>
+            <label className="setting-label">Test Pronunciation</label>
+            <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '2px' }}>
+              Pronounces: "こんにちは！一緒に日本語を勉強しましょう！"
+            </div>
+          </div>
+          <button
+            type="button"
+            className="btn-secondary"
+            onClick={handleTestVoice}
+            disabled={isTestingVoice}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              padding: '8px 16px',
+              borderRadius: '8px',
+              cursor: 'pointer',
+            }}
+          >
+            <AiOutlineSound size={16} />
+            <span>{isTestingVoice ? 'Playing...' : 'Test Voice'}</span>
+          </button>
         </div>
       </section>
 
@@ -1774,6 +2129,35 @@ function App() {
     }
   };
 
+  const [isConversationDrawerOpen, setIsConversationDrawerOpen] = useState(false);
+  const [isSpotlightOpen, setIsSpotlightOpen] = useState(false);
+  const [isUnifiedReviewOpen, setIsUnifiedReviewOpen] = useState(false);
+
+  useEffect(() => {
+    const handleOpenDialogue = () => setIsConversationDrawerOpen(true);
+    const handleOpenSpotlight = () => setIsSpotlightOpen(true);
+    const handleOpenReview = () => setIsUnifiedReviewOpen(true);
+
+    const handleKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsSpotlightOpen((prev) => !prev);
+      }
+    };
+
+    window.addEventListener('hirakanjee_open_ai_dialogue', handleOpenDialogue);
+    window.addEventListener('hirakanjee_open_spotlight', handleOpenSpotlight);
+    window.addEventListener('hirakanjee_open_unified_review', handleOpenReview);
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.removeEventListener('hirakanjee_open_ai_dialogue', handleOpenDialogue);
+      window.removeEventListener('hirakanjee_open_spotlight', handleOpenSpotlight);
+      window.removeEventListener('hirakanjee_open_unified_review', handleOpenReview);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
+
   return (
     <Router>
       <ScrollToTop />
@@ -1784,12 +2168,14 @@ function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/learn" element={<LearnPage />} />
+              <Route path="/learn/sentence-coach" element={<AiSentenceCoachPage />} />
               <Route path="/learn/n5/:lessonId" element={<N5LessonPage settings={settings} />} />
               <Route path="/learn/n4/:lessonId" element={<N5LessonPage settings={settings} />} />
               <Route path="/learn/n3/:lessonId" element={<N5LessonPage settings={settings} />} />
-              <Route path="/learn/hiragana" element={<HiraganaPage />} />
-              <Route path="/learn/katakana" element={<KatakanaPage />} />
-              <Route path="/learn/kanji" element={<KanjiPage />} />
+              <Route path="/learn/characters" element={<CharacterScriptsPage defaultTab="hiragana" />} />
+              <Route path="/learn/hiragana" element={<CharacterScriptsPage defaultTab="hiragana" />} />
+              <Route path="/learn/katakana" element={<CharacterScriptsPage defaultTab="katakana" />} />
+              <Route path="/learn/kanji" element={<CharacterScriptsPage defaultTab="kanji" />} />
               <Route path="/learn/basic-sentences" element={<Navigate to="/learn/n5/basic-structure" replace />} />
               <Route path="/learn/adjectives" element={<Navigate to="/learn/n5/adj-i-and-na-104" replace />} />
               <Route path="/learn/verbs" element={<Navigate to="/learn/n5/verb-movement" replace />} />
@@ -1798,7 +2184,7 @@ function App() {
               <Route path="/learn/daily-life" element={<Navigate to="/learn/n5/vocab-802-core" replace />} />
               <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/reporting" element={<ReportingPage />} />
-              <Route path="/practice" element={<KanjiDrawingPad defaultScript={settings.defaultPracticeMode} />} />
+              <Route path="/practice" element={<Navigate to="/learn/hiragana" replace />} />
               <Route path="/listen" element={<ListenPage />} />
               <Route path="/learn/practice/:script/:char" element={<CharacterPracticePage />} />
               <Route path="/folders" element={<Navigate to="/dashboard" replace />} />
@@ -1815,6 +2201,18 @@ function App() {
               />
             </Routes>
           </main>
+          <AiConversationDrawer
+            isOpen={isConversationDrawerOpen}
+            onClose={() => setIsConversationDrawerOpen(false)}
+          />
+          <SpotlightSearchModal
+            isOpen={isSpotlightOpen}
+            onClose={() => setIsSpotlightOpen(false)}
+          />
+          <UnifiedReviewModal
+            isOpen={isUnifiedReviewOpen}
+            onClose={() => setIsUnifiedReviewOpen(false)}
+          />
         </div>
       </ConfirmProvider>
     </Router>

@@ -12,12 +12,27 @@ import {
   AiOutlineDown,
   AiOutlineSearch,
   AiOutlineSound,
+  AiOutlineThunderbolt,
 } from 'react-icons/ai';
 import './Sidebar.css';
 
 const Sidebar = () => {
   const [expandedItems, setExpandedItems] = useState({});
+  const [stats, setStats] = useState(null);
   const location = useLocation();
+
+  useEffect(() => {
+    const handleUpdate = () => {
+      if (window.db?.getStats) {
+        window.db.getStats().then(setStats).catch(() => {});
+      }
+    };
+    handleUpdate();
+    window.addEventListener('hirakanjee_global_reset', handleUpdate);
+    return () => {
+      window.removeEventListener('hirakanjee_global_reset', handleUpdate);
+    };
+  }, []);
 
   const toggleExpanded = (label) => {
     setExpandedItems((prev) => ({
@@ -30,7 +45,21 @@ const Sidebar = () => {
     { label: 'Home', href: '/', icon: AiOutlineHome },
     { label: 'Dashboard', href: '/dashboard', icon: AiOutlineDashboard },
     { label: 'Learn', href: '/learn', icon: AiOutlineBook },
-    { label: 'Practice', href: '/practice', icon: AiOutlineEdit },
+    {
+      label: 'SRS Reviews',
+      href: '#',
+      icon: AiOutlineThunderbolt,
+      badge: { text: 'SRS 2.0', type: 'warning' },
+      onClick: () => window.dispatchEvent(new CustomEvent('hirakanjee_open_unified_review')),
+    },
+    { label: 'Sentence Coach', href: '/learn/sentence-coach', icon: AiOutlineEdit },
+    {
+      label: 'AI Dialogue',
+      href: '#',
+      icon: AiOutlineMessage,
+      badge: { text: 'Beta', type: 'info' },
+      onClick: () => window.dispatchEvent(new CustomEvent('hirakanjee_open_ai_dialogue')),
+    },
     { label: 'Listen', href: '/listen', icon: AiOutlineSound },
     { divider: true },
     { label: 'Settings', href: '/settings', icon: AiOutlineSetting },
@@ -48,10 +77,21 @@ const Sidebar = () => {
         </div>
       </div>
 
-      {/* Search */}
-      <div className="sidebar-search">
+      {/* Spotlight Search Trigger */}
+      <div
+        className="sidebar-search"
+        onClick={() => window.dispatchEvent(new CustomEvent('hirakanjee_open_spotlight'))}
+        title="Search lessons, kanji & grammar (Ctrl+K)"
+        style={{ cursor: 'pointer' }}
+      >
         <AiOutlineSearch className="search-icon" />
-        <input type="text" placeholder="Search" />
+        <input
+          type="text"
+          placeholder="Search (Ctrl+K)"
+          readOnly
+          style={{ cursor: 'pointer' }}
+        />
+        <span className="search-shortcut-pill">Ctrl+K</span>
       </div>
 
       {/* Navigation Items */}
@@ -72,7 +112,24 @@ const Sidebar = () => {
                 className={`nav-item ${active ? 'active' : ''}`}
                 onClick={() => hasSubItems && toggleExpanded(item.label)}
               >
-                {item.external ? (
+                {item.onClick ? (
+                  <button
+                    type="button"
+                    className="nav-link"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      item.onClick();
+                    }}
+                  >
+                    <Icon className="nav-icon" />
+                    <span className="nav-label">{item.label}</span>
+                    {item.badge && (
+                      <span className={`nav-badge badge-${item.badge.type}`}>
+                        {item.badge.text}
+                      </span>
+                    )}
+                  </button>
+                ) : item.external ? (
                   <a href={item.href} target="_blank" rel="noopener noreferrer" className="nav-link">
                     <Icon className="nav-icon" />
                     <span className="nav-label">{item.label}</span>
@@ -116,13 +173,24 @@ const Sidebar = () => {
         })}
       </nav>
 
-      {/* User Profile */}
+      {/* Learner Profile */}
       <div className="sidebar-footer">
         <div className="user-profile">
-          <div className="user-avatar">J</div>
+          <div className="user-avatar" title="Learner">
+            日
+          </div>
           <div className="user-info">
-            <p className="user-name">John Doe</p>
-            <p className="user-email">john@example.com</p>
+            <div className="user-name-row">
+              <p className="user-name">Japanese Learner</p>
+              {stats?.currentStreak > 0 && (
+                <span className="user-streak-pill" title={`${stats.currentStreak} day study streak`}>
+                  🔥 {stats.currentStreak}d
+                </span>
+              )}
+            </div>
+            <p className="user-email">
+              {stats?.totalTracked ? `${stats.totalTracked} Characters Tracked` : 'Hirakanjee Study'}
+            </p>
           </div>
         </div>
       </div>

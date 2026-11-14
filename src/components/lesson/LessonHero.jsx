@@ -6,6 +6,7 @@ import {
   AiOutlineTrophy,
   AiOutlineThunderbolt,
   AiOutlinePlayCircle,
+  AiOutlineCheck,
 } from 'react-icons/ai';
 
 /**
@@ -67,7 +68,7 @@ export default function LessonHero({
         {lessonRecord?.completed && (
           <span className="lesson-status-pill completed">
             <AiOutlineCheckCircle size={14} />
-            Completed • Best Score: {lessonRecord.quizScore || lessonRecord.masteryScore || 100}%
+            Completed
           </span>
         )}
       </div>
@@ -92,7 +93,6 @@ export default function LessonHero({
           <div className="quiz-chains-header">
             <div>
               <h3 className="quiz-chains-title">
-                <span>🎯</span>
                 <span>Mastery Quiz Chains</span>
               </h3>
               <p className="quiz-chains-subtitle">
@@ -126,10 +126,10 @@ export default function LessonHero({
                 <div key={chain.id} className={cardClass}>
                   <div>
                     <div className="quiz-chain-top">
-                      <span className="quiz-chain-icon">{chain.chainIcon || '📖'}</span>
+                      <span className="quiz-chain-step">0{cIdx + 1}</span>
                       {isChainComplete ? (
                         <span className="quiz-chain-tag complete">
-                          ✅ {score}%
+                          <AiOutlineCheck size={12} /> {score}%
                         </span>
                       ) : !isChainUnlocked ? (
                         <span className="quiz-chain-tag locked-tag">
@@ -137,7 +137,7 @@ export default function LessonHero({
                         </span>
                       ) : score !== undefined && score !== null ? (
                         <span className="quiz-chain-tag in-progress">
-                          ⏳ {score}%
+                          {score}%
                         </span>
                       ) : (
                         <span className="quiz-chain-tag qs-count">

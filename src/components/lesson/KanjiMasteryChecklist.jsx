@@ -33,7 +33,7 @@ export default function KanjiMasteryChecklist({
           <h2>JLPT N5 Kanji Mastery Checklist ({kanjiSummaryStats.totalKanji} Characters)</h2>
           <p>
             Track your progress on all {kanjiSummaryStats.totalKanji} JLPT N5 Kanji. A character is marked as learned (
-            <strong>✅ Learned</strong>) once you achieve at least 1 correct review and 70%+
+            <strong>Learned</strong>) once you achieve at least 1 correct review and 70%+
             accuracy. Review statistics persist across study sessions.
           </p>
         </div>
@@ -120,21 +120,21 @@ export default function KanjiMasteryChecklist({
               className={`status-tab ${kanjiStatusFilter === 'learned' ? 'active' : ''}`}
               onClick={() => setKanjiStatusFilter('learned')}
             >
-              Learned ✅ ({kanjiSummaryStats.learnedCount})
+              Learned ({kanjiSummaryStats.learnedCount})
             </button>
             <button
               type="button"
               className={`status-tab ${kanjiStatusFilter === 'in-progress' ? 'active' : ''}`}
               onClick={() => setKanjiStatusFilter('in-progress')}
             >
-              In Progress 🔄
+              In Progress
             </button>
             <button
               type="button"
               className={`status-tab ${kanjiStatusFilter === 'unlearned' ? 'active' : ''}`}
               onClick={() => setKanjiStatusFilter('unlearned')}
             >
-              Unlearned ⚪
+              Unlearned
             </button>
           </div>
         </div>

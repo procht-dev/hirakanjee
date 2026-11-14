@@ -270,6 +270,8 @@ export function isLevelUnlocked(level, progData = null) {
  *    - Unlocked if the immediately preceding lesson in the prerequisite chain is completed.
  *    - Also unlocked if this lesson itself was already skipped or completed.
  */
+import { N5_THEMATIC_TRACKS, N4_THEMATIC_TRACKS, N3_THEMATIC_TRACKS } from './skillTreeData';
+
 export function isLessonUnlocked(lessonId, level = 'N5', progData = null) {
   if (isTestingUnlockAllActive()) return true;
 
@@ -293,29 +295,70 @@ export function isLessonUnlocked(lessonId, level = 'N5', progData = null) {
   // If already completed or skipped, definitely unlocked
   if (isLessonCompleted(lessonId, data)) return true;
 
-  // Determine which level prerequisite chain applies
+  // Determine level
   const isN3 = level === 'N3' || N3_PREREQUISITE_IDS.includes(lessonId) || lessonId.startsWith('n3-');
   const isN4 = level === 'N4' || N4_PREREQUISITE_IDS.includes(lessonId) || lessonId.startsWith('n4-');
 
   if (isN3) {
     if (!isLevelUnlocked('N3', data)) return false;
+    // Check parallel track in N3
+    for (const track of N3_THEMATIC_TRACKS) {
+      const idx = track.lessonIds.indexOf(lessonId);
+      if (idx === 0) return true; // Track starters unlock once N3 is unlocked
+      if (idx > 0) {
+        const prevInTrack = track.lessonIds[idx - 1];
+        if (isLessonCompleted(prevInTrack, data)) return true;
+      }
+    }
+    // Fallback legacy sequence
     const idx = N3_PREREQUISITE_IDS.indexOf(lessonId);
-    if (idx <= 0) return true; // First N3 lesson unlocked once N3 is unlocked
-    const prevId = N3_PREREQUISITE_IDS[idx - 1];
-    return isLessonCompleted(prevId, data);
+    if (idx <= 0) return true;
+    return isLessonCompleted(N3_PREREQUISITE_IDS[idx - 1], data);
   }
 
   if (isN4) {
     if (!isLevelUnlocked('N4', data)) return false;
+    // Check parallel track in N4
+    for (const track of N4_THEMATIC_TRACKS) {
+      const idx = track.lessonIds.indexOf(lessonId);
+      if (idx === 0) return true; // Track starters unlock once N4 is unlocked
+      if (idx > 0) {
+        const prevInTrack = track.lessonIds[idx - 1];
+        if (isLessonCompleted(prevInTrack, data)) return true;
+      }
+    }
+    // Fallback legacy sequence
     const idx = N4_PREREQUISITE_IDS.indexOf(lessonId);
-    if (idx <= 0) return true; // First N4 lesson unlocked once N4 is unlocked
-    const prevId = N4_PREREQUISITE_IDS[idx - 1];
-    return isLessonCompleted(prevId, data);
+    if (idx <= 0) return true;
+    return isLessonCompleted(N4_PREREQUISITE_IDS[idx - 1], data);
   }
 
-  // N5 sequence
+  // N5 Parallel Thematic Tracks
+  if (lessonId === 'basic-structure') return true; // Lesson 1 unlocked by default
+  const isFoundationCompleted = isLessonCompleted('basic-structure', data);
+
+  for (const track of N5_THEMATIC_TRACKS) {
+    const idx = track.lessonIds.indexOf(lessonId);
+    if (idx !== -1) {
+      if (track.id === 'track-foundations') {
+        if (idx === 0) return true;
+        const prevInTrack = track.lessonIds[idx - 1];
+        if (isLessonCompleted(prevInTrack, data)) return true;
+      } else {
+        // Parallel track: Starter unlocks once basic-structure is cleared!
+        if (idx === 0) {
+          if (isFoundationCompleted) return true;
+        } else {
+          const prevInTrack = track.lessonIds[idx - 1];
+          if (isLessonCompleted(prevInTrack, data)) return true;
+        }
+      }
+    }
+  }
+
+  // Fallback legacy sequence check (preserves all previously unlocked states)
   const idx = N5_PREREQUISITE_IDS.indexOf(lessonId);
-  if (idx <= 0) return true; // Lesson 1 (basic-structure) is unlocked by default!
+  if (idx <= 0) return true;
   const prevId = N5_PREREQUISITE_IDS[idx - 1];
   return isLessonCompleted(prevId, data);
 }
@@ -447,7 +490,7 @@ export function resetProgression() {
  * Records completion of an individual quiz chain within a lesson.
  * Updates lesson completion and mastery score accordingly.
  */
-export function recordChainCompletion(lessonId, chainId, score, passMark = 70) {
+export function recordChainCompletion(lessonId, chainId, score, passMark = 70, totalChainsCount = null) {
   const data = getStoredProgression();
   if (!data.lessons) data.lessons = {};
   if (!data.lessons[lessonId]) data.lessons[lessonId] = {};
@@ -460,13 +503,34 @@ export function recordChainCompletion(lessonId, chainId, score, passMark = 70) {
     completedAt: new Date().toISOString()
   };
   const chains = data.lessons[lessonId].chains;
-  const completedScores = Object.values(chains).filter(c => c.completed).map(c => c.score);
+  const completedChains = Object.values(chains).filter(c => c.completed);
+  const completedScores = completedChains.map(c => c.score);
   data.lessons[lessonId].masteryScore = completedScores.length
     ? Math.round(completedScores.reduce((a, b) => a + b, 0) / completedScores.length) : null;
-  data.lessons[lessonId].firstChainCompleted = Object.values(chains).some(c => c.completed);
-  data.lessons[lessonId].completed = Object.values(chains).length > 0
-    && Object.values(chains).every(c => c.completed);
+  data.lessons[lessonId].firstChainCompleted = completedChains.length > 0;
+
+  const isAllChainsDone = totalChainsCount
+    ? completedChains.length >= totalChainsCount
+    : (Object.values(chains).length > 0 && Object.values(chains).every(c => c.completed));
+
+  if (isAllChainsDone) {
+    data.lessons[lessonId].completed = true;
+    data.lessons[lessonId].practiceCompleted = true;
+    data.lessons[lessonId].quizScore = Math.max(
+      data.lessons[lessonId].quizScore || 0,
+      data.lessons[lessonId].masteryScore || score
+    );
+  }
+
   saveProgression(data);
+
+  // Sync to SQLite if available and all chains are done
+  if (typeof window !== 'undefined' && window.db?.saveLessonProgress && isAllChainsDone) {
+    window.db
+      .saveLessonProgress(lessonId, true, data.lessons[lessonId].quizScore || score)
+      .catch((err) => console.warn('SQLite progress save error in chain:', err));
+  }
+
   return data;
 }
 

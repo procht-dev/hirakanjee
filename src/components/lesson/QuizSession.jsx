@@ -15,7 +15,9 @@ import {
 } from 'react-icons/ai';
 import { speakJapanese } from '../../utils/audio';
 import { sfx } from '../../utils/sfx';
+import { recordMistake } from '../../utils/mistakeBank';
 import ConfirmModal from '../ConfirmModal';
+import AiQuizCoachModal from './AiQuizCoachModal';
 
 export default function QuizSession({
   currentLesson,
@@ -38,6 +40,7 @@ export default function QuizSession({
   onStartPractice,
   onStartLearning,
   onStartSkipExam,
+  onStartChain,
   onReviewGuide,
   onNextLesson,
 }) {
@@ -51,6 +54,37 @@ export default function QuizSession({
   const [isReviewPhase, setIsReviewPhase] = useState(false);
   const [isFinished, setIsFinished] = useState(false);
 
+  // Reset internal states whenever questions or chainId changes
+  useEffect(() => {
+    setActiveQueue(questions.map((_, i) => i));
+    setQueueIdx(0);
+    setMistakeQueue([]);
+    setFirstPassMistakes([]);
+    setIsReviewPhase(false);
+    setIsFinished(false);
+    setSelectedOption(null);
+    setSelectedChips([]);
+    setCheckStatus('idle');
+  }, [questions, chainId, quizMode]);
+
+  const currentChainIndex = useMemo(() => {
+    if (!currentLesson?.quizChains || !chainId) return -1;
+    return currentLesson.quizChains.findIndex((c) => c.id === chainId);
+  }, [currentLesson?.quizChains, chainId]);
+
+  const currentChain = useMemo(() => {
+    if (currentChainIndex === -1 || !currentLesson?.quizChains) return null;
+    return currentLesson.quizChains[currentChainIndex];
+  }, [currentLesson?.quizChains, currentChainIndex]);
+
+  const nextChain = useMemo(() => {
+    if (currentChainIndex === -1 || !currentLesson?.quizChains) return null;
+    if (currentChainIndex < currentLesson.quizChains.length - 1) {
+      return currentLesson.quizChains[currentChainIndex + 1];
+    }
+    return null;
+  }, [currentLesson?.quizChains, currentChainIndex]);
+
   // User input states
   const [selectedOption, setSelectedOption] = useState(null);
   const [selectedChips, setSelectedChips] = useState([]);
@@ -61,6 +95,7 @@ export default function QuizSession({
   const [showNotesModal, setShowNotesModal] = useState(false);
   const [showQuizSettingsModal, setShowQuizSettingsModal] = useState(false);
   const [showExitConfirm, setShowExitConfirm] = useState(false);
+  const [showAiCoach, setShowAiCoach] = useState(false);
 
   const isSkipMode = quizMode === 'skip';
   const isExam = Boolean(
@@ -160,6 +195,22 @@ export default function QuizSession({
       if (!mistakeQueue.includes(currentQuestionIdx)) {
         setMistakeQueue((prev) => [...prev, currentQuestionIdx]);
       }
+
+      try {
+        recordMistake({
+          id: `${currentLesson?.id || 'lesson'}-${currentQuestionIdx}`,
+          type: currentQuestion.type || 'grammar',
+          prompt: currentQuestion.prompt || currentQuestion.question,
+          question: currentQuestion.question,
+          options: currentQuestion.options,
+          correctAnswer:
+            currentQuestion.options?.[currentQuestion.correctAnswer] ||
+            currentQuestion.correctAnswerSentence ||
+            'Correct',
+          explanation: currentQuestion.explanation,
+          lessonId: currentLesson?.id,
+        });
+      } catch (e) {}
     }
 
     if (currentQuestion?.kanjiChar && onRecordKanjiReview) {
@@ -256,11 +307,11 @@ export default function QuizSession({
           </div>
           <h2>
             {isSkipMode
-              ? isSkipPassed ? '⚡ Lesson Skipped & Unlocked!' : 'Skip Test Incomplete'
+              ? isSkipPassed ? 'Lesson Skipped & Unlocked!' : 'Skip Test Incomplete'
               : isExam
-                ? isExamPassed ? `🏆 JLPT ${levelCode} Certification Passed!` : `Exam Score: ${initialAccuracyPercent}%`
+                ? isExamPassed ? `JLPT ${levelCode} Certification Passed!` : `Exam Score: ${initialAccuracyPercent}%`
                 : quizMode === 'chain'
-                  ? `⚡ Chain Completed: ${chainTitle || 'Targeted Drill'}!`
+                  ? `Chain Completed: ${chainTitle || 'Targeted Drill'}!`
                   : quizMode === 'learning'
                     ? 'Learning Quiz Complete!'
                     : 'Practice Complete!'}
@@ -304,7 +355,51 @@ export default function QuizSession({
             </div>
           </div>
 
-          {isSkipMode ? (
+          {quizMode === 'chain' ? (
+            <div className="victory-actions learning-victory-actions">
+              {nextChain && (
+                <button
+                  className="practice-btn-primary"
+                  onClick={() => onStartChain ? onStartChain(nextChain) : onExit()}
+                >
+                  <span>Next Chain: {nextChain.chainTitle || 'Next Chain'}</span>
+                  <AiOutlineArrowRight size={16} />
+                </button>
+              )}
+              {!nextChain && nextLesson && (
+                <button
+                  className="practice-btn-primary"
+                  onClick={() => onNextLesson ? onNextLesson(nextLesson) : navigate(`/learn/${levelCode.toLowerCase()}/${nextLesson.id}`)}
+                >
+                  <span>Next Lesson</span>
+                  <AiOutlineArrowRight size={16} />
+                </button>
+              )}
+              <button
+                className="practice-btn-secondary"
+                onClick={() => {
+                  if (currentChain && onStartChain) {
+                    onStartChain(currentChain);
+                  } else {
+                    setActiveQueue(questions.map((_, i) => i));
+                    setQueueIdx(0);
+                    setMistakeQueue([]);
+                    setFirstPassMistakes([]);
+                    setIsReviewPhase(false);
+                    setIsFinished(false);
+                    setSelectedOption(null);
+                    setSelectedChips([]);
+                    setCheckStatus('idle');
+                  }
+                }}
+              >
+                <AiOutlineReload size={16} /> Retake Chain
+              </button>
+              <button className="practice-btn-secondary" onClick={onReviewGuide || onExit}>
+                <AiOutlineBook size={16} /> Return to Lesson Guide
+              </button>
+            </div>
+          ) : isSkipMode ? (
             <div className="victory-actions learning-victory-actions">
               {isSkipPassed && nextLesson && (
                 <button
@@ -404,10 +499,10 @@ export default function QuizSession({
 
         <span className={`quiz-mode-pill ${quizMode}`}>
           {quizMode === 'learning'
-            ? '📖 Guided Learning Quiz'
+            ? 'Guided Learning Quiz'
             : quizMode === 'chain'
-              ? `⚡ ${chainTitle || 'Quiz Chain'}`
-              : '🎯 Practice Session'}
+              ? (chainTitle || 'Quiz Chain')
+              : 'Practice Session'}
         </span>
 
         <div className="practice-progress-track">
@@ -459,7 +554,7 @@ export default function QuizSession({
           <div className="practice-q-type-badge">
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
               {currentQuestion.categoryLabel && (
-                <span className="learning-stage-pill">{currentQuestion.categoryLabel}</span>
+                <span className="learning-stage-pill">{currentQuestion.categoryLabel.replace(/^[\p{Emoji}\s]+/u, '')}</span>
               )}
               <span className="q-type-name">
                 {currentQuestion.type === 'word-bank' && 'SENTENCE BUILDER'}
@@ -485,6 +580,11 @@ export default function QuizSession({
               </button>
             )}
           </div>
+          {shouldShowRomaji && currentQuestion.romaji && (
+            <div className="romaji-subtext practice-prompt-romaji" style={{ marginBottom: '14px' }}>
+              {currentQuestion.romaji}
+            </div>
+          )}
 
           {/* 1. WORD BANK / SENTENCE BUILDER */}
           {currentQuestion.type === 'word-bank' && (
@@ -716,31 +816,6 @@ export default function QuizSession({
           {/* 4. ERROR HUNT & MULTIPLE CHOICE / KANJI READING */}
           {(currentQuestion.type === 'error-hunt' || currentQuestion.type === 'multiple-choice') && (
             <div className="choice-challenge-layout">
-              {shouldShowRomaji &&
-                !currentQuestion.kanjiChar &&
-                currentQuestion.category !== 'formula' &&
-                currentQuestion.category !== 'meaning' &&
-                currentQuestion.category !== 'writing-pronunciation' &&
-                !currentQuestion.categoryLabel?.toLowerCase().includes('formula') &&
-                !currentQuestion.categoryLabel?.toLowerCase().includes('structure') &&
-                !currentQuestion.categoryLabel?.toLowerCase().includes('meaning') &&
-                !currentQuestion.categoryLabel?.toLowerCase().includes('tense') &&
-                !currentQuestion.categoryLabel?.toLowerCase().includes('pronunciation') &&
-                !currentQuestion.categoryLabel?.toLowerCase().includes('expression') &&
-                !currentQuestion.categoryLabel?.toLowerCase().includes('reading') &&
-                !currentQuestion.prompt?.toLowerCase().includes('pronunciation') &&
-                !currentQuestion.prompt?.toLowerCase().includes('romaji') &&
-                !currentQuestion.prompt?.toLowerCase().includes('reading') &&
-                !currentQuestion.prompt?.toLowerCase().includes('which japanese sentence means') &&
-                !currentQuestion.question?.toLowerCase().includes('pronunciation') &&
-                !currentQuestion.question?.toLowerCase().includes('romaji') &&
-                !currentQuestion.question?.toLowerCase().includes('reading') &&
-                !currentQuestion.question?.toLowerCase().includes('which japanese sentence means') &&
-                currentQuestion.romaji && (
-                  <div className="romaji-subtext" style={{ marginBottom: '16px' }}>
-                    {currentQuestion.romaji}
-                  </div>
-              )}
 
               <div className="exercise-options-grid">
                 {currentQuestion.options?.map((opt, optIdx) => {
@@ -864,13 +939,36 @@ export default function QuizSession({
                   <p className="feedback-explanation">{currentQuestion.explanation}</p>
                 )}
               </div>
-              <button
-                type="button"
-                className="exercise-action-btn continue-incorrect"
-                onClick={handleContinue}
-              >
-                Got It <AiOutlineArrowRight size={16} />
-              </button>
+              <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                <button
+                  type="button"
+                  className="exercise-action-btn"
+                  style={{
+                    backgroundColor: '#fff7ed',
+                    border: '1px solid #fed7aa',
+                    color: '#c2410c',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '10px 16px',
+                    borderRadius: '8px',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                  }}
+                  onClick={() => setShowAiCoach(true)}
+                  title="Ask AI Coach for in-depth explanation"
+                >
+                  <AiOutlineThunderbolt size={16} />
+                  <span>Ask AI Coach</span>
+                </button>
+                <button
+                  type="button"
+                  className="exercise-action-btn continue-incorrect"
+                  onClick={handleContinue}
+                >
+                  Got It <AiOutlineArrowRight size={16} />
+                </button>
+              </div>
             </div>
           )}
         </div>
@@ -966,6 +1064,27 @@ export default function QuizSession({
           if (onExit) onExit();
         }}
         onCancel={() => setShowExitConfirm(false)}
+      />
+
+      {/* Feature 2: Ask AI Coach Modal [Placeholder / Beta] */}
+      <AiQuizCoachModal
+        isOpen={showAiCoach}
+        onClose={() => setShowAiCoach(false)}
+        question={currentQuestion}
+        selectedOptionText={
+          currentQuestion?.type === 'word-bank'
+            ? selectedChips.map((idx) => currentQuestion.chips[idx]).join(' ')
+            : selectedOption !== null && currentQuestion?.options
+              ? currentQuestion.options[selectedOption]
+              : null
+        }
+        correctOptionText={
+          currentQuestion?.type === 'word-bank'
+            ? currentQuestion?.correctOrder?.map((idx) => currentQuestion.chips[idx]).join(' ') || currentQuestion?.answer
+            : currentQuestion?.options && currentQuestion?.correctAnswer !== undefined
+              ? currentQuestion.options[currentQuestion.correctAnswer]
+              : currentQuestion?.answer
+        }
       />
     </div>
   );

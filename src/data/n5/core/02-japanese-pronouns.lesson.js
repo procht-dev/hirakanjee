@@ -139,7 +139,6 @@ export const lesson = {
     {
       "id": "japanese-pronouns-chain-1",
       "chainTitle": "Core Pronouns",
-      "chainIcon": "👤",
       "description": "Master わたし, あなた, かれ, かのじょ, and plural たち",
       "passMark": 70,
       "questions": [
@@ -182,7 +181,6 @@ export const lesson = {
     {
       "id": "japanese-pronouns-chain-2",
       "chainTitle": "Polite Address & Omission",
-      "chainIcon": "🤝",
       "description": "Learn respectful forms and when to omit obvious pronouns",
       "passMark": 70,
       "questions": [
@@ -234,7 +232,6 @@ export const lesson = {
     {
       "id": "japanese-pronouns-chain-3",
       "chainTitle": "Build Pronoun Sentences",
-      "chainIcon": "🧩",
       "description": "Construct complete sentences with pronouns and polite nouns",
       "passMark": 70,
       "questions": [

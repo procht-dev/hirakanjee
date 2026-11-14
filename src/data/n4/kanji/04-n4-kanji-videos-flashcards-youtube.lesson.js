@@ -110,7 +110,7 @@ export const lesson = {
       "question": "漢字の 読み方を ＿＿＿します。",
       "options": [
         "練習",
-        "練習",
+        "練集",
         "連習",
         "恋習"
       ],

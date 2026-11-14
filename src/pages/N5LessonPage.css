@@ -682,6 +682,43 @@ body.theme-dark .hero-secondary-practice-btn:hover,
   color: var(--accent-blue);
 }
 
+.table-audio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(234, 88, 12, 0.1);
+  border: 1px solid rgba(234, 88, 12, 0.25);
+  color: #ea580c;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.table-audio-btn:hover {
+  background: #ea580c;
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+.table-audio-btn:active {
+  transform: scale(0.95);
+}
+
+body.theme-dark .table-audio-btn,
+.theme-dark .table-audio-btn {
+  background: rgba(234, 88, 12, 0.18);
+  border-color: rgba(249, 115, 22, 0.35);
+  color: #fb923c;
+}
+
+body.theme-dark .table-audio-btn:hover,
+.theme-dark .table-audio-btn:hover {
+  background: #ea580c;
+  color: #ffffff;
+}
+
 /* Audio Pronunciation Examples */
 .examples-container {
   margin-top: 20px;

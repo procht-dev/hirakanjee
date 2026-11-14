@@ -1,8 +1,47 @@
+# Dependencies
 node_modules/
-.vscode/
-terminal
-python/train
-dataset/
-*.db*
+
+# Build outputs
+dist/
 dist-renderer/
+dist-electron/
+out/
+build/
+
+# Local databases & state
+*.db*
+*.sqlite*
+hirakanjee.db
+
+# Large Model weights (prevent GitHub >100MB rejection)
+*.gguf
+models/
+
+# Standalone prebuilt binaries
+bin/
+
+# Python caches and training artifacts
+__pycache__/
+*.py[cod]
+python/train/
+dataset/
+
+# Temporary / Scratch scripts
 scratch/
+terminal
+
+# IDE & Editor configs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs & environment
+*.log
+npm-debug.log*
+.env
+.env.local

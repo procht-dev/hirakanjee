@@ -142,7 +142,7 @@ export const lesson = {
       "options": [
         "熱すぎる",
         "辛すぎる",
-        "熱すぎる",
+        "苦すぎる",
         "甘すぎる"
       ],
       "correctAnswer": 1,

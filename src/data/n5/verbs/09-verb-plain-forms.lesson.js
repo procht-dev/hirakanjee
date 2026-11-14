@@ -241,7 +241,7 @@ export const lesson = {
         "またなかった",
         "まちなかった",
         "まったなかった",
-        "またなかった"
+        "まてなかった"
       ],
       "correctAnswer": 0,
       "explanation": "まつ -> negative またない -> past negative またなかった."

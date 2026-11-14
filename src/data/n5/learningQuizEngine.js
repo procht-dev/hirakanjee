@@ -769,42 +769,71 @@ export function generateLearningQuizFromLesson(lesson) {
       const rows = table.rows;
       const headers = (table.headers || []).map((h) => h.toLowerCase());
 
+      const isNoteHeader = (h) =>
+        h.includes('note') ||
+        h.includes('remark') ||
+        h.includes('comment') ||
+        h.includes('irregular') ||
+        h.includes('status') ||
+        h.includes('type') ||
+        h.includes('sound');
+
       // Determine column indices by inspecting content to ensure Japanese is detected reliably
       let jpCol = -1;
       let enCol = -1;
       let romCol = -1;
 
       const numCols = headers.length || rows[0]?.length || 0;
+
+      // 1. Detect Romaji column
+      romCol = headers.findIndex((h) => h.includes('rom') || h.includes('pronunciation') || h.includes('reading'));
+
+      // 2. Detect Japanese column
       for (let c = 0; c < numCols; c++) {
-        const h = (headers[c] || '').toLowerCase();
-        if (h.includes('romaji') || h.includes('reading') || h.includes('pronunciation')) {
-          romCol = c;
-          continue;
-        }
+        if (c === romCol) continue;
         const sampleCells = rows.slice(0, 5).map((r) => r[c] || '');
         const hasJp = sampleCells.some((cell) => typeof cell === 'string' && /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]/.test(cell));
-        const hasEn = sampleCells.some((cell) => typeof cell === 'string' && /[a-zA-Z]/.test(cell) && !/[\u3040-\u30ff\u4e00-\u9fff]/.test(cell));
-
         if (hasJp && jpCol === -1) {
           jpCol = c;
-        } else if (hasEn && enCol === -1) {
-          enCol = c;
+          break;
         }
-      }
-
-      // Prefer explicit English / Meaning column header if present
-      const explicitEnIdx = headers.findIndex((h, idx) => idx !== jpCol && (h.includes('meaning') || h.includes('english') || h.includes('translation') || h.includes('explanation') || h.includes('role')));
-      if (explicitEnIdx !== -1) {
-        enCol = explicitEnIdx;
-      } else if (enCol === -1) {
-        enCol = headers.findIndex((h, idx) => idx !== jpCol && (h.includes('usage') || h.includes('pronoun')));
-        if (enCol === -1) enCol = rows[0]?.length > 2 ? rows[0].length - 1 : (jpCol === 0 ? 1 : 0);
       }
       if (jpCol === -1) {
         jpCol = headers.findIndex((h) => h.includes('japanese') || h.includes('nihongo') || h.includes('form') || h.includes('word') || h.includes('verb') || h.includes('particle'));
         if (jpCol === -1) jpCol = 0;
       }
-      if (romCol === -1) romCol = headers.findIndex((h) => h.includes('rom'));
+
+      // 3. Detect English / Concept column
+      // Priority A: Explicit English / Meaning / Definition / Role
+      const explicitEnIdx = headers.findIndex((h, idx) =>
+        idx !== jpCol && idx !== romCol && !isNoteHeader(h) &&
+        (h.includes('meaning') || h.includes('english') || h.includes('translation') || h.includes('definition') || h.includes('role'))
+      );
+      if (explicitEnIdx !== -1) {
+        enCol = explicitEnIdx;
+      } else {
+        // Priority B: Number / Counter / Time / Day / Item / Concept column
+        const conceptColIdx = headers.findIndex((h, idx) =>
+          idx !== jpCol && idx !== romCol && !isNoteHeader(h) &&
+          (h.includes('number') || h.includes('digit') || h.includes('count') || h.includes('time') || h.includes('day') || h.includes('month') || h.includes('item') || h.includes('usage') || h.includes('pronoun'))
+        );
+        if (conceptColIdx !== -1) {
+          enCol = conceptColIdx;
+        } else {
+          // Priority C: Any column that is NOT Japanese, NOT Romaji, and NOT a note/status header
+          for (let c = 0; c < numCols; c++) {
+            if (c === jpCol || c === romCol) continue;
+            const h = headers[c] || '';
+            if (!isNoteHeader(h)) {
+              enCol = c;
+              break;
+            }
+          }
+          if (enCol === -1) {
+            enCol = jpCol === 0 ? 1 : 0;
+          }
+        }
+      }
 
       const cleanCellText = (str) => {
         if (typeof str !== 'string') return str;
@@ -821,7 +850,19 @@ export function generateLearningQuizFromLesson(lesson) {
         const enText = typeof rawEn === 'string' ? cleanCellText(rawEn) : null;
         const romText = typeof rawRom === 'string' ? cleanCellText(rawRom) : null;
 
-        if (jpText && enText && jpText !== enText) {
+        if (!jpText || !enText || jpText === enText) return;
+
+        // Never generate questions for generic table status or irregular notes
+        const lowerEn = enText.toLowerCase();
+        if (lowerEn === 'standard' || lowerEn.includes('irregular') || lowerEn === 'note' || lowerEn === 'none') {
+          return;
+        }
+
+        // Verify that enText is unique across rows so questions aren't ambiguous
+        const duplicateEnCount = rows.filter((r) => cleanCellText(r[enCol]) === enText).length;
+        if (duplicateEnCount > 1) {
+          return;
+        }
           // Generate JP -> EN Meaning Question
           const otherRows = rows.filter((_, idx) => idx !== rIdx && _[enCol]);
           const distractors = shuffle(otherRows).slice(0, 3).map((r) => cleanCellText(r[enCol]));
@@ -875,10 +916,9 @@ export function generateLearningQuizFromLesson(lesson) {
               });
             }
           }
-        }
-      });
-    }
-  });
+        });
+      }
+    });
 
   // 3. Extract from Lesson Examples (Sentences, translations, fill-in-blank, builders)
   allExamples.forEach((ex, eIdx) => {
@@ -1066,10 +1106,13 @@ export function getLearningQuizForLesson(lesson, questionCount = null) {
   return prepareQuestionInstances(shuffle(finalSet));
 }
 
-// Randomizes option orders for multiple-choice and chip order for word bank
 function prepareQuestionInstances(questions) {
   return questions.map((q, idx) => {
-    const copy = { ...q, instanceId: `${q.id}-inst-${idx}-${Date.now()}` };
+    const copy = {
+      ...q,
+      categoryLabel: q.categoryLabel ? q.categoryLabel.replace(/^[\p{Emoji}\s]+/u, '') : undefined,
+      instanceId: `${q.id}-inst-${idx}-${Date.now()}`
+    };
 
     if (copy.type === 'multiple-choice' || copy.type === 'fill-blank' || copy.type === 'audio-listening') {
       if (Array.isArray(copy.options) && copy.correctAnswer !== undefined) {

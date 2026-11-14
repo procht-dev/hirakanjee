@@ -20,7 +20,7 @@ function shuffle(array) {
 export const curatedN5ExamQuestions = [
   {
     id: 'n5-exam-01',
-    categoryLabel: '📐 TOPIC & SENTENCE FORMULA',
+    categoryLabel: 'TOPIC & SENTENCE FORMULA',
     type: 'multiple-choice',
     prompt: "Which sentence correctly follows the standard Japanese Topic-Comment formula for 'Mr. Tanaka is a teacher'?",
     question: "Which sentence correctly follows the standard Japanese Topic-Comment formula for 'Mr. Tanaka is a teacher'?",
@@ -35,7 +35,7 @@ export const curatedN5ExamQuestions = [
   },
   {
     id: 'n5-exam-02',
-    categoryLabel: '💡 POLITE TENSES OF DESU',
+    categoryLabel: 'POLITE TENSES OF DESU',
     type: 'multiple-choice',
     prompt: "How do you say 'Yesterday was Sunday' in polite Japanese?",
     question: "How do you say 'Yesterday was Sunday' in polite Japanese?",
@@ -50,7 +50,7 @@ export const curatedN5ExamQuestions = [
   },
   {
     id: 'n5-exam-03',
-    categoryLabel: '🎯 PARTICLE WA VS GA',
+    categoryLabel: 'PARTICLE WA VS GA',
     type: 'multiple-choice',
     prompt: "Fill in the blank for the focal answer: 「だれ が せんせい です か？」「やまださん [ ? ] せんせい です。」",
     question: "Fill in the blank for the focal answer: 「だれ が せんせい です か？」「やまださん [ ? ] せんせい です。」",
@@ -60,7 +60,7 @@ export const curatedN5ExamQuestions = [
   },
   {
     id: 'n5-exam-04',
-    categoryLabel: '🎯 PARTICLES DE VS NI',
+    categoryLabel: 'PARTICLES DE VS NI',
     type: 'multiple-choice',
     prompt: "Choose the correct particles: 「としょかん [ ? ] ほん を よみます。」and「きょうしつ [ ? ] せんせい が います。」",
     question: "Choose the correct particles: 「としょかん [ ? ] ほん を よみます。」and「きょうしつ [ ? ] せんせい が います。」",
@@ -75,7 +75,7 @@ export const curatedN5ExamQuestions = [
   },
   {
     id: 'n5-exam-05',
-    categoryLabel: '🎯 TIME DEADLINE: MADE VS MADE NI',
+    categoryLabel: 'TIME DEADLINE: MADE VS MADE NI',
     type: 'multiple-choice',
     prompt: "Choose the particle that expresses a deadline ('Submit the report by 5 o'clock'):",
     question: "Choose the particle that expresses a deadline ('Submit the report by 5 o'clock'):",
@@ -90,7 +90,7 @@ export const curatedN5ExamQuestions = [
   },
   {
     id: 'n5-exam-06',
-    categoryLabel: '✨ ADJECTIVE CONJUGATION',
+    categoryLabel: 'ADJECTIVE CONJUGATION',
     type: 'multiple-choice',
     prompt: "What is the past negative form of the i-adjective 'さむい' (cold)?",
     question: "What is the past negative form of the i-adjective 'さむい' (cold)?",
@@ -105,7 +105,7 @@ export const curatedN5ExamQuestions = [
   },
   {
     id: 'n5-exam-07',
-    categoryLabel: '✨ NA-ADJECTIVES',
+    categoryLabel: 'NA-ADJECTIVES',
     type: 'multiple-choice',
     prompt: "How do you connect the na-adjective 'しずか' to the noun 'まち' (town)?",
     question: "How do you connect the na-adjective 'しずか' to the noun 'まち' (town)?",
@@ -120,7 +120,7 @@ export const curatedN5ExamQuestions = [
   },
   {
     id: 'n5-exam-08',
-    categoryLabel: '⚡ EXISTENCE: ARIMASU VS IMASU',
+    categoryLabel: 'EXISTENCE: ARIMASU VS IMASU',
     type: 'multiple-choice',
     prompt: "Which pair correctly matches inanimate vs animate existence?",
     question: "Which pair correctly matches inanimate vs animate existence?",
@@ -135,7 +135,7 @@ export const curatedN5ExamQuestions = [
   },
   {
     id: 'n5-exam-09',
-    categoryLabel: '⚡ TE-FORM RULES',
+    categoryLabel: 'TE-FORM RULES',
     type: 'multiple-choice',
     prompt: "What is the te-form of the Group 1 verb 'のみます' (to drink)?",
     question: "What is the te-form of the Group 1 verb 'のみます' (to drink)?",
@@ -150,7 +150,7 @@ export const curatedN5ExamQuestions = [
   },
   {
     id: 'n5-exam-10',
-    categoryLabel: '⚡ GIVING & RECEIVING',
+    categoryLabel: 'GIVING & RECEIVING',
     type: 'multiple-choice',
     prompt: "When someone gives a gift to YOU, which verb must be used?",
     question: "When someone gives a gift to YOU, which verb must be used?",
@@ -165,7 +165,7 @@ export const curatedN5ExamQuestions = [
   },
   {
     id: 'n5-exam-11',
-    categoryLabel: '💬 CALENDAR & DATES',
+    categoryLabel: 'CALENDAR & DATES',
     type: 'multiple-choice',
     prompt: "What is the special native reading for 'April 1st' in Japanese?",
     question: "What is the special native reading for 'April 1st' in Japanese?",
@@ -180,7 +180,7 @@ export const curatedN5ExamQuestions = [
   },
   {
     id: 'n5-exam-12',
-    categoryLabel: '💬 QUESTION WORDS',
+    categoryLabel: 'QUESTION WORDS',
     type: 'multiple-choice',
     prompt: "Which question word means 'whose'?",
     question: "Which question word means 'whose'?",
@@ -195,7 +195,7 @@ export const curatedN5ExamQuestions = [
   },
   {
     id: 'n5-exam-13',
-    categoryLabel: '⚡ PLAIN FORM MODIFICATION',
+    categoryLabel: 'PLAIN FORM MODIFICATION',
     type: 'multiple-choice',
     prompt: "How do you say 'the person who is reading a book'?",
     question: "How do you say 'the person who is reading a book'?",
@@ -210,7 +210,7 @@ export const curatedN5ExamQuestions = [
   },
   {
     id: 'n5-exam-14',
-    categoryLabel: '🧩 SENTENCE BUILDER',
+    categoryLabel: 'SENTENCE BUILDER',
     type: 'word-bank',
     prompt: "Construct the sentence: 'Please eat this apple.'",
     chips: ["この", "りんご", "を", "たべて", "ください", "のみます"],
@@ -219,7 +219,7 @@ export const curatedN5ExamQuestions = [
   },
   {
     id: 'n5-exam-15',
-    categoryLabel: '🧩 SENTENCE BUILDER',
+    categoryLabel: 'SENTENCE BUILDER',
     type: 'word-bank',
     prompt: "Construct the sentence: 'I go to the university by train.'",
     chips: ["でんしゃ", "で", "だいがく", "へ", "いきます", "に"],
@@ -238,7 +238,7 @@ export function generateN5LevelExamQuestions(count = 25) {
   // 2. Pick 5 Kanji questions from kanjiQuizBank
   const shuffledKanji = shuffle(kanjiQuizBank).slice(0, 5).map((kq) => ({
     ...kq,
-    categoryLabel: `㊗️ KANJI READING (${kq.kanjiChar})`,
+    categoryLabel: `KANJI READING (${kq.kanjiChar})`,
     explanation: kq.explanation || `「${kq.kanjiChar}」reading: ${kq.options[kq.correctAnswer]}`
   }));
   questions.push(...shuffledKanji);
@@ -246,7 +246,7 @@ export function generateN5LevelExamQuestions(count = 25) {
   // 3. Pick 4 Listening audio questions from listeningQuizBank
   const shuffledListening = shuffle(listeningQuizBank).slice(0, 4).map((lq) => ({
     ...lq,
-    categoryLabel: '🎧 AUDIO COMPREHENSION',
+    categoryLabel: 'AUDIO COMPREHENSION',
   }));
   questions.push(...shuffledListening);
 

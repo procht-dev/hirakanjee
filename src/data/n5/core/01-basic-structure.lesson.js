@@ -137,7 +137,6 @@ export const lesson = {
     {
       "id": "basic-structure-chain-1",
       "chainTitle": "Structure & Formula",
-      "chainIcon": "📐",
       "description": "Identify the は～です pattern and its core components",
       "passMark": 70,
       "questions": [
@@ -189,7 +188,6 @@ export const lesson = {
     {
       "id": "basic-structure-chain-2",
       "chainTitle": "All 4 Polite Tenses",
-      "chainIcon": "🔄",
       "description": "Practice です, でした, じゃありません, じゃありませんでした",
       "passMark": 70,
       "questions": [
@@ -242,7 +240,6 @@ export const lesson = {
     {
       "id": "basic-structure-chain-3",
       "chainTitle": "Build Real Sentences",
-      "chainIcon": "🧩",
       "description": "Construct complete topic-comment sentences and questions",
       "passMark": 70,
       "questions": [

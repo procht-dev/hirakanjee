@@ -11,13 +11,20 @@ import {
   AiOutlineClockCircle,
   AiOutlineCheck,
   AiOutlineLock,
+  AiOutlineBulb,
+  AiOutlineBook,
+  AiOutlineDown,
+  AiOutlineUp,
+  AiOutlineCompass,
 } from 'react-icons/ai';
 import DrawingCanvas from '../components/DrawingCanvas';
 import { kanjiAllData } from '../data/kanjiAllData';
+import { getCharacterMnemonicData } from '../data/characterMnemonicsData';
 import { speakJapanese } from '../utils/audio';
 import { sfx } from '../utils/sfx';
 import { isKanjiUnlocked } from '../utils/progression';
 import ConfirmModal from '../components/ConfirmModal';
+import './CharacterPracticePage.css';
 
 const hiraganaChars = [
   { char: 'あ', romaji: 'a', strokes: 3 }, { char: 'い', romaji: 'i', strokes: 2 }, { char: 'う', romaji: 'u', strokes: 2 }, { char: 'え', romaji: 'e', strokes: 2 }, { char: 'お', romaji: 'o', strokes: 3 },
@@ -53,6 +60,7 @@ const kanjiChars = kanjiAllData.map((k) => ({
   onyomi: k.onyomi,
   kunyomi: k.kunyomi,
   level: k.level || 'N5',
+  examples: k.examples || [],
 }));
 
 const shuffle = (arr) => {
@@ -70,71 +78,108 @@ const labelForScript = (script) => {
   return 'Hiragana';
 };
 
+const getCharPedagogyData = (target, script) => {
+  if (script === 'kanji') {
+    return {
+      mnemonic: `Kanji '${target.char}' (${target.meaning}) has ${target.strokes} strokes. Focus on balanced radical hierarchy and square quadrant balance.`,
+      directions: [
+        `1. Follow top-to-bottom and left-to-right stroke hierarchy.`,
+        `2. Center each radical cleanly inside the guide quadrant.`,
+      ],
+      useCases: (target.examples && target.examples.length > 0
+        ? target.examples
+        : [{ word: target.char, reading: target.onyomi || target.meaning, meaning: target.meaning }]
+      ).slice(0, 3).map((ex) => ({
+        word: ex.word || target.char,
+        reading: ex.reading || target.onyomi || target.meaning,
+        meaning: ex.meaning || target.meaning,
+      })),
+    };
+  }
+  const mData = getCharacterMnemonicData(target.char, script);
+  if (mData) return mData;
+  return {
+    mnemonic: `Focus on the distinctive curved contours and stroke proportions of '${target.char}' (${target.romaji}).`,
+    directions: [`1. Standard stroke sequence for '${target.char}'.`],
+    useCases: [{ word: target.char, reading: target.romaji, meaning: `Phonetic sound /${target.romaji}/` }],
+  };
+};
+
 /**
- * Builds a dedicated 6-step mastery progression that STICKS 100% to the target character.
- * Never switches to random other characters during this character's lesson.
+ * Builds a dedicated 6-step multi-modal mastery progression:
+ * 1. Visual Mnemonic & Direction Discovery
+ * 2. Guided Stroke Tracing
+ * 3. Visual Discrimination Drill
+ * 4. Real-World Words & Use-Cases
+ * 5. Memory Recall Freehand
+ * 6. Final AI Mastery Challenge
  */
 const buildCharacterLesson = (chars, targetChar, script) => {
   const target = chars.find((item) => item.char === targetChar) || chars[0];
   const others = chars.filter((item) => item.char !== target.char);
   const distractors = shuffle(others).slice(0, 3);
   const scriptName = labelForScript(script);
+  const pedData = getCharPedagogyData(target, script);
 
   return [
     {
       step: 1,
-      type: 'trace-overlay',
+      type: 'mnemonic-intro',
       target: target.char,
       item: target,
-      title: 'Step 1: Guided Tracing',
-      prompt: `Trace '${target.char}' following the stroke outline`,
-      showWatermark: true,
+      title: 'Step 1: Visual Mnemonic & Stroke Direction',
+      prompt: `Discover '${target.char}' (${target.romaji}): Visual mnemonic story, directional guide, and native pronunciation.`,
+      pedData,
     },
     {
       step: 2,
-      type: 'trace-no-overlay',
+      type: 'trace-overlay',
       target: target.char,
       item: target,
-      title: 'Step 2: Proportions & Balance',
-      prompt: `Draw '${target.char}' using the quadrant guide lines`,
-      showWatermark: false,
+      title: 'Step 2: Guided Stroke Tracing',
+      prompt: `Trace '${target.char}' following the directional stroke outline`,
+      showWatermark: true,
+      pedData,
     },
     {
       step: 3,
       type: 'choice',
       target: target.char,
       item: target,
-      title: 'Step 3: Visual Recognition',
+      title: 'Step 3: Visual Discrimination Drill',
       prompt: `Which character is '${target.char}' (${target.romaji})?`,
       options: shuffle([target, ...distractors]),
+      pedData,
     },
     {
       step: 4,
-      type: 'audio-prompt',
+      type: 'vocabulary-usecase',
       target: target.char,
       item: target,
-      title: 'Step 4: Sound Recall',
-      prompt: `Listen and write '${target.char}' for the sound '${target.romaji}'`,
-      showWatermark: false,
-      autoPlayAudio: true,
+      title: 'Step 4: Real-World Words & Use-Cases',
+      prompt: `Authentic Japanese words featuring '${target.char}'`,
+      useCases: pedData.useCases || [],
+      pedData,
     },
     {
       step: 5,
       type: 'prompt',
       target: target.char,
       item: target,
-      title: 'Step 5: Memory Recall',
-      prompt: `Write the ${scriptName} for '${target.romaji}' from memory`,
+      title: 'Step 5: Memory Recall Freehand',
+      prompt: `Write the ${scriptName} for '${target.romaji}' from memory without guidelines`,
       showWatermark: false,
+      pedData,
     },
     {
       step: 6,
       type: 'mastery',
       target: target.char,
       item: target,
-      title: 'Step 6: Final Mastery Challenge',
-      prompt: `Mastery Challenge: Draw '${target.char}' cleanly for evaluation`,
+      title: 'Step 6: Final AI Mastery Challenge',
+      prompt: `Mastery Challenge: Draw '${target.char}' cleanly for ETLC neural AI evaluation`,
       showWatermark: false,
+      pedData,
     },
   ];
 };
@@ -153,6 +198,7 @@ export default function CharacterPracticePage() {
   const [completed, setCompleted] = useState(false);
   const [selectedOption, setSelectedOption] = useState(null);
   const [choiceFeedback, setChoiceFeedback] = useState(null);
+  const [showHint, setShowHint] = useState(false);
 
   // Scores and evaluation stats
   const [stepScores, setStepScores] = useState({});
@@ -296,6 +342,7 @@ export default function CharacterPracticePage() {
     setCurrentQuestion(questions[nextIdx]);
     setSelectedOption(null);
     setChoiceFeedback(null);
+    setShowHint(false);
   };
 
   const handleChoiceSelect = (opt) => {
@@ -346,6 +393,7 @@ export default function CharacterPracticePage() {
     setCompleted(false);
     setSelectedOption(null);
     setChoiceFeedback(null);
+    setShowHint(false);
     setStepScores({});
     setFinalFeedback(null);
     setLatestSrsInfo(null);
@@ -636,7 +684,117 @@ export default function CharacterPracticePage() {
               {currentQuestion.prompt}
             </h2>
 
-            {currentQuestion.type === 'choice' ? (
+            {currentQuestion.type === 'mnemonic-intro' ? (
+              <div className="mnemonic-intro-wrapper">
+                <div className="mnemonic-hero-card">
+                  <div className="mnemonic-big-char">{targetCharObj.char}</div>
+                  <div className="mnemonic-char-meta">
+                    <div className="mnemonic-char-title-row">
+                      <span className="mnemonic-char-reading">{targetCharObj.romaji}</span>
+                      <button
+                        type="button"
+                        className="mnemonic-sound-btn"
+                        onClick={() => speakJapanese(targetCharObj.kunyomi?.split(',')[0] || targetCharObj.char)}
+                        title={`Pronounce ${targetCharObj.char}`}
+                      >
+                        <AiOutlineSound size={20} />
+                      </button>
+                    </div>
+                    <div className="mnemonic-meta-badges">
+                      {targetCharObj.strokes && <span className="meta-badge">{targetCharObj.strokes} strokes</span>}
+                      <span className="meta-badge">{labelForScript(script)}</span>
+                      {targetCharObj.onyomi && <span className="meta-badge">音: {targetCharObj.onyomi}</span>}
+                    </div>
+                  </div>
+                </div>
+
+                {currentQuestion.pedData?.mnemonic && (
+                  <div className="mnemonic-story-box">
+                    <div className="mnemonic-box-header">
+                      <AiOutlineBulb size={20} />
+                      <span>Visual Mnemonic Story</span>
+                    </div>
+                    <p className="mnemonic-story-text">{currentQuestion.pedData.mnemonic}</p>
+                  </div>
+                )}
+
+                {currentQuestion.pedData?.directions && currentQuestion.pedData.directions.length > 0 && (
+                  <div className="stroke-directions-box">
+                    <div className="mnemonic-box-header">
+                      <AiOutlineCompass size={20} />
+                      <span>Stroke Order & Direction Guidance</span>
+                    </div>
+                    <div className="directions-list">
+                      {currentQuestion.pedData.directions.map((dir, i) => (
+                        <div key={i} className="direction-item">
+                          <span className="direction-num">{i + 1}</span>
+                          <span>{dir.replace(/^\d+\.\s*/, '')}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div style={{ textAlign: 'center', marginTop: '1.25rem' }}>
+                  <button
+                    type="button"
+                    className="btn-practice-primary"
+                    onClick={() => {
+                      setStepScores((prev) => ({ ...prev, [questionIndex]: 100 }));
+                      nextQuestion();
+                    }}
+                  >
+                    <span>I'm Ready to Trace</span>
+                    <AiOutlineRight size={16} />
+                  </button>
+                </div>
+              </div>
+            ) : currentQuestion.type === 'vocabulary-usecase' ? (
+              <div className="mnemonic-intro-wrapper">
+                <div className="stroke-directions-box">
+                  <div className="mnemonic-box-header">
+                    <AiOutlineBook size={20} />
+                    <span>Real-World Japanese Words with '{targetCharObj.char}'</span>
+                  </div>
+                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', margin: '4px 0 14px' }}>
+                    Listen and explore how this character appears in everyday spoken Japanese:
+                  </p>
+                  <div className="vocab-showcase-grid">
+                    {(currentQuestion.useCases || []).map((v, i) => (
+                      <div key={i} className="vocab-card">
+                        <div>
+                          <div className="vocab-word-jp">{v.word}</div>
+                          <div className="vocab-reading">{v.reading}</div>
+                          <div className="vocab-meaning">{v.meaning}</div>
+                        </div>
+                        <button
+                          type="button"
+                          className="vocab-audio-btn"
+                          onClick={() => speakJapanese(v.word)}
+                          title={`Pronounce ${v.word}`}
+                        >
+                          <AiOutlineSound size={18} />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div style={{ textAlign: 'center', marginTop: '1.25rem' }}>
+                  <button
+                    type="button"
+                    className="btn-practice-primary"
+                    onClick={() => {
+                      setStepScores((prev) => ({ ...prev, [questionIndex]: 100 }));
+                      nextQuestion();
+                    }}
+                  >
+                    <span>Mastered Vocabulary ➔ Continue to Freehand Draw</span>
+                    <AiOutlineRight size={16} />
+                  </button>
+                </div>
+              </div>
+            ) : currentQuestion.type === 'choice' ? (
               <div style={{ width: '100%', maxWidth: '360px', margin: '0 auto' }}>
                 <div className="choice-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                   {currentQuestion.options.map((opt) => (
@@ -696,6 +854,41 @@ export default function CharacterPracticePage() {
               </div>
             ) : (
               <div>
+                {/* Collapsible Mnemonic & Stroke Hints Accordion */}
+                <div className="mnemonic-hint-drawer">
+                  <button
+                    type="button"
+                    className="mnemonic-hint-toggle"
+                    onClick={() => setShowHint(!showHint)}
+                  >
+                    <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <AiOutlineBulb size={16} style={{ color: '#ea580c' }} />
+                      <span>{showHint ? 'Hide Mnemonic & Stroke Hints' : '💡 Need help? View Mnemonic Story & Stroke Order'}</span>
+                    </span>
+                    {showHint ? <AiOutlineUp size={14} /> : <AiOutlineDown size={14} />}
+                  </button>
+                  {showHint && currentQuestion.pedData && (
+                    <div className="mnemonic-hint-content">
+                      <p style={{ margin: '0 0 8px', fontWeight: 600, color: '#ea580c' }}>
+                        Mnemonic Story:{' '}
+                        <span style={{ fontWeight: 400, color: 'inherit' }}>
+                          {currentQuestion.pedData.mnemonic}
+                        </span>
+                      </p>
+                      {currentQuestion.pedData.directions && (
+                        <div style={{ fontSize: '0.88rem' }}>
+                          <strong>Stroke Directions:</strong>
+                          <ul style={{ margin: '6px 0 0', paddingLeft: '1.2rem' }}>
+                            {currentQuestion.pedData.directions.map((d, i) => (
+                              <li key={i}>{d}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+
                 <DrawingCanvas
                   key={`${currentQuestion.target}-${questionIndex}`}
                   targetChar={currentQuestion.target}

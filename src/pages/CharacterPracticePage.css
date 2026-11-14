@@ -1,0 +1,372 @@
+/* CharacterPracticePage Revamped Styling */
+.practice-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.practice-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  gap: 1rem;
+}
+
+.practice-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  max-width: 320px;
+}
+
+.practice-progress .progress-bar {
+  flex: 1;
+  height: 8px;
+  background: var(--border-color, #e2e8f0);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.practice-progress .progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ea580c, #f97316);
+  border-radius: inherit;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.practice-progress span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted, #64748b);
+  min-width: 45px;
+  text-align: right;
+}
+
+/* Mnemonic & Discovery Step */
+.mnemonic-intro-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.mnemonic-hero-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px;
+  background: linear-gradient(135deg, rgba(234, 88, 12, 0.06), rgba(249, 115, 22, 0.12));
+  border: 1px solid rgba(234, 88, 12, 0.2);
+  border-radius: 16px;
+}
+
+.mnemonic-big-char {
+  font-size: 5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #ea580c;
+  text-shadow: 0 4px 12px rgba(234, 88, 12, 0.15);
+}
+
+.mnemonic-char-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mnemonic-char-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mnemonic-char-reading {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary, #0f172a);
+}
+
+.mnemonic-sound-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: #ea580c;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.3);
+}
+
+.mnemonic-sound-btn:hover {
+  transform: scale(1.08);
+  background: #c2410c;
+}
+
+.mnemonic-meta-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.meta-badge {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  color: var(--text-secondary, #475569);
+}
+
+/* Mnemonic Narrative Story Box */
+.mnemonic-story-box {
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.mnemonic-box-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: #ea580c;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.mnemonic-story-text {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-primary, #1e293b);
+  margin: 0;
+}
+
+/* Stroke Directions Breakdown */
+.stroke-directions-box {
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.directions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.direction-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text-secondary, #334155);
+}
+
+.direction-num {
+  min-width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(234, 88, 12, 0.12);
+  color: #ea580c;
+  font-weight: 700;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Vocabulary Use Cases Grid */
+.vocab-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.vocab-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  background: var(--bg-card, #ffffff);
+  transition: all 0.2s ease;
+}
+
+.vocab-card:hover {
+  border-color: rgba(234, 88, 12, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.vocab-word-jp {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary, #0f172a);
+}
+
+.vocab-reading {
+  font-size: 0.85rem;
+  color: var(--text-muted, #64748b);
+  margin-top: 2px;
+}
+
+.vocab-meaning {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #ea580c;
+  margin-top: 4px;
+}
+
+.vocab-audio-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color, #e2e8f0);
+  background: transparent;
+  color: var(--text-secondary, #475569);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.vocab-audio-btn:hover {
+  background: rgba(234, 88, 12, 0.1);
+  color: #ea580c;
+  border-color: #ea580c;
+}
+
+/* Primary CTA Buttons */
+.btn-practice-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #ea580c, #f97316);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.3);
+  text-decoration: none;
+}
+
+.btn-practice-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(234, 88, 12, 0.4);
+}
+
+/* Collapsible Hint Drawer on Drawing Steps */
+.mnemonic-hint-drawer {
+  margin-bottom: 1rem;
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-card, #ffffff);
+}
+
+.mnemonic-hint-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: var(--bg-card-subtle, rgba(0, 0, 0, 0.02));
+  border: none;
+  color: var(--text-secondary, #475569);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.mnemonic-hint-toggle:hover {
+  background: rgba(234, 88, 12, 0.06);
+  color: #ea580c;
+}
+
+.mnemonic-hint-content {
+  padding: 14px 16px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-primary, #1e293b);
+  border-top: 1px solid var(--border-color, #e2e8f0);
+}
+
+/* Dark Theme Overrides */
+body.theme-dark .mnemonic-intro-wrapper,
+.theme-dark .mnemonic-intro-wrapper {
+  color: #f1f5f9;
+}
+
+body.theme-dark .mnemonic-hero-card,
+.theme-dark .mnemonic-hero-card {
+  background: linear-gradient(135deg, rgba(234, 88, 12, 0.15), rgba(249, 115, 22, 0.2));
+  border-color: rgba(234, 88, 12, 0.3);
+}
+
+body.theme-dark .mnemonic-char-reading,
+.theme-dark .mnemonic-char-reading {
+  color: #f8fafc;
+}
+
+body.theme-dark .meta-badge,
+.theme-dark .meta-badge {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+}
+
+body.theme-dark .mnemonic-story-box,
+body.theme-dark .stroke-directions-box,
+body.theme-dark .vocab-card,
+body.theme-dark .mnemonic-hint-drawer,
+.theme-dark .mnemonic-story-box,
+.theme-dark .stroke-directions-box,
+.theme-dark .vocab-card,
+.theme-dark .mnemonic-hint-drawer {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+body.theme-dark .mnemonic-story-text,
+body.theme-dark .direction-item,
+body.theme-dark .vocab-word-jp,
+body.theme-dark .mnemonic-hint-content,
+.theme-dark .mnemonic-story-text,
+.theme-dark .direction-item,
+.theme-dark .vocab-word-jp,
+.theme-dark .mnemonic-hint-content {
+  color: #e2e8f0;
+}
+
+body.theme-dark .vocab-audio-btn,
+.theme-dark .vocab-audio-btn {
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #cbd5e1;
+}

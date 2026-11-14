@@ -30,6 +30,7 @@ import {
   recordChainCompletion,
 } from '../utils/progression';
 import { speakJapanese } from '../utils/audio';
+import { aiService } from '../services/aiService';
 
 // Extracted Sub-Components
 import LessonHeader from '../components/lesson/LessonHeader';
@@ -343,7 +344,7 @@ export default function N5LessonPage({ settings = {} }) {
   }, [currentLesson, scrollToPageTop]);
 
   // Start Practice Session
-  const handleStartPractice = useCallback(() => {
+  const handleStartPractice = useCallback(async () => {
     let questionsToUse = [];
     if (currentLesson?.id === 'n5-level-exam') {
       questionsToUse = generateN5LevelExamQuestions(25);
@@ -356,21 +357,27 @@ export default function N5LessonPage({ settings = {} }) {
     } else if (currentLesson.id === 'listening-n5-mastery') {
       questionsToUse = getRandomListeningQuiz(10);
     } else {
-      questionsToUse = currentLesson?.quiz || [];
+      questionsToUse = await aiService.generateLessonQuiz(currentLesson, 8);
+      if (!questionsToUse || questionsToUse.length === 0) {
+        questionsToUse = currentLesson?.quiz || [];
+      }
     }
     setActiveQuizQuestions(questionsToUse);
     setQuizMode('practice');
     setActiveChainId(null);
-    setActiveChainTitle('');
+    setActiveChainTitle('AI Practice Session');
     setIsPracticing(true);
     scrollToPageTop();
   }, [currentLesson, scrollToPageTop]);
 
   // Start Quiz Chain Session
   const handleStartChain = useCallback((chain) => {
+    if (!chain) return;
     const allQuiz = currentLesson?.quiz || [];
     let chainQuestions = [];
-    if (chain.questionIndices && chain.questionIndices.length > 0) {
+    if (chain.questions && chain.questions.length > 0) {
+      chainQuestions = chain.questions;
+    } else if (chain.questionIndices && chain.questionIndices.length > 0) {
       chainQuestions = chain.questionIndices
         .map((idx) => allQuiz[idx])
         .filter(Boolean);
@@ -381,13 +388,14 @@ export default function N5LessonPage({ settings = {} }) {
     setActiveQuizQuestions(chainQuestions);
     setQuizMode('chain');
     setActiveChainId(chain.id);
-    setActiveChainTitle(chain.title);
+    setActiveChainTitle(chain.chainTitle || chain.title || 'Quiz Chain');
     setIsPracticing(true);
     scrollToPageTop();
   }, [currentLesson, scrollToPageTop]);
 
   // Handle quiz/chain completion callback from QuizSession
   const handleQuizComplete = useCallback(({ totalScore, quizMode, chainId }) => {
+    const totalChains = currentLesson?.quizChains?.length || 0;
     if (quizMode === 'skip') {
       if (totalScore >= 80) {
         markLessonSkipped(currentLesson.id, totalScore);
@@ -395,22 +403,39 @@ export default function N5LessonPage({ settings = {} }) {
     } else if (currentLesson?.isExam) {
       if (totalScore >= 80) {
         markLevelExamPassed(levelCode, totalScore);
+        if (window.db?.saveLessonProgress) {
+          window.db
+            .saveLessonProgress(currentLesson.id, true, totalScore)
+            .then((updated) => {
+              if (updated) setDbProgress(updated);
+            })
+            .catch((err) => console.warn('Failed to save lesson progress:', err));
+        }
       }
     } else if (quizMode === 'chain' && chainId) {
-      recordChainCompletion(currentLesson.id, chainId, totalScore);
+      const curChain = currentLesson?.quizChains?.find((c) => c.id === chainId);
+      const passMark = curChain?.passMark || 70;
+      const updatedProg = recordChainCompletion(currentLesson.id, chainId, totalScore, passMark, totalChains);
+      if (updatedProg?.lessons?.[currentLesson.id]?.completed && window.db?.saveLessonProgress) {
+        window.db
+          .saveLessonProgress(currentLesson.id, true, totalScore)
+          .then((updated) => {
+            if (updated) setDbProgress(updated);
+          })
+          .catch((err) => console.warn('Failed to save lesson progress:', err));
+      }
     } else {
       recordQuizCompletion(currentLesson.id, quizMode, totalScore, isUpperLevel);
+      if (window.db?.saveLessonProgress) {
+        window.db
+          .saveLessonProgress(currentLesson.id, true, totalScore)
+          .then((updated) => {
+            if (updated) setDbProgress(updated);
+          })
+          .catch((err) => console.warn('Failed to save lesson progress:', err));
+      }
     }
-
-    if (window.db?.saveLessonProgress) {
-      window.db
-        .saveLessonProgress(currentLesson.id, true, totalScore)
-        .then((updated) => {
-          if (updated) setDbProgress(updated);
-        })
-        .catch((err) => console.warn('Failed to save lesson progress:', err));
-    }
-  }, [currentLesson?.id, currentLesson?.isExam, levelCode, isUpperLevel]);
+  }, [currentLesson, levelCode, isUpperLevel]);
 
   // Reset when lessonId or modeParam changes
   useEffect(() => {
@@ -520,6 +545,7 @@ export default function N5LessonPage({ settings = {} }) {
   if (isPracticing) {
     return (
       <QuizSession
+        key={`${quizMode}-${activeChainId || 'main'}-${activeQuizQuestions.length}`}
         currentLesson={currentLesson}
         questions={activeQuizQuestions}
         quizMode={quizMode}
@@ -543,6 +569,7 @@ export default function N5LessonPage({ settings = {} }) {
         onStartPractice={handleStartPractice}
         onStartLearning={handleStartLearning}
         onStartSkipExam={handleStartSkipExam}
+        onStartChain={handleStartChain}
         onReviewGuide={() => {
           setIsPracticing(false);
           scrollToPageTop();

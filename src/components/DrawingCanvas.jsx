@@ -10,6 +10,7 @@ import { BsEraser, BsPencil, BsGrid3X3 } from 'react-icons/bs';
 import { speakJapanese } from '../utils/audio';
 import { sfx } from '../utils/sfx';
 import { hiraganaStrokeData } from '../data/hiraganaStrokeData';
+import { AiOutlinePlayCircle } from 'react-icons/ai';
 import './DrawingCanvas.css';
 
 export default function DrawingCanvas({
@@ -29,8 +30,32 @@ export default function DrawingCanvas({
   const [gridMode, setGridMode] = useState('rice'); // 'rice' | 'cross' | 'none'
   const [isGrading, setIsGrading] = useState(false);
   const [feedback, setFeedback] = useState(null);
+  const [isAnimatingOrder, setIsAnimatingOrder] = useState(false);
+  const [activeAnimatingStroke, setActiveAnimatingStroke] = useState(-1);
 
   const strokeGuide = overlayChar ? hiraganaStrokeData[overlayChar] : null;
+
+  const handlePlayStrokeOrder = useCallback(() => {
+    if (!strokeGuide || !strokeGuide.strokes || isAnimatingOrder) return;
+    setIsAnimatingOrder(true);
+    setActiveAnimatingStroke(0);
+
+    const strokeCount = strokeGuide.strokes.length;
+    let currentIdx = 0;
+
+    const interval = setInterval(() => {
+      currentIdx++;
+      if (currentIdx < strokeCount) {
+        setActiveAnimatingStroke(currentIdx);
+      } else {
+        clearInterval(interval);
+        setTimeout(() => {
+          setIsAnimatingOrder(false);
+          setActiveAnimatingStroke(-1);
+        }, 800);
+      }
+    }, 950);
+  }, [strokeGuide, isAnimatingOrder]);
 
   // Redraw all strokes onto the canvas
   const redrawCanvas = useCallback((strokeList, inProgressStroke = null) => {
@@ -311,6 +336,18 @@ export default function DrawingCanvas({
           >
             <AiOutlineSound size={14} />
           </button>
+          {strokeGuide && (
+            <button
+              type="button"
+              className={`tool-btn stroke-play-btn ${isAnimatingOrder ? 'active' : ''}`}
+              onClick={handlePlayStrokeOrder}
+              disabled={isAnimatingOrder}
+              title="Play Stroke Order Animation"
+            >
+              <AiOutlinePlayCircle size={14} />
+              <span>{isAnimatingOrder ? 'Playing...' : 'Stroke Order'}</span>
+            </button>
+          )}
         </div>
 
         {expectedStrokes && (
@@ -348,23 +385,35 @@ export default function DrawingCanvas({
         {overlayChar && (
           strokeGuide ? (
             <svg
-              className="watermark-svg"
+              className={`watermark-svg ${isAnimatingOrder ? 'is-animating' : ''}`}
               viewBox="0 0 109 109"
               aria-hidden="true"
             >
               <g className="guide-strokes-base">
                 {strokeGuide.strokes.map((d, i) => (
-                  <path key={`base-${i}`} d={d} />
+                  <path
+                    key={`base-${i}`}
+                    d={d}
+                    className={activeAnimatingStroke === i ? 'stroke-animating-active' : ''}
+                  />
                 ))}
               </g>
               <g className="guide-strokes-dash">
                 {strokeGuide.strokes.map((d, i) => (
-                  <path key={`dash-${i}`} d={d} />
+                  <path
+                    key={`dash-${i}`}
+                    d={d}
+                    className={activeAnimatingStroke === i ? 'stroke-animating-active' : ''}
+                  />
                 ))}
               </g>
               <g className="guide-stroke-numbers">
                 {strokeGuide.numbers.map((n, i) => (
-                  <g key={`num-${i}`} transform={`translate(${n.x}, ${n.y})`}>
+                  <g
+                    key={`num-${i}`}
+                    transform={`translate(${n.x}, ${n.y})`}
+                    className={activeAnimatingStroke === i ? 'stroke-num-active' : ''}
+                  >
                     <circle cx="0" cy="0" r="3.8" className="stroke-num-circle" />
                     <text x="0" y="0.2" className="stroke-num-text" textAnchor="middle" dominantBaseline="central">
                       {n.num}

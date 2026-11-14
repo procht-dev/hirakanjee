@@ -186,7 +186,7 @@ export const lesson = {
         "はなして",
         "はなって",
         "はなんで",
-        "はなして"
+        "はなぎて"
       ],
       "correctAnswer": 0,
       "explanation": "Verbs ending in す (はなす) become して: はなして."

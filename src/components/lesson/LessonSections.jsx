@@ -4,6 +4,7 @@ import {
   AiOutlinePlayCircle,
   AiOutlineArrowRight,
 } from 'react-icons/ai';
+import { speakJapanese } from '../../utils/audio';
 
 /**
  * LessonSections component.
@@ -106,23 +107,62 @@ export default function LessonSections({
                       {section.table.headers.map((h, hIdx) => (
                         <th key={hIdx}>{h}</th>
                       ))}
+                      <th style={{ width: '64px', textAlign: 'center' }}>Audio</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {section.table.rows.map((row, rIdx) => (
-                      <tr key={rIdx}>
-                        {row.map((cell, cIdx) => (
-                          <td
-                            key={cIdx}
-                            className={
-                              cIdx === 1 ? 'table-cell-jp' : cIdx === 0 ? 'table-cell-lead' : ''
-                            }
-                          >
-                            {cell}
+                    {section.table.rows.map((row, rIdx) => {
+                      const jpHeaderIdx = section.table.headers.findIndex((h) =>
+                        /japan|kanji|hiragana|katakana|word|character|term|phrase|form/i.test(h)
+                      );
+                      let targetText = '';
+                      if (jpHeaderIdx !== -1 && row[jpHeaderIdx]) {
+                        targetText = String(row[jpHeaderIdx]);
+                      } else {
+                        const jpCell = row.find(
+                          (c) => typeof c === 'string' && /[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FAF]/.test(c)
+                        );
+                        targetText = jpCell ? String(jpCell) : (row[1] || row[0] || '');
+                      }
+                      const cleanText = targetText
+                        .replace(/\(.*?\)/g, '')
+                        .replace(/[〜~]/g, '')
+                        .trim() || targetText;
+
+                      return (
+                        <tr key={rIdx}>
+                          {row.map((cell, cIdx) => (
+                            <td
+                              key={cIdx}
+                              className={
+                                cIdx === 1 ? 'table-cell-jp' : cIdx === 0 ? 'table-cell-lead' : ''
+                              }
+                            >
+                              {cell}
+                            </td>
+                          ))}
+                          <td style={{ textAlign: 'center', width: '64px' }}>
+                            <button
+                              type="button"
+                              className="table-audio-btn"
+                              title={`Listen to ${cleanText || 'pronunciation'}`}
+                              aria-label={`Listen to ${cleanText || 'pronunciation'}`}
+                              onClick={() => {
+                                if (cleanText) {
+                                  if (onPlayAudio) {
+                                    onPlayAudio(cleanText);
+                                  } else {
+                                    speakJapanese(cleanText);
+                                  }
+                                }
+                              }}
+                            >
+                              <AiOutlineSound size={16} />
+                            </button>
                           </td>
-                        ))}
-                      </tr>
-                    ))}
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>

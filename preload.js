@@ -26,4 +26,9 @@ contextBridge.exposeInMainWorld('db', {
 
 contextBridge.exposeInMainWorld('ai', {
   gradeImage: (dataUrl, targetChar, script) => ipcRenderer.invoke('ai:gradeImage', dataUrl, targetChar, script),
+  getStatus: () => ipcRenderer.invoke('ai:getStatus'),
+  checkSentence: (sentence, targetLevel) => ipcRenderer.invoke('ai:checkSentence', sentence, targetLevel),
+  explainMistake: (data) => ipcRenderer.invoke('ai:explainMistake', data),
+  chat: (data) => ipcRenderer.invoke('ai:chat', data),
+  generateLessonQuiz: (data) => ipcRenderer.invoke('ai:generateLessonQuiz', data),
 });
