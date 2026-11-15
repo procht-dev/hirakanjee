@@ -221,7 +221,7 @@ export const lesson = {
     {
       "id": "vocab1-q2",
       "type": "fill-blank",
-      "prompt": "Choose the word for \"wallet\": \"テーブル の うえ に [ ? ] が あります。\"",
+      "prompt": "Choose the word for \"wallet\": \"There is a wallet on the table.\"",
       "options": [
         "さいふ",
         "きっぷ",
@@ -229,7 +229,9 @@ export const lesson = {
         "てがみ"
       ],
       "correctAnswer": 0,
-      "explanation": "さいふ means wallet."
+      "explanation": "さいふ means wallet.",
+      "sentence": "テーブル の うえ に [ ? ] が あります。",
+      "romaji": "teeburu no ue ni [ ? ] ga arimasu."
     },
     {
       "id": "vocab1-q3",
@@ -296,7 +298,7 @@ export const lesson = {
     {
       "id": "vocab1-q7",
       "type": "fill-blank",
-      "prompt": "Complete: \"I will write a letter.\" -> \"ともだち に [ ? ] を かきます。\"",
+      "prompt": "Complete the sentence: \"I will write a letter to my friend.\"",
       "options": [
         "てがみ",
         "きっぷ",
@@ -304,7 +306,9 @@ export const lesson = {
         "みせ"
       ],
       "correctAnswer": 0,
-      "explanation": "てがみ (手紙) means letter: てがみ を かきます."
+      "explanation": "てがみ (手紙) means letter: てがみ を かきます.",
+      "sentence": "ともだち に [ ? ] を かきます。",
+      "romaji": "tomodachi ni [ ? ] o kakimasu."
     },
     {
       "id": "vocab1-q8",

@@ -115,8 +115,8 @@ export const lesson = {
     },
     {
       "id": "sym-q2",
-      "type": "fill-blank",
-      "prompt": "The symbol ✕ is called [ ? ] and means incorrect.",
+      "type": "multiple-choice",
+      "prompt": "What is the Japanese quiz symbol ✕ called and what does it mean?",
       "options": [
         "ばつ",
         "まる",
@@ -182,8 +182,8 @@ export const lesson = {
     },
     {
       "id": "sym-q7",
-      "type": "fill-blank",
-      "prompt": "The double circle symbol ◎ is called [ ? ] and indicates excellent.",
+      "type": "multiple-choice",
+      "prompt": "What is the double circle symbol ◎ called and what does it indicate?",
       "options": [
         "にじゅうまる",
         "まるまる",

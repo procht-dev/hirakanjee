@@ -4,7 +4,6 @@ import {
   AiOutlineSend,
   AiOutlineSound,
   AiOutlineReload,
-  AiOutlineThunderbolt,
   AiOutlineInfoCircle,
   AiOutlineMessage,
 } from 'react-icons/ai';

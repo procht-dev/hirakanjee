@@ -4,7 +4,6 @@ import {
   AiOutlineThunderbolt,
   AiOutlineSound,
   AiOutlineCheckCircle,
-  AiOutlineInfoCircle,
   AiOutlineReload,
 } from 'react-icons/ai';
 import { speakJapanese } from '../../utils/audio';

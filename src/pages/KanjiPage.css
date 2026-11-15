@@ -54,15 +54,20 @@
 }
 
 .stat-pill-breakdown {
-  background: rgba(59, 130, 246, 0.1);
-  color: #2563eb;
-  border: 1px solid rgba(59, 130, 246, 0.25);
+  background: rgba(234, 88, 12, 0.08);
+  color: var(--text-secondary, #334155);
+  border: 1px solid var(--border-color, #e2e8f0);
 }
 
-/* Level Filter Tabs */
+/* Level Filter Tabs - Unified Segmented Style */
 .kanji-level-tabs {
-  display: flex;
-  gap: 10px;
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-card-subtle, #f1f5f9);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 12px;
+  padding: 4px;
+  gap: 4px;
   margin-bottom: 1.25rem;
   flex-wrap: wrap;
 }
@@ -72,39 +77,40 @@
   align-items: center;
   gap: 8px;
   padding: 8px 18px;
-  border-radius: 999px;
-  border: 1px solid #d1d5db;
-  background: #ffffff;
-  color: #4b5563;
-  font-weight: 700;
-  font-size: 0.92rem;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted, #64748b);
+  font-weight: 600;
+  font-size: 0.875rem;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .level-tab-btn:hover {
-  border-color: #ea580c;
-  color: #ea580c;
+  color: var(--text-primary, #0f172a);
+  background: rgba(15, 23, 42, 0.04);
 }
 
 .level-tab-btn.active {
-  background: #ea580c;
-  color: #ffffff;
-  border-color: #ea580c;
-  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.3);
+  background: var(--card-bg, #ffffff);
+  color: #ea580c;
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .level-count-pill {
-  font-size: 0.75rem;
-  padding: 2px 8px;
+  font-size: 0.72rem;
+  padding: 2px 7px;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.08);
+  background: var(--border-color, #e2e8f0);
+  color: var(--text-secondary, #475569);
   font-weight: 700;
 }
 
 .level-tab-btn.active .level-count-pill {
-  background: rgba(255, 255, 255, 0.25);
-  color: #ffffff;
+  background: rgba(234, 88, 12, 0.12);
+  color: #ea580c;
 }
 
 /* Controls */
@@ -469,21 +475,25 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 
+.theme-dark .kanji-level-tabs {
+  background: var(--bg-card-subtle, #1a253c);
+  border-color: var(--border-color);
+}
+
 .theme-dark .level-tab-btn {
-  background: #1e293b;
-  border-color: #334155;
-  color: #94a3b8;
+  background: transparent;
+  color: var(--text-muted);
 }
 
 .theme-dark .level-tab-btn:hover {
-  border-color: #ea580c;
-  color: #fb923c;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
 }
 
 .theme-dark .level-tab-btn.active {
-  background: #ea580c;
-  color: #ffffff;
-  border-color: #ea580c;
+  background: var(--bg-card, #131c2e);
+  color: #fb923c;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
 }
 
 .theme-dark .kanji-search-input {

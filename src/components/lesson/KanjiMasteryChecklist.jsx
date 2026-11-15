@@ -7,6 +7,7 @@ import {
   AiOutlineCheck,
   AiOutlineSound,
 } from 'react-icons/ai';
+import './KanjiMasteryChecklist.css';
 
 /**
  * KanjiMasteryChecklist component.

@@ -94,7 +94,7 @@ export const lesson = {
     {
       "id": "verb7-q2",
       "type": "fill-blank",
-      "prompt": "Offer help: \"Shall I carry your baggage?\" -> \"にもつ を [ ? ]。\"",
+      "prompt": "Offer help: \"Shall I carry your baggage?\"",
       "options": [
         "もちましょうか",
         "もちます",
@@ -102,7 +102,9 @@ export const lesson = {
         "もつ"
       ],
       "correctAnswer": 0,
-      "explanation": "もちましょうか offers assistance: \"Shall I carry...?\""
+      "explanation": "もちましょうか offers assistance: \"Shall I carry...?\"",
+      "sentence": "にもつ を [ ? ]。",
+      "romaji": "nimotsu o [ ? ]."
     },
     {
       "id": "verb7-q3",
@@ -154,7 +156,7 @@ export const lesson = {
     {
       "id": "verb7-q6",
       "type": "fill-blank",
-      "prompt": "Complete: \"It's hot, so shall I open the window?\" -> \"まど を [ ? ]。\"",
+      "prompt": "Complete the sentence: \"It's hot, so shall I open the window?\"",
       "options": [
         "あけましょうか",
         "しめましょうか",
@@ -162,7 +164,9 @@ export const lesson = {
         "あけたい"
       ],
       "correctAnswer": 0,
-      "explanation": "あけます (open) -> あけましょうか (shall I open?)."
+      "explanation": "あけます (open) -> あけましょうか (shall I open?).",
+      "sentence": "まど を [ ? ]。",
+      "romaji": "mado o [ ? ]."
     },
     {
       "id": "verb7-q7",
@@ -210,7 +214,7 @@ export const lesson = {
     {
       "id": "verb7-q10",
       "type": "fill-blank",
-      "prompt": "Select the verb: \"It is 9:00, so let's [ ? ] the lesson.\" (begin)",
+      "prompt": "Select the verb for \"begin\": \"It is 9:00, so let's begin the lesson.\"",
       "options": [
         "はじめましょう",
         "おわりましょう",
@@ -218,7 +222,9 @@ export const lesson = {
         "ねましょう"
       ],
       "correctAnswer": 0,
-      "explanation": "はじめます (begin) -> はじめましょう (let's begin)."
+      "explanation": "はじめます (begin) -> はじめましょう (let's begin).",
+      "sentence": "もう 9じ です から、レッスン を [ ? ]。",
+      "romaji": "mou kuji desu kara, ressun o [ ? ]."
     }
   ]
 };

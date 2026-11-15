@@ -152,7 +152,7 @@ export const lesson = {
     {
       "id": "part2-q1",
       "type": "fill-blank",
-      "prompt": "Choose the particle for starting and ending time: \"9じ [ ? ] 5じ まで はたらきます。\"",
+      "prompt": "Choose the particle for starting time: \"I work from 9:00 to 5:00.\"",
       "options": [
         "から",
         "まで",
@@ -160,7 +160,9 @@ export const lesson = {
         "で"
       ],
       "correctAnswer": 0,
-      "explanation": "から means \"from\": 9じ から (from 9:00)."
+      "explanation": "から means \"from\": 9じ から (from 9:00).",
+      "sentence": "9じ [ ? ] 5じ まで はたらきます。",
+      "romaji": "kuji [ ? ] goji made hatarakimasu."
     },
     {
       "id": "part2-q2",
@@ -227,7 +229,7 @@ export const lesson = {
     {
       "id": "part2-q6",
       "type": "fill-blank",
-      "prompt": "Select possessive marker: \"これ は わたし [ ? ] パソコン です。\"",
+      "prompt": "Select possessive marker: \"This is my laptop.\"",
       "options": [
         "の",
         "は",
@@ -235,7 +237,9 @@ export const lesson = {
         "と"
       ],
       "correctAnswer": 0,
-      "explanation": "の indicates possession: わたし の パソコン (my computer)."
+      "explanation": "の indicates possession: わたし の パソコン (my computer).",
+      "sentence": "これ は わたし [ ? ] パソコン です。",
+      "romaji": "kore wa watashi [ ? ] pasokon desu."
     },
     {
       "id": "part2-q7",
@@ -283,7 +287,7 @@ export const lesson = {
     {
       "id": "part2-q10",
       "type": "fill-blank",
-      "prompt": "Tool / Means marker: \"はし [ ? ] ごはん を たべます。\" (eat with chopsticks)",
+      "prompt": "Tool / Means marker: \"eat with chopsticks\"",
       "options": [
         "で",
         "に",
@@ -291,7 +295,9 @@ export const lesson = {
         "と"
       ],
       "correctAnswer": 0,
-      "explanation": "で indicates tool or instrument: はし で (using chopsticks)."
+      "explanation": "で indicates tool or instrument: はし で (using chopsticks).",
+      "sentence": "はし [ ? ] ごはん を たべます。",
+      "romaji": "hashi [ ? ] gohan o tabemasu."
     }
   ]
 };

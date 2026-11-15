@@ -77,7 +77,7 @@ export const lesson = {
     {
       "id": "part5-q1",
       "type": "fill-blank",
-      "prompt": "Deadline marker: \"Please submit homework BY tomorrow.\" -> \"あした [ ? ] しゅくだい を だして ください。\"",
+      "prompt": "Deadline marker: \"Please submit homework by tomorrow.\"",
       "options": [
         "までに",
         "まで",
@@ -85,12 +85,14 @@ export const lesson = {
         "に"
       ],
       "correctAnswer": 0,
-      "explanation": "Submitting homework is a one-time deadline, requiring までに (by)."
+      "explanation": "Submitting homework is a one-time deadline, requiring までに (by).",
+      "sentence": "あした [ ? ] しゅくだい を だして ください。",
+      "romaji": "ashita [ ? ] shukudai o dashite kudasai."
     },
     {
       "id": "part5-q2",
       "type": "fill-blank",
-      "prompt": "Continuous activity: \"I will study UNTIL 10:00.\" -> \"10じ [ ? ] べんきょうします。\"",
+      "prompt": "Continuous activity endpoint: \"I will study until 10:00.\"",
       "options": [
         "まで",
         "までに",
@@ -98,7 +100,9 @@ export const lesson = {
         "で"
       ],
       "correctAnswer": 0,
-      "explanation": "Studying continues up to 10:00, requiring まで (until)."
+      "explanation": "Studying continues up to 10:00, requiring まで (until).",
+      "sentence": "10じ [ ? ] べんきょうします。",
+      "romaji": "juuji [ ? ] benkyoushimasu."
     },
     {
       "id": "part5-q3",
@@ -207,7 +211,7 @@ export const lesson = {
     {
       "id": "part5-q10",
       "type": "fill-blank",
-      "prompt": "Complete: \"Please call me BY 8:00 tonight.\" -> \"こんばん 8じ [ ? ] でんわ を して ください。\"",
+      "prompt": "Deadline marker: \"Please call me by 8:00 tonight.\"",
       "options": [
         "までに",
         "まで",
@@ -215,7 +219,9 @@ export const lesson = {
         "で"
       ],
       "correctAnswer": 0,
-      "explanation": "Calling is a single deadline action completed before 8:00: 8じ までに."
+      "explanation": "Calling is a single deadline action completed before 8:00: 8じ までに.",
+      "sentence": "こんばん 8じ [ ? ] でんわ を して ください。",
+      "romaji": "konban hachiji [ ? ] denwa o shite kudasai."
     }
   ]
 };

@@ -104,7 +104,7 @@ export const lesson = {
     {
       "id": "part4-q2",
       "type": "fill-blank",
-      "prompt": "Complete for mutual rendezvous: \"あした ともだち [ ? ] あいます。\" (meet with)",
+      "prompt": "Complete for mutual rendezvous: \"I will meet with a friend tomorrow.\"",
       "options": [
         "と",
         "へ",
@@ -112,7 +112,9 @@ export const lesson = {
         "で"
       ],
       "correctAnswer": 0,
-      "explanation": "と indicates mutual accompaniment / meeting up together."
+      "explanation": "と indicates mutual accompaniment / meeting up together.",
+      "sentence": "あした ともだち [ ? ] あいます。",
+      "romaji": "ashita tomodachi [ ? ] aimasu."
     },
     {
       "id": "part4-q3",
@@ -160,7 +162,7 @@ export const lesson = {
     {
       "id": "part4-q6",
       "type": "fill-blank",
-      "prompt": "Complete: \"I bumped into Tanaka-san yesterday.\" -> \"きのう たなかさん [ ? ] あいました。\"",
+      "prompt": "Complete: \"I bumped into Tanaka-san yesterday.\"",
       "options": [
         "に",
         "へ",
@@ -168,7 +170,9 @@ export const lesson = {
         "から"
       ],
       "correctAnswer": 0,
-      "explanation": "Encountering someone uses に (たなかさん に あいました)."
+      "explanation": "Encountering someone uses に (たなかさん に あいました).",
+      "sentence": "きのう たなかさん [ ? ] あいました。",
+      "romaji": "kinou tanaka-san [ ? ] aimashita."
     },
     {
       "id": "part4-q7",
@@ -216,7 +220,7 @@ export const lesson = {
     {
       "id": "part4-q10",
       "type": "fill-blank",
-      "prompt": "Select the particle: \"かのじょ [ ? ] しぶや で あいました。\" (met up together)",
+      "prompt": "Select mutual action particle: \"I met up with her in Shibuya.\"",
       "options": [
         "と",
         "へ",
@@ -224,7 +228,9 @@ export const lesson = {
         "から"
       ],
       "correctAnswer": 0,
-      "explanation": "Meeting mutually as companions uses と."
+      "explanation": "Meeting mutually as companions uses と.",
+      "sentence": "かのじょ [ ? ] しぶや で あいました。",
+      "romaji": "kanojo [ ? ] shibuya de aimashita."
     }
   ]
 };

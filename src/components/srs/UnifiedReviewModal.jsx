@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   AiOutlineClose,
   AiOutlineCheckCircle,
@@ -185,7 +185,7 @@ export default function UnifiedReviewModal({ isOpen, onClose }) {
             {/* Source Tag */}
             {currentCard.source === 'ghost' && (
               <div className="ghost-card-indicator">
-                👻 Ghost Review (Targeting Previous Mistake)
+                Targeted Mistake Review
               </div>
             )}
 
@@ -241,7 +241,7 @@ export default function UnifiedReviewModal({ isOpen, onClose }) {
             {isAnswered && (
               <div className="review-explanation-card">
                 <div className="explanation-title">
-                  {selectedOption === currentCard.correctAnswer ? '✨ Correct!' : '💡 Explanation:'}
+                  {selectedOption === currentCard.correctAnswer ? 'Correct!' : 'Explanation:'}
                 </div>
                 <p className="explanation-desc">{currentCard.explanation}</p>
                 <div className="review-action-row">

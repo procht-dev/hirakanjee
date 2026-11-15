@@ -147,7 +147,7 @@ export const lesson = {
     {
       "id": "verb9-q2",
       "type": "fill-blank",
-      "prompt": "Convert to plain past: \"のむ (drink) -> [ ? ]\"",
+      "prompt": "Convert the verb \"のむ\" (drink) to plain past tense (ta-form):",
       "options": [
         "のんだ",
         "のた",
@@ -155,7 +155,9 @@ export const lesson = {
         "のみた"
       ],
       "correctAnswer": 0,
-      "explanation": "Like のんで, the plain past form is のんだ."
+      "explanation": "Like のんで, the plain past form is のんだ.",
+      "sentence": "のむ (drink) -> [ ? ]",
+      "romaji": "nomu (drink) -> [ ? ]"
     },
     {
       "id": "verb9-q3",
@@ -208,7 +210,7 @@ export const lesson = {
     {
       "id": "verb9-q6",
       "type": "fill-blank",
-      "prompt": "Complete: \"I don't know (casual).\" -> \"しら [ ? ]。\"",
+      "prompt": "Complete the casual negative: \"I don't know.\"",
       "options": [
         "ない",
         "ぬ",
@@ -216,7 +218,9 @@ export const lesson = {
         "た"
       ],
       "correctAnswer": 0,
-      "explanation": "しる (Group 1) -> しらない (don't know)."
+      "explanation": "しる (Group 1) -> しらない (don't know).",
+      "sentence": "しら [ ? ]。",
+      "romaji": "shira [ ? ]."
     },
     {
       "id": "verb9-q7",
@@ -249,7 +253,7 @@ export const lesson = {
     {
       "id": "verb9-q9",
       "type": "fill-blank",
-      "prompt": "Choose the plain form: \"あした とうきょう へ [ ? ]。\" (will go - casual)",
+      "prompt": "Choose the casual plain future: \"I will go to Tokyo tomorrow.\"",
       "options": [
         "いく",
         "いきます",
@@ -257,7 +261,9 @@ export const lesson = {
         "いかない"
       ],
       "correctAnswer": 0,
-      "explanation": "Plain present future form is the dictionary form いく."
+      "explanation": "Plain present future form is the dictionary form いく.",
+      "sentence": "あした とうきょう へ [ ? ]。",
+      "romaji": "ashita toukyou e [ ? ]."
     },
     {
       "id": "verb9-q10",

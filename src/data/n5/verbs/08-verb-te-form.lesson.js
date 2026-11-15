@@ -134,7 +134,7 @@ export const lesson = {
     {
       "id": "verb8-q2",
       "type": "fill-blank",
-      "prompt": "Convert to te-form: \"のむ (drink) -> [ ? ]\"",
+      "prompt": "Convert the verb \"のむ\" (drink) to its te-form:",
       "options": [
         "のんで",
         "のって",
@@ -142,7 +142,9 @@ export const lesson = {
         "のくて"
       ],
       "correctAnswer": 0,
-      "explanation": "Verbs ending in む (のむ) become んで: のんで."
+      "explanation": "Verbs ending in む (のむ) become んで: のんで.",
+      "sentence": "のむ (drink) -> [ ? ]",
+      "romaji": "nomu (drink) -> [ ? ]"
     },
     {
       "id": "verb8-q3",
@@ -194,7 +196,7 @@ export const lesson = {
     {
       "id": "verb8-q6",
       "type": "fill-blank",
-      "prompt": "Ask permission: \"May I sit here?\" -> \"ここ に すわって [ ? ] いい です か？\"",
+      "prompt": "Ask permission: \"May I sit here?\"",
       "options": [
         "も",
         "は",
@@ -202,7 +204,9 @@ export const lesson = {
         "に"
       ],
       "correctAnswer": 0,
-      "explanation": "~ても いい です か asks permission (\"May I...?\")"
+      "explanation": "~ても いい です か asks permission (\"May I...?\")",
+      "sentence": "ここ に すわって [ ? ] いい です か？",
+      "romaji": "koko ni suwatte [ ? ] ii desu ka?"
     },
     {
       "id": "verb8-q7",
@@ -250,7 +254,7 @@ export const lesson = {
     {
       "id": "verb8-q10",
       "type": "fill-blank",
-      "prompt": "Complete: \"Tanaka-san is reading a book now.\" -> \"たなかさん は いま ほん を [ ? ]。\"",
+      "prompt": "Complete the progressive sentence: \"Tanaka-san is reading a book now.\"",
       "options": [
         "よんで います",
         "よみて います",
@@ -258,7 +262,9 @@ export const lesson = {
         "よみ います"
       ],
       "correctAnswer": 0,
-      "explanation": "よむ ends in む -> よんで います (is reading)."
+      "explanation": "よむ ends in む -> よんで います (is reading).",
+      "sentence": "たなかさん は いま ほん を [ ? ]。",
+      "romaji": "tanaka-san wa ima hon o [ ? ]."
     }
   ]
 };

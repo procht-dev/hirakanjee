@@ -1,16 +1,17 @@
 /**
  * Hirakanjee Thematic Skill Tree & Parallel Learning Tracks
- * Organizes JLPT curriculum into parallel modular tracks instead of a single linear bottleneck.
+ * Organizes JLPT curriculum into parallel modular units and stepping-stone paths.
  */
 
 export const N5_THEMATIC_TRACKS = [
   {
     id: 'track-foundations',
+    unitNumber: 1,
     name: 'Grammar Foundations',
-    icon: '🏛️',
+    icon: 'foundations',
     description: 'Core sentence architecture, pronouns, question words, and demonstratives.',
     color: '#3b82f6',
-    prereqTrackId: null, // Always available
+    prereqTrackId: null,
     lessonIds: [
       'basic-structure',
       'japanese-pronouns',
@@ -25,8 +26,9 @@ export const N5_THEMATIC_TRACKS = [
   },
   {
     id: 'track-numbers-time',
+    unitNumber: 2,
     name: 'Numbers & Counters',
-    icon: '⏱️',
+    icon: 'time',
     description: 'Number systems up to 100,000, clock time, and calendar dates.',
     color: '#06b6d4',
     prereqTrackId: 'track-foundations',
@@ -38,8 +40,9 @@ export const N5_THEMATIC_TRACKS = [
   },
   {
     id: 'track-adjectives',
+    unitNumber: 3,
     name: 'Adjectives & Descriptors',
-    icon: '🎨',
+    icon: 'adjectives',
     description: 'I-adjectives, Na-adjectives, degree words, antonyms, and conjugations.',
     color: '#ec4899',
     prereqTrackId: 'track-foundations',
@@ -52,8 +55,9 @@ export const N5_THEMATIC_TRACKS = [
   },
   {
     id: 'track-verbs',
+    unitNumber: 4,
     name: 'Verbs & Conjugations',
-    icon: '⚡',
+    icon: 'verbs',
     description: 'Movement, existence, 40 core masu verbs, Te-form, and plain forms.',
     color: '#f59e0b',
     prereqTrackId: 'track-foundations',
@@ -73,8 +77,9 @@ export const N5_THEMATIC_TRACKS = [
   },
   {
     id: 'track-particles',
+    unitNumber: 5,
     name: 'Essential Particles',
-    icon: '🔗',
+    icon: 'particles',
     description: 'Subject/topic markers (は vs が), locations, directions, and time limits.',
     color: '#8b5cf6',
     prereqTrackId: 'track-foundations',
@@ -88,8 +93,9 @@ export const N5_THEMATIC_TRACKS = [
   },
   {
     id: 'track-vocabulary',
+    unitNumber: 6,
     name: 'Daily Vocabulary',
-    icon: '📚',
+    icon: 'vocab',
     description: 'Core 802 JLPT words, family terminology, and weather expressions.',
     color: '#10b981',
     prereqTrackId: 'track-foundations',
@@ -101,8 +107,9 @@ export const N5_THEMATIC_TRACKS = [
   },
   {
     id: 'track-special-topics',
+    unitNumber: 7,
     name: 'Social Japanese & Nuance',
-    icon: '🌟',
+    icon: 'social',
     description: 'Expressing opinions (sou omoimasu), polite compliments, apologies, and symbols.',
     color: '#e11d48',
     prereqTrackId: 'track-foundations',
@@ -117,8 +124,9 @@ export const N5_THEMATIC_TRACKS = [
   },
   {
     id: 'track-kanji-listening',
+    unitNumber: 8,
     name: 'Kanji & Audio Labs',
-    icon: '🎧',
+    icon: 'listening',
     description: 'Foundational N5 Kanji mastery checklist and native audio comprehension.',
     color: '#ea580c',
     prereqTrackId: 'track-foundations',
@@ -132,8 +140,9 @@ export const N5_THEMATIC_TRACKS = [
 export const N4_THEMATIC_TRACKS = [
   {
     id: 'track-n4-grammar',
+    unitNumber: 1,
     name: 'Complex Grammar & Nuance',
-    icon: '🧩',
+    icon: 'grammar',
     description: 'Conditionals, giving/receiving, passive, causative, and polite speech.',
     color: '#3b82f6',
     prereqTrackId: null,
@@ -146,8 +155,9 @@ export const N4_THEMATIC_TRACKS = [
   },
   {
     id: 'track-n4-verbs-adj',
+    unitNumber: 2,
     name: 'N4 Verbs & Adjectives',
-    icon: '⚡',
+    icon: 'verbs',
     description: 'Potential forms, volitional forms, compound verbs, and 120 N4 adjectives.',
     color: '#f59e0b',
     prereqTrackId: null,
@@ -159,8 +169,9 @@ export const N4_THEMATIC_TRACKS = [
   },
   {
     id: 'track-n4-kanji-listening',
+    unitNumber: 3,
     name: 'N4 Kanji & Audio Drills',
-    icon: '🎧',
+    icon: 'listening',
     description: 'Kanji quizzes and graduated listening comprehension modules.',
     color: '#06b6d4',
     prereqTrackId: null,
@@ -173,8 +184,9 @@ export const N4_THEMATIC_TRACKS = [
   },
   {
     id: 'track-n4-practice',
+    unitNumber: 4,
     name: 'High-Frequency Practice Topics',
-    icon: '🎯',
+    icon: 'practice',
     description: 'Targeted sentence patterns, uncertainty, opinions, and sequence clauses.',
     color: '#10b981',
     prereqTrackId: null,
@@ -191,8 +203,9 @@ export const N4_THEMATIC_TRACKS = [
 export const N3_THEMATIC_TRACKS = [
   {
     id: 'track-n3-grammar',
+    unitNumber: 1,
     name: 'Intermediate Grammar Nuances',
-    icon: '📖',
+    icon: 'reading',
     description: '16 core N3 patterns including wake family, causation, and modal nuance.',
     color: '#8b5cf6',
     prereqTrackId: null,
@@ -209,8 +222,9 @@ export const N3_THEMATIC_TRACKS = [
   },
   {
     id: 'track-n3-drills-kanji',
+    unitNumber: 2,
     name: 'Kanji, Drills & Strategy',
-    icon: '🏆',
+    icon: 'trophy',
     description: 'Kanji speed quizzes, skill-building problem sets, and study roadmap.',
     color: '#f59e0b',
     prereqTrackId: null,

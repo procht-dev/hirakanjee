@@ -26,6 +26,78 @@ export const lesson = {
           "jp": "足の痛みが続いているので病院へ行きます。",
           "romaji": "Ashi no itami ga tsuite iru node byouin e ikimasu.",
           "en": "My leg pain continues, so I'm going to the hospital."
+        },
+        {
+          "jp": "彼の演技は素晴らしく、観客から大きな拍手を受けた。",
+          "romaji": "Kare no engi wa subarashiku, kankyaku kara ookina hakushu o uketa.",
+          "en": "His performance was wonderful and received big applause from the audience."
+        },
+        {
+          "jp": "商品の値段を比較してから買うようにしている。",
+          "romaji": "Shouhin no nedan o hikaku shite kara kau you ni shite iru.",
+          "en": "I make a point of comparing product prices before buying."
+        }
+      ]
+    },
+    {
+      "title": "2. High-Frequency N3 Kanji Compounds in Vol. 3",
+      "content": "Study these essential N3 kanji compounds, readings, and look-alike distinctions before taking the quiz:",
+      "table": {
+        "headers": [
+          "Kanji Compound",
+          "Reading",
+          "Meaning",
+          "Orthographic Note"
+        ],
+        "rows": [
+          [
+            "拍手",
+            "はくしゅ",
+            "Applause / Clapping",
+            "拍 uses 扌(hand radical), not 白 alone"
+          ],
+          [
+            "比較",
+            "ひかく",
+            "Comparison",
+            "較 uses 車 (vehicle radical) + 交"
+          ],
+          [
+            "後悔",
+            "こうかい",
+            "Regret / Remorse",
+            "悔 uses 忄(heart radical) + 毎"
+          ],
+          [
+            "誤解",
+            "ごかい",
+            "Misunderstanding",
+            "誤 uses 言 (speech radical) + 呉"
+          ],
+          [
+            "睡眠",
+            "すいみん",
+            "Sleep",
+            "睡 uses 目 (eye radical) + 垂"
+          ],
+          [
+            "観察",
+            "かんさつ",
+            "Observation",
+            "察 has 宀 (roof) + 祭"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "jp": "昨日の発言について深く後悔している。",
+          "romaji": "Kinou no hatsugen ni tsuite fukaku koukai shite iru.",
+          "en": "I deeply regret yesterday’s remark."
+        },
+        {
+          "jp": "お互いの誤解を解くために話し合った。",
+          "romaji": "Otagai no gokai o toku tame ni hanashiatta.",
+          "en": "We talked together in order to clear up our mutual misunderstanding."
         }
       ]
     }
@@ -42,7 +114,7 @@ export const lesson = {
         "臭すぎる"
       ],
       "correctAnswer": 0,
-      "explanation": "Correct kanji is 甘すぎる."
+      "explanation": "Correct kanji is 甘すぎる. In \"かんコーヒーはあますぎる。\", \"甘すぎる\" is required by the sentence grammar and context."
     },
     {
       "type": "multiple-choice",
@@ -55,7 +127,7 @@ export const lesson = {
         "感情"
       ],
       "correctAnswer": 3,
-      "explanation": "Correct kanji is 感情."
+      "explanation": "Correct kanji is 感情. In \"かんじょうをおさえることができず、泣いてしまった。\", \"感情\" is required by the sentence grammar and context."
     },
     {
       "type": "multiple-choice",
@@ -68,7 +140,7 @@ export const lesson = {
         "本当"
       ],
       "correctAnswer": 3,
-      "explanation": "Correct kanji is 本当."
+      "explanation": "Correct kanji is 本当. In \"帰国するというのはほんとうですか。\", \"本当\" is required by the sentence grammar and context."
     },
     {
       "type": "multiple-choice",
@@ -81,7 +153,7 @@ export const lesson = {
         "紀憶"
       ],
       "correctAnswer": 2,
-      "explanation": "Correct kanji is 記憶."
+      "explanation": "Correct kanji is 記憶. In \"昨日はお酒を飲みすぎて、きおくがない。\", \"記憶\" is required by the sentence grammar and context."
     },
     {
       "type": "multiple-choice",
@@ -94,7 +166,7 @@ export const lesson = {
         "連結"
       ],
       "correctAnswer": 1,
-      "explanation": "Correct kanji is 連絡."
+      "explanation": "Correct kanji is 連絡. In \"昨日はれんらくもせずに休んですみませんでした。\", \"連絡\" is required by the sentence grammar and context."
     },
     {
       "type": "multiple-choice",
@@ -107,7 +179,7 @@ export const lesson = {
         "能力"
       ],
       "correctAnswer": 3,
-      "explanation": "Correct kanji is 能力."
+      "explanation": "Correct kanji is 能力. In \"給料は経験(けいけん)とのうりょくによって決まります。\", \"能力\" is required by the sentence grammar and context."
     },
     {
       "type": "multiple-choice",
@@ -120,7 +192,7 @@ export const lesson = {
         "千さない"
       ],
       "correctAnswer": 0,
-      "explanation": "Correct kanji is 干さない."
+      "explanation": "Correct kanji is 干さない. In \"今日は雨がふるから洗濯物をほさないほうがいい。\", \"干さない\" is required by the sentence grammar and context."
     },
     {
       "type": "multiple-choice",
@@ -133,7 +205,7 @@ export const lesson = {
         "到れる"
       ],
       "correctAnswer": 1,
-      "explanation": "Correct kanji is 倒れる."
+      "explanation": "Correct kanji is 倒れる. In \"強風で木がもう少しでたおれるところだった。\", \"倒れる\" is required by the sentence grammar and context."
     },
     {
       "type": "multiple-choice",
@@ -146,7 +218,7 @@ export const lesson = {
         "無狸"
       ],
       "correctAnswer": 2,
-      "explanation": "Correct kanji is 無理."
+      "explanation": "Correct kanji is 無理. In \"きらいなものはむりに食べることはない。\", \"無理\" is required by the sentence grammar and context."
     },
     {
       "type": "multiple-choice",
@@ -159,24 +231,7 @@ export const lesson = {
         "上句"
       ],
       "correctAnswer": 2,
-      "explanation": "Correct kanji is 上旬."
+      "explanation": "Correct kanji is 上旬. In \"会議は来月のじょうじゅんに行われることになっている。\", \"上旬\" is required by the sentence grammar and context."
     }
   ]
 };
-
-export const lessonMeta = {
-  "id": "n3-kanji-quiz-vol3-youtube",
-  "jlptLevel": "N3",
-  "grammarPoints": [
-    "Kanji Quiz Vol. 3 (YouTube)"
-  ],
-  "generationConfig": {
-    "sentenceTemplates": [],
-    "vocabularyScope": [
-      "n3"
-    ],
-    "difficulty": "intermediate"
-  }
-};
-
-export default lesson;

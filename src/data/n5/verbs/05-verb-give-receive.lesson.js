@@ -80,7 +80,7 @@ export const lesson = {
     {
       "id": "verb5-q1",
       "type": "fill-blank",
-      "prompt": "Complete: \"Mr. Tanaka gave ME a book.\" -> \"たなかさん は わたし に ほん を [ ? ]。\"",
+      "prompt": "Complete the sentence: \"Tanaka-san gave ME a book.\"",
       "options": [
         "くれました",
         "あげました",
@@ -88,7 +88,9 @@ export const lesson = {
         "かりました"
       ],
       "correctAnswer": 0,
-      "explanation": "When someone gives to the speaker, くれます (くれました) is mandatory."
+      "explanation": "When someone gives to the speaker, くれます (くれました) is mandatory.",
+      "sentence": "たなかさん は わたし に ほん を [ ? ]。",
+      "romaji": "tanaka-san wa watashi ni hon o [ ? ]."
     },
     {
       "id": "verb5-q2",
@@ -156,7 +158,7 @@ export const lesson = {
     {
       "id": "verb5-q6",
       "type": "fill-blank",
-      "prompt": "Complete: \"I received a souvenir from my friend.\" -> \"ともだち [ ? ] おみやげ を もらいました。\"",
+      "prompt": "Complete the sentence: \"I received a souvenir from my friend.\"",
       "options": [
         "から",
         "へ",
@@ -164,7 +166,9 @@ export const lesson = {
         "を"
       ],
       "correctAnswer": 0,
-      "explanation": "ともだち から (from my friend) + もらいました."
+      "explanation": "ともだち から (from my friend) + もらいました.",
+      "sentence": "ともだち [ ? ] おみやげ を もらいました。",
+      "romaji": "tomodachi [ ? ] omiyage o moraimashita."
     },
     {
       "id": "verb5-q7",
@@ -213,7 +217,7 @@ export const lesson = {
     {
       "id": "verb5-q10",
       "type": "fill-blank",
-      "prompt": "Choose the verb: \"I gave water to the dog.\" -> \"いぬ に みず を [ ? ]。\"",
+      "prompt": "Complete the sentence: \"I gave water to the dog.\"",
       "options": [
         "あげました",
         "くれました",
@@ -221,7 +225,9 @@ export const lesson = {
         "かりました"
       ],
       "correctAnswer": 0,
-      "explanation": "Giving to an animal or plant uses あげました."
+      "explanation": "Giving to an animal or plant uses あげました.",
+      "sentence": "いぬ に みず を [ ? ]。",
+      "romaji": "inu ni mizu o [ ? ]."
     }
   ]
 };

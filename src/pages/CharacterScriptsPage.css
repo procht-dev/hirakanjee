@@ -132,35 +132,44 @@ body.theme-dark .script-tab-btn.active,
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 20px;
-  border-radius: 12px;
-  border: 1px solid rgba(234, 88, 12, 0.35);
-  background: linear-gradient(135deg, rgba(234, 88, 12, 0.1), rgba(249, 115, 22, 0.15));
-  color: #ea580c;
+  padding: 9px 18px;
+  border-radius: var(--radius-md, 10px);
+  border: 1px solid var(--brand-border);
+  background: var(--brand-subtle);
+  color: var(--brand-primary);
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.1);
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.15s ease, background-color 0.15s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .flashcard-blitz-btn:hover {
-  background: linear-gradient(135deg, #ea580c, #f97316);
+  background: var(--brand-primary);
   color: #ffffff;
-  border-color: transparent;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.35);
+  border-color: var(--brand-primary);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28);
+}
+
+.flashcard-blitz-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.35);
+}
+
+.flashcard-blitz-btn:active {
+  transform: scale(0.98);
 }
 
 body.theme-dark .flashcard-blitz-btn,
 .theme-dark .flashcard-blitz-btn {
-  background: linear-gradient(135deg, rgba(234, 88, 12, 0.18), rgba(249, 115, 22, 0.25));
+  background: var(--brand-subtle);
   color: #fdba74;
-  border-color: rgba(249, 115, 22, 0.4);
+  border-color: var(--brand-border);
 }
 
 body.theme-dark .flashcard-blitz-btn:hover,
 .theme-dark .flashcard-blitz-btn:hover {
-  background: linear-gradient(135deg, #ea580c, #f97316);
+  background: var(--brand-primary);
   color: #ffffff;
 }

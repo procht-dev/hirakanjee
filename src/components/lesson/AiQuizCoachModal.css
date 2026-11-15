@@ -3,12 +3,13 @@
 .ai-coach-modal-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(15, 23, 42, 0.6);
-  backdrop-filter: blur(4px);
+  background-color: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1200;
+  z-index: var(--z-modal-backdrop, 1000);
   padding: 16px;
   animation: fadeIn 0.15s ease-out;
 }
@@ -24,11 +25,6 @@
   display: flex;
   flex-direction: column;
   animation: scaleUp 0.15s ease-out;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
 }
 
 @keyframes scaleUp {
@@ -91,6 +87,12 @@
 .ai-coach-close-btn:hover {
   background-color: #f1f5f9;
   color: #0f172a;
+}
+
+.ai-coach-close-btn:focus-visible,
+.ai-coach-action-btn:focus-visible {
+  outline: 2px solid var(--brand-primary, #ea580c);
+  outline-offset: 2px;
 }
 
 .ai-coach-dev-banner {
@@ -330,3 +332,84 @@
 .ai-coach-action-btn:hover {
   background-color: #c2410c;
 }
+
+/* Dark Mode Compatibility */
+.theme-dark .ai-coach-modal-card {
+  background-color: #0f172a;
+  border-color: #1e293b;
+}
+
+.theme-dark .ai-coach-modal-header,
+.theme-dark .ai-coach-modal-footer {
+  background-color: #0f172a;
+  border-color: #1e293b;
+}
+
+.theme-dark .ai-coach-icon-badge {
+  background-color: rgba(234, 88, 12, 0.15);
+  border-color: rgba(234, 88, 12, 0.35);
+}
+
+.theme-dark .ai-coach-title-group h3,
+.theme-dark .q-text,
+.theme-dark .ans-comparison-val,
+.theme-dark .section-heading h4 {
+  color: #f8fafc;
+}
+
+.theme-dark .ai-coach-tagline,
+.theme-dark .q-label,
+.theme-dark .next-step-label {
+  color: #94a3b8;
+}
+
+.theme-dark .ai-coach-close-btn:hover {
+  background-color: #1e293b;
+  color: #f8fafc;
+}
+
+.theme-dark .ai-coach-dev-banner {
+  background-color: rgba(234, 88, 12, 0.12);
+  border-color: rgba(234, 88, 12, 0.3);
+  color: #fdba74;
+}
+
+.theme-dark .ai-coach-question-box,
+.theme-dark .response-next-step {
+  background-color: #1e293b;
+  border-color: #334155;
+}
+
+.theme-dark .mini-audio-btn {
+  background-color: #0f172a;
+  border-color: #334155;
+}
+
+.theme-dark .ans-comparison-item.your-choice {
+  background-color: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.theme-dark .ans-comparison-item.your-choice .ans-comparison-label {
+  color: #fca5a5;
+}
+
+.theme-dark .ans-comparison-item.correct-choice {
+  background-color: rgba(34, 197, 94, 0.15);
+  border-color: rgba(34, 197, 94, 0.35);
+}
+
+.theme-dark .ans-comparison-item.correct-choice .ans-comparison-label {
+  color: #86efac;
+}
+
+.theme-dark .response-text,
+.theme-dark .response-tip-card p,
+.theme-dark .response-next-step p {
+  color: #cbd5e1;
+}
+
+.theme-dark .response-tip-card {
+  background-color: rgba(234, 88, 12, 0.12);
+}
+

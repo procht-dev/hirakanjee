@@ -86,7 +86,7 @@ export const lesson = {
     {
       "id": "verb11-q1",
       "type": "fill-blank",
-      "prompt": "Complete: \"Do you know that person?\" -> \"あの ひと を [ ? ] か？\"",
+      "prompt": "Complete the sentence: \"Do you know that person?\"",
       "options": [
         "しっています",
         "わかります",
@@ -94,7 +94,9 @@ export const lesson = {
         "しっていません"
       ],
       "correctAnswer": 0,
-      "explanation": "Knowing a person is an information state: しっています か？"
+      "explanation": "Knowing a person is an information state: しっています か？",
+      "sentence": "あの ひと を [ ? ] か？",
+      "romaji": "ano hito o [ ? ] ka?"
     },
     {
       "id": "verb11-q2",
@@ -113,7 +115,7 @@ export const lesson = {
     {
       "id": "verb11-q3",
       "type": "fill-blank",
-      "prompt": "Select the particle: \"わたし は えいご [ ? ] わかります。\"",
+      "prompt": "Select the object-of-understanding particle: \"I understand English.\"",
       "options": [
         "が",
         "を",
@@ -121,7 +123,9 @@ export const lesson = {
         "で"
       ],
       "correctAnswer": 0,
-      "explanation": "わかります (understand) takes the particle が to mark the subject of comprehension: えいご が わかります."
+      "explanation": "わかります (understand) takes the particle が to mark the subject of comprehension: えいご が わかります.",
+      "sentence": "わたし は えいご [ ? ] わかります。",
+      "romaji": "watashi wa eigo [ ? ] wakarimasu."
     },
     {
       "id": "verb11-q4",

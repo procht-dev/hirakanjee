@@ -58,19 +58,20 @@
   box-sizing: border-box;
   padding: 8px 12px 8px 36px;
   border: 1px solid var(--input-border, #e5e7eb);
-  border-radius: 8px;
+  border-radius: var(--radius-md, 10px);
   font-size: 14px;
   background: var(--input-bg, #f9fafb);
   color: var(--text-primary, #111827);
   outline: none;
-  transition: all 0.2s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
   height: 38px;
 }
 
-.sidebar-search input:focus {
+.sidebar-search input:focus,
+.sidebar-search input:focus-visible {
   border-color: #ea580c;
-  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.12);
-  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.2);
+  background: var(--bg-card, #ffffff);
 }
 
 .search-icon {
@@ -366,3 +367,30 @@ button.nav-link {
 .sidebar-nav::-webkit-scrollbar-thumb:hover {
   background: #cbd5e1;
 }
+
+/* Dark Mode Compatibility */
+.theme-dark .sidebar-search input:focus {
+  background: #1e293b;
+}
+
+.theme-dark .nav-item.active .nav-link {
+  background: rgba(234, 88, 12, 0.15);
+  color: #fb923c;
+}
+
+.theme-dark .badge-info {
+  background: rgba(234, 88, 12, 0.15);
+  color: #fb923c;
+  border-color: rgba(234, 88, 12, 0.35);
+}
+
+.theme-dark .badge-success {
+  background: rgba(16, 185, 129, 0.15);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.theme-dark .sidebar-nav::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+

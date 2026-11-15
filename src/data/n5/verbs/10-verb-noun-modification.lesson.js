@@ -92,7 +92,7 @@ export const lesson = {
     {
       "id": "verb10-q1",
       "type": "fill-blank",
-      "prompt": "Complete: \"The book I bought yesterday.\" -> \"きのう [ ? ] ほん。\"",
+      "prompt": "Complete the noun-modifying clause: \"The book I bought yesterday.\"",
       "options": [
         "かった",
         "かいました",
@@ -100,7 +100,9 @@ export const lesson = {
         "かって"
       ],
       "correctAnswer": 0,
-      "explanation": "Noun-modifying clauses must use the plain form: かった ほん."
+      "explanation": "Noun-modifying clauses must use the plain form: かった ほん.",
+      "sentence": "きのう [ ? ] ほん。",
+      "romaji": "kinou [ ? ] hon."
     },
     {
       "id": "verb10-q2",
@@ -169,7 +171,7 @@ export const lesson = {
     {
       "id": "verb10-q6",
       "type": "fill-blank",
-      "prompt": "Complete: \"The person who is drinking coffee.\" -> \"コーヒー を [ ? ] ひと。\"",
+      "prompt": "Complete the noun-modifying clause: \"The person who is drinking coffee.\"",
       "options": [
         "のんでいる",
         "のみます",
@@ -177,7 +179,9 @@ export const lesson = {
         "のむでした"
       ],
       "correctAnswer": 0,
-      "explanation": "The ongoing action modifying ひと is plain continuous: のんでいる ひと."
+      "explanation": "The ongoing action modifying ひと is plain continuous: のんでいる ひと.",
+      "sentence": "コーヒー を [ ? ] ひと。",
+      "romaji": "koohii o [ ? ] hito."
     },
     {
       "id": "verb10-q7",
@@ -226,7 +230,7 @@ export const lesson = {
     {
       "id": "verb10-q10",
       "type": "fill-blank",
-      "prompt": "Select the form: \"The food I ate in Tokyo.\" -> \"とうきょう で [ ? ] りょうり。\"",
+      "prompt": "Select the modifying form: \"The food I ate in Tokyo.\"",
       "options": [
         "たべた",
         "たべました",
@@ -234,7 +238,9 @@ export const lesson = {
         "たべる"
       ],
       "correctAnswer": 0,
-      "explanation": "Past action modifying りょうり takes plain past たべた."
+      "explanation": "Past action modifying りょうり takes plain past たべた.",
+      "sentence": "とうきょう で [ ? ] りょうり。",
+      "romaji": "toukyou de [ ? ] ryouri."
     }
   ]
 };

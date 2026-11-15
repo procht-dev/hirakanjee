@@ -9,7 +9,7 @@ import {
 import { BsEraser, BsPencil, BsGrid3X3 } from 'react-icons/bs';
 import { speakJapanese } from '../utils/audio';
 import { sfx } from '../utils/sfx';
-import { hiraganaStrokeData } from '../data/hiraganaStrokeData';
+import { getStrokeDataForChar } from './character/StrokeOrderPlayer';
 import { AiOutlinePlayCircle } from 'react-icons/ai';
 import './DrawingCanvas.css';
 
@@ -22,9 +22,9 @@ export default function DrawingCanvas({
   autoRecordSRS = true,
 }) {
   const canvasRef = useRef(null);
+  const currentStrokeRef = useRef(null);
   const [strokes, setStrokes] = useState([]);
   const [redoList, setRedoList] = useState([]);
-  const [currentStroke, setCurrentStroke] = useState(null);
   const [penSize, setPenSize] = useState(14);
   const [isEraser, setIsEraser] = useState(false);
   const [gridMode, setGridMode] = useState('rice'); // 'rice' | 'cross' | 'none'
@@ -33,7 +33,7 @@ export default function DrawingCanvas({
   const [isAnimatingOrder, setIsAnimatingOrder] = useState(false);
   const [activeAnimatingStroke, setActiveAnimatingStroke] = useState(-1);
 
-  const strokeGuide = overlayChar ? hiraganaStrokeData[overlayChar] : null;
+  const strokeGuide = overlayChar ? getStrokeDataForChar(overlayChar) : null;
 
   const handlePlayStrokeOrder = useCallback(() => {
     if (!strokeGuide || !strokeGuide.strokes || isAnimatingOrder) return;
@@ -101,7 +101,25 @@ export default function DrawingCanvas({
     redrawCanvas(strokes);
   }, []);
 
-  // Keyboard shortcuts (Ctrl+Z, Ctrl+Y)
+  const handleUndo = useCallback(() => {
+    if (strokes.length === 0) return;
+    const last = strokes[strokes.length - 1];
+    const newStrokes = strokes.slice(0, -1);
+    setStrokes(newStrokes);
+    setRedoList((prev) => [last, ...prev]);
+    redrawCanvas(newStrokes);
+  }, [strokes, redrawCanvas]);
+
+  const handleRedo = useCallback(() => {
+    if (redoList.length === 0) return;
+    const [first, ...rest] = redoList;
+    const newStrokes = [...strokes, first];
+    setStrokes(newStrokes);
+    setRedoList(rest);
+    redrawCanvas(newStrokes);
+  }, [strokes, redoList, redrawCanvas]);
+
+  // Keyboard shortcuts (Ctrl+Z, Ctrl+Y) with proper cleanup & dependencies
   useEffect(() => {
     const handleKeyDown = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key === 'z') {
@@ -114,7 +132,7 @@ export default function DrawingCanvas({
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  });
+  }, [handleUndo, handleRedo]);
 
   const getCanvasCoords = (e) => {
     const rect = canvasRef.current.getBoundingClientRect();
@@ -135,53 +153,60 @@ export default function DrawingCanvas({
       width: penSize,
       isEraser: isEraser,
     };
-    setCurrentStroke(newStroke);
-    setRedoList([]); // clear redo stack on new action
-    redrawCanvas(strokes, newStroke);
+    currentStrokeRef.current = newStroke;
+    setRedoList([]);
+
+    // Direct initial dot rendering on canvas without component re-render
+    const canvas = canvasRef.current;
+    if (canvas) {
+      const ctx = canvas.getContext('2d');
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.lineWidth = newStroke.isEraser ? newStroke.width * 1.8 : newStroke.width;
+      ctx.strokeStyle = newStroke.isEraser ? '#ffffff' : '#111827';
+      ctx.arc(pt.x, pt.y, ctx.lineWidth / 2, 0, Math.PI * 2);
+      ctx.fillStyle = ctx.strokeStyle;
+      ctx.fill();
+    }
   };
 
   const draw = (e) => {
     e.preventDefault();
-    if (!currentStroke) return;
+    const current = currentStrokeRef.current;
+    if (!current) return;
     const pt = getCanvasCoords(e);
-    const updated = {
-      ...currentStroke,
-      points: [...currentStroke.points, pt],
-    };
-    setCurrentStroke(updated);
-    redrawCanvas(strokes, updated);
+    const prevPt = current.points[current.points.length - 1];
+    current.points.push(pt);
+
+    // Direct hardware-accelerated segment rendering: 0ms latency, zero re-renders while dragging
+    const canvas = canvasRef.current;
+    if (canvas && prevPt) {
+      const ctx = canvas.getContext('2d');
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.lineWidth = current.isEraser ? current.width * 1.8 : current.width;
+      ctx.strokeStyle = current.isEraser ? '#ffffff' : '#111827';
+      ctx.moveTo(prevPt.x, prevPt.y);
+      ctx.lineTo(pt.x, pt.y);
+      ctx.stroke();
+    }
   };
 
   const stopDrawing = (e) => {
-    if (!currentStroke) return;
-    const finalStrokes = [...strokes, currentStroke];
+    const current = currentStrokeRef.current;
+    if (!current) return;
+    currentStrokeRef.current = null;
+    const finalStrokes = [...strokes, current];
     setStrokes(finalStrokes);
-    setCurrentStroke(null);
     redrawCanvas(finalStrokes);
-  };
-
-  const handleUndo = () => {
-    if (strokes.length === 0) return;
-    const last = strokes[strokes.length - 1];
-    const newStrokes = strokes.slice(0, -1);
-    setStrokes(newStrokes);
-    setRedoList((prev) => [last, ...prev]);
-    redrawCanvas(newStrokes);
-  };
-
-  const handleRedo = () => {
-    if (redoList.length === 0) return;
-    const [first, ...rest] = redoList;
-    const newStrokes = [...strokes, first];
-    setStrokes(newStrokes);
-    setRedoList(rest);
-    redrawCanvas(newStrokes);
   };
 
   const handleClear = () => {
     setStrokes([]);
     setRedoList([]);
-    setCurrentStroke(null);
+    currentStrokeRef.current = null;
     setFeedback(null);
     redrawCanvas([]);
   };

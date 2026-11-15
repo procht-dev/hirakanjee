@@ -112,7 +112,7 @@ export const lesson = {
     {
       "id": "adj2-q1",
       "type": "fill-blank",
-      "prompt": "Complete: \"This soup is not very hot.\" -> \"この スープ は あまり [ ? ] です。\"",
+      "prompt": "Complete the sentence: \"This soup is not very hot.\"",
       "options": [
         "あつくない",
         "あつい",
@@ -127,7 +127,8 @@ export const lesson = {
         "atsui",
         "atsukatta",
         "atsuku arimasen deshita"
-      ]
+      ],
+      "sentence": "この スープ は あまり [ ? ] です。"
     },
     {
       "id": "adj2-q2",
@@ -204,7 +205,7 @@ export const lesson = {
     {
       "id": "adj2-q6",
       "type": "fill-blank",
-      "prompt": "Ask extent: \"[ ? ] あつい です か？\" (How hot is it?)",
+      "prompt": "Ask the extent: \"How hot is it?\"",
       "options": [
         "どのくらい",
         "だれ",
@@ -219,7 +220,8 @@ export const lesson = {
         "dare",
         "itsu",
         "nanji"
-      ]
+      ],
+      "sentence": "[ ? ] あつい です か？"
     },
     {
       "id": "adj2-q7",
@@ -270,7 +272,7 @@ export const lesson = {
     {
       "id": "adj2-q10",
       "type": "fill-blank",
-      "prompt": "Choose the correct form: \"日本語 は [ ? ] むずかしくない です。\" (Japanese is not very hard.)",
+      "prompt": "Complete the sentence: \"Japanese is not very hard.\"",
       "options": [
         "あまり",
         "とても",
@@ -285,7 +287,8 @@ export const lesson = {
         "totemo",
         "sukoshi",
         "chotto"
-      ]
+      ],
+      "sentence": "日本語 は [ ? ] むずかしくない です。"
     }
   ]
 };

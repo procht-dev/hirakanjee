@@ -134,7 +134,7 @@ export const lesson = {
     {
       "id": "adj4-q2",
       "type": "fill-blank",
-      "prompt": "Complete: \"Tanaka-san is kind and smart.\" -> \"たなかさん は しんせつ [ ? ] あたま が いい です。\"",
+      "prompt": "Complete the sentence: \"Tanaka-san is kind and smart.\"",
       "options": [
         "で",
         "くて",
@@ -142,7 +142,9 @@ export const lesson = {
         "に"
       ],
       "correctAnswer": 0,
-      "explanation": "しんせつ is a な-adjective; its connective form is しんせつで."
+      "explanation": "しんせつ is a な-adjective; its connective form is しんせつで.",
+      "sentence": "たなかさん は しんせつ [ ? ] あたま が いい です。",
+      "romaji": "tanaka-san wa shinsetsu [ ? ] atama ga ii desu."
     },
     {
       "id": "adj4-q3",
@@ -182,7 +184,7 @@ export const lesson = {
     {
       "id": "adj4-q5",
       "type": "fill-blank",
-      "prompt": "Turn into adverb: \"Please write neatly/prettily.\" -> \"[ ? ] かいて ください。\"",
+      "prompt": "Turn into an adverb: \"Please write neatly/prettily.\"",
       "options": [
         "きれいに",
         "きれいく",
@@ -197,7 +199,8 @@ export const lesson = {
         "kireiku",
         "kireina",
         "kireide"
-      ]
+      ],
+      "sentence": "[ ? ] かいて ください。"
     },
     {
       "id": "adj4-q6",
@@ -272,7 +275,7 @@ export const lesson = {
     {
       "id": "adj4-q10",
       "type": "fill-blank",
-      "prompt": "Complete: \"His English became good.\" -> \"かれ の えいご は [ ? ] なりました。\"",
+      "prompt": "Complete the sentence: \"His English became good.\"",
       "options": [
         "じょうずに",
         "じょうずく",
@@ -287,7 +290,8 @@ export const lesson = {
         "jouzuku",
         "jouzude",
         "jouzuna"
-      ]
+      ],
+      "sentence": "かれ の えいご は [ ? ] なりました。"
     }
   ]
 };

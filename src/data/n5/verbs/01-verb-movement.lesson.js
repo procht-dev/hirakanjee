@@ -100,7 +100,7 @@ export const lesson = {
     {
       "id": "verb1-q2",
       "type": "fill-blank",
-      "prompt": "Choose the correct transit particle: \"くるま [ ? ] とうきょう へ いきました。\"",
+      "prompt": "Choose the means of transport particle: \"I went to Tokyo by car.\"",
       "options": [
         "で",
         "に",
@@ -115,7 +115,8 @@ export const lesson = {
         "ni",
         "o",
         "e"
-      ]
+      ],
+      "sentence": "くるま [ ? ] とうきょう へ いきました。"
     },
     {
       "id": "verb1-q3",
@@ -190,7 +191,7 @@ export const lesson = {
     {
       "id": "verb1-q7",
       "type": "fill-blank",
-      "prompt": "Complete: \"I will meet my friend tomorrow.\" -> \"あした ともだち [ ? ] あいます。\"",
+      "prompt": "Complete the sentence: \"I will meet my friend tomorrow.\"",
       "options": [
         "に",
         "へ",
@@ -205,7 +206,8 @@ export const lesson = {
         "e",
         "de",
         "o"
-      ]
+      ],
+      "sentence": "あした ともだち [ ? ] あいます。"
     },
     {
       "id": "verb1-q8",

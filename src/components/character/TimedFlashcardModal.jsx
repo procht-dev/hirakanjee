@@ -184,7 +184,7 @@ export default function TimedFlashcardModal({
               className="blitz-start-btn"
               onClick={() => handleStartGame(duration)}
             >
-              Start Sprint Now ⚡
+              Start Sprint Now
             </button>
           </div>
         )}
@@ -280,7 +280,7 @@ export default function TimedFlashcardModal({
               </div>
               <div className="results-metric-card">
                 <span className="res-card-label">Max Streak</span>
-                <span className="res-card-num on-fire">🔥 {maxStreak}</span>
+                <span className="res-card-num on-fire">{maxStreak}</span>
               </div>
             </div>
 

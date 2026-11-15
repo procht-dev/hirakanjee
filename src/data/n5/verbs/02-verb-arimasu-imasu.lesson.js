@@ -92,7 +92,7 @@ export const lesson = {
     {
       "id": "verb2-q1",
       "type": "fill-blank",
-      "prompt": "Choose the correct existence verb: \"こうえん に こども が [ ? ]。\"",
+      "prompt": "Choose the existence verb for animate beings: \"There are children in the park.\"",
       "options": [
         "います",
         "あります",
@@ -107,7 +107,8 @@ export const lesson = {
         "arimasu",
         "shimasu",
         "ikimasu"
-      ]
+      ],
+      "sentence": "こうえん に こども が [ ? ]。"
     },
     {
       "id": "verb2-q2",
@@ -182,7 +183,7 @@ export const lesson = {
     {
       "id": "verb2-q6",
       "type": "fill-blank",
-      "prompt": "Ask location: \"トイレ は どこ [ ? ] あります か？\"",
+      "prompt": "Ask the location: \"Where is the restroom?\"",
       "options": [
         "に",
         "で",
@@ -197,7 +198,8 @@ export const lesson = {
         "de",
         "o",
         "ga"
-      ]
+      ],
+      "sentence": "トイレ は どこ [ ? ] あります か？"
     },
     {
       "id": "verb2-q7",
@@ -253,7 +255,7 @@ export const lesson = {
     {
       "id": "verb2-q10",
       "type": "fill-blank",
-      "prompt": "Choose the verb: \"いけ に さかな が [ ? ]。\"",
+      "prompt": "Choose the verb for living things: \"There are fish in the pond.\"",
       "options": [
         "います",
         "あります",
@@ -268,7 +270,8 @@ export const lesson = {
         "arimasu",
         "tabemasu",
         "ikimasu"
-      ]
+      ],
+      "sentence": "いけ に さかな が [ ? ]。"
     }
   ]
 };

@@ -144,7 +144,7 @@ export const lesson = {
     {
       "id": "vocab3-q2",
       "type": "fill-blank",
-      "prompt": "Natural phenomenon verb: \"あめ が [ ? ]。\"",
+      "prompt": "Natural phenomenon continuous verb: \"It is raining.\"",
       "options": [
         "ふって います",
         "のんで います",
@@ -152,7 +152,9 @@ export const lesson = {
         "いって います"
       ],
       "correctAnswer": 0,
-      "explanation": "Rain and snow \"fall\" using ふる -> ふって います (it is raining)."
+      "explanation": "Rain and snow \"fall\" using ふる -> ふって います (it is raining).",
+      "sentence": "あめ が [ ? ]。",
+      "romaji": "ame ga [ ? ]."
     },
     {
       "id": "vocab3-q3",
@@ -219,7 +221,7 @@ export const lesson = {
     {
       "id": "vocab3-q7",
       "type": "fill-blank",
-      "prompt": "Complete for spring: \"[ ? ] に さくら が さきます。\" (cherry blossoms bloom)",
+      "prompt": "Complete for spring: \"Cherry blossoms bloom in spring.\"",
       "options": [
         "はる",
         "なつ",
@@ -227,7 +229,9 @@ export const lesson = {
         "ふゆ"
       ],
       "correctAnswer": 0,
-      "explanation": "さくら (cherry blossoms) bloom in spring (はる)."
+      "explanation": "さくら (cherry blossoms) bloom in spring (はる).",
+      "sentence": "[ ? ] に さくら が さきます。",
+      "romaji": "[ ? ] ni sakura ga sakimasu."
     },
     {
       "id": "vocab3-q8",

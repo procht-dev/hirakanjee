@@ -4,11 +4,12 @@
   position: fixed;
   inset: 0;
   background-color: rgba(15, 23, 42, 0.75);
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 9999;
+  z-index: var(--z-modal-backdrop, 1000);
   padding: 16px;
   animation: flashcardFadeIn 0.2s ease-out forwards;
 }
@@ -73,6 +74,15 @@
 .flashcard-close-btn:hover {
   color: var(--text-primary, #0f172a);
   background: var(--bg-card-subtle, #f1f5f9);
+}
+
+.flashcard-close-btn:focus-visible,
+.duration-btn:focus-visible,
+.blitz-start-btn:focus-visible,
+.blitz-option-btn:focus-visible,
+.blitz-exit-btn:focus-visible {
+  outline: 2px solid var(--brand-primary, #ea580c);
+  outline-offset: 2px;
 }
 
 /* READY STATE */
@@ -398,3 +408,46 @@
 .blitz-exit-btn:hover {
   background: var(--border-color, #e2e8f0);
 }
+
+/* Dark Mode Compatibility */
+.theme-dark .flashcard-modal-container {
+  background: #0f172a;
+  border-color: #1e293b;
+}
+
+.theme-dark .flashcard-modal-header {
+  border-color: #1e293b;
+}
+
+.theme-dark .blitz-card-hero,
+.theme-dark .results-metric-card {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.theme-dark .blitz-option-btn,
+.theme-dark .duration-btn:not(.active) {
+  background: #1e293b;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+.theme-dark .blitz-option-btn.is-correct,
+.theme-dark .blitz-option-btn.is-reveal {
+  background: rgba(22, 163, 74, 0.2) !important;
+  border-color: #22c55e !important;
+  color: #86efac;
+}
+
+.theme-dark .blitz-option-btn.is-wrong {
+  background: rgba(239, 68, 68, 0.2) !important;
+  border-color: #ef4444 !important;
+  color: #fca5a5;
+}
+
+.theme-dark .blitz-exit-btn {
+  background: #1e293b;
+  border-color: #334155;
+  color: #cbd5e1;
+}
+

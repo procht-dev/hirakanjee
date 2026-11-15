@@ -35,8 +35,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.15));
-  border: 1px solid rgba(59, 130, 246, 0.3);
+  background: linear-gradient(135deg, rgba(234, 88, 12, 0.1), rgba(249, 115, 22, 0.15));
+  border: 1px solid rgba(234, 88, 12, 0.3);
   padding: 8px 18px;
   border-radius: 14px;
 }
@@ -44,7 +44,7 @@
 .readiness-percent {
   font-size: 1.6rem;
   font-weight: 800;
-  color: #3b82f6;
+  color: #ea580c;
   line-height: 1.1;
 }
 
@@ -95,8 +95,8 @@
 }
 
 .radar-data-area {
-  fill: rgba(59, 130, 246, 0.25);
-  stroke: #3b82f6;
+  fill: rgba(234, 88, 12, 0.22);
+  stroke: #ea580c;
   stroke-width: 2;
   transition: all 0.4s ease;
 }
@@ -208,17 +208,38 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: var(--primary, #3b82f6);
+  background: var(--brand-primary, #ea580c);
   color: #ffffff;
   padding: 8px 16px;
   border-radius: 8px;
   font-size: 0.84rem;
   font-weight: 600;
   text-decoration: none;
-  transition: background 0.15s ease;
+  transition: all 0.15s ease;
   white-space: nowrap;
 }
 
 .rec-action-btn:hover {
-  background: #2563eb;
+  background: #c2410c;
+  transform: translateY(-1px);
 }
+
+/* Dark Mode Compatibility */
+.theme-dark .jlpt-readiness-card {
+  background: #0f172a;
+  border-color: #1e293b;
+}
+
+.theme-dark .readiness-rec-box {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.theme-dark .domain-bar-track {
+  background: #1e293b;
+}
+
+.theme-dark .radar-data-dot {
+  stroke: #0f172a;
+}
+

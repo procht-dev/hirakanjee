@@ -108,8 +108,8 @@ export const lesson = {
   "quiz": [
     {
       "id": "late-q1",
-      "type": "fill-blank",
-      "prompt": "Choose the correct phrase for \"Sorry I am late\":",
+      "type": "multiple-choice",
+      "prompt": "Choose the standard polite phrase for \"Sorry I am late\":",
       "options": [
         "遅くなって すみません",
         "はやく なって すみません",
@@ -162,8 +162,8 @@ export const lesson = {
     },
     {
       "id": "late-q5",
-      "type": "fill-blank",
-      "prompt": "The te-form of 遅い (おそい) in \"Sorry for becoming late\" is [ ? ]:",
+      "type": "multiple-choice",
+      "prompt": "What is the correct te-form of 遅い (おそい) in \"遅くなって すみません\"?",
       "options": [
         "遅くなって (おそくなって)",
         "遅くて (おそくて)",
@@ -229,7 +229,7 @@ export const lesson = {
     {
       "id": "late-q10",
       "type": "fill-blank",
-      "prompt": "Complete: \"道 に [ ? ]、遅くなりました。\" (I lost my way and became late)",
+      "prompt": "Complete: \"I lost my way and became late.\"",
       "options": [
         "迷って (まよって)",
         "いって (いって)",
@@ -237,7 +237,9 @@ export const lesson = {
         "のんで (のんで)"
       ],
       "correctAnswer": 0,
-      "explanation": "「道 に 迷って」(michi ni mayotte) means getting lost or losing one's way."
+      "explanation": "「道 に 迷って」(michi ni mayotte) means getting lost or losing one's way.",
+      "sentence": "道 に [ ? ]、遅くなりました。",
+      "romaji": "michi ni [ ? ], osoku narimashita."
     }
   ]
 };

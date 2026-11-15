@@ -167,7 +167,7 @@ export const lesson = {
     {
       "id": "adj3-q2",
       "type": "fill-blank",
-      "prompt": "Choose the correct adjective: \"I want to drink [ ? ] water.\" (Cold to touch/drink)",
+      "prompt": "Choose the adjective for cold drinks/objects: \"I want to drink cold water.\"",
       "options": [
         "つめたい",
         "さむい",
@@ -176,13 +176,14 @@ export const lesson = {
       ],
       "correctAnswer": 0,
       "explanation": "For cold drinks, food, or physical objects, use つめたい. さむい is only for weather.",
-      "romaji": "I want to drink [ ? ] water.",
+      "romaji": "[ ? ] mizu o nomitai desu.",
       "romajiOptions": [
         "tsumetai",
         "samui",
         "nurui",
         "furui"
-      ]
+      ],
+      "sentence": "[ ? ] みず を のみたい です。"
     },
     {
       "id": "adj3-q3",
@@ -238,7 +239,7 @@ export const lesson = {
     {
       "id": "adj3-q6",
       "type": "fill-blank",
-      "prompt": "Complete: \"へや を あかるく したい です から、でんき を [ ? ]。\"",
+      "prompt": "Complete the sentence: \"I want to brighten the room, so I will turn on the light.\"",
       "options": [
         "つけます",
         "けします",
@@ -253,7 +254,8 @@ export const lesson = {
         "keshimasu",
         "akemasu",
         "shimemasu"
-      ]
+      ],
+      "sentence": "へや を あかるく したい です から、でんき を [ ? ]。"
     },
     {
       "id": "adj3-q7",

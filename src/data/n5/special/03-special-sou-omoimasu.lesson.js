@@ -107,7 +107,7 @@ export const lesson = {
   "quiz": [
     {
       "id": "omo-q1",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "prompt": "Choose the correct phrase for \"I think so too\":",
       "options": [
         "わたし も そう 思います",
@@ -121,7 +121,7 @@ export const lesson = {
     {
       "id": "omo-q2",
       "type": "fill-blank",
-      "prompt": "Complete the sentence: \"あした あめ が [ ? ] と 思います。\" (I think it will rain tomorrow)",
+      "prompt": "Complete the sentence: \"I think it will rain tomorrow.\"",
       "options": [
         "ふる",
         "ふります",
@@ -129,7 +129,9 @@ export const lesson = {
         "ふり"
       ],
       "correctAnswer": 0,
-      "explanation": "Verbs before と思います must be in the plain (dictionary) form: ふる."
+      "explanation": "Verbs before と思います must be in the plain (dictionary) form: ふる.",
+      "sentence": "あした あめ が [ ? ] と 思います。",
+      "romaji": "ashita ame ga [ ? ] to omoimasu."
     },
     {
       "id": "omo-q3",
@@ -175,7 +177,7 @@ export const lesson = {
     {
       "id": "omo-q6",
       "type": "fill-blank",
-      "prompt": "For na-adjectives before と思います, add [ ? ]: \"この まち は べんり [ ? ] と 思います。\"",
+      "prompt": "Complete for na-adjectives before と思います: \"I think this town is convenient.\"",
       "options": [
         "だ",
         "な",
@@ -183,7 +185,9 @@ export const lesson = {
         "で"
       ],
       "correctAnswer": 0,
-      "explanation": "na-adjectives take だ before と思います in the plain present affirmative: べんり だ と 思います."
+      "explanation": "na-adjectives take だ before と思います in the plain present affirmative: べんり だ と 思います.",
+      "sentence": "この まち は べんり [ ? ] と 思います。",
+      "romaji": "kono machi wa benri [ ? ] to omoimasu."
     },
     {
       "id": "omo-q7",

@@ -139,7 +139,7 @@ export const lesson = {
     {
       "id": "verb4-q1",
       "type": "fill-blank",
-      "prompt": "Complete: \"I rarely drink alcohol.\" -> \"わたし は おさけ を [ ? ] のみません。\"",
+      "prompt": "Complete the sentence: \"I rarely drink alcohol.\"",
       "options": [
         "あまり",
         "よく",
@@ -147,7 +147,9 @@ export const lesson = {
         "ときどき"
       ],
       "correctAnswer": 0,
-      "explanation": "あまり pairs with the negative verb のみません to mean \"rarely/hardly\"."
+      "explanation": "あまり pairs with the negative verb のみません to mean \"rarely/hardly\".",
+      "sentence": "わたし は おさけ を [ ? ] のみません。",
+      "romaji": "watashi wa osake o [ ? ] nomimasen."
     },
     {
       "id": "verb4-q2",
@@ -215,7 +217,7 @@ export const lesson = {
     {
       "id": "verb4-q6",
       "type": "fill-blank",
-      "prompt": "Select the adverb for \"never\": \"かれ は [ ? ] にく を たべません。\"",
+      "prompt": "Select the adverb for \"never\": \"He never eats meat.\"",
       "options": [
         "ぜんぜん",
         "よく",
@@ -223,7 +225,9 @@ export const lesson = {
         "すこし"
       ],
       "correctAnswer": 0,
-      "explanation": "ぜんぜん + たべません = never eats."
+      "explanation": "ぜんぜん + たべません = never eats.",
+      "sentence": "かれ は [ ? ] にく を たべません。",
+      "romaji": "kare wa [ ? ] niku o tabemasen."
     },
     {
       "id": "verb4-q7",
@@ -271,7 +275,7 @@ export const lesson = {
     {
       "id": "verb4-q10",
       "type": "fill-blank",
-      "prompt": "Choose the frequency word for 50% (\"sometimes\"): \"しゅうまつ は [ ? ] りょうり を します。\"",
+      "prompt": "Choose the frequency word for \"sometimes\" (~50%): \"On weekends, I sometimes cook.\"",
       "options": [
         "ときどき",
         "あまり",
@@ -279,7 +283,9 @@ export const lesson = {
         "いつも"
       ],
       "correctAnswer": 0,
-      "explanation": "ときどき expresses ~50% frequency (sometimes)."
+      "explanation": "ときどき expresses ~50% frequency (sometimes).",
+      "sentence": "しゅうまつ は [ ? ] りょうり を します。",
+      "romaji": "shuumatsu wa [ ? ] ryouri o shimasu."
     }
   ]
 };

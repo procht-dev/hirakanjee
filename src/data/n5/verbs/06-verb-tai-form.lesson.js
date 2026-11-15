@@ -98,7 +98,7 @@ export const lesson = {
     {
       "id": "verb6-q1",
       "type": "fill-blank",
-      "prompt": "Complete: \"I want to buy a new computer.\" -> \"あたらしい パソコン を [ ? ] です。\"",
+      "prompt": "Complete the sentence: \"I want to buy a new computer.\"",
       "options": [
         "かいたい",
         "かうたい",
@@ -106,7 +106,9 @@ export const lesson = {
         "かいたくない"
       ],
       "correctAnswer": 0,
-      "explanation": "かいます stem かい + たい = かいたい です."
+      "explanation": "かいます stem かい + たい = かいたい です.",
+      "sentence": "あたらしい パソコン を [ ? ] です。",
+      "romaji": "atarashii pasokon o [ ? ] desu."
     },
     {
       "id": "verb6-q2",
@@ -173,7 +175,7 @@ export const lesson = {
     {
       "id": "verb6-q6",
       "type": "fill-blank",
-      "prompt": "Complete: \"I do not want to do homework today.\" -> \"きょう は しゅくだい を [ ? ] です。\"",
+      "prompt": "Complete the sentence: \"I do not want to do homework today.\"",
       "options": [
         "したくない",
         "したい",
@@ -181,7 +183,9 @@ export const lesson = {
         "するたい"
       ],
       "correctAnswer": 0,
-      "explanation": "します stem し + たくない = したくない です."
+      "explanation": "します stem し + たくない = したくない です.",
+      "sentence": "きょう は しゅくだい を [ ? ] です。",
+      "romaji": "kyou wa shukudai o [ ? ] desu."
     },
     {
       "id": "verb6-q7",
@@ -229,7 +233,7 @@ export const lesson = {
     {
       "id": "verb6-q10",
       "type": "fill-blank",
-      "prompt": "Select the form for \"wanted to see\": \"きのう えいが が [ ? ] です。\"",
+      "prompt": "Select the past desire form: \"I wanted to watch a movie yesterday.\"",
       "options": [
         "みたかった",
         "みたい",
@@ -237,7 +241,9 @@ export const lesson = {
         "みなかった"
       ],
       "correctAnswer": 0,
-      "explanation": "Past desire is ~たかった: みたかった です."
+      "explanation": "Past desire is ~たかった: みたかった です.",
+      "sentence": "きのう えいが が [ ? ] です。",
+      "romaji": "kinou eiga ga [ ? ] desu."
     }
   ]
 };

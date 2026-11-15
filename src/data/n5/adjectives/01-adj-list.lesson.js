@@ -221,7 +221,7 @@ export const lesson = {
     {
       "id": "adj1-q2",
       "type": "fill-blank",
-      "prompt": "Complete: \"Mount Fuji is a famous mountain.\" -> \"ふじさん は ゆうめい [ ? ] やま です。\"",
+      "prompt": "Complete the sentence: \"Mount Fuji is a famous mountain.\"",
       "options": [
         "な",
         "い",
@@ -236,7 +236,8 @@ export const lesson = {
         "i",
         "no",
         "da"
-      ]
+      ],
+      "sentence": "ふじさん は ゆうめい [ ? ] やま です。"
     },
     {
       "id": "adj1-q3",
@@ -366,7 +367,7 @@ export const lesson = {
     {
       "id": "adj1-q10",
       "type": "fill-blank",
-      "prompt": "Select the missing particle: \"とうきょう は べんり [ ? ] まち です。\"",
+      "prompt": "Select the missing particle:",
       "options": [
         "な",
         "に",
@@ -381,7 +382,8 @@ export const lesson = {
         "ni",
         "no",
         "i"
-      ]
+      ],
+      "sentence": "とうきょう は べんり [ ? ] まち です。"
     }
   ]
 };

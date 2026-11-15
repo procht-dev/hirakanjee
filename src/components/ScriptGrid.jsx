@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { AiOutlineSound, AiOutlineCheck, AiOutlineEdit } from 'react-icons/ai';
 import { speakJapanese } from '../utils/audio';
+import StrokeOrderPlayer from './character/StrokeOrderPlayer';
 import './ScriptGrid.css';
 
 function isItemLearned(char, masteryMap) {
@@ -49,7 +50,7 @@ function computeSpan(text) {
 
 export default function ScriptGrid({ sections, scriptName = 'hiragana' }) {
   const [selected, setSelected] = useState(null);
-  const [showStroke, setShowStroke] = useState(false);
+  const [showStroke, setShowStroke] = useState(true);
   const [masteryMap, setMasteryMap] = useState({});
 
   const fetchMastery = useCallback(async () => {
@@ -185,7 +186,7 @@ export default function ScriptGrid({ sections, scriptName = 'hiragana' }) {
                   dataSpan={span}
                   isLearned={learned}
                   style={{ gridColumn: `span ${span}` }}
-                  onClick={() => { setSelected(it); setShowStroke(false); }}
+                  onClick={() => { setSelected(it); setShowStroke(true); }}
                 />
               );
             })}
@@ -213,9 +214,15 @@ export default function ScriptGrid({ sections, scriptName = 'hiragana' }) {
               <button className="modal-close" onClick={() => setSelected(null)}>✕</button>
             </div>
             <div className="modal-body">
-              <div className={`modal-large-char ${isSelectedLearned ? 'is-learned' : ''}`}>
-                {selected.char}
-              </div>
+              {showStroke ? (
+                <div style={{ marginBottom: '16px', width: '100%' }}>
+                  <StrokeOrderPlayer char={selected.char} size={185} autoPlay={true} />
+                </div>
+              ) : (
+                <div className={`modal-large-char ${isSelectedLearned ? 'is-learned' : ''}`}>
+                  {selected.char}
+                </div>
+              )}
 
               <div className="modal-btn-row">
                 <button onClick={() => playAudio(selected.char)} className="modal-btn">
@@ -229,7 +236,7 @@ export default function ScriptGrid({ sections, scriptName = 'hiragana' }) {
                   onClick={() => toggleLearned(selected.char)}
                   className={`modal-btn ${isSelectedLearned ? 'btn-unlearn' : 'btn-learn'}`}
                 >
-                  {isSelectedLearned ? 'Mark as To Learn' : '✓ Mark as Learned'}
+                  {isSelectedLearned ? 'Mark as To Learn' : 'Mark as Learned'}
                 </button>
                 <Link
                   to={`/learn/practice/${scriptName}/${encodeURIComponent(selected.char)}`}
@@ -239,13 +246,6 @@ export default function ScriptGrid({ sections, scriptName = 'hiragana' }) {
                   Practice Writing
                 </Link>
               </div>
-
-              {showStroke && (
-                <div className="stroke-placeholder">
-                  <p>Stroke order visualization placeholder.</p>
-                  <div className="stroke-box">{selected.char}</div>
-                </div>
-              )}
             </div>
           </div>
         </div>

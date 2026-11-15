@@ -1,11 +1,21 @@
-import React from 'react';
+import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  AiOutlineCheckCircle,
+  AiOutlineCheck,
   AiOutlineLock,
   AiOutlinePlayCircle,
   AiOutlineArrowRight,
   AiOutlineTrophy,
+  AiOutlineAppstore,
+  AiOutlineClockCircle,
+  AiOutlineHighlight,
+  AiOutlineThunderbolt,
+  AiOutlineLink,
+  AiOutlineRead,
+  AiOutlineCustomerService,
+  AiOutlineCompass,
+  AiOutlineBook,
+  AiOutlineSound,
 } from 'react-icons/ai';
 import { getTracksForLevel } from '../../utils/skillTreeData';
 import { isLessonUnlocked, isLessonCompleted } from '../../utils/progression';
@@ -24,16 +34,39 @@ import {
   n3DrillLessons,
   n3StrategyLessons,
 } from '../../data/n3/n3Curriculum';
+import { speakJapanese } from '../../utils/audio';
+import { getLessonPreviewExample } from '../../utils/lessonPreview';
 import './SkillTreeView.css';
+
+const TRACK_ICON_MAP = {
+  foundations: AiOutlineAppstore,
+  time: AiOutlineClockCircle,
+  adjectives: AiOutlineHighlight,
+  verbs: AiOutlineThunderbolt,
+  particles: AiOutlineLink,
+  vocab: AiOutlineBook,
+  social: AiOutlineCompass,
+  listening: AiOutlineCustomerService,
+  grammar: AiOutlineRead,
+  practice: AiOutlineCompass,
+  reading: AiOutlineRead,
+  trophy: AiOutlineTrophy,
+};
+
+// Horizontal serpentine offsets (in px) for Duolingo-style stepping stones
+const SERPENTINE_OFFSETS = [0, -44, -68, -44, 0, 44, 68, 44];
 
 export default function SkillTreeView({ level = 'N5', progData = {}, lessonProgress = {} }) {
   const tracks = getTracksForLevel(level);
+  const [selectedNodeId, setSelectedNodeId] = useState(null);
 
   // Build lesson lookup map
-  const allLessonsMap = React.useMemo(() => {
+  const allLessonsMap = useMemo(() => {
     const map = {};
     if (level === 'N5') {
-      allN5Lessons.forEach((l) => { map[l.id] = l; });
+      allN5Lessons.forEach((l) => {
+        map[l.id] = l;
+      });
     } else if (level === 'N4') {
       [
         ...n4GrammarLessons,
@@ -42,129 +75,245 @@ export default function SkillTreeView({ level = 'N5', progData = {}, lessonProgr
         ...n4KanjiLessons,
         ...n4ListeningLessons,
         ...n4PracticeLessons,
-      ].forEach((l) => { map[l.id] = l; });
+      ].forEach((l) => {
+        map[l.id] = l;
+      });
     } else if (level === 'N3') {
       [
         ...n3GrammarLessons,
         ...n3KanjiVideoLessons,
         ...n3DrillLessons,
         ...n3StrategyLessons,
-      ].forEach((l) => { map[l.id] = l; });
+      ].forEach((l) => {
+        map[l.id] = l;
+      });
     }
     return map;
   }, [level]);
 
+  const scrollToUnit = (trackId) => {
+    const el = document.getElementById(`unit-${trackId}`);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   return (
     <div className="skill-tree-container">
-      <div className="skill-tree-intro">
-        <div className="skill-tree-intro-text">
-          <h3>Parallel Thematic Tracks ({level})</h3>
-          <p>
-            Learn in your own preferred order! Clear the foundation basics to unlock all grammar, verb, adjective, particle, and vocabulary tracks simultaneously.
-          </p>
-        </div>
+      {/* Unit Quick-Jump Bar */}
+      <div className="skill-unit-jump-bar">
+        {tracks.map((track, idx) => {
+          const TrackIcon = TRACK_ICON_MAP[track.icon] || AiOutlineBook;
+          const total = track.lessonIds.length;
+          const completed = track.lessonIds.filter(
+            (id) =>
+              isLessonCompleted(level, id, progData) ||
+              lessonProgress[`${level}-${id}`]?.completed ||
+              lessonProgress[id]?.completed
+          ).length;
+          return (
+            <button
+              key={track.id}
+              type="button"
+              className="unit-jump-pill"
+              onClick={() => scrollToUnit(track.id)}
+              style={{ '--unit-accent': track.color }}
+            >
+              <TrackIcon size={15} />
+              <span>Unit {idx + 1}: {track.name}</span>
+              <span className="unit-jump-count">{completed}/{total}</span>
+            </button>
+          );
+        })}
       </div>
 
-      <div className="skill-tracks-grid">
-        {tracks.map((track) => {
-          const totalInTrack = track.lessonIds.length;
-          const completedInTrack = track.lessonIds.filter((id) =>
-            isLessonCompleted(id, progData)
+      {/* Serpentine Units Path */}
+      <div className="duolingo-units-stream">
+        {tracks.map((track, unitIdx) => {
+          const TrackIcon = TRACK_ICON_MAP[track.icon] || AiOutlineBook;
+          const totalCount = track.lessonIds.length;
+          const completedCount = track.lessonIds.filter(
+            (id) =>
+              isLessonCompleted(level, id, progData) ||
+              lessonProgress[`${level}-${id}`]?.completed ||
+              lessonProgress[id]?.completed
           ).length;
-          const trackPercent = totalInTrack > 0 ? Math.round((completedInTrack / totalInTrack) * 100) : 0;
+          const pct = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
+
+          // Determine active (next uncompleted unlocked) lesson in this unit
+          const firstCurrentId = track.lessonIds.find((id) => {
+            const done =
+              isLessonCompleted(level, id, progData) ||
+              lessonProgress[`${level}-${id}`]?.completed ||
+              lessonProgress[id]?.completed;
+            const unlocked = isLessonUnlocked(level, id, progData);
+            return unlocked && !done;
+          });
 
           return (
-            <div
+            <section
               key={track.id}
-              className="skill-track-card"
-              style={{ '--track-accent': track.color }}
+              id={`unit-${track.id}`}
+              className="duo-unit-section"
+              style={{ '--unit-color': track.color }}
             >
-              <div className="skill-track-header">
-                <div className="track-icon-wrapper">
-                  <span className="track-icon">{track.icon}</span>
-                </div>
-                <div className="track-info">
-                  <div className="track-title-row">
-                    <h4>{track.name}</h4>
-                    <span className="track-count-badge">
-                      {completedInTrack}/{totalInTrack}
-                    </span>
+              {/* Unit Header Banner */}
+              <div className="duo-unit-banner">
+                <div className="duo-unit-banner-left">
+                  <div className="duo-unit-badge">
+                    <TrackIcon size={18} />
+                    <span>UNIT {unitIdx + 1}</span>
                   </div>
-                  <p className="track-desc">{track.description}</p>
+                  <h3>{track.name}</h3>
+                  <p>{track.description}</p>
+                </div>
+                <div className="duo-unit-banner-right">
+                  <div className="duo-unit-progress-label">
+                    <span>{completedCount} / {totalCount} Completed</span>
+                    <strong>{pct}%</strong>
+                  </div>
+                  <div className="duo-unit-progress-track">
+                    <div className="duo-unit-progress-fill" style={{ width: `${pct}%` }} />
+                  </div>
                 </div>
               </div>
 
-              {/* Progress Bar */}
-              <div className="track-progress-bar">
-                <div
-                  className="track-progress-fill"
-                  style={{ width: `${trackPercent}%`, backgroundColor: track.color }}
-                />
-              </div>
+              {/* Serpentine Stepping Stones */}
+              <div className="duo-stepping-path">
+                {track.lessonIds.map((lessonId, nodeIdx) => {
+                  const lesson = allLessonsMap[lessonId];
+                  const title = lesson?.shortTitle || lesson?.title || lessonId;
+                  const fullTitle = lesson?.title || title;
+                  const subtitle = lesson?.subtitle || lesson?.description || '';
+                  const previewExample = getLessonPreviewExample(lesson);
+                  const sampleJp =
+                    previewExample?.jp ||
+                    lesson?.examples?.[0]?.jp ||
+                    lesson?.sections?.[0]?.examples?.[0]?.jp ||
+                    null;
 
-              {/* Nodes Stream */}
-              <div className="skill-nodes-list">
-                {track.lessonIds.map((lessonId, index) => {
-                  const lesson = allLessonsMap[lessonId] || {
-                    id: lessonId,
-                    shortTitle: lessonId.replace(/-/g, ' '),
-                    number: index + 1,
-                  };
-                  const unlocked = isLessonUnlocked(lessonId, level, progData);
-                  const completed = isLessonCompleted(lessonId, progData);
-                  const isCurrent = unlocked && !completed;
+                  const unlocked = isLessonUnlocked(level, lessonId, progData);
+                  const completed =
+                    isLessonCompleted(level, lessonId, progData) ||
+                    lessonProgress[`${level}-${lessonId}`]?.completed ||
+                    lessonProgress[lessonId]?.completed;
+                  const isCurrent = lessonId === firstCurrentId;
+
+                  const dbEntry =
+                    lessonProgress[`${level}-${lessonId}`] || lessonProgress[lessonId];
+                  const bestScore = dbEntry?.bestScore || 0;
+
+                  const offsetPx = SERPENTINE_OFFSETS[nodeIdx % SERPENTINE_OFFSETS.length];
+                  const isSelected = selectedNodeId === `${level}-${lessonId}`;
+
+                  let statusClass = 'locked';
+                  if (completed) statusClass = 'completed';
+                  else if (isCurrent) statusClass = 'current';
+                  else if (unlocked) statusClass = 'unlocked';
 
                   return (
                     <div
                       key={lessonId}
-                      className={`skill-node-row ${
-                        completed ? 'completed' : isCurrent ? 'current' : 'locked'
-                      }`}
+                      className="duo-node-wrapper"
+                      style={{ transform: `translateX(${offsetPx}px)` }}
                     >
-                      <div className="node-connector-col">
+                      {/* Connector line to next node */}
+                      {nodeIdx < track.lessonIds.length - 1 && (
                         <div
-                          className={`node-status-dot ${
-                            completed ? 'completed' : isCurrent ? 'current' : 'locked'
-                          }`}
-                        >
+                          className={`duo-path-connector ${completed ? 'completed' : ''}`}
+                        />
+                      )}
+
+                      {isCurrent && !isSelected && (
+                        <div className="duo-start-callout">START</div>
+                      )}
+
+                      <button
+                        type="button"
+                        className={`duo-stone-btn ${statusClass} ${isSelected ? 'selected' : ''}`}
+                        onClick={() =>
+                          setSelectedNodeId(isSelected ? null : `${level}-${lessonId}`)
+                        }
+                        aria-label={fullTitle}
+                      >
+                        <div className="duo-stone-inner">
                           {completed ? (
-                            <AiOutlineCheckCircle size={14} />
-                          ) : isCurrent ? (
-                            <span className="dot-pulse" />
+                            <AiOutlineCheck size={26} />
+                          ) : unlocked ? (
+                            <AiOutlinePlayCircle size={26} />
                           ) : (
-                            <AiOutlineLock size={12} />
+                            <AiOutlineLock size={22} />
                           )}
                         </div>
-                        {index < track.lessonIds.length - 1 && <div className="node-line" />}
-                      </div>
+                        {bestScore > 0 && (
+                          <span className="duo-stone-score-pill">{bestScore}%</span>
+                        )}
+                      </button>
 
-                      <div className="node-card-body">
-                        <div className="node-main-info">
-                          <span className="node-lesson-num">Step {index + 1}</span>
-                          <span className="node-title">{lesson.shortTitle || lesson.title}</span>
-                        </div>
+                      <span className="duo-node-caption">{title}</span>
 
-                        <div className="node-action-wrap">
-                          {unlocked ? (
-                            <Link
-                              to={`/learn/${level.toLowerCase()}/${lessonId}`}
-                              className={`node-btn ${completed ? 'btn-review' : 'btn-start'}`}
-                            >
-                              {completed ? 'Review' : 'Start'}
-                              <AiOutlineArrowRight size={12} />
-                            </Link>
-                          ) : (
-                            <span className="node-locked-label">
-                              <AiOutlineLock size={12} /> Locked
+                      {/* Popover Card when node is clicked */}
+                      {isSelected && (
+                        <div
+                          className="duo-node-popover"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <div className="duo-popover-header">
+                            <span className="duo-popover-unit-tag">
+                              Unit {unitIdx + 1} • Lesson {nodeIdx + 1}
                             </span>
+                            {completed && (
+                              <span className="duo-popover-status done">Completed</span>
+                            )}
+                          </div>
+                          <h4>{fullTitle}</h4>
+                          {subtitle && <p className="duo-popover-desc">{subtitle}</p>}
+
+                          {sampleJp && (
+                            <div className="duo-popover-sample">
+                              <span>{sampleJp}</span>
+                              <button
+                                type="button"
+                                className="duo-sample-audio-btn"
+                                onClick={() => speakJapanese(sampleJp)}
+                                title="Listen to sample"
+                              >
+                                <AiOutlineSound size={15} />
+                              </button>
+                            </div>
                           )}
+
+                          <div className="duo-popover-actions">
+                            {unlocked ? (
+                              <Link
+                                to={`/learn/${level.toLowerCase()}/${lessonId}`}
+                                className="duo-popover-cta"
+                              >
+                                <span>{completed ? 'Practice Again' : 'Start Lesson'}</span>
+                                <AiOutlineArrowRight size={16} />
+                              </Link>
+                            ) : (
+                              <div className="duo-popover-locked-msg">
+                                <AiOutlineLock size={15} />
+                                <span>Complete foundational lessons in Unit 1 to unlock</span>
+                              </div>
+                            )}
+                          </div>
                         </div>
-                      </div>
+                      )}
                     </div>
                   );
                 })}
+
+                {/* Unit Milestone Trophy Node */}
+                <div className="duo-unit-finish-milestone">
+                  <div className={`duo-milestone-circle ${pct === 100 ? 'completed' : ''}`}>
+                    <AiOutlineTrophy size={22} />
+                  </div>
+                  <span>Unit {unitIdx + 1} Checkpoint</span>
+                </div>
               </div>
-            </div>
+            </section>
           );
         })}
       </div>

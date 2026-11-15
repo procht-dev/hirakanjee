@@ -2,14 +2,12 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   AiOutlineSearch,
-  AiOutlineClose,
   AiOutlineBook,
   AiOutlineThunderbolt,
   AiOutlineSound,
   AiOutlineEdit,
   AiOutlineSetting,
   AiOutlineArrowRight,
-  AiOutlineFire,
 } from 'react-icons/ai';
 import { allN5Lessons } from '../data/n5/n5Curriculum';
 import {

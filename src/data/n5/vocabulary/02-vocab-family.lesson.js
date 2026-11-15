@@ -125,7 +125,7 @@ export const lesson = {
     {
       "id": "vocab2-q2",
       "type": "fill-blank",
-      "prompt": "Politely ask about someone's father: \"たなかさん の [ ? ] は せんせい です か？\"",
+      "prompt": "Politely ask about someone else's father: \"Is Tanaka-san's father a teacher?\"",
       "options": [
         "おとうさん",
         "ちち",
@@ -133,7 +133,9 @@ export const lesson = {
         "あに"
       ],
       "correctAnswer": 0,
-      "explanation": "Referring to someone else's father respectfully requires おとうさん."
+      "explanation": "Referring to someone else's father respectfully requires おとうさん.",
+      "sentence": "たなかさん の [ ? ] は せんせい です か？",
+      "romaji": "tanaka-san no [ ? ] wa sensei desu ka?"
     },
     {
       "id": "vocab2-q3",
@@ -186,7 +188,7 @@ export const lesson = {
     {
       "id": "vocab2-q6",
       "type": "fill-blank",
-      "prompt": "Complete for one's own younger sister: \"わたし の [ ? ] は 15さい です。\"",
+      "prompt": "Complete for one's own younger sister: \"My younger sister is 15 years old.\"",
       "options": [
         "いもうと",
         "いもうとさん",
@@ -194,7 +196,9 @@ export const lesson = {
         "あね"
       ],
       "correctAnswer": 0,
-      "explanation": "Humble term for one's own younger sister is いもうと."
+      "explanation": "Humble term for one's own younger sister is いもうと.",
+      "sentence": "わたし の [ ? ] は 15さい です。",
+      "romaji": "watashi no [ ? ] wa juugosai desu."
     },
     {
       "id": "vocab2-q7",
@@ -242,7 +246,7 @@ export const lesson = {
     {
       "id": "vocab2-q10",
       "type": "fill-blank",
-      "prompt": "Complete for one's own husband: \"[ ? ] は いま いえ に いません。\"",
+      "prompt": "Complete for one's own husband: \"My husband is not at home right now.\"",
       "options": [
         "おっと",
         "ごしゅじん",
@@ -250,7 +254,9 @@ export const lesson = {
         "おとうさん"
       ],
       "correctAnswer": 0,
-      "explanation": "Humble term for one's own husband is おっと or しゅじん."
+      "explanation": "Humble term for one's own husband is おっと or しゅじん.",
+      "sentence": "[ ? ] は いま いえ に いません。",
+      "romaji": "[ ? ] wa ima ie ni imasen."
     }
   ]
 };

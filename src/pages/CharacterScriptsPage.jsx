@@ -299,7 +299,7 @@ export default function CharacterScriptsPage({ defaultTab = 'hiragana' }) {
             title="Launch fast timed flashcard sprint challenge"
           >
             <AiOutlineThunderbolt size={18} />
-            <span>⚡ Timed Flashcard Sprint</span>
+            <span>Timed Flashcard Sprint</span>
           </button>
         </div>
       </div>

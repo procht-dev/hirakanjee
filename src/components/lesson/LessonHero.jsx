@@ -3,9 +3,6 @@ import {
   AiOutlineCheckCircle,
   AiOutlineArrowRight,
   AiOutlineLock,
-  AiOutlineTrophy,
-  AiOutlineThunderbolt,
-  AiOutlinePlayCircle,
   AiOutlineCheck,
 } from 'react-icons/ai';
 

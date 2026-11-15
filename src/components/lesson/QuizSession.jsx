@@ -1,11 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  AiOutlineArrowLeft,
   AiOutlineArrowRight,
   AiOutlineSound,
-  AiOutlineTrophy,
-  AiOutlineReload,
   AiOutlineCheck,
   AiOutlineClose,
   AiOutlineBook,
@@ -18,6 +15,111 @@ import { sfx } from '../../utils/sfx';
 import { recordMistake } from '../../utils/mistakeBank';
 import ConfirmModal from '../ConfirmModal';
 import AiQuizCoachModal from './AiQuizCoachModal';
+import QuizNotesModal from './quiz/QuizNotesModal';
+import QuizSettingsModal from './quiz/QuizSettingsModal';
+import QuizSummaryView from './quiz/QuizSummaryView';
+import './QuizSession.css';
+
+const KANA_ROMAJI_MAP = {
+  きゃ: 'kya', きゅ: 'kyu', きょ: 'kyo', しゃ: 'sha', しゅ: 'shu', しょ: 'sho',
+  ちゃ: 'cha', ちゅ: 'chu', ちょ: 'cho', にゃ: 'nya', にゅ: 'nyu', にょ: 'nyo',
+  ひゃ: 'hya', ひゅ: 'hyu', ひょ: 'hyo', みゃ: 'mya', みゅ: 'myu', みょ: 'myo',
+  りゃ: 'rya', りゅ: 'ryu', りょ: 'ryo', ぎゃ: 'gya', ぎゅ: 'gyu', ぎょ: 'gyo',
+  じゃ: 'ja', じゅ: 'ju', じょ: 'jo', びゃ: 'bya', びゅ: 'byu', びょ: 'byo',
+  ぴゃ: 'pya', ぴゅ: 'pyu', ぴょ: 'pyo',
+  あ: 'a', い: 'i', う: 'u', え: 'e', お: 'o',
+  か: 'ka', き: 'ki', く: 'ku', け: 'ke', こ: 'ko',
+  さ: 'sa', し: 'shi', す: 'su', せ: 'se', そ: 'so',
+  た: 'ta', ち: 'chi', つ: 'tsu', て: 'te', と: 'to',
+  な: 'na', に: 'ni', ぬ: 'nu', ね: 'ne', の: 'no',
+  は: 'ha', ひ: 'hi', ふ: 'fu', へ: 'he', ほ: 'ho',
+  ま: 'ma', み: 'mi', む: 'mu', め: 'me', も: 'mo',
+  や: 'ya', ゆ: 'yu', よ: 'yo',
+  ら: 'ra', り: 'ri', る: 'ru', れ: 're', ろ: 'ro',
+  わ: 'wa', を: 'o', ん: 'n',
+  が: 'ga', ぎ: 'gi', ぐ: 'gu', げ: 'ge', ご: 'go',
+  ざ: 'za', じ: 'ji', ず: 'zu', ぜ: 'ze', ぞ: 'zo',
+  だ: 'da', ぢ: 'ji', づ: 'zu', で: 'de', ど: 'do',
+  ば: 'ba', び: 'bi', ぶ: 'bu', べ: 'be', ぼ: 'bo',
+  ぱ: 'pa', ぴ: 'pi', ぷ: 'pu', ぺ: 'pe', ぽ: 'po',
+};
+
+function kanaToRomaji(str) {
+  if (!str || typeof str !== 'string') return '';
+  const particleMap = {
+    は: 'wa', が: 'ga', を: 'o', に: 'ni', で: 'de', へ: 'e', と: 'to',
+    の: 'no', から: 'kara', まで: 'made', までに: 'made ni', か: 'ka',
+    です: 'desu', でした: 'deshita', じゃありません: 'ja arimasen',
+    じゃありませんでした: 'ja arimasen deshita',
+  };
+  if (particleMap[str.trim()]) return particleMap[str.trim()];
+
+  // Convert katakana to hiragana first
+  const hira = str.replace(/[\u30a1-\u30f6]/g, (m) =>
+    String.fromCharCode(m.charCodeAt(0) - 0x60)
+  );
+  let res = '';
+  for (let i = 0; i < hira.length; i++) {
+    const two = hira.slice(i, i + 2);
+    if (KANA_ROMAJI_MAP[two]) {
+      res += KANA_ROMAJI_MAP[two];
+      i++;
+      continue;
+    }
+    if (hira[i] === 'っ' && i + 1 < hira.length) {
+      const nextRom = KANA_ROMAJI_MAP[hira.slice(i + 1, i + 3)] || KANA_ROMAJI_MAP[hira[i + 1]] || '';
+      if (nextRom) res += nextRom[0];
+      continue;
+    }
+    res += KANA_ROMAJI_MAP[hira[i]] || hira[i];
+  }
+  return res;
+}
+
+function maskRomajiAnswer(romText, question) {
+  if (!romText || typeof romText !== 'string') return '';
+  if (/___|\[\s*\?\s*\]/.test(romText)) return romText;
+
+  const ansOpt =
+    question.blankWord ||
+    (question.options && question.correctAnswer !== undefined
+      ? question.options[question.correctAnswer]
+      : null);
+  const romOpt =
+    question.romajiOptions && question.correctAnswer !== undefined
+      ? question.romajiOptions[question.correctAnswer]
+      : null;
+
+  const candidates = [
+    romOpt,
+    ansOpt ? kanaToRomaji(ansOpt) : null,
+    ansOpt,
+  ].filter((c) => c && typeof c === 'string' && c.trim().length > 0);
+
+  let masked = romText;
+  for (const cand of candidates) {
+    const clean = cand.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const regex = new RegExp(`\\b${clean}\\b`, 'i');
+    if (regex.test(masked)) {
+      masked = masked.replace(regex, '___');
+      break;
+    }
+  }
+  return masked;
+}
+
+function isReadingOrKanjiQuestion(question) {
+  if (!question) return false;
+  if (question.kanjiChar) return true;
+  const p = `${question.prompt || ''} ${question.question || ''} ${question.categoryLabel || ''}`.toLowerCase();
+  return (
+    p.includes('pronunciation') ||
+    p.includes('reading') ||
+    p.includes('romaji') ||
+    p.includes('漢字で') ||
+    p.includes('ひらがなで')
+  );
+}
 
 export default function QuizSession({
   currentLesson,
@@ -287,200 +389,44 @@ export default function QuizSession({
 
   // VICTORY SCREEN
   if (isFinished) {
-    const initialTotal = questions.length || 1;
-    const initialCorrect = initialTotal - firstPassMistakes.length;
-    const initialAccuracyPercent = Math.max(0, Math.round((initialCorrect / initialTotal) * 100));
-    const isSkipPassed = isSkipMode && initialAccuracyPercent >= 80;
-    const isExamPassed = isExam && initialAccuracyPercent >= 80;
-
     return (
-      <div className="practice-session-container">
-        <div className="practice-victory-card">
-          <div className="practice-trophy-icon">
-            {isExamPassed ? (
-              <AiOutlineTrophy size={52} />
-            ) : isSkipMode && isSkipPassed ? (
-              <AiOutlineThunderbolt size={50} />
-            ) : (
-              <AiOutlineTrophy size={48} />
-            )}
-          </div>
-          <h2>
-            {isSkipMode
-              ? isSkipPassed ? 'Lesson Skipped & Unlocked!' : 'Skip Test Incomplete'
-              : isExam
-                ? isExamPassed ? `JLPT ${levelCode} Certification Passed!` : `Exam Score: ${initialAccuracyPercent}%`
-                : quizMode === 'chain'
-                  ? `Chain Completed: ${chainTitle || 'Targeted Drill'}!`
-                  : quizMode === 'learning'
-                    ? 'Learning Quiz Complete!'
-                    : 'Practice Complete!'}
-          </h2>
-          <p className="practice-victory-sub">
-            {isSkipMode
-              ? isSkipPassed
-                ? `Outstanding! You scored ${initialAccuracyPercent}% and demonstrated mastery of ${currentLesson.shortTitle || currentLesson.title}. Progression has been unlocked!`
-                : `You scored ${initialAccuracyPercent}%. An accuracy of 80% or higher is required to skip this lesson. Please study the lesson guide or try again.`
-              : isExam
-                ? isExamPassed
-                  ? `Congratulations! You scored ${initialAccuracyPercent}% on the Comprehensive Level Exam. JLPT ${nextUnlockedLevel} is now officially unlocked on your dashboard!`
-                  : `You scored ${initialAccuracyPercent}%. A passing grade of 80% (20/25) is required to unlock JLPT ${nextUnlockedLevel}. Review the curriculum topics and retake the exam when ready.`
-                : quizMode === 'chain'
-                  ? `Great work! You scored ${initialAccuracyPercent}% and cleared ${chainTitle || 'this drill'}!`
-                  : quizMode === 'learning'
-                    ? `You've walked through the formulas, pronunciation, meanings, and sentence patterns for ${currentLesson.shortTitle || currentLesson.title}!`
-                    : currentLesson.id === 'kanji-n5-mastery'
-                      ? 'Randomized N5 Kanji reading quiz completed and character statistics updated!'
-                      : 'All questions and review items have been completed and mastered.'}
-          </p>
-
-          <div className="victory-stats-grid">
-            <div className="v-stat-card">
-              <span className="v-stat-label">Initial Accuracy</span>
-              <span className="v-stat-val">{initialAccuracyPercent}%</span>
-            </div>
-            <div className="v-stat-card">
-              <span className="v-stat-label">Questions Completed</span>
-              <span className="v-stat-val">
-                {initialTotal} / {initialTotal}
-              </span>
-            </div>
-            <div className="v-stat-card">
-              <span className="v-stat-label">Mistakes Reviewed</span>
-              <span className="v-stat-val">
-                {firstPassMistakes.length === 0
-                  ? 'None (Perfect!)'
-                  : `${firstPassMistakes.length} Reviewed`}
-              </span>
-            </div>
-          </div>
-
-          {quizMode === 'chain' ? (
-            <div className="victory-actions learning-victory-actions">
-              {nextChain && (
-                <button
-                  className="practice-btn-primary"
-                  onClick={() => onStartChain ? onStartChain(nextChain) : onExit()}
-                >
-                  <span>Next Chain: {nextChain.chainTitle || 'Next Chain'}</span>
-                  <AiOutlineArrowRight size={16} />
-                </button>
-              )}
-              {!nextChain && nextLesson && (
-                <button
-                  className="practice-btn-primary"
-                  onClick={() => onNextLesson ? onNextLesson(nextLesson) : navigate(`/learn/${levelCode.toLowerCase()}/${nextLesson.id}`)}
-                >
-                  <span>Next Lesson</span>
-                  <AiOutlineArrowRight size={16} />
-                </button>
-              )}
-              <button
-                className="practice-btn-secondary"
-                onClick={() => {
-                  if (currentChain && onStartChain) {
-                    onStartChain(currentChain);
-                  } else {
-                    setActiveQueue(questions.map((_, i) => i));
-                    setQueueIdx(0);
-                    setMistakeQueue([]);
-                    setFirstPassMistakes([]);
-                    setIsReviewPhase(false);
-                    setIsFinished(false);
-                    setSelectedOption(null);
-                    setSelectedChips([]);
-                    setCheckStatus('idle');
-                  }
-                }}
-              >
-                <AiOutlineReload size={16} /> Retake Chain
-              </button>
-              <button className="practice-btn-secondary" onClick={onReviewGuide || onExit}>
-                <AiOutlineBook size={16} /> Return to Lesson Guide
-              </button>
-            </div>
-          ) : isSkipMode ? (
-            <div className="victory-actions learning-victory-actions">
-              {isSkipPassed && nextLesson && (
-                <button
-                  className="practice-btn-primary"
-                  onClick={() => onNextLesson ? onNextLesson(nextLesson) : navigate(`/learn/${levelCode.toLowerCase()}/${nextLesson.id}`)}
-                >
-                  <AiOutlineArrowRight size={16} /> Next Lesson
-                </button>
-              )}
-              {isSkipPassed ? (
-                <button className="practice-btn-secondary" onClick={onReviewGuide || onExit}>
-                  <AiOutlineBook size={16} /> Review Lesson Guide
-                </button>
-              ) : (
-                <button className="practice-btn-primary" onClick={onStartSkipExam}>
-                  <AiOutlineReload size={16} /> Try Skip Test Again
-                </button>
-              )}
-              <button className="practice-btn-secondary" onClick={() => navigate('/learn')}>
-                <AiOutlineArrowLeft size={16} /> Return to Lessons
-              </button>
-            </div>
-          ) : isExam ? (
-            <div className="victory-actions learning-victory-actions">
-              {isExamPassed ? (
-                <button
-                  className="practice-btn-primary"
-                  onClick={() => navigate('/learn')}
-                >
-                  <AiOutlineTrophy size={16} /> Go to JLPT {nextUnlockedLevel}
-                </button>
-              ) : (
-                <button className="practice-btn-primary" onClick={onStartPractice}>
-                  <AiOutlineReload size={16} /> Retake Exam
-                </button>
-              )}
-              <button className="practice-btn-secondary" onClick={() => navigate('/learn')}>
-                <AiOutlineArrowLeft size={16} /> Return to Lessons
-              </button>
-            </div>
-          ) : (
-            <div className={`victory-actions ${quizMode === 'learning' ? 'learning-victory-actions' : ''}`}>
-              {quizMode === 'learning' ? (
-                <>
-                  <button className="practice-btn-primary" onClick={onStartPractice}>
-                    <AiOutlineArrowRight size={16} /> Start Practice Quiz
-                  </button>
-                  <button className="practice-btn-secondary" onClick={onStartLearning || onLearnAgain}>
-                    <AiOutlineReload size={16} /> Learn Again
-                  </button>
-                  <button className="practice-btn-secondary" onClick={onReviewGuide || onExit}>
-                    <AiOutlineArrowLeft size={16} /> Return
-                  </button>
-                </>
-              ) : (
-                <>
-                  <button className="practice-btn-secondary" onClick={onStartPractice}>
-                    <AiOutlineReload size={16} /> Practice Again
-                  </button>
-                  {!isUpperLevel && onStartLearning && (
-                    <button className="practice-btn-secondary" onClick={onStartLearning}>
-                      <AiOutlineBook size={16} /> Take Learning Quiz
-                    </button>
-                  )}
-                  <button className="practice-btn-secondary" onClick={onReviewGuide || onExit}>
-                    <AiOutlineBook size={16} /> Review Guide & Checklist
-                  </button>
-                  {nextLesson && (
-                    <button
-                      className="practice-btn-primary"
-                      onClick={() => onNextLesson ? onNextLesson(nextLesson) : navigate(`/learn/${levelCode.toLowerCase()}/${nextLesson.id}`)}
-                    >
-                      Next Lesson <AiOutlineArrowRight size={16} />
-                    </button>
-                  )}
-                </>
-              )}
-            </div>
-          )}
-        </div>
-      </div>
+      <QuizSummaryView
+        questions={questions}
+        firstPassMistakes={firstPassMistakes}
+        quizMode={quizMode}
+        chainTitle={chainTitle}
+        currentLesson={currentLesson}
+        levelCode={levelCode}
+        nextUnlockedLevel={nextUnlockedLevel}
+        nextChain={nextChain}
+        nextLesson={nextLesson}
+        currentChain={currentChain}
+        isUpperLevel={isUpperLevel}
+        onStartChain={onStartChain}
+        onNextLesson={onNextLesson}
+        onRetake={() => {
+          if (currentChain && onStartChain) {
+            onStartChain(currentChain);
+          } else {
+            setActiveQueue(questions.map((_, i) => i));
+            setQueueIdx(0);
+            setMistakeQueue([]);
+            setFirstPassMistakes([]);
+            setIsReviewPhase(false);
+            setIsFinished(false);
+            setSelectedOption(null);
+            setSelectedChips([]);
+            setCheckStatus('idle');
+          }
+        }}
+        onReviewGuide={onReviewGuide}
+        onExit={onExit}
+        onStartSkipExam={onStartSkipExam}
+        onStartPractice={onStartPractice}
+        onStartLearning={onStartLearning}
+        onLearnAgain={onLearnAgain}
+        navigate={navigate}
+      />
     );
   }
 
@@ -580,11 +526,17 @@ export default function QuizSession({
               </button>
             )}
           </div>
-          {shouldShowRomaji && currentQuestion.romaji && (
-            <div className="romaji-subtext practice-prompt-romaji" style={{ marginBottom: '14px' }}>
-              {currentQuestion.romaji}
-            </div>
-          )}
+          {shouldShowRomaji &&
+            currentQuestion.romaji &&
+            currentQuestion.type !== 'fill-blank' &&
+            !(currentQuestion.type === 'word-bank' && checkStatus === 'idle') &&
+            !(isReadingOrKanjiQuestion(currentQuestion) && checkStatus === 'idle') && (
+              <div className="romaji-subtext practice-prompt-romaji" style={{ marginBottom: '14px' }}>
+                {checkStatus === 'idle'
+                  ? maskRomajiAnswer(currentQuestion.romaji, currentQuestion)
+                  : currentQuestion.romaji}
+              </div>
+            )}
 
           {/* 1. WORD BANK / SENTENCE BUILDER */}
           {currentQuestion.type === 'word-bank' && (
@@ -657,21 +609,13 @@ export default function QuizSession({
               {shouldShowRomaji && currentQuestion.romaji && (
                 <div className="romaji-subtext" style={{ marginBottom: '12px' }}>
                   {(() => {
-                    let romText = currentQuestion.romaji;
-                    if (!/___|\[\s*\?\s*\]/.test(romText) && currentQuestion.blankWord) {
-                      const particleToRomaji = {
-                        'は': 'wa', 'が': 'ga', 'を': 'o', 'に': 'ni', 'で': 'de',
-                        'へ': 'e', 'と': 'to', 'の': 'no', 'から': 'kara', 'まで': 'made',
-                        'か': 'ka', 'です': 'desu', 'でした': 'deshita', 'じゃありません': 'ja arimasen',
-                        'じゃありませんでした': 'ja arimasen deshita'
-                      };
-                      const target = particleToRomaji[currentQuestion.blankWord] || currentQuestion.blankWord;
-                      romText = romText.replace(new RegExp(`\\b${target}\\b`, 'i'), '___');
-                    }
-
+                    const romText = maskRomajiAnswer(currentQuestion.romaji, currentQuestion);
                     const parts = romText.split(/___|\[\s*\?\s*\]/g);
                     const selectedText = selectedOption !== null
-                      ? (currentQuestion.romajiOptions?.[selectedOption] || currentQuestion.options?.[selectedOption] || '___')
+                      ? (currentQuestion.romajiOptions?.[selectedOption] ||
+                          kanaToRomaji(currentQuestion.options?.[selectedOption] || '') ||
+                          currentQuestion.options?.[selectedOption] ||
+                          '___')
                       : '___';
 
                     if (parts.length > 1) {
@@ -731,9 +675,11 @@ export default function QuizSession({
                           return (
                             <>
                               <span className="opt-label">{mainText}</span>
-                              {shouldShowRomaji && romajiText && (
-                                <span className="opt-romaji">{romajiText}</span>
-                              )}
+                              {shouldShowRomaji &&
+                                romajiText &&
+                                !(isReadingOrKanjiQuestion(currentQuestion) && checkStatus === 'idle') && (
+                                  <span className="opt-romaji">{romajiText}</span>
+                                )}
                             </>
                           );
                         })()}
@@ -858,9 +804,11 @@ export default function QuizSession({
                           return (
                             <>
                               <span className="opt-label">{mainText}</span>
-                              {shouldShowRomaji && romajiText && (
-                                <span className="opt-romaji">{romajiText}</span>
-                              )}
+                              {shouldShowRomaji &&
+                                romajiText &&
+                                !(isReadingOrKanjiQuestion(currentQuestion) && checkStatus === 'idle') && (
+                                  <span className="opt-romaji">{romajiText}</span>
+                                )}
                             </>
                           );
                         })()}
@@ -975,81 +923,20 @@ export default function QuizSession({
       </div>
 
       {/* Notes Slide-Over Modal */}
-      {showNotesModal && (
-        <div className="practice-modal-backdrop" onClick={() => setShowNotesModal(false)}>
-          <div className="practice-notes-modal" onClick={(e) => e.stopPropagation()}>
-            <div className="notes-modal-header">
-              <h3>{currentLesson?.shortTitle || currentLesson?.title} - Notes</h3>
-              <button className="modal-close-btn" onClick={() => setShowNotesModal(false)}>
-                <AiOutlineClose size={18} />
-              </button>
-            </div>
-            <div className="notes-modal-body">
-              {normalizedSections.map((sec, sIdx) => (
-                <div key={sIdx} className="notes-section">
-                  <h4>{sec.title}</h4>
-                  {sec.content && <p>{sec.content}</p>}
-                  {sec.table && (
-                    <table className="notes-table">
-                      <thead>
-                        <tr>
-                          {sec.table.headers.map((h, i) => (
-                            <th key={i}>{h}</th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {sec.table.rows.map((row, rIdx) => (
-                          <tr key={rIdx}>
-                            {row.map((cell, cIdx) => (
-                              <td key={cIdx}>{cell}</td>
-                            ))}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
+      <QuizNotesModal
+        isOpen={showNotesModal}
+        onClose={() => setShowNotesModal(false)}
+        lesson={currentLesson}
+        sections={normalizedSections}
+      />
 
       {/* Quiz Settings Modal */}
-      {showQuizSettingsModal && (
-        <div className="practice-modal-backdrop" onClick={() => setShowQuizSettingsModal(false)}>
-          <div className="practice-settings-modal" onClick={(e) => e.stopPropagation()}>
-            <div className="notes-modal-header">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <AiOutlineSetting size={20} />
-                <h3>Quiz Settings</h3>
-              </div>
-              <button className="modal-close-btn" onClick={() => setShowQuizSettingsModal(false)}>
-                <AiOutlineClose size={18} />
-              </button>
-            </div>
-            <div className="quiz-settings-body">
-              <div className="quiz-setting-row">
-                <div className="quiz-setting-info">
-                  <span className="quiz-setting-title">Romaji Guide</span>
-                  <span className="quiz-setting-desc">
-                    Show pronunciation and reading guides for Japanese characters and sentences.
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  className={`quiz-toggle-switch ${localShowRomaji ? 'active' : ''}`}
-                  onClick={toggleRomaji}
-                  title={localShowRomaji ? 'Disable Romaji guide' : 'Enable Romaji guide'}
-                >
-                  <span className="toggle-switch-handle" />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+      <QuizSettingsModal
+        isOpen={showQuizSettingsModal}
+        onClose={() => setShowQuizSettingsModal(false)}
+        showRomaji={localShowRomaji}
+        onToggleRomaji={toggleRomaji}
+      />
 
       {/* Practice Session Exit Confirmation Modal */}
       <ConfirmModal

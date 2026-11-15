@@ -1,18 +1,19 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   AiOutlineHome,
   AiOutlineDashboard,
   AiOutlineBook,
-  AiOutlineBarChart,
   AiOutlineSetting,
   AiOutlineMessage,
-  AiOutlineLink,
   AiOutlineEdit,
   AiOutlineDown,
   AiOutlineSearch,
   AiOutlineSound,
   AiOutlineThunderbolt,
+  AiOutlineBranches,
+  AiOutlineFontSize,
+  AiOutlineFire,
 } from 'react-icons/ai';
 import './Sidebar.css';
 
@@ -44,7 +45,9 @@ const Sidebar = () => {
   const navItems = [
     { label: 'Home', href: '/', icon: AiOutlineHome },
     { label: 'Dashboard', href: '/dashboard', icon: AiOutlineDashboard },
-    { label: 'Learn', href: '/learn', icon: AiOutlineBook },
+    { label: 'JLPT Lessons', href: '/learn', icon: AiOutlineBook },
+    { label: 'Skill Tree', href: '/skill-tree', icon: AiOutlineBranches },
+    { label: 'Characters', href: '/learn/characters', icon: AiOutlineFontSize },
     {
       label: 'SRS Reviews',
       href: '#',
@@ -184,7 +187,8 @@ const Sidebar = () => {
               <p className="user-name">Japanese Learner</p>
               {stats?.currentStreak > 0 && (
                 <span className="user-streak-pill" title={`${stats.currentStreak} day study streak`}>
-                  🔥 {stats.currentStreak}d
+                  <AiOutlineFire size={12} style={{ marginRight: 2, verticalAlign: 'middle' }} />
+                  {stats.currentStreak}d
                 </span>
               )}
             </div>

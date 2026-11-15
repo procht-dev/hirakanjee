@@ -137,7 +137,7 @@ export const lesson = {
   "quiz": [
     {
       "id": "frac-q1",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "prompt": "Choose the correct reading for 1/3 (3分の1):",
       "options": [
         "さんぶんのいち",
@@ -177,7 +177,7 @@ export const lesson = {
     },
     {
       "id": "frac-q4",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "prompt": "How is 2/3 written and read in Japanese?",
       "options": [
         "3分の2 (さんぶんのに)",
@@ -217,7 +217,7 @@ export const lesson = {
     },
     {
       "id": "frac-q7",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "prompt": "How do you read the decimal \"0.5\" in Japanese?",
       "options": [
         "れいてんご",

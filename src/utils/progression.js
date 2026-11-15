@@ -542,4 +542,22 @@ export function getLessonChainProgress(lessonId, progData) {
   return data.lessons?.[lessonId]?.chains || {};
 }
 
+/**
+ * Computes completion statistics ({ completed, total, percent }) for a JLPT level.
+ */
+export function getLevelCompletionStats(level = 'N5', progData = null) {
+  const data = progData || getStoredProgression();
+  const ids =
+    level === 'N3'
+      ? N3_PREREQUISITE_IDS
+      : level === 'N4'
+      ? N4_PREREQUISITE_IDS
+      : N5_PREREQUISITE_IDS;
+  const total = ids.length;
+  const completed = ids.filter((id) => isLessonCompleted(id, data)).length;
+  const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+  return { completed, total, percent };
+}
+
+
 

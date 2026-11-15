@@ -2,7 +2,6 @@ import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AiOutlineTrophy,
-  AiOutlineCheckCircle,
   AiOutlineArrowRight,
   AiOutlineThunderbolt,
   AiOutlineRead,
@@ -68,7 +67,7 @@ export default function JlptDomainReadiness({
         name: 'Grammar & Syntax',
         score: grammarScore,
         icon: AiOutlineRead,
-        color: '#3b82f6',
+        color: '#4f46e5',
         desc: `${completedGrammar}/${grammarLessons.length} core grammar patterns completed`,
         recommendation: completedGrammar < 3 ? 'Start Basic Structure & Pronouns' : 'Review Plain Form & Te-form',
         recLink: '/learn/n5/basic-structure',

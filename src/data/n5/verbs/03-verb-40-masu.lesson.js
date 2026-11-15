@@ -163,7 +163,7 @@ export const lesson = {
     {
       "id": "verb3-q2",
       "type": "fill-blank",
-      "prompt": "Complete: \"I do not eat meat.\" -> \"わたし は おにく を [ ? ]。\"",
+      "prompt": "Complete the negative sentence: \"I do not eat meat.\"",
       "options": [
         "たべません",
         "たべます",
@@ -171,7 +171,9 @@ export const lesson = {
         "のみません"
       ],
       "correctAnswer": 0,
-      "explanation": "Present negative of たべます is たべません."
+      "explanation": "Present negative of たべます is たべません.",
+      "sentence": "わたし は おにく を [ ? ]。",
+      "romaji": "watashi wa oniku o [ ? ]."
     },
     {
       "id": "verb3-q3",
@@ -223,7 +225,7 @@ export const lesson = {
     {
       "id": "verb3-q6",
       "type": "fill-blank",
-      "prompt": "Select the object marker: \"おんがく [ ? ] ききます。\"",
+      "prompt": "Select the direct object marker: \"I listen to music.\"",
       "options": [
         "を",
         "に",
@@ -231,7 +233,9 @@ export const lesson = {
         "が"
       ],
       "correctAnswer": 0,
-      "explanation": "Listening to music takes direct object を: おんがく を ききます."
+      "explanation": "Listening to music takes direct object を: おんがく を ききます.",
+      "sentence": "おんがく [ ? ] ききます。",
+      "romaji": "ongaku [ ? ] kikimasu."
     },
     {
       "id": "verb3-q7",
@@ -280,7 +284,7 @@ export const lesson = {
     {
       "id": "verb3-q10",
       "type": "fill-blank",
-      "prompt": "Choose the action verb: \"きのう あたらしい くるま を [ ? ]。\"",
+      "prompt": "Choose the past action verb: \"I bought a new car yesterday.\"",
       "options": [
         "かいました",
         "たべました",
@@ -288,7 +292,9 @@ export const lesson = {
         "よみました"
       ],
       "correctAnswer": 0,
-      "explanation": "くるま (car) is bought (かいました)."
+      "explanation": "くるま (car) is bought (かいました).",
+      "sentence": "きのう あたらしい くるま を [ ? ]。",
+      "romaji": "kinou atarashii kuruma o [ ? ]."
     }
   ]
 };

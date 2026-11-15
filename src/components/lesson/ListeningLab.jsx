@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { AiOutlineSound, AiOutlinePlayCircle } from 'react-icons/ai';
+import './ListeningLab.css';
 
 export default function ListeningLab({
   tracks = [],

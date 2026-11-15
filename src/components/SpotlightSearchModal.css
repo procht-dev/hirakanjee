@@ -1,9 +1,10 @@
 .spotlight-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(8px);
-  z-index: 9999;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: var(--z-spotlight, 1100);
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -17,7 +18,7 @@
   border-radius: 16px;
   width: 100%;
   max-width: 620px;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.05);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -83,12 +84,12 @@
 
 .spotlight-item:hover,
 .spotlight-item.selected {
-  background: rgba(59, 130, 246, 0.08);
+  background: var(--brand-subtle, rgba(234, 88, 12, 0.08));
 }
 
 body.theme-dark .spotlight-item:hover,
 body.theme-dark .spotlight-item.selected {
-  background: rgba(59, 130, 246, 0.18);
+  background: rgba(234, 88, 12, 0.18);
 }
 
 .spotlight-item-icon {
@@ -96,7 +97,7 @@ body.theme-dark .spotlight-item.selected {
   height: 32px;
   border-radius: 8px;
   background: var(--bg-tertiary);
-  color: var(--primary, #3b82f6);
+  color: var(--brand-primary, #ea580c);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -151,7 +152,7 @@ body.theme-dark .spotlight-item.selected {
 .spotlight-item.selected .spotlight-arrow {
   opacity: 1;
   transform: translateX(2px);
-  color: var(--primary, #3b82f6);
+  color: var(--brand-primary, #ea580c);
 }
 
 .spotlight-empty-state {

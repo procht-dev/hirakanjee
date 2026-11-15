@@ -103,7 +103,7 @@ export const lesson = {
     {
       "id": "part1-q1",
       "type": "fill-blank",
-      "prompt": "Choose the correct particle for an unknown subject: \"だれ [ ? ] きました か？\" (Who came?)",
+      "prompt": "Choose the correct particle for an unknown subject: \"Who came?\"",
       "options": [
         "が",
         "は",
@@ -111,7 +111,9 @@ export const lesson = {
         "に"
       ],
       "correctAnswer": 0,
-      "explanation": "Question words like だれ (who) can never be marked by は; they must take が."
+      "explanation": "Question words like だれ (who) can never be marked by は; they must take が.",
+      "sentence": "だれ [ ? ] きました か？",
+      "romaji": "dare [ ? ] kimashita ka?"
     },
     {
       "id": "part1-q2",
@@ -177,7 +179,7 @@ export const lesson = {
     {
       "id": "part1-q6",
       "type": "fill-blank",
-      "prompt": "Complete: \"I like dogs.\" -> \"わたし は いぬ [ ? ] すき です。\"",
+      "prompt": "Complete the sentence: \"I like dogs.\"",
       "options": [
         "が",
         "を",
@@ -185,7 +187,9 @@ export const lesson = {
         "に"
       ],
       "correctAnswer": 0,
-      "explanation": "The target of feelings, likes, and dislikes (すき, きらい) is marked by が."
+      "explanation": "The target of feelings, likes, and dislikes (すき, きらい) is marked by が.",
+      "sentence": "わたし は いぬ [ ? ] すき です。",
+      "romaji": "watashi wa inu [ ? ] suki desu."
     },
     {
       "id": "part1-q7",
@@ -233,7 +237,7 @@ export const lesson = {
     {
       "id": "part1-q10",
       "type": "fill-blank",
-      "prompt": "Choose the particle: \"ひるま [ ? ] あつい です が、よる は さむい です。\"",
+      "prompt": "Choose the contrastive topic particle: \"It is hot during the day, but cold at night.\"",
       "options": [
         "は",
         "が",
@@ -241,7 +245,9 @@ export const lesson = {
         "で"
       ],
       "correctAnswer": 0,
-      "explanation": "Contrastive は balances ひるま は (daytime) with よる は (night)."
+      "explanation": "Contrastive は balances ひるま は (daytime) with よる は (night).",
+      "sentence": "ひるま [ ? ] あつい です が、よる は さむい です。",
+      "romaji": "hiruma [ ? ] atsui desu ga, yoru wa samui desu."
     }
   ]
 };

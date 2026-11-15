@@ -122,7 +122,7 @@ export const lesson = {
     },
     {
       "id": "hon-q2",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "prompt": "What title should you attach when addressing your doctor or teacher?",
       "options": [
         "先生 (せんせい)",
@@ -189,8 +189,8 @@ export const lesson = {
     },
     {
       "id": "hon-q7",
-      "type": "fill-blank",
-      "prompt": "What is a person you know, but are not close friends with, called?",
+      "type": "multiple-choice",
+      "prompt": "What is a person you know, but are not close friends with, called in Japanese?",
       "options": [
         "知り合い (しりあい)",
         "親友 (しんゆう)",

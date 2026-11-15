@@ -142,7 +142,7 @@ export default function ListenPage() {
 
         <div className="listen-grid">
           <div className="listen-card">
-            <div className="listen-card-icon-wrap" style={{ background: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6' }}>
+            <div className="listen-card-icon-wrap" style={{ background: 'rgba(234, 88, 12, 0.1)', color: '#ea580c' }}>
               <AiOutlineClockCircle size={24} />
             </div>
             <h3>Variable Speed Control</h3>

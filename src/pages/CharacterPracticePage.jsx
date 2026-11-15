@@ -7,8 +7,6 @@ import {
   AiOutlineRight,
   AiOutlineReload,
   AiOutlineDashboard,
-  AiOutlineTrophy,
-  AiOutlineClockCircle,
   AiOutlineCheck,
   AiOutlineLock,
   AiOutlineBulb,
@@ -18,6 +16,7 @@ import {
   AiOutlineCompass,
 } from 'react-icons/ai';
 import DrawingCanvas from '../components/DrawingCanvas';
+import StrokeOrderPlayer, { getStrokeDataForChar } from '../components/character/StrokeOrderPlayer';
 import { kanjiAllData } from '../data/kanjiAllData';
 import { getCharacterMnemonicData } from '../data/characterMnemonicsData';
 import { speakJapanese } from '../utils/audio';
@@ -45,10 +44,10 @@ const katakanaChars = [
   { char: 'サ', romaji: 'sa', strokes: 3 }, { char: 'シ', romaji: 'shi', strokes: 3 }, { char: 'ス', romaji: 'su', strokes: 2 }, { char: 'セ', romaji: 'se', strokes: 2 }, { char: 'ソ', romaji: 'so', strokes: 2 },
   { char: 'タ', romaji: 'ta', strokes: 3 }, { char: 'チ', romaji: 'chi', strokes: 3 }, { char: 'ツ', romaji: 'tsu', strokes: 3 }, { char: 'テ', romaji: 'te', strokes: 3 }, { char: 'ト', romaji: 'to', strokes: 2 },
   { char: 'ナ', romaji: 'na', strokes: 2 }, { char: 'ニ', romaji: 'ni', strokes: 2 }, { char: 'ヌ', romaji: 'nu', strokes: 2 }, { char: 'ネ', romaji: 'ne', strokes: 4 }, { char: 'ノ', romaji: 'no', strokes: 1 },
-  { char: 'ハ', romaji: 'ha', strokes: 2 }, { char: 'ヒ', romaji: 'hi', strokes: 2 }, { char: 'フ', romaji: 'fu', strokes: 1 }, { char: 'ヘ', romaji: 'he', strokes: 1 }, { char: 'ほ', romaji: 'ho', strokes: 4 },
+  { char: 'ハ', romaji: 'ha', strokes: 2 }, { char: 'ヒ', romaji: 'hi', strokes: 2 }, { char: 'フ', romaji: 'fu', strokes: 1 }, { char: 'ヘ', romaji: 'he', strokes: 1 }, { char: 'ホ', romaji: 'ho', strokes: 4 },
   { char: 'マ', romaji: 'ma', strokes: 2 }, { char: 'ミ', romaji: 'mi', strokes: 3 }, { char: 'ム', romaji: 'mu', strokes: 2 }, { char: 'メ', romaji: 'me', strokes: 2 }, { char: 'モ', romaji: 'mo', strokes: 3 },
   { char: 'ヤ', romaji: 'ya', strokes: 2 }, { char: 'ユ', romaji: 'yu', strokes: 2 }, { char: 'ヨ', romaji: 'yo', strokes: 3 },
-  { char: 'ラ', romaji: 'ra', strokes: 2 }, { char: 'リ', romaji: 'ri', strokes: 2 }, { char: 'る', romaji: 'ru', strokes: 2 }, { char: 'レ', romaji: 're', strokes: 1 }, { char: 'ロ', romaji: 'ro', strokes: 3 },
+  { char: 'ラ', romaji: 'ra', strokes: 2 }, { char: 'リ', romaji: 'ri', strokes: 2 }, { char: 'ル', romaji: 'ru', strokes: 2 }, { char: 'レ', romaji: 're', strokes: 1 }, { char: 'ロ', romaji: 'ro', strokes: 3 },
   { char: 'ワ', romaji: 'wa', strokes: 2 }, { char: 'ヲ', romaji: 'wo', strokes: 3 }, { char: 'ン', romaji: 'n', strokes: 2 },
 ];
 
@@ -404,10 +403,10 @@ export default function CharacterPracticePage() {
   const progress = questions.length ? Math.round(((questionIndex + 1) / questions.length) * 100) : 0;
 
   const getPerformanceGrade = (score) => {
-    if (score >= 95) return { grade: 'A+', label: 'Mastery Certified', rating: '⭐⭐⭐' };
-    if (score >= 88) return { grade: 'A', label: 'Excellent Form', rating: '⭐⭐⭐' };
-    if (score >= 80) return { grade: 'B+', label: 'Great Execution', rating: '⭐⭐' };
-    if (score >= 70) return { grade: 'B', label: 'Solid Grasp', rating: '⭐' };
+    if (score >= 95) return { grade: 'A+', label: 'Mastery Certified', rating: '' };
+    if (score >= 88) return { grade: 'A', label: 'Excellent Form', rating: '' };
+    if (score >= 80) return { grade: 'B+', label: 'Great Execution', rating: '' };
+    if (score >= 70) return { grade: 'B', label: 'Solid Grasp', rating: '' };
     return { grade: 'Pass', label: 'Practice Recommended', rating: '' };
   };
   const perf = getPerformanceGrade(finalScore);
@@ -708,6 +707,12 @@ export default function CharacterPracticePage() {
                   </div>
                 </div>
 
+                {getStrokeDataForChar(targetCharObj.char) && (
+                  <div style={{ width: '100%', margin: '4px 0 12px' }}>
+                    <StrokeOrderPlayer char={targetCharObj.char} size={180} autoPlay={true} />
+                  </div>
+                )}
+
                 {currentQuestion.pedData?.mnemonic && (
                   <div className="mnemonic-story-box">
                     <div className="mnemonic-box-header">
@@ -863,7 +868,7 @@ export default function CharacterPracticePage() {
                   >
                     <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                       <AiOutlineBulb size={16} style={{ color: '#ea580c' }} />
-                      <span>{showHint ? 'Hide Mnemonic & Stroke Hints' : '💡 Need help? View Mnemonic Story & Stroke Order'}</span>
+                      <span>{showHint ? 'Hide Mnemonic & Stroke Hints' : 'Need help? View Mnemonic Story & Stroke Order'}</span>
                     </span>
                     {showHint ? <AiOutlineUp size={14} /> : <AiOutlineDown size={14} />}
                   </button>

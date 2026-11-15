@@ -52,7 +52,7 @@ export const lesson = {
     },
     {
       "title": "2. Critical Rule: これ vs この",
-      "content": "これ stands alone as a noun.\nこの CANNOT stand alone — it MUST be immediately followed by a noun!\n  Correct: これ は ほん desu. (This is a book.)\n  Correct: この ほん は わたし の desu. (This book is mine.)\n  WRONG: これ ほん は... ❌"
+      "content": "これ stands alone as a noun.\nこの CANNOT stand alone — it MUST be immediately followed by a noun!\n  Correct: これ は ほん desu. (This is a book.)\n  Correct: この ほん は わたし の desu. (This book is mine.)\n  WRONG: これ ほん は... [Incorrect]"
     }
   ],
   "quiz": [

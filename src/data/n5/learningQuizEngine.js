@@ -21,7 +21,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-f1',
     category: 'formula',
-    categoryLabel: '📐 STRUCTURE & FORMULA',
+    categoryLabel: 'STRUCTURE & FORMULA',
     type: 'multiple-choice',
     prompt: 'What is the standard formula for a basic Japanese topic-comment sentence?',
     question: 'What is the standard formula for a basic Japanese topic-comment sentence?',
@@ -37,7 +37,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-f2',
     category: 'formula',
-    categoryLabel: '📐 STRUCTURE & FORMULA',
+    categoryLabel: 'STRUCTURE & FORMULA',
     type: 'multiple-choice',
     prompt: "In the sentence formula 'A は B です', what is the grammatical role of the particle 'は'?",
     question: "In the sentence formula 'A は B です', what is the grammatical role of the particle 'は'?",
@@ -53,7 +53,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-f3',
     category: 'formula',
-    categoryLabel: '📐 STRUCTURE & FORMULA',
+    categoryLabel: 'STRUCTURE & FORMULA',
     type: 'multiple-choice',
     prompt: "What is the role and meaning of 'です' (desu) in Japanese grammar?",
     question: "What is the role and meaning of 'です' (desu) in Japanese grammar?",
@@ -69,7 +69,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-f4',
     category: 'formula',
-    categoryLabel: '📐 STRUCTURE & FORMULA',
+    categoryLabel: 'STRUCTURE & FORMULA',
     type: 'multiple-choice',
     prompt: "How do you turn a statement like 'わたし は がくせい です' into a question?",
     question: "How do you turn a statement like 'わたし は がくせい です' into a question?",
@@ -85,7 +85,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-f5',
     category: 'formula',
-    categoryLabel: '📐 STRUCTURE & FORMULA',
+    categoryLabel: 'STRUCTURE & FORMULA',
     type: 'multiple-choice',
     prompt: "Where does the copula 'です' (or main verb) always appear in a standard Japanese sentence?",
     question: "Where does the copula 'です' (or main verb) always appear in a standard Japanese sentence?",
@@ -101,7 +101,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-f6',
     category: 'formula',
-    categoryLabel: '📐 STRUCTURE & FORMULA',
+    categoryLabel: 'STRUCTURE & FORMULA',
     type: 'multiple-choice',
     prompt: "In the sentence 'これ は にほんご の ほん です', what is the role of the particle 'の' (no)?",
     question: "In the sentence 'これ は にほんご の ほん です', what is the role of the particle 'の' (no)?",
@@ -119,7 +119,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-p1',
     category: 'writing-pronunciation',
-    categoryLabel: '✍️ WRITING & PRONUNCIATION',
+    categoryLabel: 'WRITING & PRONUNCIATION',
     type: 'multiple-choice',
     prompt: "Although spelled with the hiragana character 'は' (ha), how is it pronounced when used as the topic marker?",
     question: "Although spelled with the hiragana character 'は' (ha), how is it pronounced when used as the topic marker?",
@@ -130,7 +130,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-p2',
     category: 'writing-pronunciation',
-    categoryLabel: '✍️ WRITING & PRONUNCIATION',
+    categoryLabel: 'WRITING & PRONUNCIATION',
     type: 'multiple-choice',
     prompt: "Which hiragana character MUST be used to write the topic marker pronounced 'wa'?",
     question: "Which hiragana character MUST be used to write the topic marker pronounced 'wa'?",
@@ -141,7 +141,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-p3',
     category: 'writing-pronunciation',
-    categoryLabel: '✍️ WRITING & PRONUNCIATION',
+    categoryLabel: 'WRITING & PRONUNCIATION',
     type: 'multiple-choice',
     prompt: "In natural standard Japanese speech, how does 'です' (desu) typically sound?",
     question: "In natural standard Japanese speech, how does 'です' (desu) typically sound?",
@@ -157,7 +157,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-p4',
     category: 'writing-pronunciation',
-    categoryLabel: '✍️ WRITING & PRONUNCIATION',
+    categoryLabel: 'WRITING & PRONUNCIATION',
     type: 'multiple-choice',
     prompt: "How is the past affirmative copula 'でした' written in hiragana and pronounced?",
     question: "How is the past affirmative copula 'でした' written in hiragana and pronounced?",
@@ -173,7 +173,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-p5',
     category: 'writing-pronunciation',
-    categoryLabel: '✍️ WRITING & PRONUNCIATION',
+    categoryLabel: 'WRITING & PRONUNCIATION',
     type: 'multiple-choice',
     prompt: "When forming a question with 'か' (ka) at the end of a sentence, what vocal intonation is used?",
     question: "When forming a question with 'か' (ka) at the end of a sentence, what vocal intonation is used?",
@@ -191,7 +191,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-m1',
     category: 'meaning',
-    categoryLabel: '💡 MEANING & TENSE',
+    categoryLabel: 'MEANING & TENSE',
     type: 'multiple-choice',
     prompt: "Which form of the copula expresses the present affirmative ('is / am / are')?",
     question: "Which form of the copula expresses the present affirmative ('is / am / are')?",
@@ -203,7 +203,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-m2',
     category: 'meaning',
-    categoryLabel: '💡 MEANING & TENSE',
+    categoryLabel: 'MEANING & TENSE',
     type: 'multiple-choice',
     prompt: "Which form expresses the present negative ('is not / am not / are not') in polite speech?",
     question: "Which form expresses the present negative ('is not / am not / are not') in polite speech?",
@@ -215,7 +215,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-m3',
     category: 'meaning',
-    categoryLabel: '💡 MEANING & TENSE',
+    categoryLabel: 'MEANING & TENSE',
     type: 'multiple-choice',
     prompt: "Which form expresses the past affirmative ('was / were')?",
     question: "Which form expresses the past affirmative ('was / were')?",
@@ -227,7 +227,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-m4',
     category: 'meaning',
-    categoryLabel: '💡 MEANING & TENSE',
+    categoryLabel: 'MEANING & TENSE',
     type: 'multiple-choice',
     prompt: "Which form expresses the past negative ('was not / were not')?",
     question: "Which form expresses the past negative ('was not / were not')?",
@@ -239,7 +239,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-m5',
     category: 'meaning',
-    categoryLabel: '💡 MEANING & TENSE',
+    categoryLabel: 'MEANING & TENSE',
     type: 'multiple-choice',
     prompt: "What is the key difference between 'じゃありません' and 'ではありません'?",
     question: "What is the key difference between 'じゃありません' and 'ではありません'?",
@@ -255,7 +255,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-m6',
     category: 'meaning',
-    categoryLabel: '💡 MEANING & TENSE',
+    categoryLabel: 'MEANING & TENSE',
     type: 'multiple-choice',
     prompt: "How do you answer affirmatively ('Yes, I am') to the question: 'あなた は がくせい です か？'?",
     question: "How do you answer affirmatively ('Yes, I am') to the question: 'あなた は がくせい です か？'?",
@@ -277,7 +277,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-m7',
     category: 'meaning',
-    categoryLabel: '💡 MEANING & TENSE',
+    categoryLabel: 'MEANING & TENSE',
     type: 'multiple-choice',
     prompt: "How do you answer negatively ('No, I am not') to the question: 'あなた は せんせい です か？'?",
     question: "How do you answer negatively ('No, I am not') to the question: 'あなた は せんせい です か？'?",
@@ -301,7 +301,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-s1',
     category: 'sentence-comprehension',
-    categoryLabel: '💬 SENTENCE UNDERSTANDING',
+    categoryLabel: 'SENTENCE UNDERSTANDING',
     type: 'multiple-choice',
     prompt: "Translate this sentence to English: 'わたし は がくせい です。'",
     question: "Translate this sentence to English: 'わたし は がくせい です。'",
@@ -314,7 +314,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-s2',
     category: 'sentence-comprehension',
-    categoryLabel: '💬 SENTENCE UNDERSTANDING',
+    categoryLabel: 'SENTENCE UNDERSTANDING',
     type: 'multiple-choice',
     prompt: "What does 'たなかさん は せんせい です。' mean?",
     question: "What does 'たなかさん は せんせい です。' mean?",
@@ -327,7 +327,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-s3',
     category: 'sentence-comprehension',
-    categoryLabel: '💬 SENTENCE UNDERSTANDING',
+    categoryLabel: 'SENTENCE UNDERSTANDING',
     type: 'multiple-choice',
     prompt: "Translate: 'これ は にほんご の ほん です。'",
     question: "Translate: 'これ は にほんご の ほん です。'",
@@ -345,7 +345,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-s4',
     category: 'sentence-comprehension',
-    categoryLabel: '💬 SENTENCE UNDERSTANDING',
+    categoryLabel: 'SENTENCE UNDERSTANDING',
     type: 'multiple-choice',
     prompt: "Translate into English: 'わたし は いしゃ じゃありません。'",
     question: "Translate into English: 'わたし は いしゃ じゃありません。'",
@@ -358,7 +358,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-s5',
     category: 'sentence-comprehension',
-    categoryLabel: '💬 SENTENCE UNDERSTANDING',
+    categoryLabel: 'SENTENCE UNDERSTANDING',
     type: 'multiple-choice',
     prompt: "What does 'きのう は にちようび でした。' mean?",
     question: "What does 'きのう は にちようび でした。' mean?",
@@ -371,7 +371,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-s6',
     category: 'sentence-comprehension',
-    categoryLabel: '💬 SENTENCE UNDERSTANDING',
+    categoryLabel: 'SENTENCE UNDERSTANDING',
     type: 'multiple-choice',
     prompt: "Translate: 'おととい は やすみ じゃありませんでした。'",
     question: "Translate: 'おととい は やすみ じゃありませんでした。'",
@@ -389,7 +389,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-s7',
     category: 'sentence-comprehension',
-    categoryLabel: '💬 SENTENCE UNDERSTANDING',
+    categoryLabel: 'SENTENCE UNDERSTANDING',
     type: 'multiple-choice',
     prompt: "What is the meaning of the question: 'あなた は がくせい です か？'?",
     question: "What is the meaning of the question: 'あなた は がくせい です か？'?",
@@ -402,7 +402,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-s8',
     category: 'sentence-comprehension',
-    categoryLabel: '💬 SENTENCE UNDERSTANDING',
+    categoryLabel: 'SENTENCE UNDERSTANDING',
     type: 'multiple-choice',
     prompt: "Translate: 'きょう は げつようび です。'",
     question: "Translate: 'きょう は げつようび です。'",
@@ -415,7 +415,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-s9',
     category: 'sentence-comprehension',
-    categoryLabel: '💬 SENTENCE UNDERSTANDING',
+    categoryLabel: 'SENTENCE UNDERSTANDING',
     type: 'multiple-choice',
     prompt: "What does 'あした は やすみ です。' mean?",
     question: "What does 'あした は やすみ です。' mean?",
@@ -428,7 +428,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-s10',
     category: 'sentence-comprehension',
-    categoryLabel: '💬 SENTENCE UNDERSTANDING',
+    categoryLabel: 'SENTENCE UNDERSTANDING',
     type: 'multiple-choice',
     prompt: "Translate: 'さとうさん は にほんじん です。'",
     question: "Translate: 'さとうさん は にほんじん です。'",
@@ -441,7 +441,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-s11',
     category: 'sentence-comprehension',
-    categoryLabel: '💬 SENTENCE UNDERSTANDING',
+    categoryLabel: 'SENTENCE UNDERSTANDING',
     type: 'multiple-choice',
     prompt: "What does 'すずきさん は エンジニア じゃありません。' mean?",
     question: "What does 'すずきさん は エンジニア じゃありません。' mean?",
@@ -459,7 +459,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-s12',
     category: 'sentence-comprehension',
-    categoryLabel: '💬 SENTENCE UNDERSTANDING',
+    categoryLabel: 'SENTENCE UNDERSTANDING',
     type: 'multiple-choice',
     prompt: "Translate: 'きのう は あめ でした。'",
     question: "Translate: 'きのう は あめ でした。'",
@@ -472,7 +472,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-s13',
     category: 'sentence-comprehension',
-    categoryLabel: '💬 SENTENCE UNDERSTANDING',
+    categoryLabel: 'SENTENCE UNDERSTANDING',
     type: 'multiple-choice',
     prompt: "What does 'これ は わたし の かばん です。' mean?",
     question: "What does 'これ は わたし の かばん です。' mean?",
@@ -485,7 +485,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-s14',
     category: 'sentence-comprehension',
-    categoryLabel: '💬 SENTENCE UNDERSTANDING',
+    categoryLabel: 'SENTENCE UNDERSTANDING',
     type: 'multiple-choice',
     prompt: "Translate: 'それ は にほん の くるま です か？'",
     question: "Translate: 'それ は にほん の くるま です か？'",
@@ -500,7 +500,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-b1',
     category: 'fill-blank',
-    categoryLabel: '✏️ FILL IN THE BLANK',
+    categoryLabel: 'FILL IN THE BLANK',
     type: 'fill-blank',
     prompt: "Choose the correct particle to mark the topic: 'わたし ___ がくせい です。'",
     sentence: "わたし ___ がくせい です。",
@@ -513,7 +513,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-b2',
     category: 'fill-blank',
-    categoryLabel: '✏️ FILL IN THE BLANK',
+    categoryLabel: 'FILL IN THE BLANK',
     type: 'fill-blank',
     prompt: "Choose the appropriate copula for yesterday: 'きのう は にちようび ___。'",
     sentence: "きのう は にちようび ___。",
@@ -526,7 +526,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-b3',
     category: 'fill-blank',
-    categoryLabel: '✏️ FILL IN THE BLANK',
+    categoryLabel: 'FILL IN THE BLANK',
     type: 'fill-blank',
     prompt: "Complete the negative sentence: 'わたし は いしゃ ___。' (I am not a doctor.)",
     sentence: "わたし は いしゃ ___。",
@@ -539,7 +539,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-b4',
     category: 'fill-blank',
-    categoryLabel: '✏️ FILL IN THE BLANK',
+    categoryLabel: 'FILL IN THE BLANK',
     type: 'fill-blank',
     prompt: "Choose the particle to make this a polite question: 'たなかさん は せんせい です ___？'",
     sentence: "たなかさん は せんせい です ___？",
@@ -552,7 +552,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-b5',
     category: 'fill-blank',
-    categoryLabel: '✏️ FILL IN THE BLANK',
+    categoryLabel: 'FILL IN THE BLANK',
     type: 'fill-blank',
     prompt: "Complete the sentence: 'おととい は やすみ ___。' (The day before yesterday was not a day off.)",
     sentence: "おととい は やすみ ___。",
@@ -565,7 +565,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-b6',
     category: 'fill-blank',
-    categoryLabel: '✏️ FILL IN THE BLANK',
+    categoryLabel: 'FILL IN THE BLANK',
     type: 'fill-blank',
     prompt: "Link the two nouns: 'これ は にほんご ___ ほん です。' (This is a Japanese language book.)",
     sentence: "これ は にほんご ___ ほん です。",
@@ -578,7 +578,7 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-b7',
     category: 'fill-blank',
-    categoryLabel: '✏️ FILL IN THE BLANK',
+    categoryLabel: 'FILL IN THE BLANK',
     type: 'fill-blank',
     prompt: "Select the polite affirmative ending: 'きょう は げつようび ___。'",
     sentence: "きょう は げつようび ___。",
@@ -593,86 +593,86 @@ export const lesson1LearningBank = [
   {
     id: 'l1-learn-wb1',
     category: 'word-bank',
-    categoryLabel: '🧩 SENTENCE BUILDER',
+    categoryLabel: 'SENTENCE BUILDER',
     type: 'word-bank',
     prompt: "Build the Japanese sentence: 'I am a student.'",
     targetEn: "I am a student.",
     chips: ["わたし", "は", "がくせい", "です", "せんせい", "じゃありません"],
     correctOrder: ["わたし", "は", "がくせい", "です"],
     explanation: "Topic わたし (I) + は (wa) + がくせい (student) + です (am) = 'わたし は がくせい です。'",
-    romaji: "watashi wa gakusei desu"
+    answerRomaji: "watashi wa gakusei desu"
   },
   {
     id: 'l1-learn-wb2',
     category: 'word-bank',
-    categoryLabel: '🧩 SENTENCE BUILDER',
+    categoryLabel: 'SENTENCE BUILDER',
     type: 'word-bank',
     prompt: "Build the Japanese sentence: 'Mr. Tanaka is a teacher.'",
     targetEn: "Mr. Tanaka is a teacher.",
     chips: ["たなかさん", "は", "せんせい", "です", "いしゃ", "わたし"],
     correctOrder: ["たなかさん", "は", "せんせい", "です"],
     explanation: "たなかさん (Mr. Tanaka) + は + せんせい (teacher) + です (is).",
-    romaji: "tanaka-san wa sensei desu"
+    answerRomaji: "tanaka-san wa sensei desu"
   },
   {
     id: 'l1-learn-wb3',
     category: 'word-bank',
-    categoryLabel: '🧩 SENTENCE BUILDER',
+    categoryLabel: 'SENTENCE BUILDER',
     type: 'word-bank',
     prompt: "Assemble: 'This is a Japanese language book.'",
     targetEn: "This is a Japanese language book.",
     chips: ["これ", "は", "にほんご", "の", "ほん", "です", "それ"],
     correctOrder: ["これ", "は", "にほんご", "の", "ほん", "です"],
     explanation: "これ (this) + は + にほんご (Japanese) + の + ほん (book) + です (is).",
-    romaji: "kore wa nihongo no hon desu"
+    answerRomaji: "kore wa nihongo no hon desu"
   },
   {
     id: 'l1-learn-wb4',
     category: 'word-bank',
-    categoryLabel: '🧩 SENTENCE BUILDER',
+    categoryLabel: 'SENTENCE BUILDER',
     type: 'word-bank',
     prompt: "Build the sentence: 'I was not a doctor.'",
     targetEn: "I was not a doctor.",
     chips: ["わたし", "は", "いしゃ", "じゃありません", "でした", "です", "がくせい"],
     correctOrder: ["わたし", "は", "いしゃ", "じゃありません", "でした"],
     explanation: "Past negative of です is formed with じゃありません + でした.",
-    romaji: "watashi wa isha ja arimasen deshita"
+    answerRomaji: "watashi wa isha ja arimasen deshita"
   },
   {
     id: 'l1-learn-wb5',
     category: 'word-bank',
-    categoryLabel: '🧩 SENTENCE BUILDER',
+    categoryLabel: 'SENTENCE BUILDER',
     type: 'word-bank',
     prompt: "Build the question: 'Are you a student?'",
     targetEn: "Are you a student?",
     chips: ["あなた", "は", "がくせい", "です", "か", "せんせい"],
     correctOrder: ["あなた", "は", "がくせい", "です", "か"],
     explanation: "あなた (you) + は + がくせい (student) + です (are) + か (?).",
-    romaji: "anata wa gakusei desu ka"
+    answerRomaji: "anata wa gakusei desu ka"
   },
   {
     id: 'l1-learn-wb6',
     category: 'word-bank',
-    categoryLabel: '🧩 SENTENCE BUILDER',
+    categoryLabel: 'SENTENCE BUILDER',
     type: 'word-bank',
     prompt: "Assemble: 'Yesterday was Sunday.'",
     targetEn: "Yesterday was Sunday.",
     chips: ["きのう", "は", "にちようび", "でした", "きょう", "です"],
     correctOrder: ["きのう", "は", "にちようび", "でした"],
     explanation: "きのう (yesterday) + は + にちようび (Sunday) + でした (was).",
-    romaji: "kinou wa nichiyoubi deshita"
+    answerRomaji: "kinou wa nichiyoubi deshita"
   },
   {
     id: 'l1-learn-wb7',
     category: 'word-bank',
-    categoryLabel: '🧩 SENTENCE BUILDER',
+    categoryLabel: 'SENTENCE BUILDER',
     type: 'word-bank',
     prompt: "Assemble: 'Today is Monday.'",
     targetEn: "Today is Monday.",
     chips: ["きょう", "は", "げつようび", "です", "きのう", "でした"],
     correctOrder: ["きょう", "は", "げつようび", "です"],
     explanation: "きょう (today) + は + げつようび (Monday) + です (is).",
-    romaji: "kyou wa getsuyoubi desu"
+    answerRomaji: "kyou wa getsuyoubi desu"
   }
 ];
 
@@ -732,7 +732,7 @@ export function generateLearningQuizFromLesson(lesson) {
           generatedQuestions.push({
             id: `${lesson.id}-auto-rule-form-${rIdx}`,
             category: 'formula',
-            categoryLabel: '📐 STRUCTURE & FORMULA',
+            categoryLabel: 'STRUCTURE & FORMULA',
             type: 'multiple-choice',
             prompt: `What is the core structure formula for '${rule.title}'?`,
             question: `What is the core structure formula for '${rule.title}'?`,
@@ -749,7 +749,7 @@ export function generateLearningQuizFromLesson(lesson) {
             generatedQuestions.push({
               id: `${lesson.id}-auto-rule-expl-${rIdx}`,
               category: 'formula',
-              categoryLabel: '📐 GRAMMAR RULE',
+              categoryLabel: 'GRAMMAR RULE',
               type: 'multiple-choice',
               prompt: `In this lesson, how does '${rule.title}' function?`,
               question: `In this lesson, how does '${rule.title}' function?`,
@@ -872,7 +872,7 @@ export function generateLearningQuizFromLesson(lesson) {
             generatedQuestions.push({
               id: `${lesson.id}-auto-t-m-${tIdx}-${rIdx}`,
               category: 'meaning',
-              categoryLabel: '💡 MEANING & VOCABULARY',
+              categoryLabel: 'MEANING & VOCABULARY',
               type: 'multiple-choice',
               prompt: `In this lesson, what is the meaning / usage of '${jpText}'?`,
               question: `In this lesson, what is the meaning / usage of '${jpText}'?`,
@@ -889,7 +889,7 @@ export function generateLearningQuizFromLesson(lesson) {
             generatedQuestions.push({
               id: `${lesson.id}-auto-t-jp-${tIdx}-${rIdx}`,
               category: 'writing-pronunciation',
-              categoryLabel: '✍️ JAPANESE EXPRESSION',
+              categoryLabel: 'JAPANESE EXPRESSION',
               type: 'multiple-choice',
               prompt: `How do you express '${enText}' in Japanese?`,
               question: `How do you express '${enText}' in Japanese?`,
@@ -906,7 +906,7 @@ export function generateLearningQuizFromLesson(lesson) {
               generatedQuestions.push({
                 id: `${lesson.id}-auto-t-rom-${tIdx}-${rIdx}`,
                 category: 'writing-pronunciation',
-                categoryLabel: '✍️ PRONUNCIATION',
+                categoryLabel: 'PRONUNCIATION',
                 type: 'multiple-choice',
                 prompt: `What is the correct pronunciation / romaji for '${jpText}'?`,
                 question: `What is the correct pronunciation / romaji for '${jpText}'?`,
@@ -930,7 +930,7 @@ export function generateLearningQuizFromLesson(lesson) {
       generatedQuestions.push({
         id: `${lesson.id}-auto-ex-comp-${eIdx}`,
         category: 'sentence-comprehension',
-        categoryLabel: '💬 SENTENCE UNDERSTANDING',
+        categoryLabel: 'SENTENCE UNDERSTANDING',
         type: 'multiple-choice',
         prompt: `Translate this sentence to English: '${ex.jp}'`,
         question: `Translate this sentence to English: '${ex.jp}'`,
@@ -948,7 +948,7 @@ export function generateLearningQuizFromLesson(lesson) {
       generatedQuestions.push({
         id: `${lesson.id}-auto-ex-rev-${eIdx}`,
         category: 'sentence-comprehension',
-        categoryLabel: '💬 SENTENCE UNDERSTANDING',
+        categoryLabel: 'SENTENCE UNDERSTANDING',
         type: 'multiple-choice',
         prompt: `Which Japanese sentence means: '${ex.en}'?`,
         question: `Which Japanese sentence means: '${ex.en}'?`,
@@ -972,32 +972,36 @@ export function generateLearningQuizFromLesson(lesson) {
       generatedQuestions.push({
         id: `${lesson.id}-auto-ex-wb-${eIdx}`,
         category: 'word-bank',
-        categoryLabel: '🧩 SENTENCE BUILDER',
+        categoryLabel: 'SENTENCE BUILDER',
         type: 'word-bank',
         prompt: `Build the Japanese sentence: '${ex.en}'`,
         targetEn: ex.en,
         chips: shuffle([...rawTokens, ...extraTokens]),
         correctOrder: rawTokens,
         explanation: `'${ex.en}' is built as: ${rawTokens.join(' ')}`,
-        romaji: ex.romaji || ''
+        answerRomaji: ex.romaji || ''
       });
     }
 
-    // Fill in the blank (Detect common particles or verb endings)
-    const particleMatch = ex.jp.match(/\s(は|が|を|に|で|へ|と|の|から|まで|か|です|でした|じゃありません)\s/);
+    // Fill in the blank (Prioritize focal particles over topic 'wa' unless lesson is about 'wa')
+    const isWaTopicLesson = lesson.id === 'basic-structure' || lesson.id === 'part-wa-ga';
+    const focalParticleMatch = ex.jp.match(/\s(までに|から|まで|で|に|へ|を|と|が|の)\s/);
+    const fallbackWaMatch = isWaTopicLesson ? ex.jp.match(/\s(は|です|でした|じゃありません)\s/) : null;
+    const particleMatch = focalParticleMatch || fallbackWaMatch;
+
     if (particleMatch) {
       const targetParticle = particleMatch[1];
       const sentenceWithBlank = ex.jp.replace(
         new RegExp(`\\s${targetParticle}\\s`),
         ' ___ '
       );
-      const commonParticles = ['は', 'が', 'を', 'に', 'で', 'へ', 'と', 'の'];
+      const commonParticles = ['は', 'が', 'を', 'に', 'で', 'へ', 'と', 'の', 'から', 'まで'];
       const blankDistractors = shuffle(commonParticles.filter((p) => p !== targetParticle)).slice(0, 3);
 
       const particleToRomaji = {
         'は': 'wa', 'が': 'ga', 'を': 'o', 'に': 'ni', 'で': 'de',
         'へ': 'e', 'と': 'to', 'の': 'no', 'から': 'kara', 'まで': 'made',
-        'か': 'ka', 'です': 'desu', 'でした': 'deshita', 'じゃありません': 'ja arimasen'
+        'までに': 'made ni', 'か': 'ka', 'です': 'desu', 'でした': 'deshita', 'じゃありません': 'ja arimasen'
       };
       const romParticle = particleToRomaji[targetParticle] || targetParticle;
       const maskedRomaji = ex.romaji ? ex.romaji.replace(new RegExp(`\\b${romParticle}\\b`, 'i'), '[ ? ]') : '';
@@ -1005,9 +1009,9 @@ export function generateLearningQuizFromLesson(lesson) {
       generatedQuestions.push({
         id: `${lesson.id}-auto-ex-fb-${eIdx}`,
         category: 'fill-blank',
-        categoryLabel: '✏️ FILL IN THE BLANK',
+        categoryLabel: 'FILL IN THE BLANK',
         type: 'fill-blank',
-        prompt: `Choose the correct missing element to complete the sentence:`,
+        prompt: `Complete the sentence (${ex.en}):`,
         sentence: sentenceWithBlank,
         blankWord: targetParticle,
         options: [targetParticle, ...blankDistractors],
@@ -1030,7 +1034,7 @@ export function generateLearningQuizFromLesson(lesson) {
           ...q,
           id: `${lesson.id}-orig-q-${qIdx}`,
           category: q.type === 'word-bank' ? 'word-bank' : q.type === 'fill-blank' ? 'fill-blank' : 'meaning',
-          categoryLabel: q.type === 'word-bank' ? '🧩 SENTENCE BUILDER' : q.type === 'fill-blank' ? '✏️ FILL IN THE BLANK' : '💡 CORE PRACTICE'
+          categoryLabel: q.type === 'word-bank' ? 'SENTENCE BUILDER' : q.type === 'fill-blank' ? 'FILL IN THE BLANK' : 'CORE PRACTICE'
         });
       }
     });

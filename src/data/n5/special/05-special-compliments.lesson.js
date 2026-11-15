@@ -109,7 +109,7 @@ export const lesson = {
   "quiz": [
     {
       "id": "comp-q1",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "prompt": "How should you respond modestly when told \"にほんご が 上手 ですね\"?",
       "options": [
         "いいえ、まだまだ です",
@@ -163,7 +163,7 @@ export const lesson = {
     },
     {
       "id": "comp-q5",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "prompt": "How do you say \"I am bad with spicy food\" using polite modesty?",
       "options": [
         "からいもの が 苦手 です",
@@ -229,8 +229,8 @@ export const lesson = {
     },
     {
       "id": "comp-q10",
-      "type": "fill-blank",
-      "prompt": "The antonym of 上手 (じょうず) is [ ? ] (poor at/unskillful).",
+      "type": "multiple-choice",
+      "prompt": "What is the antonym of 上手 (じょうず - skillful)?",
       "options": [
         "下手 (へた)",
         "苦手 (にがて)",

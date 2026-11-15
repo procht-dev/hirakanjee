@@ -81,7 +81,7 @@ export const lesson = {
     {
       "id": "part3-q1",
       "type": "fill-blank",
-      "prompt": "Choose the particle: \"きょうしつ [ ? ] にほんご を べんきょうします。\"",
+      "prompt": "Action location marker: \"I study Japanese in the classroom.\"",
       "options": [
         "で",
         "に",
@@ -89,12 +89,14 @@ export const lesson = {
         "へ"
       ],
       "correctAnswer": 0,
-      "explanation": "べんきょうします is an active action; the location where it takes place uses で."
+      "explanation": "べんきょうします is an active action; the location where it takes place uses で.",
+      "sentence": "きょうしつ [ ? ] にほんご を べんきょうします。",
+      "romaji": "kyoushitsu [ ? ] nihongo o benkyoushimasu."
     },
     {
       "id": "part3-q2",
       "type": "fill-blank",
-      "prompt": "Choose the particle: \"きょうしつ [ ? ] せんせい が います。\"",
+      "prompt": "Existence location marker: \"The teacher is in the classroom.\"",
       "options": [
         "に",
         "で",
@@ -102,7 +104,9 @@ export const lesson = {
         "へ"
       ],
       "correctAnswer": 0,
-      "explanation": "います is a verb of existence; location of existence strictly takes に."
+      "explanation": "います is a verb of existence; location of existence strictly takes に.",
+      "sentence": "きょうしつ [ ? ] せんせい が います。",
+      "romaji": "kyoushitsu [ ? ] sensei ga imasu."
     },
     {
       "id": "part3-q3",
@@ -155,7 +159,7 @@ export const lesson = {
     {
       "id": "part3-q6",
       "type": "fill-blank",
-      "prompt": "Complete: \"I enter the room.\" -> \"へや [ ? ] はいります。\"",
+      "prompt": "Destination / Entry marker: \"I enter the room.\"",
       "options": [
         "に",
         "で",
@@ -163,7 +167,9 @@ export const lesson = {
         "から"
       ],
       "correctAnswer": 0,
-      "explanation": "Entering into a location takes destination に: へや に はいります."
+      "explanation": "Entering into a location takes destination に: へや に はいります.",
+      "sentence": "へや [ ? ] はいります。",
+      "romaji": "heya [ ? ] hairimasu."
     },
     {
       "id": "part3-q7",
@@ -211,7 +217,7 @@ export const lesson = {
     {
       "id": "part3-q10",
       "type": "fill-blank",
-      "prompt": "Choose the particle: \"えき の まえ [ ? ] ぎんこう が あります。\"",
+      "prompt": "Existence location marker: \"There is a bank in front of the station.\"",
       "options": [
         "に",
         "で",
@@ -219,7 +225,9 @@ export const lesson = {
         "へ"
       ],
       "correctAnswer": 0,
-      "explanation": "Location of inanimate existence: えき の まえ に ぎんこう が あります."
+      "explanation": "Location of inanimate existence: えき の まえ に ぎんこう が あります.",
+      "sentence": "えき の まえ [ ? ] ぎんこう が あります。",
+      "romaji": "eki no mae [ ? ] ginkou ga arimasu."
     }
   ]
 };

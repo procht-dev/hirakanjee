@@ -2,8 +2,9 @@
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.65);
-  backdrop-filter: blur(8px);
-  z-index: 9998;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: var(--z-modal-backdrop, 1000);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -121,7 +122,7 @@
 .review-sound-btn {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  color: var(--primary, #3b82f6);
+  color: var(--brand-primary, #ea580c);
   padding: 8px;
   border-radius: 8px;
   cursor: pointer;
@@ -132,8 +133,14 @@
 }
 
 .review-sound-btn:hover {
-  background: rgba(59, 130, 246, 0.1);
+  background: var(--brand-subtle, rgba(234, 88, 12, 0.1));
   transform: scale(1.05);
+}
+
+.review-sound-btn:focus-visible,
+.review-close-btn:focus-visible {
+  outline: 2px solid var(--brand-primary, #ea580c);
+  outline-offset: 2px;
 }
 
 .review-options-grid {
@@ -157,8 +164,13 @@
 }
 
 .review-option-btn:hover:not(:disabled) {
-  border-color: #3b82f6;
-  background: rgba(59, 130, 246, 0.04);
+  border-color: var(--brand-primary, #ea580c);
+  background: var(--brand-subtle, rgba(234, 88, 12, 0.05));
+}
+
+.review-option-btn:focus-visible {
+  outline: 2px solid var(--brand-primary, #ea580c);
+  outline-offset: 2px;
 }
 
 .opt-key {
@@ -290,3 +302,26 @@
   border: 1px solid rgba(22, 163, 74, 0.3);
   color: #16a34a;
 }
+
+/* Dark Mode Compatibility */
+.theme-dark .unified-review-modal {
+  background: #0f172a;
+  border-color: #1e293b;
+}
+
+.theme-dark .unified-review-header {
+  border-color: #1e293b;
+}
+
+.theme-dark .review-question-box,
+.theme-dark .review-explanation-card,
+.theme-dark .opt-key {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.theme-dark .review-option-btn {
+  background: #0f172a;
+  border-color: #334155;
+}
+

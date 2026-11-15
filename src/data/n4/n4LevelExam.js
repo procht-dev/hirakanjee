@@ -15,7 +15,7 @@ function shuffle(array) {
 export const curatedN4ExamQuestions = [
   {
     id: 'n4-exam-01',
-    categoryLabel: '🎯 CONDITIONAL: TARA VS BA',
+    categoryLabel: 'CONDITIONAL: TARA VS BA',
     type: 'multiple-choice',
     prompt: "Which conditional form is best when a past event triggers an unexpected discovery: 'When I opened the window, it was snowing'?",
     question: "Which conditional form is best when a past event triggers an unexpected discovery: 'When I opened the window, it was snowing'?",
@@ -30,7 +30,7 @@ export const curatedN4ExamQuestions = [
   },
   {
     id: 'n4-exam-02',
-    categoryLabel: '⚡ PASSIVE VOICE (受身)',
+    categoryLabel: 'PASSIVE VOICE (受身)',
     type: 'multiple-choice',
     prompt: "Choose the correct suffering passive sentence for: 'I had my foot stepped on by someone on the train.'",
     question: "Choose the correct suffering passive sentence for: 'I had my foot stepped on by someone on the train.'",
@@ -45,7 +45,7 @@ export const curatedN4ExamQuestions = [
   },
   {
     id: 'n4-exam-03',
-    categoryLabel: '⚡ CAUSATIVE (使役)',
+    categoryLabel: 'CAUSATIVE (使役)',
     type: 'multiple-choice',
     prompt: "How do you say 'The mother made/let the child eat vegetables'?",
     question: "How do you say 'The mother made/let the child eat vegetables'?",
@@ -60,7 +60,7 @@ export const curatedN4ExamQuestions = [
   },
   {
     id: 'n4-exam-04',
-    categoryLabel: '🤝 GIVING & RECEIVING (TE-FORM)',
+    categoryLabel: 'GIVING & RECEIVING (TE-FORM)',
     type: 'multiple-choice',
     prompt: "How do you say 'Mr. Yamada kindly taught me Japanese' (polite gratitude from speaker)?",
     question: "How do you say 'Mr. Yamada kindly taught me Japanese' (polite gratitude from speaker)?",
@@ -75,7 +75,7 @@ export const curatedN4ExamQuestions = [
   },
   {
     id: 'n4-exam-05',
-    categoryLabel: '✨ HEARSAY VS APPEARANCE (SOU DESU)',
+    categoryLabel: 'HEARSAY VS APPEARANCE (SOU DESU)',
     type: 'multiple-choice',
     prompt: "Which sentence means 'It looks like it will rain' (visual appearance based on dark clouds)?",
     question: "Which sentence means 'It looks like it will rain' (visual appearance based on dark clouds)?",
@@ -90,7 +90,7 @@ export const curatedN4ExamQuestions = [
   },
   {
     id: 'n4-exam-06',
-    categoryLabel: '🎯 PURPOSE: TAME NI VS YOU NI',
+    categoryLabel: 'PURPOSE: TAME NI VS YOU NI',
     type: 'multiple-choice',
     prompt: "Choose the correct phrase for: 'I study every day in order to become a doctor (volitional goal)':",
     question: "Choose the correct phrase for: 'I study every day in order to become a doctor (volitional goal)':",
@@ -105,7 +105,7 @@ export const curatedN4ExamQuestions = [
   },
   {
     id: 'n4-exam-07',
-    categoryLabel: '⚡ POTENTIAL FORM',
+    categoryLabel: 'POTENTIAL FORM',
     type: 'multiple-choice',
     prompt: "What is the potential form of the verb 'よみます' (to read)?",
     question: "What is the potential form of the verb 'よみます' (to read)?",
@@ -120,7 +120,7 @@ export const curatedN4ExamQuestions = [
   },
   {
     id: 'n4-exam-08',
-    categoryLabel: '⚡ VOLITIONAL FORM',
+    categoryLabel: 'VOLITIONAL FORM',
     type: 'multiple-choice',
     prompt: "What is the plain volitional form ('Let's...') of the verb 'いく' (to go)?",
     question: "What is the plain volitional form ('Let's...') of the verb 'いく' (to go)?",
@@ -135,7 +135,7 @@ export const curatedN4ExamQuestions = [
   },
   {
     id: 'n4-exam-09',
-    categoryLabel: '🔄 TRANSITIVE VS INTRANSITIVE',
+    categoryLabel: 'TRANSITIVE VS INTRANSITIVE',
     type: 'multiple-choice',
     prompt: "Which pair correctly demonstrates 'The door opens (intransitive)' vs 'I open the door (transitive)'?",
     question: "Which pair correctly demonstrates 'The door opens (intransitive)' vs 'I open the door (transitive)'?",
@@ -150,7 +150,7 @@ export const curatedN4ExamQuestions = [
   },
   {
     id: 'n4-exam-10',
-    categoryLabel: '🔗 COMPOUND VERBS',
+    categoryLabel: 'COMPOUND VERBS',
     type: 'multiple-choice',
     prompt: "How do you say 'I started reading this novel'?",
     question: "How do you say 'I started reading this novel'?",
@@ -165,7 +165,7 @@ export const curatedN4ExamQuestions = [
   },
   {
     id: 'n4-exam-11',
-    categoryLabel: '㊗️ N4 KANJI READING',
+    categoryLabel: 'N4 KANJI READING',
     type: 'multiple-choice',
     prompt: "What is the correct reading for the kanji in: 「会議 (かいぎ) を [準備] します」?",
     question: "What is the correct reading for the kanji in: 「会議 (かいぎ) を [準備] します」?",
@@ -180,7 +180,7 @@ export const curatedN4ExamQuestions = [
   },
   {
     id: 'n4-exam-12',
-    categoryLabel: '㊗️ N4 KANJI READING',
+    categoryLabel: 'N4 KANJI READING',
     type: 'multiple-choice',
     prompt: "What is the reading of「経験」in:「にほん で いい [経験] を しました」?",
     question: "What is the reading of「経験」in:「にほん で いい [経験] を しました」?",
@@ -195,7 +195,7 @@ export const curatedN4ExamQuestions = [
   },
   {
     id: 'n4-exam-13',
-    categoryLabel: '🧩 SENTENCE BUILDER',
+    categoryLabel: 'SENTENCE BUILDER',
     type: 'word-bank',
     prompt: "Construct the sentence: 'If it doesn't rain tomorrow, let's play tennis.'",
     chips: ["あした", "あめ", "が", "ふらなければ、", "テニス", "を", "しましょう", "ふれば"],
@@ -204,7 +204,7 @@ export const curatedN4ExamQuestions = [
   },
   {
     id: 'n4-exam-14',
-    categoryLabel: '🧩 SENTENCE BUILDER',
+    categoryLabel: 'SENTENCE BUILDER',
     type: 'word-bank',
     prompt: "Construct the sentence: 'I study Japanese so that I can read manga.'",
     chips: ["マンガ", "が", "よめる", "よう", "に、", "にほんご", "を", "べんきょうしています"],
@@ -213,7 +213,7 @@ export const curatedN4ExamQuestions = [
   },
   {
     id: 'n4-exam-15',
-    categoryLabel: '💬 POLITE SPEECH (KEIGO BASICS)',
+    categoryLabel: 'POLITE SPEECH (KEIGO BASICS)',
     type: 'multiple-choice',
     prompt: "Which verb is the humble (Kenjougo) form used by the speaker to say 'I will go'?",
     question: "Which verb is the humble (Kenjougo) form used by the speaker to say 'I will go'?",

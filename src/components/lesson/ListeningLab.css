@@ -1,0 +1,210 @@
+/* =========================================================
+   JLPT N5 LISTENING AUDIO LAB & DIALOGUE PLAYER STYLES
+   ========================================================= */
+
+.listening-mastery-lab-section {
+  margin: 32px 0 40px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.listening-track-tabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.listening-track-btn {
+  background: var(--bg-card-subtle);
+  border: 1.5px solid var(--border-color);
+  border-radius: 12px;
+  padding: 10px 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  transition: all 0.15s ease;
+  flex: 1 1 180px;
+}
+
+.listening-track-btn:hover {
+  border-color: var(--brand-primary, #ea580c);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.listening-track-btn.active {
+  background: var(--bg-card);
+  border-color: var(--brand-primary, #ea580c);
+  box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.2);
+}
+
+.track-btn-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--brand-primary, #ea580c);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.track-btn-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: left;
+}
+
+.listening-active-track-box {
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.track-box-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 20px;
+}
+
+.track-level-tag {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.track-name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0 0 4px 0;
+}
+
+.track-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.track-play-all-btn {
+  background: var(--brand-gradient, linear-gradient(135deg, #ea580c 0%, #f97316 100%));
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+}
+
+.track-play-all-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(234, 88, 12, 0.35);
+}
+
+.dialogue-flow-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dialogue-line-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: all 0.12s ease;
+}
+
+.dialogue-line-card:hover {
+  border-color: var(--brand-primary, #ea580c);
+}
+
+.dialogue-speaker-pill {
+  background: var(--brand-subtle, rgba(234, 88, 12, 0.1));
+  color: var(--brand-primary, #ea580c);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.dialogue-text-block {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dialogue-jp {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.5;
+  font-family: 'Hiragino Sans', 'Meiryo', 'Yu Gothic', sans-serif;
+}
+
+.dialogue-romaji {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.dialogue-en {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.dialogue-audio-btn {
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.12s ease;
+}
+
+.dialogue-audio-btn:hover {
+  border-color: var(--brand-primary, #ea580c);
+  color: var(--brand-primary, #ea580c);
+  transform: scale(1.08);
+}
+
+.dialogue-audio-btn:focus-visible,
+.track-play-all-btn:focus-visible,
+.listening-track-btn:focus-visible {
+  outline: 2px solid var(--brand-primary, #ea580c);
+  outline-offset: 2px;
+}
+
