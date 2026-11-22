@@ -6,7 +6,7 @@ export const lesson = {
   "shortTitle": "The わけ & はず Family",
   "category": "Reason & Inevitability",
   "subtitle": "Master the subtle distinctions of natural reason (わけだ), partial negation (わけではない), moral duty (わけにはいかない), and impossibility (わけがない).",
-  "formula": "普通形 + わけだ • 普通形 + わけではない • V-辞書形 + わけにはいかない • 普通形 + わけがない",
+  "formula": "V/いAdj + わけ(だ/ではない/がない) • なAdj-な・N(な/という/である) + わけ • V-(辞書/ない) + わけにはいかない • 普通形(なAdj-な/N-の) + はずがない",
   "description": "Conquer one of the most heavily tested grammar families on the JLPT N3: logical deduction with わけだ, partial disclaimer with わけではない, ethical restraint with わけにはいかない, and outright impossibility with わけがない / はずがない.",
   "sections": [
     {
@@ -41,6 +41,23 @@ export const lesson = {
           "romaji": "Anna ni majime na kare ga, shiken de kanningu o suru wake ga nai.",
           "en": "There is no way someone as earnest as him would cheat on an exam."
         }
+      ]
+    },
+    {
+      "title": "3. Connection Rules & ～わけがない vs ～はずがない",
+      "content": "Watch the connection differences carefully on JLPT N3:\n• な-Adj / Noun + わけ: Never use だ directly before わけ! Use な-Adj + な (静かなわけではない), or Noun + な / という / である (学生というわけではない, 嘘であるわけがない).\n• V-ない + わけにはいかない: \"Cannot afford NOT to do\" (= must do): 頼まれたからには、手伝わないわけにはいかない.\n• ～わけがない vs ～はずがない: Both mean \"impossible / no way\". わけがない stresses logical/factual impossibility; はずがない stresses strong speaker expectation/conviction based on evidence (Noun takes の: 彼が犯人のはずがない).",
+      "table": {
+        "headers": ["Pattern", "Verbs & い-Adj", "な-Adj", "Noun"],
+        "rows": [
+          ["～わけだ / わけではない", "普通形 + わけ", "静かな + わけ", "学生という / な + わけ"],
+          ["～わけにはいかない", "V-辞書形 / V-ない形", "(Not used directly)", "(Not used directly)"],
+          ["～わけがない", "普通形 + わけがない", "静かな + わけがない", "嘘である / の + わけがない"],
+          ["～はずがない", "普通形 + はずがない", "静かな + はずがない", "学生の + はずがない"]
+        ]
+      },
+      "examples": [
+        { "jp": "招待されたのだから、出席しないわけにはいかない。", "romaji": "Shoutai sareta no da kara, shusseki shinai wake ni wa ikanai.", "en": "Since I was invited, I cannot afford not to attend." },
+        { "jp": "昨日来たばかりの彼が、そんな難しい漢字を読めるはずがない。", "romaji": "Kinou kita bakari no kare ga, sonna muzukashii kanji o yomeru hazu ga nai.", "en": "There's no way someone who just arrived yesterday can read such difficult kanji." }
       ]
     }
   ],
@@ -84,7 +101,10 @@ export const lesson = {
         "oboeta",
         "oboenai"
       ]
-    }
+    },
+    { "type": "multiple-choice", "prompt": "Choose the correct connection for ～わけではない with a な-adjective:", "question": "日本の生活が（　　　）が、まだ慣れないことも多い。", "options": ["嫌いなわけではない", "嫌いだわけではない", "嫌いにわけではない", "嫌いわけではない"], "correctAnswer": 0, "explanation": "な-adjectives require な before わけ (never 嫌いだわけではない).", "romaji": "Nihon no seikatsu ga _____ ga, mada narenai koto mo ooi.", "romajiOptions": ["kirai na wake dewa nai", "kirai da wake dewa nai", "kirai ni wake dewa nai", "kirai wake dewa nai"] },
+    { "type": "multiple-choice", "prompt": "Choose the expression meaning 'cannot afford NOT to attend':", "question": "部長の結婚式だから、出席（　　　）。", "options": ["しないわけにはいかない", "するわけにはいかない", "しないわけがない", "するわけではない"], "correctAnswer": 0, "explanation": "V-ない + わけにはいかない means 'cannot afford not to do (so I must attend)'.", "romaji": "Buchou no kekkonshiki dakara, shusseki _____.", "romajiOptions": ["shinai wake ni wa ikanai", "suru wake ni wa ikanai", "shinai wake ga nai", "suru wake dewa nai"] },
+    { "type": "multiple-choice", "prompt": "Choose the correct noun connection for ～はずがない:", "question": "あんなに優しい山田さんが、犯人（　　　）。", "options": ["のはずがない", "だはずがない", "なはずがない", "ではずがない"], "correctAnswer": 0, "explanation": "Nouns connect to はずがない using の (犯人のはずがない).", "romaji": "Anna ni yasashii Yamada-san ga, hannin _____.", "romajiOptions": ["no hazu ga nai", "da hazu ga nai", "na hazu ga nai", "de hazu ga nai"] }
   ]
 };
 

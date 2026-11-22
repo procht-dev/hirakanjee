@@ -28,7 +28,7 @@ export const lesson = {
     },
     {
       "title": "2. 命令形 (Imperative) & 禁止形 (Prohibitive) & めったに～ない",
-      "content": "• 命令形 (Imperative): Used by superiors, in sports cheering, factory emergencies, or quoted speech: 早く走れ！(Run faster!), 頑張れ！(Hang in there!). Group 1 ends in -e (行け), Group 2 ends in -ro (起きろ), Group 3: しろ, こい.\n• 禁止形 (Prohibitive): Dictionary form + な: 触るな！(Don't touch!), 諦めるな！(Don't give up!).\n• めったに～ない: \"Rarely / Seldom\": Expresses that an event almost never takes place: 彼はめったに遅刻しない (He rarely arrives late).",
+      "content": "• 命令形 (Imperative): Used by superiors, in sports cheering, factory emergencies, or quoted speech: 早く走れ！(Run faster!), 頑張れ！(Hang in there!). Group 1 ends in -e (行け), Group 2 ends in -ro (起きろ), Group 3: しろ (written: せよ), 来い (こい).\n• 禁止形 (Prohibitive): Dictionary form + な: 触るな！(Don't touch!), 諦めるな！(Don't give up!).\n• めったに～ない: \"Rarely / Seldom\": Expresses that an event almost never takes place: 彼はめったに遅刻しない (He rarely arrives late).",
       "table": null,
       "examples": [
         {
@@ -67,7 +67,7 @@ export const lesson = {
     },
     {
       "type": "multiple-choice",
-      "prompt": "Select the low frequency expression:",
+      "prompt": "Choose the best adverb to complete the sentence:",
       "question": "祖父はとても健康で、＿＿＿＿＿病院に行きません。",
       "options": [
         "めったに",
@@ -84,7 +84,10 @@ export const lesson = {
         "mottomo",
         "masa ni"
       ]
-    }
+    },
+    { "type": "multiple-choice", "prompt": "Choose the negative obligation form:", "question": "人の悪口を軽々しく（　　　）。", "options": ["言うべきではない", "言わないべきだ", "言うわけだ", "言わなければならないべきだ"], "correctAnswer": 0, "explanation": "Negation of ～べきだ uses V-辞書形 + べきではない ('ought not to say').", "romaji": "Hito no waruguchi o karugarushiku _____.", "romajiOptions": ["iu beki dewa nai", "iwanai beki da", "iu wake da", "iwanakereba naranai beki da"] },
+    { "type": "multiple-choice", "prompt": "Choose the correct imperative (命令形) of 走る:", "question": "コーチが選手に「もっと速く（　　　）！」と叫んだ。", "options": ["走れ", "走るな", "走ろ", "走りろ"], "correctAnswer": 0, "explanation": "Group 1 (五段) verbs form the imperative by shifting -u to -e: 走る → 走れ.", "romaji": "Koochi ga senshu ni 'Motto hayaku _____!' to sakenda.", "romajiOptions": ["hashire", "hashiru na", "hashiro", "hashiriro"] },
+    { "type": "multiple-choice", "prompt": "Choose the correct prohibitive form (禁止形):", "question": "立入禁止の場所には絶対に（　　　）と書いてある。", "options": ["入るな", "入れ", "入らないな", "入ったな"], "correctAnswer": 0, "explanation": "Prohibitive 禁止形 is always V-辞書形 + な (入るな = 'Do not enter!').", "romaji": "Tachiiri kinshi no basho ni wa zettai ni _____ to kaite aru.", "romajiOptions": ["hairu na", "haire", "hairanai na", "haitta na"] }
   ]
 };
 

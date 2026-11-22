@@ -1,7 +1,7 @@
 // JLPT N3 Comprehensive Level Exam Module
 export const n3LevelExamLesson = {
   id: 'n3-level-exam',
-  number: 23,
+  number: 27,
   title: 'JLPT N3 Comprehensive Level Certification Exam',
   shortTitle: 'JLPT N3 Capstone Exam',
   category: 'Certification Exam',
@@ -25,7 +25,7 @@ export const n3LevelExamLesson = {
     "options": [
       "思えられる",
       "覚えられる",
-      "資えられる",
+      "考えられる",
       "忘えられる"
     ],
     "correctAnswer": 1,
@@ -60,12 +60,12 @@ export const n3LevelExamLesson = {
   {
     "type": "multiple-choice",
     "prompt": "Choose the correct kanji for 【いたみ】 (pain):",
-    "question": "一週間の足の【いたみ】が続いている。",
+    "question": "一週間前から足の【いたみ】が続いている。",
     "options": [
       "痛み",
       "病み",
       "疼み",
-      "疲み"
+      "傷み"
     ],
     "correctAnswer": 0,
     "explanation": "痛み (itami) means pain."
@@ -85,8 +85,8 @@ export const n3LevelExamLesson = {
   },
   {
     "type": "multiple-choice",
-    "prompt": "Choose the correct reading for the kanji compound:",
-    "question": "妹はイギリスに留学（＿＿＿＿＿）している。",
+    "prompt": "Choose the correct reading for 【留学】:",
+    "question": "妹はイギリスに【留学】している。",
     "options": [
       "りゅうがく",
       "るがく",
@@ -111,8 +111,8 @@ export const n3LevelExamLesson = {
   },
   {
     "type": "multiple-choice",
-    "prompt": "Choose the correct reading for the kanji compound:",
-    "question": "新しい星が発見（＿＿＿＿＿）された。",
+    "prompt": "Choose the correct reading for 【発見】:",
+    "question": "新しい星が【発見】された。",
     "options": [
       "はっけん",
       "はつけん",
@@ -124,46 +124,46 @@ export const n3LevelExamLesson = {
   },
   {
     "type": "multiple-choice",
-    "prompt": "Choose the correct grammar pattern:",
+    "prompt": "Choose the best grammar pattern to complete the sentence:",
     "question": "スープが温かい＿＿＿＿＿、どうぞ飲んでください。",
     "options": [
-      "うちに",
       "せいで",
+      "うちに",
       "わりに",
       "かわりに"
     ],
-    "correctAnswer": 0,
-    "explanation": "温かいうちに means \"while it is still warm\"."
+    "correctAnswer": 1,
+    "explanation": "温かいうちに means \"while it is still warm (before it cools)\"."
   },
   {
     "type": "multiple-choice",
-    "prompt": "Choose the correct word for positive attribution:",
+    "prompt": "Choose the best expression to complete the sentence:",
     "question": "皆さんが協力してくれた＿＿＿＿＿、成功しました。",
     "options": [
-      "おかげで",
       "せいで",
       "ついでに",
+      "おかげで",
       "わりに"
     ],
-    "correctAnswer": 0,
-    "explanation": "おかげで indicates a positive result achieved thanks to cooperation."
+    "correctAnswer": 2,
+    "explanation": "おかげで expresses gratitude for a positive outcome (成功しました)."
   },
   {
     "type": "multiple-choice",
-    "prompt": "Choose the correct pattern meaning taking an opportunity on the way:",
+    "prompt": "Choose the best expression to complete the sentence:",
     "question": "買い物の＿＿＿＿＿、郵便局へ寄って切手を買った。",
     "options": [
-      "ついでに",
       "うちに",
       "せいで",
-      "ために"
+      "ために",
+      "ついでに"
     ],
-    "correctAnswer": 0,
-    "explanation": "ついでに expresses stopping by the post office on the way while shopping."
+    "correctAnswer": 3,
+    "explanation": "ついでに expresses doing a secondary errand while taking advantage of the main trip."
   },
   {
     "type": "multiple-choice",
-    "prompt": "Choose the correct pattern for personal decision / habit:",
+    "prompt": "Choose the best expression to complete the sentence:",
     "question": "健康のために、毎朝ジョギングする＿＿＿＿＿。",
     "options": [
       "ことにしている",
@@ -172,50 +172,50 @@ export const n3LevelExamLesson = {
       "ことはない"
     ],
     "correctAnswer": 0,
-    "explanation": "ことにしている expresses a conscious personal habit/decision."
+    "explanation": "ことにしている expresses a conscious personal habit or daily rule."
   },
   {
     "type": "multiple-choice",
-    "prompt": "Choose the correct pattern for institutional arrangement:",
-    "question": "来月から海外支社で働く＿＿＿＿＿。",
+    "prompt": "Choose the best expression to complete the sentence:",
+    "question": "会社の辞令により、来月から海外支社で働く＿＿＿＿＿。",
     "options": [
-      "ことになった",
       "ことにした",
+      "ことになった",
       "ことだ",
       "ことはない"
     ],
-    "correctAnswer": 0,
-    "explanation": "ことになった expresses an external schedule or company arrangement."
+    "correctAnswer": 1,
+    "explanation": "ことになった expresses an arrangement or decision made externally (company order)."
   },
   {
     "type": "multiple-choice",
-    "prompt": "Choose the correct expression for having no alternative:",
-    "question": "電車が止まったので、歩く＿＿＿＿＿。",
+    "prompt": "Choose the best expression to complete the sentence:",
+    "question": "電車が止まったので、歩いて帰る＿＿＿＿＿。",
     "options": [
-      "しかない",
       "きりだ",
       "べきだ",
+      "しかない",
       "はずだ"
     ],
-    "correctAnswer": 0,
-    "explanation": "しかない means \"have no choice but to walk\"."
+    "correctAnswer": 2,
+    "explanation": "～しかない means \"there is no choice but to...\"."
   },
   {
     "type": "multiple-choice",
-    "prompt": "Choose the correct form for moral obligation:",
+    "prompt": "Choose the best expression to complete the sentence:",
     "question": "借りたものは期日までに返す＿＿＿＿＿。",
     "options": [
-      "べきだ",
       "気味だ",
       "せいだ",
-      "つもりだ"
+      "つもりだ",
+      "べきだ"
     ],
-    "correctAnswer": 0,
-    "explanation": "返すべきだ means \"one ought to return what was borrowed\"."
+    "correctAnswer": 3,
+    "explanation": "返すべきだ expresses social or moral obligation (\"ought to return\")."
   },
   {
     "type": "multiple-choice",
-    "prompt": "Choose the correct pattern meaning logical deduction / no wonder:",
+    "prompt": "Choose the best expression to complete the sentence:",
     "question": "寒い＿＿＿＿＿、窓が少し開いていた。",
     "options": [
       "わけだ",
@@ -224,50 +224,50 @@ export const n3LevelExamLesson = {
       "わけがない"
     ],
     "correctAnswer": 0,
-    "explanation": "寒いわけだ expresses \"no wonder it is cold!\"."
+    "explanation": "寒いわけだ expresses logical realization (\"no wonder it is cold!\")."
   },
   {
     "type": "multiple-choice",
-    "prompt": "Choose the correct form meaning socially unable to afford doing:",
+    "prompt": "Choose the best expression to complete the sentence:",
     "question": "大切な試験の前だから、夜遅くまで遊んでいる＿＿＿＿＿。",
     "options": [
-      "わけにはいかない",
       "わけがない",
+      "わけにはいかない",
       "わけではない",
       "わけだ"
     ],
-    "correctAnswer": 0,
-    "explanation": "遊んでいるわけにはいかない means \"cannot afford to be playing around\"."
+    "correctAnswer": 1,
+    "explanation": "遊んでいるわけにはいかない means \"cannot afford to be playing around\" due to duty/circumstances."
   },
   {
     "type": "multiple-choice",
-    "prompt": "Choose the correct pattern meaning \"not necessarily always\":",
+    "prompt": "Choose the best expression to complete the sentence:",
     "question": "高いものが必ずしもよい＿＿＿＿＿。",
     "options": [
-      "とは限らない",
       "はずだ",
       "べきだ",
+      "とは限らない",
       "わけだ"
     ],
-    "correctAnswer": 0,
-    "explanation": "必ずしも～とは限らない means \"does not necessarily mean it is good\"."
+    "correctAnswer": 2,
+    "explanation": "必ずしも～とは限らない means \"does not necessarily mean that...\"."
   },
   {
     "type": "multiple-choice",
-    "prompt": "Choose the correct passive form for a historic building:",
+    "prompt": "Choose the correct verb form for the sentence:",
     "question": "この寺は100年以上前に＿＿＿＿＿。",
     "options": [
-      "建てられた",
-      "建ってられた",
-      "建ちられた",
-      "建ちられます"
+      "建てた",
+      "建った",
+      "建てさせた",
+      "建てられた"
     ],
-    "correctAnswer": 0,
-    "explanation": "建てられた is the correct passive past form of 建てる."
+    "correctAnswer": 3,
+    "explanation": "建てられた is the past passive form of 建てる (\"was built\")."
   },
   {
     "type": "multiple-choice",
-    "prompt": "Choose the causative-passive form expressing coercion:",
+    "prompt": "Choose the correct verb form for the sentence:",
     "question": "上司に無理やりカラオケで歌を＿＿＿＿＿。",
     "options": [
       "歌わされた",
@@ -276,50 +276,50 @@ export const n3LevelExamLesson = {
       "歌った"
     ],
     "correctAnswer": 0,
-    "explanation": "歌わされた expresses being coerced or made to sing against one's will."
+    "explanation": "歌わされた is the causative-passive form expressing being forced to sing."
   },
   {
     "type": "multiple-choice",
-    "prompt": "Choose the correct form for a slight physical symptom:",
+    "prompt": "Choose the best suffix to complete the sentence:",
     "question": "今朝から少し風邪＿＿＿＿＿で、頭が重い。",
     "options": [
-      "気味",
       "がち",
+      "気味",
       "っぽい",
       "らしい"
     ],
-    "correctAnswer": 0,
-    "explanation": "風邪気味 (kazegimi) expresses feeling a slight symptom of a cold."
+    "correctAnswer": 1,
+    "explanation": "風邪気味 (kazegimi) expresses feeling a slight onset/symptom of a cold."
   },
   {
     "type": "multiple-choice",
-    "prompt": "Choose the correct proportional structure:",
+    "prompt": "Choose the best expression to complete the sentence:",
     "question": "外国語は練習＿＿＿＿＿、上達する。",
     "options": [
-      "すればするほど",
       "するついでに",
       "する代わりに",
+      "すればするほど",
       "するばかりに"
     ],
-    "correctAnswer": 0,
-    "explanation": "すればするほど expresses \"the more one practices, the more one improves\"."
+    "correctAnswer": 2,
+    "explanation": "すればするほど expresses proportional progress (\"the more one practices, the more one improves\")."
   },
   {
     "type": "multiple-choice",
-    "prompt": "Choose the correct pattern for personal perspective:",
+    "prompt": "Choose the best particle phrase to complete the sentence:",
     "question": "健康は私たち＿＿＿＿＿最も大切なものだ。",
     "options": [
-      "にとって",
       "について",
       "によって",
-      "において"
+      "において",
+      "にとって"
     ],
-    "correctAnswer": 0,
-    "explanation": "私たちにとって means \"for us / from our perspective\"."
+    "correctAnswer": 3,
+    "explanation": "私たちにとって means \"for us / from our standpoint\"."
   },
   {
     "type": "multiple-choice",
-    "prompt": "Choose the correct low-frequency negative adverb:",
+    "prompt": "Choose the best adverb to complete the sentence:",
     "question": "彼はまじめなので、＿＿＿＿＿遅刻しない。",
     "options": [
       "めったに",
@@ -332,23 +332,27 @@ export const n3LevelExamLesson = {
   },
   {
     "type": "multiple-choice",
-    "prompt": "Choose the correct form for \"regarding a topic\":",
+    "prompt": "Choose the best expression to complete the sentence:",
     "question": "環境問題＿＿＿＿＿国際会議が開かれた。",
     "options": [
-      "に関する",
       "による",
+      "に関する",
       "についでに",
       "のおかげで"
     ],
-    "correctAnswer": 0,
-    "explanation": "環境問題に関する means \"regarding environmental problems\"."
+    "correctAnswer": 1,
+    "explanation": "環境問題に関する + 名詞 means \"an international conference regarding environmental issues\"."
   }
 ],
 };
 
 export function generateN3LevelExamQuestions(count = 25) {
   const pool = [...n3LevelExamLesson.quiz];
-  return pool.sort(() => 0.5 - Math.random()).slice(0, count);
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, count);
 }
 
 export default n3LevelExamLesson;

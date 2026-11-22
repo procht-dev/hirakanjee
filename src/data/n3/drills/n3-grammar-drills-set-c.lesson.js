@@ -1,11 +1,11 @@
 // JLPT N3 Lesson Module
 export const lesson = {
   "id": "n3-grammar-drills-set-c",
-  "number": 20,
+  "number": 24,
   "title": "JLPT N3 Grammar Skill Building: Hearsay, Conjectures & Evidence (Quiz Sets 07–09)",
   "shortTitle": "Grammar Drills: Evidence & Conjectures (Sets 07–09)",
   "category": "Grammar Drills",
-  "subtitle": "Challenge your accuracy on subtle conjectures: ~かのようだ, ~っぽい, ~らしい, ~に違いない, and ~おそれがある.",
+  "subtitle": "Challenge your accuracy on ~ようにする, ~にしては, ~はずがない, causative ~させて, ~たところ, and ~というのは.",
   "formula": "10 Authentic Exam-Style Questions • In-depth Tips & Explanations",
   "description": "Distinguish degrees of certainty, subjective evaluations, and hearsay evidence through authentic exam questions.",
   "sections": [
@@ -86,8 +86,8 @@ export const lesson = {
   "quiz": [
     {
       "type": "multiple-choice",
-      "prompt": "＿に入れるのに最もよいものを選んでください。",
-      "question": "勉強した文法はなるべく　　　　　　しましょう。",
+      "prompt": "（　）に入れるのに最もよいものを選んでください。",
+      "question": "勉強した文法はなるべく（　　　）しましょう。",
       "options": [
         "使って",
         "使おう",
@@ -95,12 +95,12 @@ export const lesson = {
         "使うように"
       ],
       "correctAnswer": 3,
-      "explanation": "Correct answer is option 4: 使うように. In \"勉強した文法はなるべく　　　　　　しましょう。\", \"使うように\" is required by the sentence grammar and context."
+      "explanation": "V-辞書形 + ようにする expresses making a conscious effort to do something ('try to use the grammar you studied')."
     },
     {
       "type": "multiple-choice",
-      "prompt": "＿に入れるのに最もよいものを選んでください。",
-      "question": "会社で新しいコンピューターを買った。　　　　　　仕事が早くなった。",
+      "prompt": "（　）に入れるのに最もよいものを選んでください。",
+      "question": "会社で新しいコンピューターを買った。（　　　）仕事が早くなった。",
       "options": [
         "それによれば",
         "それについて",
@@ -108,12 +108,12 @@ export const lesson = {
         "それにしては"
       ],
       "correctAnswer": 2,
-      "explanation": "Correct answer is option 3: それによって. In \"会社で新しいコンピューターを買った。　　　　　　仕事が早くなった。\", \"それによって\" is required by the sentence grammar and context."
+      "explanation": "それによって means 'as a result of that / thanks to that means'."
     },
     {
       "type": "multiple-choice",
-      "prompt": "＿に入れるのに最もよいものを選んでください。",
-      "question": "一度もやったことがない　　　　　　、上手ですね。",
+      "prompt": "（　）に入れるのに最もよいものを選んでください。",
+      "question": "一度もやったことがない（　　　）、上手ですね。",
       "options": [
         "にしては",
         "はずで",
@@ -121,12 +121,12 @@ export const lesson = {
         "というより"
       ],
       "correctAnswer": 0,
-      "explanation": "Correct answer is option 1: にしては. In \"一度もやったことがない　　　　　　、上手ですね。\", \"にしては\" is required by the sentence grammar and context."
+      "explanation": "Plain form + にしては means 'considering that (you've never done it before), you are quite good!'."
     },
     {
       "type": "multiple-choice",
-      "prompt": "＿に入れるのに最もよいものを選んでください。",
-      "question": "部長は今週いっぱい海外出張なので、明日、金曜日は東京の本社には　　　　　　。",
+      "prompt": "（　）に入れるのに最もよいものを選んでください。",
+      "question": "部長は今週いっぱい海外出張なので、明日、金曜日は東京の本社には（　　　）。",
       "options": [
         "いらっしゃるはずです",
         "いらっしゃるはずではありません",
@@ -134,12 +134,12 @@ export const lesson = {
         "いらっしゃらないはずです"
       ],
       "correctAnswer": 3,
-      "explanation": "Correct answer is option 4: いらっしゃらないはずです."
+      "explanation": "Since the manager is away on an overseas business trip all week, he is expected NOT to be at headquarters (いらっしゃらないはずです)."
     },
     {
       "type": "multiple-choice",
-      "prompt": "＿に入れるのに最もよいものを選んでください。",
-      "question": "荷物が多いので、少しここに　　　　　　もらえませんか。",
+      "prompt": "（　）に入れるのに最もよいものを選んでください。",
+      "question": "荷物が多いので、少しここに（　　　）もらえませんか。",
       "options": [
         "置かれて",
         "置かせて",
@@ -147,12 +147,12 @@ export const lesson = {
         "置かられて"
       ],
       "correctAnswer": 1,
-      "explanation": "Correct answer is option 2: 置かせて. In \"荷物が多いので、少しここに　　　　　　もらえませんか。\", \"置かせて\" is required by the sentence grammar and context."
+      "explanation": "Causative V-させて + もらえませんか politely asks permission ('could you let me put my luggage here?'). 置く → 置かせて."
     },
     {
       "type": "multiple-choice",
-      "prompt": "＿に入れるのに最もよいものを選んでください。",
-      "question": "勉強すればする　　　　　　頭がよくなる。",
+      "prompt": "（　）に入れるのに最もよいものを選んでください。",
+      "question": "勉強すればする（　　　）頭がよくなる。",
       "options": [
         "くらい",
         "ほど",
@@ -160,12 +160,12 @@ export const lesson = {
         "さえ"
       ],
       "correctAnswer": 1,
-      "explanation": "Correct answer is option 2: ほど. In \"勉強すればする　　　　　　頭がよくなる。\", \"ほど\" is required by the sentence grammar and context."
+      "explanation": "V-ば + V-辞書形 + ほど expresses proportional increase ('the more you study, the smarter you get')."
     },
     {
       "type": "multiple-choice",
-      "prompt": "＿に入れるのに最もよいものを選んでください。",
-      "question": "ああ、忘れちゃった！やはりメモを　　　　　　。",
+      "prompt": "（　）に入れるのに最もよいものを選んでください。",
+      "question": "ああ、忘れちゃった！やはりメモを（　　　）。",
       "options": [
         "しておけばよかった",
         "しておくはずだ",
@@ -173,12 +173,12 @@ export const lesson = {
         "しっぱなしだ"
       ],
       "correctAnswer": 0,
-      "explanation": "Correct answer is option 1: しておけばよかった. In \"ああ、忘れちゃった！やはりメモを　　　　　　。\", \"しておけばよかった\" is required by the sentence grammar and context."
+      "explanation": "V-ておけばよかった expresses regret over not having done something in advance ('I should have taken notes!')."
     },
     {
       "type": "multiple-choice",
-      "prompt": "＿に入れるのに最もよいものを選んでください。",
-      "question": "あまり勉強する時間がなかったけど、試験を受けた　　　　　　、合格した。",
+      "prompt": "（　）に入れるのに最もよいものを選んでください。",
+      "question": "あまり勉強する時間がなかったけど、試験を受けた（　　　）、合格した。",
       "options": [
         "とたん",
         "うちに",
@@ -186,12 +186,12 @@ export const lesson = {
         "としても"
       ],
       "correctAnswer": 2,
-      "explanation": "Correct answer is option 3: ところ. In \"あまり勉強する時間がなかったけど、試験を受けた　　　　　　、合格した。\", \"ところ\" is required by the sentence grammar and context."
+      "explanation": "V-た + ところ expresses discovering an outcome or result right after doing an action ('when I went ahead and took the exam, I passed')."
     },
     {
       "type": "multiple-choice",
-      "prompt": "＿に入れるのに最もよいものを選んでください。",
-      "question": "禁煙席　　　　　　タバコをすってはいけない席のことです。",
+      "prompt": "（　）に入れるのに最もよいものを選んでください。",
+      "question": "禁煙席（　　　）タバコをすってはいけない席のことです。",
       "options": [
         "というのに",
         "というのは",
@@ -199,12 +199,12 @@ export const lesson = {
         "といっても"
       ],
       "correctAnswer": 1,
-      "explanation": "Correct answer is option 2: というのは. In \"禁煙席　　　　　　タバコをすってはいけない席のことです。\", \"というのは\" is required by the sentence grammar and context."
+      "explanation": "AというのはBのことです defines a term ('what \"non-smoking seat\" means is a seat where smoking is prohibited')."
     },
     {
       "type": "multiple-choice",
-      "prompt": "＿に入れるのに最もよいものを選んでください。",
-      "question": "彼の職場は　　　　　　海外出張とは縁(えん)がない。",
+      "prompt": "（　）に入れるのに最もよいものを選んでください。",
+      "question": "彼の職場は（　　　）海外出張とは縁(えん)がない。",
       "options": [
         "まったく",
         "よく",
@@ -212,7 +212,24 @@ export const lesson = {
         "はじめて"
       ],
       "correctAnswer": 0,
-      "explanation": "Correct answer is option 1: まったく. In \"彼の職場は　　　　　　海外出張とは縁(えん)がない。\", \"まったく\" is required by the sentence grammar and context."
+      "explanation": "まったく～ない means 'not at all / completely unrelated to' (彼はまったく縁がない = has zero connection to overseas trips)."
     }
   ]
 };
+
+export const lessonMeta = {
+  "id": "n3-grammar-drills-set-c",
+  "jlptLevel": "N3",
+  "grammarPoints": [
+    "Grammar Drills: Evidence & Conjectures (Sets 07–09)"
+  ],
+  "generationConfig": {
+    "sentenceTemplates": [],
+    "vocabularyScope": [
+      "n3"
+    ],
+    "difficulty": "intermediate"
+  }
+};
+
+export default lesson;

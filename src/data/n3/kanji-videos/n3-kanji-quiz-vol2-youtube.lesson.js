@@ -1,7 +1,7 @@
 // JLPT N3 Lesson Module
 export const lesson = {
   "id": "n3-kanji-quiz-vol2-youtube",
-  "number": 14,
+  "number": 18,
   "title": "JLPT N3 Kanji Quiz Vol. 2: Compound Words & Jukugo Readings (YouTube Practice)",
   "shortTitle": "Kanji Quiz Vol. 2 (YouTube)",
   "category": "Kanji & Video",
@@ -33,13 +33,31 @@ export const lesson = {
           "en": "Please print out the meeting documents."
         }
       ]
+    },
+    {
+      "title": "2. High-Frequency N3 Kanji Compounds in Vol. 2",
+      "content": "Review the readings, meanings, and structural radicals for the core Vol. 2 compounds:",
+      "table": {
+        "headers": ["Kanji Compound", "Reading", "Meaning", "Orthographic Note"],
+        "rows": [
+          ["種類", "しゅるい", "Kind / Type", "種 uses 禾 (grain) + 重"],
+          ["会議", "かいぎ", "Meeting / Conference", "議 uses 言 (speech) + 義 (not 儀 or 犠)"],
+          ["海岸", "かいがん", "Coast / Seashore", "岸 uses 山 (mountain) + 厂 + 干"],
+          ["高価", "こうか", "Expensive / High-priced", "価 uses 亻 (person); distinguish from 効果 (effect)"],
+          ["宝石", "ほうせき", "Jewel / Gemstone", "宝 has 宀 (roof) + 玉"],
+          ["休暇", "きゅうか", "Holiday / Leave", "暇 uses 日 (sun), not 亻"],
+          ["知識", "ちしき", "Knowledge", "識 uses 言 (word), not 糸 (織)"],
+          ["授業", "じゅぎょう", "Class / Lesson", "授 uses 扌 (hand), not 受 alone"]
+        ]
+      },
+      "examples": []
     }
   ],
   "quiz": [
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "インターネットで植物のしゅるいを調べました。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "インターネットで植物の【しゅるい】を調べました。",
       "options": [
         "種数",
         "腫数",
@@ -47,12 +65,12 @@ export const lesson = {
         "腫類"
       ],
       "correctAnswer": 2,
-      "explanation": "Correct kanji is 種類."
+      "explanation": "種類 (shurui) means kind/type/species. 種 uses 禾 (grain radical) + 重."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "かいぎの最中に地震(じしん)が起きた。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "【かいぎ】の最中に地震(じしん)が起きた。",
       "options": [
         "会義",
         "会儀",
@@ -60,12 +78,12 @@ export const lesson = {
         "会議"
       ],
       "correctAnswer": 3,
-      "explanation": "Correct kanji is 会議."
+      "explanation": "会議 (kaigi) means meeting/conference. 議 combines 言 (speech radical) + 義."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "風が冷たかったが、かいがんをのんびり散歩した。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "風が冷たかったが、【かいがん】をのんびり散歩した。",
       "options": [
         "貝岩",
         "貝岸",
@@ -73,12 +91,12 @@ export const lesson = {
         "海岸"
       ],
       "correctAnswer": 3,
-      "explanation": "Correct kanji is 海岸."
+      "explanation": "海岸 (kaigan) means coast/seashore (海 sea + 岸 shore/bank)."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "必ずしもこうかな品がいいものとは限(かぎ)らない。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "必ずしも【こうかな】品がいいものとは限(かぎ)らない。",
       "options": [
         "効果な",
         "高価な",
@@ -86,12 +104,12 @@ export const lesson = {
         "工科な"
       ],
       "correctAnswer": 1,
-      "explanation": "Correct kanji is 高価な."
+      "explanation": "高価な (kouka na) means expensive/valuable (高 high + 価 price), unlike 効果 (effect)."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "彼女の目はまるでほうせきのように美しい。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "彼女の目はまるで【ほうせき】のように美しい。",
       "options": [
         "宗石",
         "宝石",
@@ -99,12 +117,12 @@ export const lesson = {
         "宗右"
       ],
       "correctAnswer": 1,
-      "explanation": "Correct kanji is 宝石."
+      "explanation": "宝石 (houseki) means jewel/gemstone. 宝 combines 宀 (roof) + 玉 (jewel)."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "田中さんはきゅうかのたびに海外旅行をしている。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "田中さんは【きゅうか】のたびに海外旅行をしている。",
       "options": [
         "休暇",
         "休可",
@@ -112,12 +130,12 @@ export const lesson = {
         "休段"
       ],
       "correctAnswer": 0,
-      "explanation": "Correct kanji is 休暇."
+      "explanation": "休暇 (kyuuka) means holiday/vacation. 暇 uses the 日 (sun/time) radical."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "鈴木さん来月、けっこんするそうだ。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "鈴木さんは来月、【けっこん】するそうだ。",
       "options": [
         "結婚",
         "吉婚",
@@ -125,12 +143,12 @@ export const lesson = {
         "桔婚"
       ],
       "correctAnswer": 0,
-      "explanation": "Correct kanji is 結婚."
+      "explanation": "結婚 (kekkon) means marriage. 結 uses 糸 (thread radical) + 吉."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "彼が人のものをぬすむわけがない。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "彼が人のものを【ぬすむ】わけがない。",
       "options": [
         "茨む",
         "盗む",
@@ -138,12 +156,12 @@ export const lesson = {
         "資む"
       ],
       "correctAnswer": 1,
-      "explanation": "Correct kanji is 盗む."
+      "explanation": "盗む (nusumu) means to steal. 盗 combines 次 + 皿 (dish)."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "彼の法律のちしきはすばらしい。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "彼の法律の【ちしき】はすばらしい。",
       "options": [
         "知繊",
         "知織",
@@ -151,12 +169,12 @@ export const lesson = {
         "知識"
       ],
       "correctAnswer": 3,
-      "explanation": "Correct kanji is 知識."
+      "explanation": "知識 (chishiki) means knowledge. 識 uses 言 (speech radical), unlike 織 (糸) or 職 (耳)."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "彼はじゅぎょうが終わったとたんすぐに帰った。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "彼は【じゅぎょう】が終わったとたんすぐに帰った。",
       "options": [
         "受業",
         "受美",
@@ -164,7 +182,7 @@ export const lesson = {
         "授美"
       ],
       "correctAnswer": 2,
-      "explanation": "Correct kanji is 授業."
+      "explanation": "授業 (jugyou) means class/lesson. 授 uses 扌 (hand radical) + 受."
     }
   ]
 };

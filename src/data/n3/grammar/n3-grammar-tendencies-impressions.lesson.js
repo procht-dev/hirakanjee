@@ -6,7 +6,7 @@ export const lesson = {
   "shortTitle": "Tendencies & Impressions (~気味, ~がち, ~っぽい)",
   "category": "Nuance & Impressions",
   "subtitle": "Convey subtle symptoms (~気味), negative tendencies (~がち), surface impressions (~っぽい), and typical nature (~らしい).",
-  "formula": "V-stem / N + 気味 (ぎみ) • V-stem / N + がち • N / Adj-stem + っぽい • N + らしい",
+  "formula": "V-ますstem / N + 気味 (ぎみ) • V-ますstem / N + がち • N / V-ますstem / いAdj-語幹 + っぽい • N + らしい",
   "description": "Learn the critical differences between physical/mental symptoms with ～気味, chronic habits with ～がち, casual evaluations with ～っぽい, and authentic qualities with ～らしい.",
   "sections": [
     {
@@ -28,7 +28,7 @@ export const lesson = {
     },
     {
       "title": "2. ～がち vs ～っぽい vs ～らしい",
-      "content": "• ～がち: Tends to happen easily and frequently (almost always negative habit or occurrence): 留守がち (often absent), 忘れがち (prone to forgetting).\n• ～っぽい: Resembles, has the feel of, or looks like (casual impression): 安っぽい (looks cheap), 子供っぽい (childish), 怒りっぽい (short-tempered).\n• ～らしい: Exhibits the true, typical, or ideal nature of that category: 男らしい (manly/chivalrous), 日本人らしい (typically Japanese in manners).",
+      "content": "• ～がち: Tends to happen easily and frequently (almost always negative habit or occurrence): 留守がち (often absent), 忘れがち (prone to forgetting).\n• ～っぽい: Resembles, has the feel of, or looks like (casual impression; acts like an い-adjective): 安っぽい (looks cheap), 子供っぽい (childish), 怒りっぽい (short-tempered).\n• ～らしい (N + らしい): Exhibits the true, typical, or ideal nature of that category: 男らしい (manly/chivalrous), 春らしい (truly spring-like), 日本人らしい (typically Japanese in manners).\n\nNote (N3 vs N4 らしい): N + らしい (typical/ideal nature, e.g. プロらしい) differs from N4 普通形 + らしい (hearsay/conjecture, e.g. 明日は雨らしい = 'I heard it will rain tomorrow').",
       "table": {
         "headers": [
           "Pattern",
@@ -44,7 +44,7 @@ export const lesson = {
           [
             "～っぽい",
             "Surface resemblance / casual tone",
-            "油っぽい, 白っぽい, 忘れっぽい"
+            "水っぽい, 子供っぽい, 忘れっぽい"
           ],
           [
             "～らしい",
@@ -83,7 +83,7 @@ export const lesson = {
       "romaji": "Kyou wa asa kara netsu ga atte, sukoshi _____ desu.",
       "romajiOptions": [
         "kazegimi",
-        "kaze gachi",
+        "kazegachi",
         "kazeppoi",
         "kazerashii"
       ]
@@ -104,10 +104,12 @@ export const lesson = {
       "romajiOptions": [
         "narigachi",
         "narigimi",
-        "naru rashii",
+        "narurashii",
         "narippoi"
       ]
-    }
+    },
+    { "type": "multiple-choice", "prompt": "Choose the casual suffix meaning 'easily prone to (forgetting)':", "question": "最近、年をとったせいか、少し（　　　）なった。", "options": ["忘れっぽく", "忘れらしく", "忘れ気味に", "忘れらしくて"], "correctAnswer": 0, "explanation": "Verb ます-stem + っぽい forms an い-adjective meaning 'prone to' (忘れっぽい -> 忘れっぽくなる).", "romaji": "Saikin, toshi o totta sei ka, sukoshi _____ natta.", "romajiOptions": ["wasureppoku", "wasurerashiku", "wasuregimi ni", "wasurerashikute"] },
+    { "type": "multiple-choice", "prompt": "Choose the suffix expressing authentic, ideal qualities:", "question": "桜が咲いて、やっと（　　　）暖かさになってきた。", "options": ["春らしい", "春っぽい", "春気味な", "春がちな"], "correctAnswer": 0, "explanation": "N + らしい expresses embodying the true, typical character of N (春らしい = truly spring-like).", "romaji": "Sakura ga saite, yatto _____ atatakasa ni natte kita.", "romajiOptions": ["harurashii", "haruppoi", "harugimi na", "harugachi na"] }
   ]
 };
 

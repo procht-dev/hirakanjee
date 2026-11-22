@@ -1,7 +1,7 @@
 // JLPT N3 Lesson Module
 export const lesson = {
   "id": "n3-kanji-150-speed-challenge-youtube",
-  "number": 17,
+  "number": 21,
   "title": "JLPT N3 Kanji Quiz 150: Rapid-Fire Flashcard Drills (YouTube Practice)",
   "shortTitle": "Kanji 150 Speed Challenge (YouTube)",
   "category": "Kanji & Video",
@@ -105,8 +105,8 @@ export const lesson = {
   "quiz": [
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "このコーヒーは、アメリカンにしてはこい。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "このコーヒーは、アメリカンにしては【こい】。",
       "options": [
         "農い",
         "濃い",
@@ -114,12 +114,12 @@ export const lesson = {
         "強い"
       ],
       "correctAnswer": 1,
-      "explanation": "Correct kanji is 濃い. In \"このコーヒーは、アメリカンにしてはこい。\", \"濃い\" is required by the sentence grammar and context."
+      "explanation": "濃い (koi) means strong/rich in flavor or color. 濃 uses the 氵 (water radical), unlike 農 (agriculture)."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "この作品について、そっちょくな意見をお願(ねが)いします。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "この作品について、【そっちょくな】意見をお願(ねが)いします。",
       "options": [
         "卒直な",
         "素直な",
@@ -127,12 +127,12 @@ export const lesson = {
         "率直な"
       ],
       "correctAnswer": 3,
-      "explanation": "Correct kanji is 率直な. In \"この作品について、そっちょくな意見をお願(ねが)いします。\", \"率直な\" is required by the sentence grammar and context."
+      "explanation": "率直な (sotchoku na) means frank/candid. Contrast with 素直な (sunao na, gentle/obedient)."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "この仕事は、年齢(ねんれい)・せいべつに関係なくできる。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "この仕事は、年齢(ねんれい)・【せいべつ】に関係なくできる。",
       "options": [
         "姓別",
         "性別",
@@ -140,12 +140,12 @@ export const lesson = {
         "牲別"
       ],
       "correctAnswer": 1,
-      "explanation": "Correct kanji is 性別. In \"この仕事は、年齢(ねんれい)・せいべつに関係なくできる。\", \"性別\" is required by the sentence grammar and context."
+      "explanation": "性別 (seibetsu) means gender/sex (性 nature/sex + 別 distinction), not 姓 (surname)."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "このしせつは、ゆっくり休養できるように作られた。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "この【しせつ】は、ゆっくり休養できるように作られた。",
       "options": [
         "私説",
         "市設",
@@ -153,12 +153,12 @@ export const lesson = {
         "志説"
       ],
       "correctAnswer": 2,
-      "explanation": "Correct kanji is 施設. In \"このしせつは、ゆっくり休養できるように作られた。\", \"施設\" is required by the sentence grammar and context."
+      "explanation": "施設 (shisetsu) means facility/institution. 設 uses 言 (speech) + 殳."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "この商店街には６０けんもの店があります。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "この商店街には６０【けん】もの店があります。",
       "options": [
         "軒",
         "件",
@@ -166,12 +166,12 @@ export const lesson = {
         "研"
       ],
       "correctAnswer": 0,
-      "explanation": "Correct kanji is 軒. In \"この商店街には６０けんもの店があります。\", \"軒\" is required by the sentence grammar and context."
+      "explanation": "軒 (-ken) is the counter for houses and shops. 軒 uses the 車 (vehicle/eaves) radical."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "このテレビは東南アジアでくみたてられている。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "このテレビは東南アジアで【くみたてられて】いる。",
       "options": [
         "組み立てられて",
         "但み立てられて",
@@ -179,12 +179,12 @@ export const lesson = {
         "俎み立てられて"
       ],
       "correctAnswer": 0,
-      "explanation": "Correct kanji is 組み立てられて. In \"このテレビは東南アジアでくみたてられている。\", \"組み立てられて\" is required by the sentence grammar and context."
+      "explanation": "組み立てられて (kumitaterarete) comes from 組み立てる (to assemble). 組 uses 糸 (thread radical) + 且."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "このにもつを航空便で送りたいんですが。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "この【にもつ】を航空便で送りたいんですが。",
       "options": [
         "何持",
         "荷持",
@@ -192,12 +192,12 @@ export const lesson = {
         "荷物"
       ],
       "correctAnswer": 3,
-      "explanation": "Correct kanji is 荷物. In \"このにもつを航空便で送りたいんですが。\", \"荷物\" is required by the sentence grammar and context."
+      "explanation": "荷物 (nimotsu) means luggage/baggage (荷 load with 艹 grass radical + 物 thing)."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "このバッグは丈夫(じょうぶ)で、その上かるい。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "このバッグは丈夫(じょうぶ)で、その上【かるい】。",
       "options": [
         "動い",
         "重い",
@@ -205,12 +205,12 @@ export const lesson = {
         "軽い"
       ],
       "correctAnswer": 3,
-      "explanation": "Correct kanji is 軽い. In \"このバッグは丈夫(じょうぶ)で、その上かるい。\", \"軽い\" is required by the sentence grammar and context."
+      "explanation": "軽い (karui) means light in weight. 軽 uses the 車 (vehicle) radical."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "これは欧州むけの製品です。日本では使えません。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "これは欧州【むけ】の製品です。日本では使えません。",
       "options": [
         "而け",
         "面け",
@@ -218,12 +218,12 @@ export const lesson = {
         "同け"
       ],
       "correctAnswer": 2,
-      "explanation": "Correct kanji is 向け. In \"これは欧州むけの製品です。日本では使えません。\", \"向け\" is required by the sentence grammar and context."
+      "explanation": "向け (-muke) means aimed at / intended for (欧州向け = aimed at Europe)."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "今晩とまってもいいでしょうか。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "今晩【とまっても】いいでしょうか。",
       "options": [
         "吐まっても",
         "泊まっても",
@@ -231,7 +231,24 @@ export const lesson = {
         "拍まっても"
       ],
       "correctAnswer": 1,
-      "explanation": "Correct kanji is 泊まっても. In \"今晩とまってもいいでしょうか。\", \"泊まっても\" is required by the sentence grammar and context."
+      "explanation": "泊まっても (tomattemo) means 'even if I stay overnight'. 泊 uses 氵 (water) + 白, distinct from 止まる (to stop)."
     }
   ]
 };
+
+export const lessonMeta = {
+  "id": "n3-kanji-150-speed-challenge-youtube",
+  "jlptLevel": "N3",
+  "grammarPoints": [
+    "Kanji 150 Speed Challenge (YouTube)"
+  ],
+  "generationConfig": {
+    "sentenceTemplates": [],
+    "vocabularyScope": [
+      "n3"
+    ],
+    "difficulty": "intermediate"
+  }
+};
+
+export default lesson;

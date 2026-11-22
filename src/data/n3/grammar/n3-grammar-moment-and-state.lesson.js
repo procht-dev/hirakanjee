@@ -1,7 +1,7 @@
 // JLPT N3 Lesson Module
 export const lesson = {
   "id": "n3-grammar-moment-and-state",
-  "number": 23,
+  "number": 13,
   "title": "JLPT N3 Grammar: Moment & Ongoing State (~ところ, ~ばかり, ~まま)",
   "shortTitle": "Moment & State (~ところ, ~ばかり, ~まま)",
   "category": "Temporal State",
@@ -11,7 +11,7 @@ export const lesson = {
   "sections": [
     {
       "title": "1. ～ところ (Precise Moment in Time)",
-      "content": "～ところ pinpoints an exact stage of an action depending on the preceding verb form:\n• Dictionary form + ところ: Just about to do (これから始めるところ).\n• ～ている + ところ: Right in the middle of doing (今やっているところ).\n• ～た + ところ: Just finished doing that very instant (今終わったところ).",
+      "content": "～ところ pinpoints an exact stage of an action depending on the preceding verb form:\n• Dictionary form + ところ: Just about to do (これから始めるところ).\n• ～ている + ところ: Right in the middle of doing (今やっているところ).\n• ～た + ところ: Just finished doing that very instant (今終わったところ).\n• N3 Secondary Usage (V-た + ところ、～): \"When I did X, Y happened / was discovered\" (marking an unexpected or positive outcome immediately following an action): 試験を受けたところ、合格した (When I took the exam, I passed).",
       "table": {
         "headers": ["Verb Form", "Pattern", "Meaning", "Example"],
         "rows": [
@@ -58,7 +58,7 @@ export const lesson = {
     },
     {
       "title": "3. ～まま (Leaving a State Unchanged)",
-      "content": "～まま indicates that an action was performed or a state was maintained while leaving another condition unchanged, often contrary to customary practice.\n\nConnections:\n• Verb-た + まま (did X and left it as-is): 靴を履いたまま上がる (enter with shoes still on).\n• Verb-ない + まま (without doing X): 何も言わないまま去った (left without saying anything).\n• Noun + の + まま (in its original form): 生のまま食べる (eat it raw).",
+      "content": "～まま indicates that an action was performed or a state was maintained while leaving another condition unchanged, often contrary to customary practice.\n\nConnections:\n• Verb-た + まま (did X and left it as-is): 靴を履いたまま上がる (enter with shoes still on).\n• Verb-ない + まま (without doing X): 何も言わないまま去った (left without saying anything).\n• い-Adj + まま / な-Adj-な + まま (unchanged quality): 新鮮なまま保存する (preserve while still fresh).\n• Noun + の + まま (in its original form): 生のまま食べる (eat it raw).",
       "table": {
         "headers": ["Grammar Point", "Temporal Focus", "Subjectivity", "Core Idea"],
         "rows": [
@@ -108,29 +108,22 @@ export const lesson = {
         "There is no difference in meaning or nuance"
       ],
       "correctAnswer": 0,
-      "explanation": "～たところ strictly denotes the immediate moment of completion ('just this second'), while ～たばかり relies on the speaker's subjective perception of recency.",
-      "romaji": "How does tabeta bakari differ from tabeta tokoro?",
-      "romajiOptions": [
-        "Subjective recency vs immediate physical moment",
-        "Only used for future events",
-        "Only used for negative actions",
-        "No difference in nuance"
-      ]
+      "explanation": "～たところ strictly denotes the immediate moment of completion ('just this second'), while ～たばかり relies on the speaker's subjective perception of recency."
     },
     {
       "type": "fill-blank",
       "prompt": "Fill in the blank (\"just arrived this morning\"): ",
-      "sentence": "今朝日本に着い___。",
-      "blankWord": "たばかりです",
+      "sentence": "今朝、日本に___。",
+      "blankWord": "着いたばかりです",
       "options": [
-        "たばかりです",
-        "ているところです",
-        "るままです",
-        "たままです"
+        "着いたばかりです",
+        "着くところです",
+        "着いたままです",
+        "着くばかりです"
       ],
       "correctAnswer": 0,
       "explanation": "着いたばかりです expresses having just arrived recently.",
-      "romaji": "Kesa Nihon ni tsui___."
+      "romaji": "Kesa, Nihon ni ___."
     },
     {
       "type": "fill-blank",

@@ -1,7 +1,7 @@
 // JLPT N3 Lesson Module
 export const lesson = {
   "id": "n3-grammar-change-and-habit",
-  "number": 24,
+  "number": 14,
   "title": "JLPT N3 Grammar: Change & Decisions (~ようになる, ~ようにする, ~ことになる, ~ことにする)",
   "shortTitle": "Change & Decisions (~ようになる, ~ようにする, etc.)",
   "category": "Change & Decision",
@@ -118,23 +118,16 @@ export const lesson = {
         "Neither involves effort"
       ],
       "correctAnswer": 0,
-      "explanation": "ようにする indicates mindful, intentional effort ('make it a point to...'), whereas ようになる highlights the transition itself.",
-      "romaji": "Which implies conscious deliberate effort?",
-      "romajiOptions": [
-        "you ni suru (conscious effort)",
-        "you ni naru (natural transition)",
-        "Both are natural changes",
-        "Neither"
-      ]
+      "explanation": "ようにする indicates mindful, intentional effort ('make it a point to...'), whereas ようになる highlights the transition itself."
     },
     {
       "type": "fill-blank",
       "prompt": "Fill in the blank (company arrangement / external decision): ",
       "sentence": "来月大阪に引っ越す___なった。",
-      "blankWord": "こと",
+      "blankWord": "ことに",
       "options": [
-        "こと",
-        "よう",
+        "ことに",
+        "ように",
         "はず",
         "わけ"
       ],
@@ -146,10 +139,10 @@ export const lesson = {
       "type": "fill-blank",
       "prompt": "Fill in the blank (personal resolution): ",
       "sentence": "今年からお酒をやめる___した。",
-      "blankWord": "こと",
+      "blankWord": "ことに",
       "options": [
-        "こと",
-        "よう",
+        "ことに",
+        "ように",
         "はず",
         "つもり"
       ],
