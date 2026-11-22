@@ -121,8 +121,6 @@ export default function ScriptGrid({ sections, scriptName = 'hiragana' }) {
     try {
       if (window.db?.setCharLearned) {
         await window.db.setCharLearned(scriptName, char, willBeLearned);
-      } else if (window.db?.recordReview && willBeLearned) {
-        await window.db.recordReview(scriptName, char, 100);
       }
     } catch (err) {
       console.warn('Error toggling character learned in DB:', err);

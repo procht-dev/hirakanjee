@@ -30,6 +30,13 @@ export default function AiQuizCoachModal({
   const [loading, setLoading] = useState(false);
   const [explanationData, setExplanationData] = useState(null);
   const [audioPlaying, setAudioPlaying] = useState(false);
+  const audioTimerRef = React.useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (audioTimerRef.current) clearTimeout(audioTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     if (!isOpen || !question) return;
@@ -65,9 +72,10 @@ export default function AiQuizCoachModal({
 
   const handlePlayAudio = (text) => {
     if (!text) return;
+    if (audioTimerRef.current) clearTimeout(audioTimerRef.current);
     setAudioPlaying(true);
     speakJapanese(text);
-    setTimeout(() => setAudioPlaying(false), 1400);
+    audioTimerRef.current = setTimeout(() => setAudioPlaying(false), 1400);
   };
 
   const cleanHtml = (text) => {

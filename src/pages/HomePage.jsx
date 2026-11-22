@@ -51,7 +51,7 @@ export default function HomePage() {
               <Link to="/learn/hiragana" className="btn-primary">Study Hiragana</Link>
             </div>
             <div className="topic-card">
-              <h3>Katakana (72)</h3>
+              <h3>Katakana (71)</h3>
               <p>Learn script for loanwords and onomatopoeia with guided stroke recognition.</p>
               <Link to="/learn/katakana" className="btn-primary">Study Katakana</Link>
             </div>
@@ -112,12 +112,12 @@ export default function HomePage() {
             <div className="topic-card">
               <h3>Conditional Forms</h3>
               <p>Four conditional structures: たら, ば, と, なら.</p>
-              <Link to="/learn/n4/tara" className="btn-primary">Start Lesson</Link>
+              <Link to="/learn/n4/tara-conditional" className="btn-primary">Start Lesson</Link>
             </div>
             <div className="topic-card">
               <h3>Passive & Causative</h3>
               <p>受身・使役 — describe actions done to or caused for others.</p>
-              <Link to="/learn/n4/passive" className="btn-primary">Start Lesson</Link>
+              <Link to="/learn/n4/passive-ukemi" className="btn-primary">Start Lesson</Link>
             </div>
             <div className="topic-card">
               <h3>Potential Form</h3>
@@ -132,7 +132,7 @@ export default function HomePage() {
             <div className="topic-card">
               <h3>Listening Practice</h3>
               <p>Graded N4 listening drills with native speakers.</p>
-              <Link to="/learn/n4/n4-listening-module-1" className="btn-primary">Start Listening</Link>
+              <Link to="/learn/n4/n4-listening-01-10" className="btn-primary">Start Listening</Link>
             </div>
           </div>
         </section>

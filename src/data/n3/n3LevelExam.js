@@ -20,8 +20,8 @@ export const n3LevelExamLesson = {
   quiz: [
   {
     "type": "multiple-choice",
-    "prompt": "Choose the correct kanji for the underlined word:",
-    "question": "1か月で漢字を全部おぼえられるわけがない。",
+    "prompt": "Choose the correct kanji for 【おぼえられる】:",
+    "question": "1か月で漢字を全部【おぼえられる】わけがない。",
     "options": [
       "思えられる",
       "覚えられる",
@@ -33,8 +33,8 @@ export const n3LevelExamLesson = {
   },
   {
     "type": "multiple-choice",
-    "prompt": "Choose the correct kanji for the underlined word:",
-    "question": "スケジュールの＿＿＿＿＿が簡単になった。",
+    "prompt": "Choose the correct kanji for 【かんり】 (management):",
+    "question": "スケジュールの【かんり】が簡単になった。",
     "options": [
       "官理",
       "菅理",
@@ -46,8 +46,8 @@ export const n3LevelExamLesson = {
   },
   {
     "type": "multiple-choice",
-    "prompt": "Choose the correct kanji for the underlined word:",
-    "question": "あの先生は生徒に対してとても＿＿＿＿＿。",
+    "prompt": "Choose the correct kanji for 【きびしい】 (strict):",
+    "question": "あの先生は生徒に対してとても【きびしい】。",
     "options": [
       "厳しい",
       "厳い",
@@ -59,8 +59,8 @@ export const n3LevelExamLesson = {
   },
   {
     "type": "multiple-choice",
-    "prompt": "Choose the correct kanji for the underlined word:",
-    "question": "一週間の足の＿＿＿＿＿が続いている。",
+    "prompt": "Choose the correct kanji for 【いたみ】 (pain):",
+    "question": "一週間の足の【いたみ】が続いている。",
     "options": [
       "痛み",
       "病み",
@@ -72,8 +72,8 @@ export const n3LevelExamLesson = {
   },
   {
     "type": "multiple-choice",
-    "prompt": "Choose the correct kanji for the underlined word:",
-    "question": "日本の住宅は欧米と＿＿＿＿＿して狭い。",
+    "prompt": "Choose the correct kanji for 【ひかく】 (comparison):",
+    "question": "日本の住宅は欧米と【ひかく】して狭い。",
     "options": [
       "比確",
       "批確",
@@ -98,8 +98,8 @@ export const n3LevelExamLesson = {
   },
   {
     "type": "multiple-choice",
-    "prompt": "Choose the correct kanji for the underlined word:",
-    "question": "会議のしりょうを印刷してください。",
+    "prompt": "Choose the correct kanji for 【しりょう】 (materials / documents):",
+    "question": "会議の【しりょう】を印刷してください。",
     "options": [
       "資科",
       "資料",

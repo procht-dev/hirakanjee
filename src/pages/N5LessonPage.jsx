@@ -21,6 +21,7 @@ import { kanjiN5Data } from '../data/kanjiN5Data';
 import { getLearningQuizForLesson } from '../data/n5/learningQuizEngine';
 import {
   getStoredProgression,
+  isLevelUnlocked,
   isLessonUnlocked,
   isLessonCompleted,
   recordQuizCompletion,
@@ -66,11 +67,11 @@ export default function N5LessonPage({ settings = {} }) {
     return () => window.removeEventListener('progressionUpdated', handleProgUpdate);
   }, []);
 
-  const lookup = lessonLookupMap.get(lessonId) || { lesson: combinedLessons[0], index: 0 };
-  const currentLesson = lookup.lesson;
-  const lessonIndex = lookup.index;
-  const isN3 = currentLesson?.id?.startsWith('n3-') || allN3Lessons.some((l) => l.id === currentLesson?.id);
-  const isN4 = currentLesson?.id?.startsWith('n4-') || allN4Lessons.some((l) => l.id === currentLesson?.id);
+  const lookup = lessonLookupMap.get(lessonId) || null;
+  const currentLesson = lookup?.lesson || null;
+  const lessonIndex = lookup ? lookup.index : -1;
+  const isN3 = Boolean(currentLesson && (currentLesson.id?.startsWith('n3-') || allN3Lessons.some((l) => l.id === currentLesson.id)));
+  const isN4 = Boolean(currentLesson && (currentLesson.id?.startsWith('n4-') || allN4Lessons.some((l) => l.id === currentLesson.id)));
   const levelCode = isN3 ? 'N3' : isN4 ? 'N4' : 'N5';
   const levelPrefix = isN3 ? 'n3' : isN4 ? 'n4' : 'n5';
   const nextUnlockedLevel = isN3 ? 'N2' : isN4 ? 'N3' : 'N4';
@@ -85,11 +86,12 @@ export default function N5LessonPage({ settings = {} }) {
     currentLesson?.id === 'n3-level-exam'
   );
 
-  const isUnlocked = isLessonUnlocked(currentLesson?.id, levelCode, progData);
-  const isCompleted = isLessonCompleted(currentLesson?.id, levelCode, progData);
+  const isUnlocked = currentLesson ? isLessonUnlocked(currentLesson.id, levelCode, progData) : false;
+  const isCompleted = currentLesson ? isLessonCompleted(currentLesson.id, progData) : false;
+  const levelAllowed = currentLesson ? isLevelUnlocked(levelCode, progData) : false;
 
   const prevLesson = lessonIndex > 0 ? combinedLessons[lessonIndex - 1] : null;
-  const nextLesson = lessonIndex < combinedLessons.length - 1 ? combinedLessons[lessonIndex + 1] : null;
+  const nextLesson = lessonIndex >= 0 && lessonIndex < combinedLessons.length - 1 ? combinedLessons[lessonIndex + 1] : null;
 
   // Current curriculum section
   const currentSection =
@@ -311,6 +313,7 @@ export default function N5LessonPage({ settings = {} }) {
 
   // Start Skip Exam Session
   const handleStartSkipExam = useCallback(() => {
+    if (!currentLesson || !levelAllowed) return;
     let questionsToUse = [];
     if (currentLesson?.quiz && currentLesson.quiz.length > 0) {
       questionsToUse = [...currentLesson.quiz].sort(() => Math.random() - 0.5).slice(0, 8);
@@ -323,7 +326,7 @@ export default function N5LessonPage({ settings = {} }) {
     setActiveChainTitle('');
     setIsPracticing(true);
     scrollToPageTop();
-  }, [currentLesson, scrollToPageTop]);
+  }, [currentLesson, levelAllowed, scrollToPageTop]);
 
   // Start Learning Quiz Session
   const handleStartLearning = useCallback(() => {
@@ -425,12 +428,12 @@ export default function N5LessonPage({ settings = {} }) {
           .catch((err) => console.warn('Failed to save lesson progress:', err));
       }
     } else {
-      recordQuizCompletion(currentLesson.id, quizMode, totalScore, isUpperLevel);
-      if (window.db?.saveLessonProgress) {
+      const updated = recordQuizCompletion(currentLesson.id, quizMode, totalScore, isUpperLevel);
+      if (updated?.completed && window.db?.saveLessonProgress) {
         window.db
-          .saveLessonProgress(currentLesson.id, true, totalScore)
-          .then((updated) => {
-            if (updated) setDbProgress(updated);
+          .saveLessonProgress(currentLesson.id, true, updated.quizScore)
+          .then((dbMap) => {
+            if (dbMap) setDbProgress(dbMap);
           })
           .catch((err) => console.warn('Failed to save lesson progress:', err));
       }
@@ -440,7 +443,7 @@ export default function N5LessonPage({ settings = {} }) {
   // Reset when lessonId or modeParam changes
   useEffect(() => {
     scrollToPageTop();
-    if (modeParam === 'skip') {
+    if (modeParam === 'skip' && levelAllowed) {
       handleStartSkipExam();
       return;
     }
@@ -450,7 +453,7 @@ export default function N5LessonPage({ settings = {} }) {
     setActiveQuizQuestions([]);
     setActiveChainId(null);
     setActiveChainTitle('');
-  }, [lessonId, modeParam, isUpperLevel, scrollToPageTop, handleStartSkipExam]);
+  }, [lessonId, modeParam, isUpperLevel, levelAllowed, scrollToPageTop, handleStartSkipExam]);
 
   // Distinct categories for Kanji Checklist
   const kanjiCategories = useMemo(() => {
@@ -537,7 +540,33 @@ export default function N5LessonPage({ settings = {} }) {
     return getLessonChainProgress(currentLesson?.id);
   }, [currentLesson?.id, progressionVer]);
 
-  const lessonRecord = dbProgress[currentLesson.id] || null;
+  const lessonRecord = currentLesson ? (dbProgress[currentLesson.id] || null) : null;
+
+  if (!currentLesson) {
+    return (
+      <div className="n5-lesson-page">
+        <div className="lesson-locked-container">
+          <div className="lesson-locked-card">
+            <div className="locked-shield-icon">
+              <AiOutlineLock size={52} />
+            </div>
+            <h2>Lesson Not Found</h2>
+            <p className="lesson-locked-sub">
+              The requested lesson (&ldquo;{lessonId}&rdquo;) could not be found in the curriculum.
+            </p>
+            <div className="lesson-locked-actions">
+              <button className="practice-btn-primary" onClick={() => navigate('/learn')}>
+                <AiOutlineArrowLeft size={16} /> Return to Curriculum
+              </button>
+              <button className="practice-btn-secondary" onClick={() => navigate('/')}>
+                Go Home
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   // =========================================================
   // VIEW: ACTIVE QUIZ OR PRACTICE SESSION
@@ -589,7 +618,8 @@ export default function N5LessonPage({ settings = {} }) {
   // =========================================================
   // VIEW: LOCKED LESSON SCREEN (GATED PROGRESSION)
   // =========================================================
-  if (!isUnlocked && !isPracticing && modeParam !== 'skip') {
+  if (!isUnlocked && !isPracticing && !(modeParam === 'skip' && levelAllowed)) {
+    const requiredPrevExam = levelCode === 'N3' ? 'N4' : 'N5';
     return (
       <div className="n5-lesson-page">
         <LessonHeader
@@ -609,12 +639,16 @@ export default function N5LessonPage({ settings = {} }) {
             </div>
             <h2>{currentLesson?.title || 'Lesson'} is Locked</h2>
             <p className="lesson-locked-sub">
-              This lesson is currently locked in progression. Complete both the Learning Quiz and Practice Quiz for {prevLesson ? `"${prevLesson.shortTitle || prevLesson.title}"` : 'the previous lesson'}, or take the Skip Exam to test out of this lesson right now.
+              {!levelAllowed
+                ? `JLPT ${levelCode} is currently locked. Pass the JLPT ${requiredPrevExam} Comprehensive Level Exam with a score of 80% or higher to unlock JLPT ${levelCode} lessons.`
+                : `This lesson is currently locked in progression. Complete the Practice Quiz (70%+) for ${prevLesson ? `"${prevLesson.shortTitle || prevLesson.title}"` : 'the previous lesson'}, or take the Skip Exam (80%+) to test out of this lesson right now.`}
             </p>
             <div className="lesson-locked-actions">
-              <button className="practice-btn-primary" onClick={handleStartSkipExam}>
-                <AiOutlineThunderbolt size={16} /> Take Skip Exam (Test Out)
-              </button>
+              {levelAllowed && (
+                <button className="practice-btn-primary" onClick={handleStartSkipExam}>
+                  <AiOutlineThunderbolt size={16} /> Take Skip Exam (Test Out)
+                </button>
+              )}
               <button className="practice-btn-secondary" onClick={() => navigate('/learn')}>
                 <AiOutlineArrowLeft size={16} /> Return to Curriculum
               </button>

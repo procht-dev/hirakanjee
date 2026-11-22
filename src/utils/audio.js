@@ -22,6 +22,7 @@ class JapaneseAudioPlayer {
     this.voice = null;
     this.allVoices = [];
     this.currentAudio = null;
+    this.currentAudioUrl = null;
     this.isSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
     this.settings = this.loadSettings();
 
@@ -47,6 +48,9 @@ class JapaneseAudioPlayer {
 
   saveSettings(newSettings) {
     this.settings = { ...this.settings, ...newSettings };
+    if (newSettings.selectedWebVoice !== undefined) {
+      this.initVoice();
+    }
     try {
       localStorage.setItem('hirakanjee_voice_settings', JSON.stringify(this.settings));
       window.dispatchEvent(new CustomEvent('hirakanjee_voice_settings_changed', { detail: this.settings }));
@@ -107,16 +111,17 @@ class JapaneseAudioPlayer {
   }
 
   async checkServerHealth(url = this.settings.voicevoxUrl) {
+    const controller = new AbortController();
+    const id = setTimeout(() => controller.abort(), 1200);
     try {
-      const controller = new AbortController();
-      const id = setTimeout(() => controller.abort(), 1200);
       const res = await fetch(`${url.replace(/\/+$/, '')}/version`, {
         signal: controller.signal,
       });
-      clearTimeout(id);
       return res.ok;
     } catch (e) {
       return false;
+    } finally {
+      clearTimeout(id);
     }
   }
 
@@ -132,6 +137,23 @@ class JapaneseAudioPlayer {
       default:
         return { rate: 0.95, pitch: 1.0 };
     }
+  }
+
+  resolveEffectiveSpeechParams(options = {}) {
+    const personaMod = this.getPersonaModifiers(options.persona || this.settings.persona);
+    const hasCustomRate =
+      this.settings.rate !== undefined &&
+      this.settings.rate !== null &&
+      this.settings.rate !== DEFAULT_SETTINGS.rate;
+    const hasCustomPitch =
+      this.settings.pitch !== undefined &&
+      this.settings.pitch !== null &&
+      this.settings.pitch !== DEFAULT_SETTINGS.pitch;
+
+    return {
+      rate: options.rate ?? (hasCustomRate ? this.settings.rate : personaMod.rate),
+      pitch: options.pitch ?? (hasCustomPitch ? this.settings.pitch : personaMod.pitch),
+    };
   }
 
   async speakVoicevox(text, options = {}) {
@@ -153,13 +175,10 @@ class JapaneseAudioPlayer {
 
       const queryJson = await queryRes.json();
 
-      // Apply speed / pitch modifiers if customized
-      if (options.rate || this.settings.rate) {
-        queryJson.speedScale = (options.rate || this.settings.rate);
-      }
-      if (options.pitch || this.settings.pitch) {
-        queryJson.pitchScale = (options.pitch || this.settings.pitch) - 1.0;
-      }
+      // Apply effective speed / pitch modifiers honoring persona preset
+      const effectiveParams = this.resolveEffectiveSpeechParams(options);
+      queryJson.speedScale = effectiveParams.rate;
+      queryJson.pitchScale = effectiveParams.pitch - 1.0;
 
       // Step 2: Request synthesized WAV audio binary
       const synthRes = await fetch(`${url}/synthesis?speaker=${speaker}`, {
@@ -179,14 +198,25 @@ class JapaneseAudioPlayer {
       const audioUrl = URL.createObjectURL(audioBlob);
       const audio = new Audio(audioUrl);
       this.currentAudio = audio;
-      audio.onended = () => {
+      this.currentAudioUrl = audioUrl;
+
+      const cleanupUrl = () => {
+        if (this.currentAudioUrl === audioUrl) {
+          this.currentAudioUrl = null;
+        }
         URL.revokeObjectURL(audioUrl);
-        if (this.currentAudio === audio) this.currentAudio = null;
+        if (this.currentAudio === audio) {
+          this.currentAudio = null;
+        }
       };
+
+      audio.onended = cleanupUrl;
+      audio.onerror = cleanupUrl;
       await audio.play();
       return true;
     } catch (err) {
       console.warn('VOICEVOX audio failed or server offline. Falling back to Web Speech:', err.message);
+      this.stop();
       // Seamless graceful fallback
       this.speakWebSpeech(text, options);
       return false;
@@ -214,9 +244,9 @@ class JapaneseAudioPlayer {
         utterance.voice = this.voice;
       }
 
-      const personaMod = this.getPersonaModifiers(options.persona || this.settings.persona);
-      utterance.rate = options.rate || this.settings.rate || personaMod.rate;
-      utterance.pitch = options.pitch || this.settings.pitch || personaMod.pitch;
+      const { rate, pitch } = this.resolveEffectiveSpeechParams(options);
+      utterance.rate = rate;
+      utterance.pitch = pitch;
 
       window.speechSynthesis.speak(utterance);
     } catch (err) {
@@ -240,10 +270,18 @@ class JapaneseAudioPlayer {
   stop() {
     if (this.currentAudio) {
       try {
+        this.currentAudio.onended = null;
+        this.currentAudio.onerror = null;
         this.currentAudio.pause();
         this.currentAudio.currentTime = 0;
       } catch (e) {}
       this.currentAudio = null;
+    }
+    if (this.currentAudioUrl) {
+      try {
+        URL.revokeObjectURL(this.currentAudioUrl);
+      } catch (e) {}
+      this.currentAudioUrl = null;
     }
     if (this.isSupported) {
       try {

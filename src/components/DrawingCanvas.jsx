@@ -23,6 +23,8 @@ export default function DrawingCanvas({
 }) {
   const canvasRef = useRef(null);
   const currentStrokeRef = useRef(null);
+  const animIntervalRef = useRef(null);
+  const animTimeoutRef = useRef(null);
   const [strokes, setStrokes] = useState([]);
   const [redoList, setRedoList] = useState([]);
   const [penSize, setPenSize] = useState(14);
@@ -35,23 +37,35 @@ export default function DrawingCanvas({
 
   const strokeGuide = overlayChar ? getStrokeDataForChar(overlayChar) : null;
 
+  useEffect(() => {
+    return () => {
+      if (animIntervalRef.current) clearInterval(animIntervalRef.current);
+      if (animTimeoutRef.current) clearTimeout(animTimeoutRef.current);
+    };
+  }, []);
+
   const handlePlayStrokeOrder = useCallback(() => {
     if (!strokeGuide || !strokeGuide.strokes || isAnimatingOrder) return;
+    if (animIntervalRef.current) clearInterval(animIntervalRef.current);
+    if (animTimeoutRef.current) clearTimeout(animTimeoutRef.current);
+
     setIsAnimatingOrder(true);
     setActiveAnimatingStroke(0);
 
     const strokeCount = strokeGuide.strokes.length;
     let currentIdx = 0;
 
-    const interval = setInterval(() => {
+    animIntervalRef.current = setInterval(() => {
       currentIdx++;
       if (currentIdx < strokeCount) {
         setActiveAnimatingStroke(currentIdx);
       } else {
-        clearInterval(interval);
-        setTimeout(() => {
+        clearInterval(animIntervalRef.current);
+        animIntervalRef.current = null;
+        animTimeoutRef.current = setTimeout(() => {
           setIsAnimatingOrder(false);
           setActiveAnimatingStroke(-1);
+          animTimeoutRef.current = null;
         }, 800);
       }
     }, 950);

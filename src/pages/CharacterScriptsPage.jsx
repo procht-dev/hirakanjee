@@ -231,14 +231,20 @@ export default function CharacterScriptsPage({ defaultTab = 'hiragana' }) {
       return [...katakanaBasic, ...katakanaDakuon];
     }
     if (activeTab === 'kanji') {
-      return kanjiAllData.map((k) => ({
-        char: k.char,
-        romaji: k.meaning || k.onyomi,
-        meaning: k.meaning,
-      }));
+      return kanjiAllData
+        .filter((k) => {
+          if (k.level === 'N5') return isN5Unlocked;
+          if (k.level === 'N4') return isN4Unlocked;
+          return true;
+        })
+        .map((k) => ({
+          char: k.char,
+          romaji: k.meaning || k.onyomi,
+          meaning: k.meaning,
+        }));
     }
     return hiraganaBasic;
-  }, [activeTab]);
+  }, [activeTab, isN5Unlocked, isN4Unlocked]);
 
   return (
     <div className="page-content character-scripts-page">
@@ -280,7 +286,7 @@ export default function CharacterScriptsPage({ defaultTab = 'hiragana' }) {
               onClick={() => handleTabChange('katakana')}
             >
               <span>Katakana</span>
-              <span className="script-tab-count">72</span>
+              <span className="script-tab-count">71</span>
             </button>
             <button
               type="button"
@@ -288,7 +294,7 @@ export default function CharacterScriptsPage({ defaultTab = 'hiragana' }) {
               onClick={() => handleTabChange('kanji')}
             >
               <span>Kanji</span>
-              <span className="script-tab-count">234</span>
+              <span className="script-tab-count">{kanjiStats.total}</span>
             </button>
           </div>
 

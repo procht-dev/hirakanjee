@@ -30,6 +30,13 @@ export default function AiConversationDrawer({ isOpen, onClose }) {
   const [isSending, setIsSending] = useState(false);
   const [audioPlayingId, setAudioPlayingId] = useState(null);
   const messagesEndRef = useRef(null);
+  const audioTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (audioTimerRef.current) clearTimeout(audioTimerRef.current);
+    };
+  }, []);
 
   const currentScenario = AI_CONFIG.conversationScenarios.find((s) => s.id === selectedScenarioId) || AI_CONFIG.conversationScenarios[0];
 
@@ -97,9 +104,10 @@ export default function AiConversationDrawer({ isOpen, onClose }) {
 
   const handlePlayAudio = (msgId, text) => {
     if (!text) return;
+    if (audioTimerRef.current) clearTimeout(audioTimerRef.current);
     setAudioPlayingId(msgId);
     speakJapanese(text.replace(/\(.*?\)/g, ''));
-    setTimeout(() => setAudioPlayingId(null), 1800);
+    audioTimerRef.current = setTimeout(() => setAudioPlayingId(null), 1800);
   };
 
   const handleResetConversation = () => {
@@ -136,7 +144,7 @@ export default function AiConversationDrawer({ isOpen, onClose }) {
         {/* Feature 3 Architecture / Placeholder Notice */}
         <div className="drawer-dev-banner">
           <AiOutlineInfoCircle size={15} />
-          <span>Feature 3 Architecture: Conversational Dialogue Drawer (Ready for future modifications)</span>
+          <span>Offline Roleplay Tutor — Practice real scenarios locally with Web Speech and local AI.</span>
         </div>
 
         {/* Scenario Tabs */}

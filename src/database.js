@@ -1,9 +1,14 @@
 const path = require('path');
-const { app } = require('electron');
+let app = null;
+try {
+  ({ app } = require('electron'));
+} catch {
+  app = null;
+}
 const Database = require('better-sqlite3');
 
 const userDataDir = app && typeof app.getPath === 'function' ? app.getPath('userData') : path.join(__dirname, '..');
-const dbPath = path.join(userDataDir, 'hirakanjee.db');
+const dbPath = process.env.HIRAKANJEE_DB_PATH || path.join(userDataDir, 'hirakanjee.db');
 const db = new Database(dbPath);
 
 // Set up pragmas for performance and enable foreign keys
@@ -13,6 +18,30 @@ db.pragma('foreign_keys = ON');
 // SRS interval definitions in days:
 // 0: New, 1: 4h (0.167d), 2: 8h (0.333d), 3: 1d, 4: 3d, 5: 7d, 6: 14d, 7: 30d, 8: 120d (Burned)
 const SRS_INTERVALS = [0, 0.167, 0.333, 1.0, 3.0, 7.0, 14.0, 30.0, 120.0];
+
+function clampScore(score) {
+  const num = Number(score);
+  if (!Number.isFinite(num)) return 0;
+  return Math.max(0, Math.min(100, num));
+}
+
+function normalizeTimestamp(ts) {
+  if (!ts || typeof ts !== 'string') return '';
+  const trimmed = ts.trim();
+  if (/^\d{4}-\d{2}-\d{2}\s\d{2}:\d{2}:\d{2}/.test(trimmed) && !/[Z+-]\d*$/.test(trimmed)) {
+    return trimmed.replace(' ', 'T') + 'Z';
+  }
+  return trimmed;
+}
+
+function toLocalDateKey(input = new Date()) {
+  const d = input instanceof Date ? input : new Date(normalizeTimestamp(String(input)) || input);
+  if (Number.isNaN(d.getTime())) return null;
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
 
 function initializeDatabase() {
   const transaction = db.transaction(() => {
@@ -82,10 +111,8 @@ function initializeDatabase() {
       const defaultSettings = [
         ['darkMode', false],
         ['appearance', 'classic'],
-        ['accent', 'blue'],
+        ['accent', 'orange'],
         ['defaultPracticeMode', 'hiragana'],
-        ['showNotifications', true],
-        ['autoLaunch', false],
       ];
       const insertSettingStmt = db.prepare(`
         INSERT OR IGNORE INTO UserSettings (key, value) VALUES (?, ?)
@@ -138,34 +165,55 @@ function initializeDatabase() {
  * and logs the attempt in PracticeLogs.
  */
 function recordReview(userId, script, char, score) {
-  const isCorrect = score >= 70 ? 1 : 0;
-  const now = new Date().toISOString();
+  if (!char || typeof char !== 'string') {
+    throw new Error('Invalid character for review');
+  }
+  const safeScript = typeof script === 'string' && script.trim() ? script.trim() : 'hiragana';
+  const safeScore = clampScore(score);
+  const isCorrect = safeScore >= 70 ? 1 : 0;
+  const nowMs = Date.now();
+  const now = new Date(nowMs).toISOString();
 
   const getStmt = db.prepare(`
     SELECT * FROM CharacterMastery WHERE user_id = ? AND script = ? AND char = ?
   `);
-  let current = getStmt.get(userId, script, char);
+  const current = getStmt.get(userId, safeScript, char);
 
-  let newStage = 1;
-  let newMastery = Math.round(score);
+  let newStage = isCorrect ? 1 : 0;
+  let newMastery = Math.round(safeScore);
   let totalReviews = 1;
   let correctReviews = isCorrect ? 1 : 0;
+  let intervalDays = SRS_INTERVALS[newStage] ?? 0;
+  let nextReviewDate = new Date(nowMs + intervalDays * 24 * 60 * 60 * 1000).toISOString();
 
   if (current) {
     totalReviews = current.total_reviews + 1;
     correctReviews = current.correct_reviews + (isCorrect ? 1 : 0);
 
+    const existingNextMs = current.next_review_at
+      ? new Date(normalizeTimestamp(current.next_review_at)).getTime()
+      : 0;
+    const isDue = !existingNextMs || Number.isNaN(existingNextMs) || existingNextMs <= nowMs;
+
     if (isCorrect) {
-      newStage = Math.min(8, (current.srs_stage || 0) + 1);
-      newMastery = Math.min(100, Math.max(current.mastery, Math.round(score * 0.4 + (newStage / 8) * 60)));
+      if (isDue) {
+        newStage = Math.min(8, (current.srs_stage || 0) + 1);
+        intervalDays = SRS_INTERVALS[newStage] || 1.0;
+        nextReviewDate = new Date(nowMs + intervalDays * 24 * 60 * 60 * 1000).toISOString();
+      } else {
+        // Early extra practice before scheduled review due time does not fast-forward SRS stage
+        newStage = current.srs_stage || 1;
+        intervalDays = current.interval_days || SRS_INTERVALS[newStage] || 1.0;
+        nextReviewDate = normalizeTimestamp(current.next_review_at) || new Date(existingNextMs).toISOString();
+      }
+      newMastery = Math.min(100, Math.max(current.mastery, Math.round(safeScore * 0.4 + (newStage / 8) * 60)));
     } else {
-      newStage = Math.max(1, (current.srs_stage || 1) - 2);
+      newStage = Math.max(0, (current.srs_stage || 1) - 2);
       newMastery = Math.max(0, current.mastery - 12);
+      intervalDays = SRS_INTERVALS[newStage] ?? 0;
+      nextReviewDate = new Date(nowMs + intervalDays * 24 * 60 * 60 * 1000).toISOString();
     }
   }
-
-  const intervalDays = SRS_INTERVALS[newStage] || 1.0;
-  const nextReviewDate = new Date(Date.now() + intervalDays * 24 * 60 * 60 * 1000).toISOString();
 
   const upsertMastery = db.prepare(`
     INSERT INTO CharacterMastery (
@@ -190,7 +238,7 @@ function recordReview(userId, script, char, score) {
   const transaction = db.transaction(() => {
     upsertMastery.run(
       userId,
-      script,
+      safeScript,
       char,
       newMastery,
       newStage,
@@ -200,10 +248,10 @@ function recordReview(userId, script, char, score) {
       totalReviews,
       correctReviews
     );
-    insertLog.run(userId, script, char, score, isCorrect, now);
+    insertLog.run(userId, safeScript, char, safeScore, isCorrect, now);
 
     // Legacy table update if hiragana
-    if (script === 'hiragana') {
+    if (safeScript === 'hiragana') {
       db.prepare(`
         INSERT INTO WritingMastery (user_id, hiragana, mastery) VALUES (?, ?, ?)
         ON CONFLICT(user_id, hiragana) DO UPDATE SET mastery = excluded.mastery
@@ -215,8 +263,8 @@ function recordReview(userId, script, char, score) {
 
   return {
     char,
-    script,
-    score,
+    script: safeScript,
+    score: safeScore,
     isCorrect,
     srsStage: newStage,
     mastery: newMastery,
@@ -264,30 +312,39 @@ function getStats(userId) {
   `);
   const due = dueStmt.get(userId) || { due_count: 0 };
 
-  // Calculate streak from PracticeLogs
+  // Calculate streak in the user's local calendar timezone from PracticeLogs
   const streakStmt = db.prepare(`
-    SELECT DISTINCT date(created_at) as practice_date
+    SELECT created_at
     FROM PracticeLogs
-    WHERE user_id = ?
-    ORDER BY practice_date DESC
-    LIMIT 60
+    WHERE user_id = ? AND datetime(created_at) >= datetime('now', '-120 days')
+    ORDER BY created_at DESC
   `);
-  const dates = streakStmt.all(userId).map((r) => r.practice_date);
+  const todayKey = toLocalDateKey(new Date());
+  const localDateSet = new Set();
+  for (const r of streakStmt.all(userId)) {
+    const key = toLocalDateKey(r.created_at);
+    if (!key || (todayKey && key > todayKey)) continue;
+    localDateSet.add(key);
+  }
+  const dates = Array.from(localDateSet).sort((a, b) => (a < b ? 1 : a > b ? -1 : 0));
 
   let streak = 0;
   if (dates.length > 0) {
-    const today = new Date().toISOString().slice(0, 10);
-    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    const nowDate = new Date();
+    const today = toLocalDateKey(nowDate);
+    const yesterdayDate = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate() - 1);
+    const yesterday = toLocalDateKey(yesterdayDate);
 
-    let checkDate = dates[0] === today ? today : (dates[0] === yesterday ? yesterday : null);
+    const anchorStr = dates[0] === today ? today : (dates[0] === yesterday ? yesterday : null);
 
-    if (checkDate) {
-      let expected = new Date(checkDate);
+    if (anchorStr) {
+      const [y, m, day] = anchorStr.split('-').map(Number);
+      const cursor = new Date(y, m - 1, day);
       for (const d of dates) {
-        const expectedStr = expected.toISOString().slice(0, 10);
+        const expectedStr = toLocalDateKey(cursor);
         if (d === expectedStr) {
           streak++;
-          expected = new Date(expected.getTime() - 86400000);
+          cursor.setDate(cursor.getDate() - 1);
         } else {
           break;
         }
@@ -314,13 +371,26 @@ function getStats(userId) {
  */
 function getStreakHistory(userId) {
   const stmt = db.prepare(`
-    SELECT date(created_at) as date, COUNT(*) as count, AVG(score) as avg_score
+    SELECT created_at, score
     FROM PracticeLogs
     WHERE user_id = ? AND datetime(created_at) >= datetime('now', '-180 days')
-    GROUP BY date(created_at)
-    ORDER BY date(created_at) ASC
+    ORDER BY created_at ASC
   `);
-  return stmt.all(userId);
+  const todayKey = toLocalDateKey(new Date());
+  const grouped = new Map();
+  for (const row of stmt.all(userId)) {
+    const dateKey = toLocalDateKey(row.created_at);
+    if (!dateKey || (todayKey && dateKey > todayKey)) continue;
+    const entry = grouped.get(dateKey) || { date: dateKey, count: 0, totalScore: 0 };
+    entry.count += 1;
+    entry.totalScore += Number(row.score) || 0;
+    grouped.set(dateKey, entry);
+  }
+  return Array.from(grouped.values()).map((entry) => ({
+    date: entry.date,
+    count: entry.count,
+    avg_score: entry.count > 0 ? entry.totalScore / entry.count : 0,
+  }));
 }
 
 /**
@@ -382,15 +452,20 @@ function getLessonProgress(userId = 1) {
 }
 
 function saveLessonProgress(userId = 1, lessonId, completed = true, quizScore = 0) {
+  if (!lessonId || typeof lessonId !== 'string') {
+    throw new Error('Invalid lessonId');
+  }
+  const safeScore = clampScore(quizScore);
+  const nowIso = new Date().toISOString();
   const stmt = db.prepare(`
     INSERT INTO LessonProgress (user_id, lesson_id, completed, quiz_score, last_studied_at)
-    VALUES (?, ?, ?, ?, datetime('now'))
+    VALUES (?, ?, ?, ?, ?)
     ON CONFLICT(user_id, lesson_id) DO UPDATE SET
       completed = MAX(completed, excluded.completed),
       quiz_score = MAX(quiz_score, excluded.quiz_score),
       last_studied_at = excluded.last_studied_at
   `);
-  stmt.run(userId, lessonId, completed ? 1 : 0, quizScore || 0);
+  stmt.run(userId, lessonId, completed ? 1 : 0, safeScore, nowIso);
   return getLessonProgress(userId);
 }
 
@@ -437,31 +512,59 @@ function getScriptMastery(userId = 1, script = 'kanji') {
 }
 
 /**
- * Toggles or sets learned status for a character directly.
+ * Toggles or sets learned status for a character directly without logging an SRS practice review.
  */
 function setCharLearned(userId = 1, script = 'hiragana', char, isLearned = true) {
+  if (!char || typeof char !== 'string') {
+    throw new Error('Invalid character');
+  }
+  const safeScript = typeof script === 'string' && script.trim() ? script.trim() : 'hiragana';
+  const now = new Date().toISOString();
+  const futureReview = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+
   if (isLearned) {
-    recordReview(userId, script, char, 100);
+    db.prepare(`
+      INSERT INTO CharacterMastery (
+        user_id, script, char, mastery, srs_stage, interval_days, ease_factor,
+        next_review_at, last_practiced_at, total_reviews, correct_reviews
+      ) VALUES (?, ?, ?, 100, 1, 1.0, 2.5, ?, ?, 0, 0)
+      ON CONFLICT(user_id, script, char) DO UPDATE SET
+        mastery = MAX(mastery, 100),
+        srs_stage = MAX(srs_stage, 1),
+        last_practiced_at = excluded.last_practiced_at
+    `).run(userId, safeScript, char, futureReview, now);
+
+    if (safeScript === 'hiragana') {
+      try {
+        db.prepare(`
+          INSERT INTO WritingMastery (user_id, hiragana, mastery) VALUES (?, ?, 100)
+          ON CONFLICT(user_id, hiragana) DO UPDATE SET mastery = MAX(mastery, 100)
+        `).run(userId, char);
+      } catch (e) {}
+    }
   } else {
-    db.prepare('DELETE FROM CharacterMastery WHERE user_id = ? AND script = ? AND char = ?').run(userId, script, char);
-    if (script === 'hiragana') {
+    db.prepare('DELETE FROM CharacterMastery WHERE user_id = ? AND script = ? AND char = ?').run(userId, safeScript, char);
+    if (safeScript === 'hiragana') {
       try {
         db.prepare('DELETE FROM WritingMastery WHERE user_id = ? AND hiragana = ?').run(userId, char);
       } catch (e) {}
     }
   }
-  return getScriptMastery(userId, script);
+  return getScriptMastery(userId, safeScript);
 }
 
 /**
- * Resets all learning progress (mastery, logs, lesson completions) for the user.
- * Preserves UserSettings.
+ * Resets all learning progress (mastery, logs, lesson completions, exams, mistake bank) for the user.
+ * Preserves UI/audio UserSettings.
  */
 function resetAllProgress(userId = 1) {
   const deleteMastery = db.prepare('DELETE FROM CharacterMastery WHERE user_id = ?');
   const deleteWriting = db.prepare('DELETE FROM WritingMastery WHERE user_id = ?');
   const deleteLogs = db.prepare('DELETE FROM PracticeLogs WHERE user_id = ?');
   const deleteLessons = db.prepare('DELETE FROM LessonProgress WHERE user_id = ?');
+  const deleteProgressSettings = db.prepare(
+    "DELETE FROM UserSettings WHERE key IN ('progression_exams', 'mistake_bank')"
+  );
 
   const txn = db.transaction(() => {
     deleteMastery.run(userId);
@@ -470,6 +573,7 @@ function resetAllProgress(userId = 1) {
     } catch (e) {}
     deleteLogs.run(userId);
     deleteLessons.run(userId);
+    deleteProgressSettings.run();
   });
   txn();
 
@@ -491,4 +595,7 @@ module.exports = {
   getScriptMastery,
   setCharLearned,
   resetAllProgress,
+  toLocalDateKey,
+  normalizeTimestamp,
+  clampScore,
 };

@@ -1,6 +1,11 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AiOutlineArrowLeft, AiOutlineArrowRight } from 'react-icons/ai';
+import { allN4Lessons } from '../../data/n4/n4Curriculum';
+import { allN3Lessons } from '../../data/n3/n3Curriculum';
+
+const n4IdSet = new Set(allN4Lessons.map((l) => l.id));
+const n3IdSet = new Set(allN3Lessons.map((l) => l.id));
 
 /**
  * LessonHeader component.
@@ -30,8 +35,8 @@ export default function LessonHeader({
 
   const getLessonLevel = (l) => {
     if (!l) return 'n5';
-    if (l.id?.startsWith('n3-') || l.id?.includes('n3')) return 'n3';
-    if (l.id?.startsWith('n4-') || l.id?.includes('n4')) return 'n4';
+    if (n3IdSet.has(l.id) || l.id?.startsWith('n3-')) return 'n3';
+    if (n4IdSet.has(l.id) || l.id?.startsWith('n4-')) return 'n4';
     return 'n5';
   };
 
@@ -94,23 +99,9 @@ export default function LessonHeader({
           className={`romaji-header-toggle-btn ${shouldShowRomaji ? 'active' : ''}`}
           onClick={onToggleRomaji}
           title={shouldShowRomaji ? 'Disable Romaji guide' : 'Enable Romaji guide'}
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '6px',
-            background: shouldShowRomaji ? 'rgba(99, 102, 241, 0.15)' : 'rgba(255, 255, 255, 0.05)',
-            border: `1px solid ${shouldShowRomaji ? '#6366f1' : 'rgba(255, 255, 255, 0.1)'}`,
-            color: shouldShowRomaji ? '#a5b4fc' : '#94a3b8',
-            padding: '5px 12px',
-            borderRadius: '16px',
-            fontSize: '0.8rem',
-            fontWeight: '600',
-            cursor: 'pointer',
-            transition: 'all 0.2s ease',
-          }}
         >
           <span>Romaji:</span>
-          <span style={{ color: shouldShowRomaji ? '#818cf8' : '#64748b' }}>
+          <span className="romaji-state-label">
             {shouldShowRomaji ? 'ON' : 'OFF'}
           </span>
         </button>

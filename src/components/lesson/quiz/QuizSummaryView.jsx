@@ -31,9 +31,11 @@ export default function QuizSummaryView({
   onLearnAgain,
   navigate,
 }) {
-  const initialTotal = questions.length || 1;
-  const initialCorrect = initialTotal - firstPassMistakes.length;
-  const initialAccuracyPercent = Math.max(0, Math.round((initialCorrect / initialTotal) * 100));
+  const initialTotal = questions.length;
+  const initialCorrect = Math.max(0, initialTotal - firstPassMistakes.length);
+  const initialAccuracyPercent =
+    initialTotal > 0 ? Math.max(0, Math.round((initialCorrect / initialTotal) * 100)) : 0;
+  const passingCount = Math.ceil(initialTotal * 0.8);
 
   const isSkipMode = quizMode === 'skip';
   const isExam = Boolean(
@@ -44,8 +46,9 @@ export default function QuizSummaryView({
     currentLesson?.id === 'n3-level-exam'
   );
 
-  const isSkipPassed = isSkipMode && initialAccuracyPercent >= 80;
-  const isExamPassed = isExam && initialAccuracyPercent >= 80;
+  const hasNextLevelCurriculum = levelCode === 'N5' || levelCode === 'N4';
+  const isSkipPassed = isSkipMode && initialTotal > 0 && initialAccuracyPercent >= 80;
+  const isExamPassed = isExam && initialTotal > 0 && initialAccuracyPercent >= 80;
 
   return (
     <div className="practice-session-container">
@@ -77,8 +80,10 @@ export default function QuizSummaryView({
               : `You scored ${initialAccuracyPercent}%. An accuracy of 80% or higher is required to skip this lesson. Please study the lesson guide or try again.`
             : isExam
               ? isExamPassed
-                ? `Congratulations! You scored ${initialAccuracyPercent}% on the Comprehensive Level Exam. JLPT ${nextUnlockedLevel} is now officially unlocked on your dashboard!`
-                : `You scored ${initialAccuracyPercent}%. A passing grade of 80% (20/25) is required to unlock JLPT ${nextUnlockedLevel}. Review the curriculum topics and retake the exam when ready.`
+                ? hasNextLevelCurriculum
+                  ? `Congratulations! You scored ${initialAccuracyPercent}% on the Comprehensive Level Exam. JLPT ${nextUnlockedLevel} is now officially unlocked on your dashboard!`
+                  : `Congratulations! You scored ${initialAccuracyPercent}% and passed the JLPT ${levelCode} Mastery Capstone Exam, completing the N5–N3 curriculum!`
+                : `You scored ${initialAccuracyPercent}%. A passing grade of 80% (${passingCount}/${initialTotal}) is required${hasNextLevelCurriculum ? ` to unlock JLPT ${nextUnlockedLevel}` : ' to earn JLPT N3 certification'}. Review the curriculum topics and retake the exam when ready.`
               : quizMode === 'chain'
                 ? `Great work! You scored ${initialAccuracyPercent}% and cleared ${chainTitle || 'this drill'}!`
                 : quizMode === 'learning'
@@ -166,7 +171,8 @@ export default function QuizSummaryView({
                 className="practice-btn-primary"
                 onClick={() => navigate('/learn')}
               >
-                <AiOutlineTrophy size={16} /> Go to JLPT {nextUnlockedLevel}
+                <AiOutlineTrophy size={16} />{' '}
+                {hasNextLevelCurriculum ? `Go to JLPT ${nextUnlockedLevel}` : 'Return to Curriculum'}
               </button>
             ) : (
               <button className="practice-btn-primary" onClick={onStartPractice}>

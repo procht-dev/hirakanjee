@@ -5,6 +5,15 @@
 
 const STORAGE_KEY = 'hirakanjee_mistake_bank_v1';
 
+function hashString(str) {
+  let hash = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    hash ^= str.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash >>> 0).toString(36);
+}
+
 export function getMistakeBank() {
   if (typeof localStorage === 'undefined') return [];
   try {
@@ -47,7 +56,8 @@ export function recordMistake({
   lessonId = '',
 }) {
   const bank = getMistakeBank();
-  const itemId = id || `${lessonId}-${question ? question.slice(0, 16) : prompt.slice(0, 16)}`;
+  const signature = `${lessonId || ''}|${prompt || ''}|${question || ''}|${correctAnswer || ''}`;
+  const itemId = id || `${lessonId || 'item'}-${hashString(signature)}`;
 
   const existingIdx = bank.findIndex((m) => m.id === itemId);
 
@@ -99,6 +109,23 @@ export function recordMistakeReview(mistakeId, wasCorrect) {
 
   saveMistakeBank(bank);
   return bank;
+}
+
+export function syncDbMistakeBank(dbBank) {
+  if (!Array.isArray(dbBank)) return getMistakeBank();
+  const current = getMistakeBank();
+  if (current.length === 0 && dbBank.length > 0) {
+    if (typeof localStorage !== 'undefined') {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(dbBank));
+        if (typeof window !== 'undefined' && window.dispatchEvent) {
+          window.dispatchEvent(new CustomEvent('hirakanjee_mistake_bank_updated', { detail: dbBank }));
+        }
+      } catch (e) {}
+    }
+    return dbBank;
+  }
+  return current;
 }
 
 export function clearMistakeBank() {

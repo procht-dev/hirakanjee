@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   AiOutlineSound,
   AiOutlineCheckCircle,
@@ -9,6 +9,7 @@ import {
   AiOutlineCopy,
   AiOutlineEdit,
   AiOutlineCheck,
+  AiOutlineWarning,
 } from 'react-icons/ai';
 import { speakJapanese } from '../utils/audio';
 import { aiService } from '../services/aiService';
@@ -24,14 +25,22 @@ export default function AiSentenceCoachPage() {
   const [copied, setCopied] = useState(false);
   const [audioPlaying, setAudioPlaying] = useState(false);
 
+  const audioTimerRef = useRef(null);
+  const copyTimerRef = useRef(null);
+
   useEffect(() => {
-    // Check engine status on mount
+    let active = true;
     aiService.getStatus().then((status) => {
-      setEngineStatus(status);
+      if (active) setEngineStatus(status);
     });
 
-    // Auto-analyze default example once for a welcoming initial state
     handleAnalyze('わたしは まいあさ 7じに あさごはんを たべます。', 'N5');
+
+    return () => {
+      active = false;
+      if (audioTimerRef.current) clearTimeout(audioTimerRef.current);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
   }, []);
 
   const handleAnalyze = async (textToAnalyze = inputText, level = targetLevel) => {
@@ -56,17 +65,33 @@ export default function AiSentenceCoachPage() {
 
   const handlePlayAudio = (text) => {
     if (!text) return;
+    if (audioTimerRef.current) clearTimeout(audioTimerRef.current);
     setAudioPlaying(true);
     speakJapanese(text);
-    setTimeout(() => setAudioPlaying(false), 1400);
+    audioTimerRef.current = setTimeout(() => setAudioPlaying(false), 1400);
   };
 
   const handleCopy = (text) => {
     if (!text) return;
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
     navigator.clipboard.writeText(text);
     setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
   };
+
+  const statusTone =
+    engineStatus?.isRunning && engineStatus?.isReady
+      ? 'online'
+      : engineStatus?.isRunning
+      ? 'warming'
+      : 'offline';
+
+  const statusLabel =
+    statusTone === 'online'
+      ? `Local AI Ready (127.0.0.1:${engineStatus?.port || 8080})`
+      : statusTone === 'warming'
+      ? 'AI Warming Up (Rule Coach Active)'
+      : 'Offline Heuristic Coach';
 
   return (
     <div className="coach-page-container">
@@ -79,8 +104,8 @@ export default function AiSentenceCoachPage() {
               <span>Offline Local SLM</span>
             </span>
             <span className="coach-status-pill">
-              <span className="status-dot-active" />
-              <span>{engineStatus?.isRunning ? 'Engine Online (127.0.0.1:8080)' : 'Local AI Ready'}</span>
+              <span className={`status-dot-${statusTone === 'online' ? 'active' : statusTone}`} />
+              <span>{statusLabel}</span>
             </span>
           </div>
 
@@ -207,7 +232,7 @@ export default function AiSentenceCoachPage() {
                   <div className="verdict-meta-pills">
                     <span className="meta-pill politeness">{analysisResult.politenessLevel}</span>
                     <span className="meta-pill target-level">Target: {analysisResult.targetLevel || targetLevel}</span>
-                    {analysisResult.score && (
+                    {analysisResult.score !== undefined && analysisResult.score !== null && (
                       <span className="meta-pill score">Score: {analysisResult.score}%</span>
                     )}
                   </div>
@@ -216,7 +241,7 @@ export default function AiSentenceCoachPage() {
                 <div className="verdict-quick-actions">
                   <button
                     type="button"
-                    className="action-icon-btn"
+                    className={`action-icon-btn ${audioPlaying ? 'playing' : ''}`}
                     onClick={() => handlePlayAudio(analysisResult.nativeAlternative || analysisResult.original)}
                     title="Play sentence audio"
                   >
@@ -232,6 +257,27 @@ export default function AiSentenceCoachPage() {
                   </button>
                 </div>
               </div>
+
+              {analysisResult.isFallback && (
+                <div className="coach-fallback-note">
+                  <AiOutlineInfoCircle size={15} />
+                  <span>Rule-based offline check active — start the local AI model for deeper nuance review.</span>
+                </div>
+              )}
+
+              {Array.isArray(analysisResult.corrections) && analysisResult.corrections.length > 0 && (
+                <div className="coach-corrections-box">
+                  <div className="corrections-title">
+                    <AiOutlineWarning size={16} />
+                    <h4>Suggested Corrections</h4>
+                  </div>
+                  <ul className="corrections-list">
+                    {analysisResult.corrections.map((item, idx) => (
+                      <li key={idx}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               {/* Native Phrasing Recommendation */}
               {analysisResult.nativeAlternative && (

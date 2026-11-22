@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AiOutlineSound,
@@ -21,13 +21,21 @@ const SAMPLE_PHRASES = [
 export default function ListenPage() {
   const [currentSampleIdx, setCurrentSampleIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
+  const playTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (playTimerRef.current) clearTimeout(playTimerRef.current);
+    };
+  }, []);
 
   const activeSample = SAMPLE_PHRASES[currentSampleIdx];
 
   const handleTestAudio = () => {
     setIsPlaying(true);
     speakJapanese(activeSample.jp);
-    setTimeout(() => setIsPlaying(false), 2000);
+    if (playTimerRef.current) clearTimeout(playTimerRef.current);
+    playTimerRef.current = setTimeout(() => setIsPlaying(false), 2000);
   };
 
   const handleNextSample = () => {
@@ -112,7 +120,7 @@ export default function ListenPage() {
               Targeted listening comprehension drills covering lessons 01-10 with native speaker recordings and key vocabulary checks.
             </p>
             <span className="listen-card-badge active-badge">Available in N4</span>
-            <Link to="/learn/n4/n4-listening-module-1" className="listen-card-btn">
+            <Link to="/learn/n4/n4-listening-01-10" className="listen-card-btn">
               Start N4 Drills No. 1-10 <AiOutlineArrowRight size={14} />
             </Link>
           </div>
@@ -126,7 +134,7 @@ export default function ListenPage() {
               Situational task questions covering lessons 11-20: train announcements, shopping requests, and casual conversations.
             </p>
             <span className="listen-card-badge active-badge">Available in N4</span>
-            <Link to="/learn/n4/n4-listening-module-2" className="listen-card-btn">
+            <Link to="/learn/n4/n4-listening-11-20" className="listen-card-btn">
               Start N4 Drills No. 11-20 <AiOutlineArrowRight size={14} />
             </Link>
           </div>

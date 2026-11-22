@@ -78,6 +78,41 @@
   padding: 0 4px;
 }
 
+.romaji-header-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.romaji-header-toggle-btn:hover {
+  background: var(--bg-card-subtle);
+  color: var(--text-primary);
+}
+
+.romaji-header-toggle-btn .romaji-state-label {
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.romaji-header-toggle-btn.active {
+  background: var(--brand-subtle, rgba(234, 88, 12, 0.1));
+  border-color: var(--brand-primary, #ea580c);
+  color: var(--text-primary);
+}
+
+.romaji-header-toggle-btn.active .romaji-state-label {
+  color: var(--brand-primary, #ea580c);
+}
+
 /* Lesson Header Card */
 .lesson-header-card {
   background: var(--bg-card);

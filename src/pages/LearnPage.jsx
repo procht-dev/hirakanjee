@@ -44,9 +44,28 @@ export default function LearnPage() {
   const [lessonProgress, setLessonProgress] = useState({});
   const [activeLevel, setActiveLevel] = useState('N5');
   const [progressionVer, setProgressionVer] = useState(0);
-  const [viewMode, setViewMode] = useState('list'); // 'list' | 'tree'
 
   const progData = useMemo(() => getStoredProgression(), [progressionVer]);
+  const lessonPreviewMap = useMemo(() => {
+    const map = {};
+    const allLists = [
+      ...n5Curriculum.flatMap((s) => s.lessons),
+      ...n4GrammarLessons,
+      ...n4VerbLessons,
+      ...n4AdjectiveLessons,
+      ...n4KanjiLessons,
+      ...n4ListeningLessons,
+      ...n4PracticeLessons,
+      ...n3GrammarLessons,
+      ...n3KanjiVideoLessons,
+      ...n3DrillLessons,
+      ...n3StrategyLessons,
+    ];
+    for (const lesson of allLists) {
+      map[lesson.id] = getLessonPreviewExample(lesson);
+    }
+    return map;
+  }, []);
 
   const refreshProgress = () => {
     setProgressionVer((v) => v + 1);
@@ -79,8 +98,6 @@ export default function LearnPage() {
     }
   }, []);
 
-  const completedCount = Object.values(lessonProgress).filter((p) => p.completed).length;
-
   const jlptLevels = [
     { id: 'N5', label: 'JLPT N5', desc: 'Beginner' },
     { id: 'N4', label: 'JLPT N4', desc: 'Elementary' },
@@ -90,26 +107,6 @@ export default function LearnPage() {
   ];
 
   const placeholderData = {
-    N4: {
-      title: 'JLPT N4 Curriculum (Elementary / 初級後半)',
-      subtitle: 'Advance from beginner basics to conversational fluency. Covers 300 essential Kanji, complex verb inflections (passive, causative, potential), conditional forms (~tara, ~nara), and everyday reading/listening.',
-      sections: [
-        { title: 'Core Grammar Structures', desc: 'Conjugations including ~te kara, ~temo ii, ~nakereba narimasen, ~sou desu, and plain conditionals.' },
-        { title: 'JLPT N4 Kanji (300 Kanji)', desc: 'Fundamental Kanji characters with comprehensive stroke order practice, On-yomi, and Kun-yomi.' },
-        { title: 'Honorifics & Social Speech', desc: 'Polite and humble speech fundamentals (Sonkeigo and Kenjougo) for everyday interactions.' },
-        { title: 'Conversational Listening', desc: 'Realistic listening comprehension tasks for train stations, restaurants, shopping, and campus life.' },
-      ]
-    },
-    N3: {
-      title: 'JLPT N3 Curriculum (Intermediate / 中級)',
-      subtitle: 'The gateway to natural Japanese fluency. Bridges everyday communication and formal expression with 650+ Kanji, nuanced sentence connectors, and near-native audio clips.',
-      sections: [
-        { title: 'Intermediate Grammar Nuances', desc: 'Subtle grammar points including ~wake ga nai, ~ni shite mo, ~ni taishite, and ~wo komete.' },
-        { title: 'JLPT N3 Kanji (650 Kanji)', desc: 'Expanded Kanji repertoire covering abstract ideas, media terms, and compound words.' },
-        { title: 'Essay & Article Reading', desc: 'Short opinion essays, newspaper columns, and instructional notices with comprehension quizzes.' },
-        { title: 'Natural-Speed Listening', desc: 'Authentic multi-speaker dialogues, interviews, and radio programs at standard speaking speed.' },
-      ]
-    },
     N2: {
       title: 'JLPT N2 Curriculum (Pre-Advanced / 上級手前)',
       subtitle: 'Professional, academic, and business-ready Japanese. Master 1,000+ Kanji, newspaper editorials, business correspondence, and workplace conversations.',
@@ -142,7 +139,7 @@ export default function LearnPage() {
           const isCompleted = isLessonCompleted(lesson.id, progData);
           const prog = lessonProgress[lesson.id];
           const quizScore = prog?.quizScore ?? progData.lessons?.[lesson.id]?.quizScore ?? 0;
-          const firstEx = getLessonPreviewExample(lesson);
+          const firstEx = lessonPreviewMap[lesson.id];
 
           return (
             <div
@@ -234,7 +231,7 @@ export default function LearnPage() {
           const isCompleted = isLessonCompleted(lesson.id, progData);
           const prog = lessonProgress[lesson.id];
           const quizScore = prog?.quizScore ?? progData.lessons?.[lesson.id]?.quizScore ?? 0;
-          const firstEx = getLessonPreviewExample(lesson);
+          const firstEx = lessonPreviewMap[lesson.id];
 
           return (
             <div
@@ -377,7 +374,7 @@ export default function LearnPage() {
           <div>
             <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '8px' }}>
               <span style={{
-                backgroundColor: '#ea580c',
+                backgroundColor: 'var(--brand-primary, #ea580c)',
                 color: '#fff',
                 fontSize: '0.75rem',
                 fontWeight: 800,
@@ -418,7 +415,7 @@ export default function LearnPage() {
             <Link to="/learn/hiragana" className="btn-primary">Start Learning</Link>
           </div>
           <div className="topic-card">
-            <h3>Katakana (72)</h3>
+            <h3>Katakana (71)</h3>
             <p>Master the syllabary used for loanwords, foreign names, and onomatopoeia.</p>
             <Link to="/learn/katakana" className="btn-primary">Start Learning</Link>
           </div>
@@ -488,7 +485,7 @@ export default function LearnPage() {
                     const prog = lessonProgress[lesson.id];
                     const quizScore = prog?.quizScore ?? progData.lessons?.[lesson.id]?.quizScore ?? 0;
 
-                    const lessonPreviewEx = getLessonPreviewExample(lesson);
+                    const lessonPreviewEx = lessonPreviewMap[lesson.id];
 
                     return (
                       <div

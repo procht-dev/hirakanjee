@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   AiOutlineBulb,
   AiOutlineSound,
@@ -21,8 +21,6 @@ export default function SettingsPage({ settings = {}, onUpdateSetting, onResetPr
     darkMode = false,
     accent = 'orange',
     defaultPracticeMode = 'hiragana',
-    showNotifications = true,
-    autoLaunch = false,
     showRomaji = true,
     unlockAllLessons = false,
   } = settings;
@@ -36,12 +34,22 @@ export default function SettingsPage({ settings = {}, onUpdateSetting, onResetPr
   const [voicevoxOnline, setVoicevoxOnline] = useState(null);
   const [isTestingVoice, setIsTestingVoice] = useState(false);
 
+  const voiceTestTimerRef = useRef(null);
+  const resetSuccessTimerRef = useRef(null);
+
   useEffect(() => {
     setWebVoices(getAvailableWebVoices());
     if (voiceConfig.engine === 'voicevox') {
       checkVoicevoxServer(voiceConfig.voicevoxUrl).then(setVoicevoxOnline);
     }
   }, [voiceConfig.engine, voiceConfig.voicevoxUrl]);
+
+  useEffect(() => {
+    return () => {
+      if (voiceTestTimerRef.current) clearTimeout(voiceTestTimerRef.current);
+      if (resetSuccessTimerRef.current) clearTimeout(resetSuccessTimerRef.current);
+    };
+  }, []);
 
   const updateVoiceSetting = (key, val) => {
     const updated = { ...voiceConfig, [key]: val };
@@ -53,9 +61,10 @@ export default function SettingsPage({ settings = {}, onUpdateSetting, onResetPr
   };
 
   const handleTestVoice = () => {
+    if (voiceTestTimerRef.current) clearTimeout(voiceTestTimerRef.current);
     setIsTestingVoice(true);
     speakJapanese('こんにちは！一緒に日本語を勉強しましょう！');
-    setTimeout(() => setIsTestingVoice(false), 2200);
+    voiceTestTimerRef.current = setTimeout(() => setIsTestingVoice(false), 2200);
   };
 
   const handleConfirmReset = async () => {
@@ -64,9 +73,10 @@ export default function SettingsPage({ settings = {}, onUpdateSetting, onResetPr
       if (onResetProgress) {
         await onResetProgress();
       }
+      if (resetSuccessTimerRef.current) clearTimeout(resetSuccessTimerRef.current);
       setResetSuccess(true);
       setShowConfirmReset(false);
-      setTimeout(() => setResetSuccess(false), 5000);
+      resetSuccessTimerRef.current = setTimeout(() => setResetSuccess(false), 5000);
     } catch (err) {
       console.error('Reset error:', err);
     } finally {
@@ -149,6 +159,7 @@ export default function SettingsPage({ settings = {}, onUpdateSetting, onResetPr
               <option value="green">Bamboo Green</option>
               <option value="purple">Wisteria Purple</option>
               <option value="pink">Sakura Pink</option>
+              <option value="charcoal">Sumi Charcoal</option>
             </select>
           </div>
         </section>
@@ -313,7 +324,7 @@ export default function SettingsPage({ settings = {}, onUpdateSetting, onResetPr
             </div>
             <div className="settings-card-title-text">
               <h2>Curriculum & Study Preferences</h2>
-              <p>Control lesson unlocking behavior, default script tabs, and desktop options.</p>
+              <p>Control lesson unlocking behavior and the default character script view.</p>
             </div>
           </div>
 
@@ -321,7 +332,7 @@ export default function SettingsPage({ settings = {}, onUpdateSetting, onResetPr
             <div className="settings-item-info">
               <span className="settings-item-label">Default Character Script</span>
               <span className="settings-item-desc">
-                Initial script selected when opening the character tables.
+                Initial script opened when launching Character Scripts from navigation.
               </span>
             </div>
             <select
@@ -348,42 +359,6 @@ export default function SettingsPage({ settings = {}, onUpdateSetting, onResetPr
               aria-checked={unlockAllLessons}
               className={`settings-switch ${unlockAllLessons ? 'active' : ''}`}
               onClick={() => onUpdateSetting && onUpdateSetting('unlockAllLessons', !unlockAllLessons)}
-            >
-              <span className="settings-switch-thumb" />
-            </button>
-          </div>
-
-          <div className="settings-item-row">
-            <div className="settings-item-info">
-              <span className="settings-item-label">Review Notifications</span>
-              <span className="settings-item-desc">
-                Display desktop reminders when Spaced Repetition (SRS) reviews become due.
-              </span>
-            </div>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={showNotifications}
-              className={`settings-switch ${showNotifications ? 'active' : ''}`}
-              onClick={() => onUpdateSetting && onUpdateSetting('showNotifications', !showNotifications)}
-            >
-              <span className="settings-switch-thumb" />
-            </button>
-          </div>
-
-          <div className="settings-item-row">
-            <div className="settings-item-info">
-              <span className="settings-item-label">Launch at Startup</span>
-              <span className="settings-item-desc">
-                Start Hirakanjee automatically when you sign in to your computer.
-              </span>
-            </div>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={autoLaunch}
-              className={`settings-switch ${autoLaunch ? 'active' : ''}`}
-              onClick={() => onUpdateSetting && onUpdateSetting('autoLaunch', !autoLaunch)}
             >
               <span className="settings-switch-thumb" />
             </button>

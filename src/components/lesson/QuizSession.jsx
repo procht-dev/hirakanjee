@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   AiOutlineArrowRight,
@@ -13,6 +13,12 @@ import {
 import { speakJapanese } from '../../utils/audio';
 import { sfx } from '../../utils/sfx';
 import { recordMistake } from '../../utils/mistakeBank';
+import {
+  prepareQuizQuestions,
+  getWordBankCorrectAnswer,
+  resolveQuestionAudioText,
+  extractOptionDisplay,
+} from '../../utils/quizPrep';
 import ConfirmModal from '../ConfirmModal';
 import AiQuizCoachModal from './AiQuizCoachModal';
 import QuizNotesModal from './quiz/QuizNotesModal';
@@ -148,8 +154,16 @@ export default function QuizSession({
 }) {
   const navigate = useNavigate();
 
+  const [sessionNonce, setSessionNonce] = useState(0);
+  const audioTimerRef = useRef(null);
+
+  const preparedQuestions = useMemo(
+    () => prepareQuizQuestions(questions),
+    [questions, chainId, quizMode, sessionNonce]
+  );
+
   // Internal Question Queue & Progress States
-  const [activeQueue, setActiveQueue] = useState(() => questions.map((_, i) => i));
+  const [activeQueue, setActiveQueue] = useState(() => preparedQuestions.map((_, i) => i));
   const [queueIdx, setQueueIdx] = useState(0);
   const [mistakeQueue, setMistakeQueue] = useState([]);
   const [firstPassMistakes, setFirstPassMistakes] = useState([]);
@@ -158,7 +172,7 @@ export default function QuizSession({
 
   // Reset internal states whenever questions or chainId changes
   useEffect(() => {
-    setActiveQueue(questions.map((_, i) => i));
+    setActiveQueue(preparedQuestions.map((_, i) => i));
     setQueueIdx(0);
     setMistakeQueue([]);
     setFirstPassMistakes([]);
@@ -167,7 +181,13 @@ export default function QuizSession({
     setSelectedOption(null);
     setSelectedChips([]);
     setCheckStatus('idle');
-  }, [questions, chainId, quizMode]);
+  }, [preparedQuestions]);
+
+  useEffect(() => {
+    return () => {
+      if (audioTimerRef.current) clearTimeout(audioTimerRef.current);
+    };
+  }, []);
 
   const currentChainIndex = useMemo(() => {
     if (!currentLesson?.quizChains || !chainId) return -1;
@@ -221,24 +241,26 @@ export default function QuizSession({
   }, [isFinished]);
 
   const currentQuestionIdx = activeQueue[queueIdx] !== undefined ? activeQueue[queueIdx] : 0;
-  const currentQuestion = questions[currentQuestionIdx] || questions[0];
+  const currentQuestion = preparedQuestions[currentQuestionIdx] || preparedQuestions[0];
 
   // Auto-play audio once if question is audio-listening
   useEffect(() => {
     if (currentQuestion?.type === 'audio-listening' && checkStatus === 'idle') {
-      const audioText = currentQuestion.audioText || currentQuestion.question || currentQuestion.prompt;
+      const audioText = resolveQuestionAudioText(currentQuestion);
       if (!audioText) return;
       const timer = setTimeout(() => {
         speakJapanese(audioText);
       }, 400);
       return () => clearTimeout(timer);
     }
-  }, [currentQuestionIdx, checkStatus]);
+  }, [currentQuestion, queueIdx, isReviewPhase, checkStatus]);
 
   const handlePlayPromptAudio = (text) => {
+    if (!text) return;
     setAudioPlaying(true);
     speakJapanese(text);
-    setTimeout(() => setAudioPlaying(false), 1200);
+    if (audioTimerRef.current) clearTimeout(audioTimerRef.current);
+    audioTimerRef.current = setTimeout(() => setAudioPlaying(false), 1200);
   };
 
   const handleAddChip = (chipIndex) => {
@@ -273,13 +295,9 @@ export default function QuizSession({
 
     if (currentQuestion.type === 'word-bank') {
       const userOrder = selectedChips.map((i) => currentQuestion.chips[i]);
-      const correctJoined = currentQuestion.correctAnswerSentence
-        ? currentQuestion.correctAnswerSentence.replace(/\s+/g, '')
-        : currentQuestion.correctOrder
-          ? currentQuestion.correctOrder.join('').replace(/\s+/g, '')
-          : '';
+      const { normalized: correctJoined } = getWordBankCorrectAnswer(currentQuestion);
       const userJoined = userOrder.join('').replace(/\s+/g, '');
-      isCorrect = userJoined === correctJoined;
+      isCorrect = Boolean(correctJoined) && userJoined === correctJoined;
     } else {
       isCorrect = selectedOption === currentQuestion.correctAnswer;
     }
@@ -299,6 +317,10 @@ export default function QuizSession({
       }
 
       try {
+        const wordBankCorrect =
+          currentQuestion.type === 'word-bank'
+            ? getWordBankCorrectAnswer(currentQuestion).display
+            : null;
         recordMistake({
           id: `${currentLesson?.id || 'lesson'}-${currentQuestionIdx}`,
           type: currentQuestion.type || 'grammar',
@@ -307,7 +329,8 @@ export default function QuizSession({
           options: currentQuestion.options,
           correctAnswer:
             currentQuestion.options?.[currentQuestion.correctAnswer] ||
-            currentQuestion.correctAnswerSentence ||
+            wordBankCorrect ||
+            currentQuestion.answer ||
             'Correct',
           explanation: currentQuestion.explanation,
           lessonId: currentLesson?.id,
@@ -340,11 +363,12 @@ export default function QuizSession({
         setIsFinished(true);
         sfx.playVictory();
 
-        const initialTotal = questions.length || 10;
+        const initialTotal = preparedQuestions.length;
         const initialCorrect = initialTotal - firstPassMistakes.length;
-        const totalScore = Math.max(0, Math.round((initialCorrect / initialTotal) * 100));
+        const totalScore =
+          initialTotal > 0 ? Math.max(0, Math.round((initialCorrect / initialTotal) * 100)) : 0;
 
-        if (onComplete) {
+        if (onComplete && initialTotal > 0) {
           onComplete({ totalScore, quizMode, initialTotal, firstPassMistakes, chainId });
         }
       }
@@ -381,17 +405,51 @@ export default function QuizSession({
     }
   };
 
-  const totalQuestionsToMaster = questions.length || 10;
-  const masteredCount = isReviewPhase
-    ? totalQuestionsToMaster - mistakeQueue.length - (checkStatus === 'correct' ? 1 : 0)
-    : queueIdx;
-  const progressPercent = Math.min(100, Math.round((masteredCount / totalQuestionsToMaster) * 100));
+  const totalQuestionsToMaster = preparedQuestions.length;
+  const remainingInPhase = Math.max(
+    0,
+    activeQueue.length - queueIdx - (checkStatus !== 'idle' ? 1 : 0)
+  );
+  const masteredCount =
+    totalQuestionsToMaster === 0
+      ? 0
+      : isReviewPhase
+        ? Math.max(
+            0,
+            Math.min(
+              totalQuestionsToMaster,
+              totalQuestionsToMaster - (remainingInPhase + mistakeQueue.length)
+            )
+          )
+        : Math.max(0, queueIdx - firstPassMistakes.length + (checkStatus === 'correct' ? 1 : 0));
+  const progressPercent =
+    totalQuestionsToMaster > 0
+      ? Math.min(100, Math.round((masteredCount / totalQuestionsToMaster) * 100))
+      : 0;
+
+  if (preparedQuestions.length === 0) {
+    return (
+      <div className="practice-session-container">
+        <div className="practice-victory-card">
+          <h2>No Questions Available</h2>
+          <p className="practice-victory-sub">
+            This session does not have any playable questions yet. Return to the lesson guide to try another mode.
+          </p>
+          <div className="victory-actions">
+            <button type="button" className="practice-btn-primary" onClick={onExit}>
+              Return to Lesson Guide
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   // VICTORY SCREEN
   if (isFinished) {
     return (
       <QuizSummaryView
-        questions={questions}
+        questions={preparedQuestions}
         firstPassMistakes={firstPassMistakes}
         quizMode={quizMode}
         chainTitle={chainTitle}
@@ -408,15 +466,7 @@ export default function QuizSession({
           if (currentChain && onStartChain) {
             onStartChain(currentChain);
           } else {
-            setActiveQueue(questions.map((_, i) => i));
-            setQueueIdx(0);
-            setMistakeQueue([]);
-            setFirstPassMistakes([]);
-            setIsReviewPhase(false);
-            setIsFinished(false);
-            setSelectedOption(null);
-            setSelectedChips([]);
-            setCheckStatus('idle');
+            setSessionNonce((prev) => prev + 1);
           }
         }}
         onReviewGuide={onReviewGuide}
@@ -429,6 +479,58 @@ export default function QuizSession({
       />
     );
   }
+
+  const renderChoiceOptions = ({ allowInlineRomaji = true } = {}) => (
+    <div className="exercise-options-grid">
+      {currentQuestion.options?.map((opt, optIdx) => {
+        let btnClass = 'exercise-option-btn';
+
+        if (checkStatus === 'idle') {
+          if (selectedOption === optIdx) btnClass += ' selected';
+        } else if (checkStatus === 'correct') {
+          if (selectedOption === optIdx) btnClass += ' correct-choice';
+        } else if (checkStatus === 'incorrect') {
+          if (selectedOption === optIdx) btnClass += ' incorrect-choice';
+          if (optIdx === currentQuestion.correctAnswer) btnClass += ' reveal-correct';
+        }
+
+        const { mainText, romajiText } = allowInlineRomaji
+          ? extractOptionDisplay(opt, currentQuestion.romajiOptions?.[optIdx])
+          : { mainText: opt, romajiText: null };
+
+        return (
+          <button
+            key={optIdx}
+            type="button"
+            className={btnClass}
+            onClick={() => {
+              if (checkStatus === 'idle') {
+                sfx.playTileClick();
+                setSelectedOption(optIdx);
+              }
+            }}
+            disabled={checkStatus !== 'idle'}
+          >
+            <span className="opt-marker">{String.fromCharCode(65 + optIdx)}</span>
+            <div className="opt-content">
+              <span className="opt-label">{mainText}</span>
+              {shouldShowRomaji &&
+                romajiText &&
+                !(isReadingOrKanjiQuestion(currentQuestion) && checkStatus === 'idle') && (
+                  <span className="opt-romaji">{romajiText}</span>
+                )}
+            </div>
+            {checkStatus !== 'idle' && optIdx === currentQuestion.correctAnswer && (
+              <AiOutlineCheck className="opt-status-icon correct" size={18} />
+            )}
+            {checkStatus === 'incorrect' && selectedOption === optIdx && (
+              <AiOutlineClose className="opt-status-icon incorrect" size={18} />
+            )}
+          </button>
+        );
+      })}
+    </div>
+  );
 
   // ACTIVE QUIZ INTERFACE
   return (
@@ -443,12 +545,16 @@ export default function QuizSession({
           <AiOutlineClose size={20} />
         </button>
 
-        <span className={`quiz-mode-pill ${quizMode}`}>
+        <span className={`quiz-mode-pill ${isExam ? 'exam' : quizMode}`}>
           {quizMode === 'learning'
             ? 'Guided Learning Quiz'
-            : quizMode === 'chain'
-              ? (chainTitle || 'Quiz Chain')
-              : 'Practice Session'}
+            : quizMode === 'skip'
+              ? 'Skip Test'
+              : isExam
+                ? `JLPT ${levelCode} Certification Exam`
+                : quizMode === 'chain'
+                  ? (chainTitle || 'Quiz Chain')
+                  : 'Practice Session'}
         </span>
 
         <div className="practice-progress-track">
@@ -468,14 +574,16 @@ export default function QuizSession({
             <span>Settings</span>
           </button>
 
-          <button
-            className="practice-notes-btn"
-            onClick={() => setShowNotesModal(true)}
-            title="Peek at Lesson Notes & Formulas"
-          >
-            <AiOutlineBook size={16} />
-            <span>Formulas & Notes</span>
-          </button>
+          {!(isSkipMode || isExam) && (
+            <button
+              className="practice-notes-btn"
+              onClick={() => setShowNotesModal(true)}
+              title="Peek at Lesson Notes & Formulas"
+            >
+              <AiOutlineBook size={16} />
+              <span>Formulas & Notes</span>
+            </button>
+          )}
 
           {isReviewPhase ? (
             <span className="review-phase-badge">Review Mode</span>
@@ -526,6 +634,13 @@ export default function QuizSession({
               </button>
             )}
           </div>
+          {currentQuestion.prompt &&
+            currentQuestion.question &&
+            currentQuestion.question.trim() !== currentQuestion.prompt.trim() &&
+            (!currentQuestion.sentence ||
+              currentQuestion.question.trim() !== currentQuestion.sentence.trim()) && (
+              <p className="practice-question-subprompt">{currentQuestion.question}</p>
+            )}
           {shouldShowRomaji &&
             currentQuestion.romaji &&
             currentQuestion.type !== 'fill-blank' &&
@@ -634,66 +749,7 @@ export default function QuizSession({
                 </div>
               )}
 
-              <div className="exercise-options-grid">
-                {currentQuestion.options?.map((opt, optIdx) => {
-                  let btnClass = 'exercise-option-btn';
-
-                  if (checkStatus === 'idle') {
-                    if (selectedOption === optIdx) btnClass += ' selected';
-                  } else if (checkStatus === 'correct') {
-                    if (selectedOption === optIdx) btnClass += ' correct-choice';
-                  } else if (checkStatus === 'incorrect') {
-                    if (selectedOption === optIdx) btnClass += ' incorrect-choice';
-                    if (optIdx === currentQuestion.correctAnswer) btnClass += ' reveal-correct';
-                  }
-
-                  return (
-                    <button
-                      key={optIdx}
-                      type="button"
-                      className={btnClass}
-                      onClick={() => {
-                        if (checkStatus === 'idle') {
-                          sfx.playTileClick();
-                          setSelectedOption(optIdx);
-                        }
-                      }}
-                      disabled={checkStatus !== 'idle'}
-                    >
-                      <span className="opt-marker">{String.fromCharCode(65 + optIdx)}</span>
-                      <div className="opt-content">
-                        {(() => {
-                          let mainText = opt;
-                          let inlineRomaji = null;
-                          const parenMatch = typeof opt === 'string' ? opt.match(/^(.*?)\s*[\(（]([a-zA-Z\s,.'~?!\-–—/]+)[\)）]$/) : null;
-                          if (parenMatch) {
-                            mainText = parenMatch[1].trim();
-                            inlineRomaji = parenMatch[2].trim();
-                          }
-                          const romajiText = inlineRomaji || (currentQuestion.romajiOptions?.[optIdx] !== opt ? currentQuestion.romajiOptions?.[optIdx] : null);
-
-                          return (
-                            <>
-                              <span className="opt-label">{mainText}</span>
-                              {shouldShowRomaji &&
-                                romajiText &&
-                                !(isReadingOrKanjiQuestion(currentQuestion) && checkStatus === 'idle') && (
-                                  <span className="opt-romaji">{romajiText}</span>
-                                )}
-                            </>
-                          );
-                        })()}
-                      </div>
-                      {checkStatus !== 'idle' && optIdx === currentQuestion.correctAnswer && (
-                        <AiOutlineCheck className="opt-status-icon correct" size={18} />
-                      )}
-                      {checkStatus === 'incorrect' && selectedOption === optIdx && (
-                        <AiOutlineClose className="opt-status-icon incorrect" size={18} />
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
+              {renderChoiceOptions({ allowInlineRomaji: true })}
             </div>
           )}
 
@@ -704,7 +760,7 @@ export default function QuizSession({
                 <button
                   type="button"
                   className={`big-audio-replay-btn ${audioPlaying ? 'active' : ''}`}
-                  onClick={() => handlePlayPromptAudio(currentQuestion.audioText)}
+                  onClick={() => handlePlayPromptAudio(resolveQuestionAudioText(currentQuestion))}
                 >
                   <div className="audio-block-icon">
                     <AiOutlineSound size={26} />
@@ -716,113 +772,14 @@ export default function QuizSession({
                 </button>
               </div>
 
-              <div className="exercise-options-grid">
-                {currentQuestion.options?.map((opt, optIdx) => {
-                  let btnClass = 'exercise-option-btn';
-
-                  if (checkStatus === 'idle') {
-                    if (selectedOption === optIdx) btnClass += ' selected';
-                  } else if (checkStatus === 'correct') {
-                    if (selectedOption === optIdx) btnClass += ' correct-choice';
-                  } else if (checkStatus === 'incorrect') {
-                    if (selectedOption === optIdx) btnClass += ' incorrect-choice';
-                    if (optIdx === currentQuestion.correctAnswer) btnClass += ' reveal-correct';
-                  }
-
-                  return (
-                    <button
-                      key={optIdx}
-                      type="button"
-                      className={btnClass}
-                      onClick={() => {
-                        if (checkStatus === 'idle') {
-                          sfx.playTileClick();
-                          setSelectedOption(optIdx);
-                        }
-                      }}
-                      disabled={checkStatus !== 'idle'}
-                    >
-                      <span className="opt-marker">{String.fromCharCode(65 + optIdx)}</span>
-                      <div className="opt-content">
-                        <span className="opt-label">{opt}</span>
-                      </div>
-                      {checkStatus !== 'idle' && optIdx === currentQuestion.correctAnswer && (
-                        <AiOutlineCheck className="opt-status-icon correct" size={18} />
-                      )}
-                      {checkStatus === 'incorrect' && selectedOption === optIdx && (
-                        <AiOutlineClose className="opt-status-icon incorrect" size={18} />
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
+              {renderChoiceOptions({ allowInlineRomaji: false })}
             </div>
           )}
 
           {/* 4. ERROR HUNT & MULTIPLE CHOICE / KANJI READING */}
           {(currentQuestion.type === 'error-hunt' || currentQuestion.type === 'multiple-choice') && (
             <div className="choice-challenge-layout">
-
-              <div className="exercise-options-grid">
-                {currentQuestion.options?.map((opt, optIdx) => {
-                  let btnClass = 'exercise-option-btn';
-
-                  if (checkStatus === 'idle') {
-                    if (selectedOption === optIdx) btnClass += ' selected';
-                  } else if (checkStatus === 'correct') {
-                    if (selectedOption === optIdx) btnClass += ' correct-choice';
-                  } else if (checkStatus === 'incorrect') {
-                    if (selectedOption === optIdx) btnClass += ' incorrect-choice';
-                    if (optIdx === currentQuestion.correctAnswer) btnClass += ' reveal-correct';
-                  }
-
-                  return (
-                    <button
-                      key={optIdx}
-                      type="button"
-                      className={btnClass}
-                      onClick={() => {
-                        if (checkStatus === 'idle') {
-                          sfx.playTileClick();
-                          setSelectedOption(optIdx);
-                        }
-                      }}
-                      disabled={checkStatus !== 'idle'}
-                    >
-                      <span className="opt-marker">{String.fromCharCode(65 + optIdx)}</span>
-                      <div className="opt-content">
-                        {(() => {
-                          let mainText = opt;
-                          let inlineRomaji = null;
-                          const parenMatch = typeof opt === 'string' ? opt.match(/^(.*?)\s*[\(（]([a-zA-Z\s,.'~?!\-–—/]+)[\)）]$/) : null;
-                          if (parenMatch) {
-                            mainText = parenMatch[1].trim();
-                            inlineRomaji = parenMatch[2].trim();
-                          }
-                          const romajiText = inlineRomaji || (currentQuestion.romajiOptions?.[optIdx] !== opt ? currentQuestion.romajiOptions?.[optIdx] : null);
-
-                          return (
-                            <>
-                              <span className="opt-label">{mainText}</span>
-                              {shouldShowRomaji &&
-                                romajiText &&
-                                !(isReadingOrKanjiQuestion(currentQuestion) && checkStatus === 'idle') && (
-                                  <span className="opt-romaji">{romajiText}</span>
-                                )}
-                            </>
-                          );
-                        })()}
-                      </div>
-                      {checkStatus !== 'idle' && optIdx === currentQuestion.correctAnswer && (
-                        <AiOutlineCheck className="opt-status-icon correct" size={18} />
-                      )}
-                      {checkStatus === 'incorrect' && selectedOption === optIdx && (
-                        <AiOutlineClose className="opt-status-icon incorrect" size={18} />
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
+              {renderChoiceOptions({ allowInlineRomaji: true })}
             </div>
           )}
         </div>
@@ -887,22 +844,10 @@ export default function QuizSession({
                   <p className="feedback-explanation">{currentQuestion.explanation}</p>
                 )}
               </div>
-              <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+              <div className="practice-ai-coach-actions">
                 <button
                   type="button"
-                  className="exercise-action-btn"
-                  style={{
-                    backgroundColor: '#fff7ed',
-                    border: '1px solid #fed7aa',
-                    color: '#c2410c',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    padding: '10px 16px',
-                    borderRadius: '8px',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                  }}
+                  className="exercise-action-btn practice-ai-coach-btn"
                   onClick={() => setShowAiCoach(true)}
                   title="Ask AI Coach for in-depth explanation"
                 >
@@ -923,12 +868,14 @@ export default function QuizSession({
       </div>
 
       {/* Notes Slide-Over Modal */}
-      <QuizNotesModal
-        isOpen={showNotesModal}
-        onClose={() => setShowNotesModal(false)}
-        lesson={currentLesson}
-        sections={normalizedSections}
-      />
+      {!(isSkipMode || isExam) && (
+        <QuizNotesModal
+          isOpen={showNotesModal}
+          onClose={() => setShowNotesModal(false)}
+          lesson={currentLesson}
+          sections={normalizedSections}
+        />
+      )}
 
       {/* Quiz Settings Modal */}
       <QuizSettingsModal
@@ -967,7 +914,7 @@ export default function QuizSession({
         }
         correctOptionText={
           currentQuestion?.type === 'word-bank'
-            ? currentQuestion?.correctOrder?.map((idx) => currentQuestion.chips[idx]).join(' ') || currentQuestion?.answer
+            ? getWordBankCorrectAnswer(currentQuestion).display
             : currentQuestion?.options && currentQuestion?.correctAnswer !== undefined
               ? currentQuestion.options[currentQuestion.correctAnswer]
               : currentQuestion?.answer

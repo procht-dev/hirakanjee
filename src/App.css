@@ -559,8 +559,8 @@ body.theme-dark {
 }
 
 .theme-dark .nav-item.active .nav-link {
-  background: rgba(249, 115, 22, 0.15);
-  color: #fb923c;
+  background: var(--brand-subtle, rgba(249, 115, 22, 0.15));
+  color: var(--brand-primary, #fb923c);
   font-weight: 700;
 }
 
@@ -578,7 +578,7 @@ body.theme-dark {
 }
 
 .theme-dark .nav-subitem.active {
-  color: #fb923c;
+  color: var(--brand-primary, #fb923c);
 }
 
 .theme-dark .subitem-badge {

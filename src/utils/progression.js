@@ -4,26 +4,29 @@
  * skip tests, level exams, and Kanji character gating.
  */
 
+import { N5_THEMATIC_TRACKS, N4_THEMATIC_TRACKS, N3_THEMATIC_TRACKS } from './skillTreeData.js';
+
 export const N5_PREREQUISITE_IDS = [
-  // 1. Core Requirements (12)
+  // 1. Grammar Foundations (9 - matches track-foundations)
   'basic-structure',
   'japanese-pronouns',
   'temporal-words',
   'directions-vocabulary',
-  'numbers-1-100000',
-  'telling-time',
-  'calendar-dates',
   'question-words',
   'frequency-words',
   'demonstratives-kore-sore-are',
   'contrast-but-words',
   'choice-or-words',
-  // 2. Adjectives (4)
+  // 2. Numbers & Counters (3 - matches track-numbers-time)
+  'numbers-1-100000',
+  'telling-time',
+  'calendar-dates',
+  // 3. Adjectives (4)
   'adj-list',
   'adj-degree-words',
   'adj-levels-antonyms',
   'adj-conjugations',
-  // 3. Verbs (11)
+  // 4. Verbs (11)
   'verb-movement',
   'verb-arimasu-imasu',
   'verb-40-masu',
@@ -35,18 +38,16 @@ export const N5_PREREQUISITE_IDS = [
   'verb-plain-forms',
   'verb-noun-modification',
   'verb-shitte-wakarimasu',
-  // 4. Particles (5)
+  // 5. Particles (5)
   'part-wa-ga',
   'part-essential-15',
   'part-de-vs-ni',
   'part-ni-vs-to-aimasu',
   'part-made-vs-made-ni',
-  // 5. Vocabulary (3)
+  // 6. Vocabulary (3)
   'vocab-802-core',
   'vocab-family',
   'vocab-seasons-weather',
-  // 6. Kanji (1)
-  'kanji-n5-mastery',
   // 7. Special Topics (6)
   'special-fractions',
   'special-quiz-symbols',
@@ -54,6 +55,8 @@ export const N5_PREREQUISITE_IDS = [
   'special-honorifics',
   'special-compliments',
   'special-sorry-late',
+  // 8. Kanji (1)
+  'kanji-n5-mastery',
 ];
 
 export const N4_PREREQUISITE_IDS = [
@@ -195,6 +198,32 @@ export function syncDbLessonProgress(dbProgressMap) {
 }
 
 /**
+ * Merges SQLite-persisted level exam records into the local progression store.
+ */
+export function syncDbExamProgress(dbExamsMap) {
+  if (!dbExamsMap || typeof dbExamsMap !== 'object') return getStoredProgression();
+  const current = getStoredProgression();
+  if (!current.exams) current.exams = {};
+  let changed = false;
+
+  Object.entries(dbExamsMap).forEach(([level, exam]) => {
+    if (exam?.passed && !current.exams[level]?.passed) {
+      current.exams[level] = {
+        passed: true,
+        score: exam.score || 80,
+        passedAt: exam.passedAt || new Date().toISOString(),
+      };
+      changed = true;
+    }
+  });
+
+  if (changed) {
+    saveProgression(current);
+  }
+  return current;
+}
+
+/**
  * Checks if a specific lesson is completed (both quizzes done or skipped).
  */
 export function isLessonCompleted(lessonId, progData = null) {
@@ -270,19 +299,43 @@ export function isLevelUnlocked(level, progData = null) {
  *    - Unlocked if the immediately preceding lesson in the prerequisite chain is completed.
  *    - Also unlocked if this lesson itself was already skipped or completed.
  */
-import { N5_THEMATIC_TRACKS, N4_THEMATIC_TRACKS, N3_THEMATIC_TRACKS } from './skillTreeData';
+function checkTrackOrLinearUnlock(tracks, prereqIds, lessonId, starterAllowed, data, isN5 = false) {
+  const isFoundationCompleted = isN5 ? isLessonCompleted('basic-structure', data) : starterAllowed;
+
+  for (const track of tracks) {
+    const idx = track.lessonIds.indexOf(lessonId);
+    if (idx !== -1) {
+      if (isN5) {
+        if (track.id === 'track-foundations') {
+          if (idx === 0) return true;
+          return isLessonCompleted(track.lessonIds[idx - 1], data);
+        }
+        if (idx === 0) return Boolean(isFoundationCompleted);
+        return isLessonCompleted(track.lessonIds[idx - 1], data);
+      }
+      if (idx === 0) return Boolean(starterAllowed);
+      return isLessonCompleted(track.lessonIds[idx - 1], data);
+    }
+  }
+
+  const idx = prereqIds.indexOf(lessonId);
+  if (idx === -1) return false;
+  if (idx === 0) return isN5 ? true : Boolean(starterAllowed);
+  return isLessonCompleted(prereqIds[idx - 1], data);
+}
 
 export function isLessonUnlocked(lessonId, level = 'N5', progData = null) {
+  if (!lessonId || typeof lessonId !== 'string') return false;
   if (isTestingUnlockAllActive()) return true;
 
-  // 1. Listening lessons are always unlocked by default
+  // 1. Listening lessons are always unlocked by default (N4 listening requires N4 unlocked)
   if (N5_LISTENING_IDS.includes(lessonId)) return true;
   if (N4_LISTENING_IDS.includes(lessonId)) {
     return isLevelUnlocked('N4', progData);
   }
 
   // 2. Comprehensive Level Exams
-  if (lessonId === 'n5-level-exam') return true; // Can challenge to test out or at end
+  if (lessonId === 'n5-level-exam') return true;
   if (lessonId === 'n4-level-exam') {
     return isLevelUnlocked('N4', progData);
   }
@@ -295,72 +348,24 @@ export function isLessonUnlocked(lessonId, level = 'N5', progData = null) {
   // If already completed or skipped, definitely unlocked
   if (isLessonCompleted(lessonId, data)) return true;
 
-  // Determine level
   const isN3 = level === 'N3' || N3_PREREQUISITE_IDS.includes(lessonId) || lessonId.startsWith('n3-');
   const isN4 = level === 'N4' || N4_PREREQUISITE_IDS.includes(lessonId) || lessonId.startsWith('n4-');
 
   if (isN3) {
-    if (!isLevelUnlocked('N3', data)) return false;
-    // Check parallel track in N3
-    for (const track of N3_THEMATIC_TRACKS) {
-      const idx = track.lessonIds.indexOf(lessonId);
-      if (idx === 0) return true; // Track starters unlock once N3 is unlocked
-      if (idx > 0) {
-        const prevInTrack = track.lessonIds[idx - 1];
-        if (isLessonCompleted(prevInTrack, data)) return true;
-      }
-    }
-    // Fallback legacy sequence
-    const idx = N3_PREREQUISITE_IDS.indexOf(lessonId);
-    if (idx <= 0) return true;
-    return isLessonCompleted(N3_PREREQUISITE_IDS[idx - 1], data);
+    const unlockedN3 = isLevelUnlocked('N3', data);
+    if (!unlockedN3) return false;
+    return checkTrackOrLinearUnlock(N3_THEMATIC_TRACKS, N3_PREREQUISITE_IDS, lessonId, unlockedN3, data, false);
   }
 
   if (isN4) {
-    if (!isLevelUnlocked('N4', data)) return false;
-    // Check parallel track in N4
-    for (const track of N4_THEMATIC_TRACKS) {
-      const idx = track.lessonIds.indexOf(lessonId);
-      if (idx === 0) return true; // Track starters unlock once N4 is unlocked
-      if (idx > 0) {
-        const prevInTrack = track.lessonIds[idx - 1];
-        if (isLessonCompleted(prevInTrack, data)) return true;
-      }
-    }
-    // Fallback legacy sequence
-    const idx = N4_PREREQUISITE_IDS.indexOf(lessonId);
-    if (idx <= 0) return true;
-    return isLessonCompleted(N4_PREREQUISITE_IDS[idx - 1], data);
+    const unlockedN4 = isLevelUnlocked('N4', data);
+    if (!unlockedN4) return false;
+    return checkTrackOrLinearUnlock(N4_THEMATIC_TRACKS, N4_PREREQUISITE_IDS, lessonId, unlockedN4, data, false);
   }
 
   // N5 Parallel Thematic Tracks
-  if (lessonId === 'basic-structure') return true; // Lesson 1 unlocked by default
-  const isFoundationCompleted = isLessonCompleted('basic-structure', data);
-
-  for (const track of N5_THEMATIC_TRACKS) {
-    const idx = track.lessonIds.indexOf(lessonId);
-    if (idx !== -1) {
-      if (track.id === 'track-foundations') {
-        if (idx === 0) return true;
-        const prevInTrack = track.lessonIds[idx - 1];
-        if (isLessonCompleted(prevInTrack, data)) return true;
-      } else {
-        // Parallel track: Starter unlocks once basic-structure is cleared!
-        if (idx === 0) {
-          if (isFoundationCompleted) return true;
-        } else {
-          const prevInTrack = track.lessonIds[idx - 1];
-          if (isLessonCompleted(prevInTrack, data)) return true;
-        }
-      }
-    }
-  }
-
-  // Fallback legacy sequence check (preserves all previously unlocked states)
-  const idx = N5_PREREQUISITE_IDS.indexOf(lessonId);
-  if (idx <= 0) return true;
-  const prevId = N5_PREREQUISITE_IDS[idx - 1];
-  return isLessonCompleted(prevId, data);
+  if (lessonId === 'basic-structure') return true;
+  return checkTrackOrLinearUnlock(N5_THEMATIC_TRACKS, N5_PREREQUISITE_IDS, lessonId, true, data, true);
 }
 
 /**
@@ -386,6 +391,7 @@ export function isKanjiUnlocked(kanjiLevel = 'N5', progData = null) {
  * Unlocks the next lesson in order once both are completed (or for practice-only lessons).
  */
 export function recordQuizCompletion(lessonId, quizMode, score = 100, isUpperLevel = false) {
+  const safeScore = Number.isFinite(Number(score)) ? Math.max(0, Math.min(100, Math.round(Number(score)))) : 0;
   const data = getStoredProgression();
   const current = data.lessons[lessonId] || {
     learningCompleted: false,
@@ -395,18 +401,22 @@ export function recordQuizCompletion(lessonId, quizMode, score = 100, isUpperLev
   };
 
   if (quizMode === 'learning') {
-    current.learningCompleted = true;
-    current.learningScore = score;
+    if (safeScore >= 70) {
+      current.learningCompleted = true;
+    }
+    current.learningScore = Math.max(current.learningScore || 0, safeScore);
   } else if (quizMode === 'practice') {
-    current.practiceCompleted = true;
-    current.practiceScore = score;
+    if (safeScore >= 70) {
+      current.practiceCompleted = true;
+    }
+    current.practiceScore = Math.max(current.practiceScore || 0, safeScore);
   }
 
-  current.quizScore = Math.max(current.quizScore || 0, score);
+  current.quizScore = Math.max(current.quizScore || 0, safeScore);
   current.lastStudiedAt = new Date().toISOString();
 
-  // A lesson is only unlocked to the next lesson once the Practice Quiz is completed!
-  current.completed = Boolean(current.practiceCompleted);
+  // Only a passed Practice Quiz, Skip Test, or complete Quiz Chain marks the lesson completed
+  current.completed = Boolean(current.completed || current.practiceCompleted || current.skipped);
 
   data.lessons[lessonId] = current;
   saveProgression(data);
@@ -426,13 +436,17 @@ export function recordQuizCompletion(lessonId, quizMode, score = 100, isUpperLev
  * Immediately unlocks this lesson and the next in line.
  */
 export function markLessonSkipped(lessonId, score = 100) {
+  const safeScore = Number.isFinite(Number(score)) ? Math.max(0, Math.min(100, Math.round(Number(score)))) : 0;
   const data = getStoredProgression();
+  if (safeScore < 80) {
+    return data.lessons?.[lessonId] || null;
+  }
   const entry = data.lessons[lessonId] || {};
   entry.skipped = true;
   entry.completed = true;
   entry.learningCompleted = true;
   entry.practiceCompleted = true;
-  entry.quizScore = Math.max(entry.quizScore || 0, score);
+  entry.quizScore = Math.max(entry.quizScore || 0, safeScore);
   entry.skippedAt = new Date().toISOString();
   data.lessons[lessonId] = entry;
   saveProgression(data);
@@ -451,14 +465,25 @@ export function markLessonSkipped(lessonId, score = 100) {
  * Unlocks the next JLPT level (e.g. N5 passed -> N4 unlocked).
  */
 export function markLevelExamPassed(level, score = 100) {
+  const safeScore = Number.isFinite(Number(score)) ? Math.max(0, Math.min(100, Math.round(Number(score)))) : 0;
   const data = getStoredProgression();
+  if (safeScore < 80) {
+    return data.exams?.[level] || null;
+  }
   if (!data.exams) data.exams = {};
   data.exams[level] = {
     passed: true,
-    score,
+    score: Math.max(data.exams[level]?.score || 0, safeScore),
     passedAt: new Date().toISOString(),
   };
   saveProgression(data);
+
+  if (typeof window !== 'undefined' && window.db?.saveSetting) {
+    window.db
+      .saveSetting('progression_exams', data.exams)
+      .catch((err) => console.warn('SQLite exam save error:', err));
+  }
+
   return data.exams[level];
 }
 
@@ -509,9 +534,10 @@ export function recordChainCompletion(lessonId, chainId, score, passMark = 70, t
     ? Math.round(completedScores.reduce((a, b) => a + b, 0) / completedScores.length) : null;
   data.lessons[lessonId].firstChainCompleted = completedChains.length > 0;
 
-  const isAllChainsDone = totalChainsCount
-    ? completedChains.length >= totalChainsCount
-    : (Object.values(chains).length > 0 && Object.values(chains).every(c => c.completed));
+  const isAllChainsDone =
+    Number.isInteger(totalChainsCount) && totalChainsCount > 0
+      ? completedChains.length >= totalChainsCount
+      : false;
 
   if (isAllChainsDone) {
     data.lessons[lessonId].completed = true;

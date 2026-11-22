@@ -5,17 +5,107 @@ Evaluates canvas drawings against ETL9G-trained ONNX character models.
 
 import os
 import sys
+import io
 import json
+import base64
+import platform
 import argparse
 from pathlib import Path
 import numpy as np
 from PIL import Image
 
-sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
+if hasattr(sys.stdin, 'reconfigure'):
+    sys.stdin.reconfigure(encoding='utf-8')
 
-# Global cached ONNX session and labels
 _SESSION = None
 _LABELS = None
+_FONT_CACHE = {}
+
+def find_japanese_font(size=72):
+    """Find and cache a readable Japanese system font across Windows, macOS, and Linux."""
+    if size in _FONT_CACHE:
+        return _FONT_CACHE[size]
+
+    from PIL import ImageFont
+
+    system = platform.system()
+    candidates = []
+    if system == 'Windows':
+        fonts_dir = os.path.join(os.environ.get('WINDIR', 'C:/Windows'), 'Fonts')
+        candidates = [
+            os.path.join(fonts_dir, name)
+            for name in ('meiryo.ttc', 'YuGothM.ttc', 'YuGothR.ttc', 'msgothic.ttc', 'msmincho.ttc', 'arial.ttf')
+        ]
+    elif system == 'Darwin':
+        candidates = [
+            '/System/Library/Fonts/ヒラギノ角ゴシック W3.ttc',
+            '/System/Library/Fonts/Hiragino Sans GB.ttc',
+            '/System/Library/Fonts/Supplemental/Arial Unicode.ttf',
+            '/Library/Fonts/NotoSansJP-Regular.otf',
+        ]
+    else:
+        candidates = [
+            '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',
+            '/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc',
+            '/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc',
+            '/usr/share/fonts/truetype/fonts-japanese-gothic.ttf',
+            '/usr/share/fonts/truetype/takao-gothic/TakaoPGothic.ttf',
+            '/usr/share/fonts/truetype/vlgothic/VL-Gothic-Regular.ttf',
+        ]
+
+    # Also allow a bundled font inside python/fonts/ if packaged alongside ai_check.py
+    bundled_dir = Path(__file__).resolve().parent / 'fonts'
+    if bundled_dir.exists():
+        for ext in ('*.ttc', '*.ttf', '*.otf'):
+            candidates.extend(str(p) for p in sorted(bundled_dir.glob(ext)))
+
+    font = None
+    for fp in candidates:
+        if os.path.exists(fp):
+            try:
+                font = ImageFont.truetype(fp, size)
+                break
+            except Exception:
+                continue
+
+    _FONT_CACHE[size] = font
+    return font
+
+def _crop_and_center_array(arr, target_size=(64, 64), threshold=25.0):
+    """Auto-crop stroke bounding box, center on a square with 12% margin, and resize."""
+    mask = arr > threshold
+    if not np.any(mask):
+        return None
+
+    ymin, ymax = np.where(mask.any(axis=1))[0][[0, -1]]
+    xmin, xmax = np.where(mask.any(axis=0))[0][[0, -1]]
+
+    cropped = arr[ymin:ymax+1, xmin:xmax+1]
+    h, w = cropped.shape
+
+    max_dim = max(h, w)
+    margin = int(max_dim * 0.12) + 2
+    canvas_dim = max_dim + 2 * margin
+
+    square = np.zeros((canvas_dim, canvas_dim), dtype=np.float32)
+    pad_y = (canvas_dim - h) // 2
+    pad_x = (canvas_dim - w) // 2
+    square[pad_y:pad_y+h, pad_x:pad_x+w] = cropped
+
+    pil_square = Image.fromarray(np.uint8(np.clip(square, 0, 255)))
+    return pil_square.resize(target_size, Image.Resampling.BILINEAR)
+
+def _open_image_source(image_path=None, image_b64=None):
+    """Open an image either from an in-memory base64/data-URL payload or a file path."""
+    if image_b64:
+        payload = image_b64.split(',', 1)[1] if ',' in image_b64 else image_b64
+        raw_bytes = base64.b64decode(payload)
+        return Image.open(io.BytesIO(raw_bytes))
+    if not image_path:
+        raise ValueError("No image path or image_b64 provided")
+    return Image.open(image_path)
 
 def get_model_and_labels():
     global _SESSION, _LABELS
@@ -41,17 +131,17 @@ def get_model_and_labels():
         
     return _SESSION, _LABELS
 
-def preprocess_canvas_image(image_path, target_size=(64, 64)):
+def preprocess_canvas_image(image_path=None, target_size=(64, 64), image_b64=None):
     """
     Preprocess drawn canvas image from Electron:
-    1. Load image (supports transparent RGBA, RGB, or L).
+    1. Load image (supports transparent RGBA, RGB, or L) from path or base64 payload.
     2. Convert to grayscale with white strokes on black background.
     3. Auto-crop to stroke bounding box.
     4. Center on square canvas with proportional padding.
     5. Resize to model target_size.
     6. Normalize to [0.0, 1.0].
     """
-    img = Image.open(image_path)
+    img = _open_image_source(image_path=image_path, image_b64=image_b64)
     
     # Handle RGBA with transparency
     if img.mode == 'RGBA':
@@ -69,33 +159,9 @@ def preprocess_canvas_image(image_path, target_size=(64, 64)):
     if np.mean(arr) > 128:
         arr = 255.0 - arr
         
-    # Threshold noise
-    threshold = 25.0
-    mask = arr > threshold
-    
-    if not np.any(mask):
+    resized = _crop_and_center_array(arr, target_size=target_size, threshold=25.0)
+    if resized is None:
         return None, 0.0  # Empty canvas
-        
-    # Find bounding box
-    ymin, ymax = np.where(mask.any(axis=1))[0][[0, -1]]
-    xmin, xmax = np.where(mask.any(axis=0))[0][[0, -1]]
-    
-    cropped = arr[ymin:ymax+1, xmin:xmax+1]
-    h, w = cropped.shape
-    
-    # Margin padding (approx 12% border)
-    max_dim = max(h, w)
-    margin = int(max_dim * 0.12) + 2
-    canvas_dim = max_dim + 2 * margin
-    
-    square = np.zeros((canvas_dim, canvas_dim), dtype=np.float32)
-    pad_y = (canvas_dim - h) // 2
-    pad_x = (canvas_dim - w) // 2
-    square[pad_y:pad_y+h, pad_x:pad_x+w] = cropped
-    
-    # Resize
-    pil_square = Image.fromarray(np.uint8(np.clip(square, 0, 255)))
-    resized = pil_square.resize(target_size, Image.Resampling.BILINEAR)
     
     norm_arr = np.array(resized, dtype=np.float32) / 255.0
     stroke_density = float(np.mean(norm_arr > 0.1))
@@ -118,30 +184,28 @@ HIGH_SIMILARITY_PAIRS = {
 def evaluate_structural_similarity(input_tensor, target_char):
     """
     Evaluates handwriting similarity against reference Japanese font skeleton for characters
-    not present in the ETL9G 157-class CNN model (e.g. Katakana characters).
-    Applies stricter thresholds for lookalike Katakana pairs (e.g. ソ/ン, シ/ツ).
+    not present in the ETL9G 157-class CNN model (e.g. Katakana, prolonged marks, compounds).
+    Applies bbox-centered alignment matching preprocess_canvas_image and stricter thresholds for lookalike pairs.
     """
-    from PIL import ImageDraw, ImageFont, ImageFilter
+    from PIL import ImageDraw, ImageFilter
     user_img = Image.fromarray((input_tensor[0, 0] * 255).astype(np.uint8))
-    
-    font = None
-    for font_name in ['meiryo.ttc', 'msgothic.ttc', 'YuGothM.ttc', 'msmincho.ttc', 'arial.ttf']:
-        fp = os.path.join('C:/Windows/Fonts', font_name)
-        if os.path.exists(fp):
-            try:
-                font = ImageFont.truetype(fp, 44)
-                break
-            except Exception:
-                continue
-                
-    ref_img = Image.new('L', (64, 64), 0)
-    draw = ImageDraw.Draw(ref_img)
+
+    font = find_japanese_font(72)
+    render_w = max(160, 96 * max(1, len(target_char)) + 48)
+    render_h = 160
+    raw_ref = Image.new('L', (render_w, render_h), 0)
+    draw = ImageDraw.Draw(raw_ref)
     if font:
-        draw.text((10, 6), target_char, fill=255, font=font)
+        draw.text((24, 24), target_char, fill=255, font=font)
     else:
-        draw.text((10, 6), target_char, fill=255)
-        
-    ref_thick = ref_img.filter(ImageFilter.MaxFilter(3))
+        draw.text((16, 16), target_char, fill=255)
+
+    ref_arr = np.array(raw_ref, dtype=np.float32)
+    ref_centered = _crop_and_center_array(ref_arr, target_size=(64, 64), threshold=20.0)
+    if ref_centered is None:
+        return False, 0.0, 0.0
+
+    ref_thick = ref_centered.filter(ImageFilter.MaxFilter(3))
     
     arr_user = np.array(user_img, dtype=np.float32) / 255.0
     arr_ref = np.array(ref_thick, dtype=np.float32) / 255.0
@@ -168,7 +232,7 @@ def evaluate_structural_similarity(input_tensor, target_char):
         
     return is_match, score, min(0.98, max(0.40, iou * 1.6))
 
-def grade_image(image_path, target_char=None, script=None):
+def grade_image(image_path=None, target_char=None, script=None, image_b64=None):
     """
     Grades an input image against a target character or finds the best character match.
     Applies script masking so Hiragana drawings are evaluated within Hiragana, Kanji within Kanji, etc.
@@ -185,7 +249,19 @@ def grade_image(image_path, target_char=None, script=None):
     chars = labels_meta['chars']
     char_to_id = labels_meta['char_to_id']
     
-    input_tensor, stroke_density = preprocess_canvas_image(image_path, target_size=(64, 64))
+    try:
+        input_tensor, stroke_density = preprocess_canvas_image(
+            image_path=image_path,
+            target_size=(64, 64),
+            image_b64=image_b64,
+        )
+    except Exception as e:
+        return {
+            "error": f"Invalid input image: {str(e)}",
+            "identity": None,
+            "quality": {"percent": 0.0}
+        }
+
     if input_tensor is None:
         return {
             "identity": {
@@ -245,7 +321,7 @@ def grade_image(image_path, target_char=None, script=None):
     if not target:
         target = pred_char
         
-    is_target_in_vocab = target in char_to_id
+    is_target_in_vocab = bool(target) and len(target) == 1 and (target in char_to_id)
     
     # Structural similarity evaluation against target template
     struct_match, struct_score, struct_conf = (False, 0.0, 0.0)
@@ -348,6 +424,56 @@ def grade_image(image_path, target_char=None, script=None):
     
     return result
 
+def run_worker():
+    """Persistent stdio JSON-lines worker mode so ONNX Runtime stays warm across requests."""
+    try:
+        get_model_and_labels()
+        find_japanese_font(72)
+    except Exception:
+        pass
+
+    for raw_line in sys.stdin:
+        line = raw_line.strip()
+        if not line:
+            continue
+
+        req_id = None
+        try:
+            req = json.loads(line)
+            req_id = req.get('id')
+            cmd = req.get('command', 'grade')
+
+            if cmd == 'ping':
+                session, labels = get_model_and_labels()
+                resp = {
+                    "id": req_id,
+                    "status": "ready",
+                    "num_classes": labels["num_classes"],
+                }
+            elif cmd == 'shutdown':
+                resp = {"id": req_id, "status": "bye"}
+                sys.stdout.write(json.dumps(resp, ensure_ascii=False) + '\n')
+                sys.stdout.flush()
+                break
+            else:
+                resp = grade_image(
+                    image_path=req.get('image'),
+                    target_char=req.get('target'),
+                    script=req.get('script'),
+                    image_b64=req.get('image_b64'),
+                )
+                resp["id"] = req_id
+        except Exception as e:
+            resp = {
+                "id": req_id,
+                "error": str(e),
+                "identity": None,
+                "quality": {"percent": 0.0},
+            }
+
+        sys.stdout.write(json.dumps(resp, ensure_ascii=False) + '\n')
+        sys.stdout.flush()
+
 def main():
     parser = argparse.ArgumentParser(description="Japanese Character AI Grader")
     subparsers = parser.add_subparsers(dest='command')
@@ -357,7 +483,8 @@ def main():
     grade_parser.add_argument('--target', default='あ', help="Target Japanese character")
     grade_parser.add_argument('--script', default=None, choices=['hiragana', 'katakana', 'kanji'], help="Japanese script context")
     
-    test_parser = subparsers.add_parser('test', help="Test grader status")
+    subparsers.add_parser('test', help="Test grader status")
+    subparsers.add_parser('worker', help="Run persistent JSON-lines stdin/stdout worker")
     
     args = parser.parse_args()
     
@@ -372,6 +499,8 @@ def main():
             "classes_sample": labels["chars"][:10],
             "val_accuracy": labels.get("val_accuracy", 0.0)
         }, ensure_ascii=False, indent=2))
+    elif args.command == 'worker':
+        run_worker()
     else:
         parser.print_help()
 

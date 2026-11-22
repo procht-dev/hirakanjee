@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AiOutlineCheck,
@@ -60,6 +60,10 @@ export default function SkillTreeView({ level = 'N5', progData = {}, lessonProgr
   const tracks = getTracksForLevel(level);
   const [selectedNodeId, setSelectedNodeId] = useState(null);
 
+  useEffect(() => {
+    setSelectedNodeId(null);
+  }, [level]);
+
   // Build lesson lookup map
   const allLessonsMap = useMemo(() => {
     const map = {};
@@ -107,7 +111,7 @@ export default function SkillTreeView({ level = 'N5', progData = {}, lessonProgr
           const total = track.lessonIds.length;
           const completed = track.lessonIds.filter(
             (id) =>
-              isLessonCompleted(level, id, progData) ||
+              isLessonCompleted(id, progData) ||
               lessonProgress[`${level}-${id}`]?.completed ||
               lessonProgress[id]?.completed
           ).length;
@@ -134,7 +138,7 @@ export default function SkillTreeView({ level = 'N5', progData = {}, lessonProgr
           const totalCount = track.lessonIds.length;
           const completedCount = track.lessonIds.filter(
             (id) =>
-              isLessonCompleted(level, id, progData) ||
+              isLessonCompleted(id, progData) ||
               lessonProgress[`${level}-${id}`]?.completed ||
               lessonProgress[id]?.completed
           ).length;
@@ -143,10 +147,10 @@ export default function SkillTreeView({ level = 'N5', progData = {}, lessonProgr
           // Determine active (next uncompleted unlocked) lesson in this unit
           const firstCurrentId = track.lessonIds.find((id) => {
             const done =
-              isLessonCompleted(level, id, progData) ||
+              isLessonCompleted(id, progData) ||
               lessonProgress[`${level}-${id}`]?.completed ||
               lessonProgress[id]?.completed;
-            const unlocked = isLessonUnlocked(level, id, progData);
+            const unlocked = isLessonUnlocked(id, level, progData);
             return unlocked && !done;
           });
 
@@ -192,9 +196,9 @@ export default function SkillTreeView({ level = 'N5', progData = {}, lessonProgr
                     lesson?.sections?.[0]?.examples?.[0]?.jp ||
                     null;
 
-                  const unlocked = isLessonUnlocked(level, lessonId, progData);
+                  const unlocked = isLessonUnlocked(lessonId, level, progData);
                   const completed =
-                    isLessonCompleted(level, lessonId, progData) ||
+                    isLessonCompleted(lessonId, progData) ||
                     lessonProgress[`${level}-${lessonId}`]?.completed ||
                     lessonProgress[lessonId]?.completed;
                   const isCurrent = lessonId === firstCurrentId;
@@ -214,7 +218,7 @@ export default function SkillTreeView({ level = 'N5', progData = {}, lessonProgr
                   return (
                     <div
                       key={lessonId}
-                      className="duo-node-wrapper"
+                      className={`duo-node-wrapper${isSelected ? ' is-selected' : ''}`}
                       style={{ transform: `translateX(${offsetPx}px)` }}
                     >
                       {/* Connector line to next node */}

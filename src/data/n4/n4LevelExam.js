@@ -225,6 +225,156 @@ export const curatedN4ExamQuestions = [
     ],
     correctAnswer: 0,
     explanation: "まいります (参ります) is the humble form of 行きます (to go) and 来ます (to come)."
+  },
+  {
+    id: 'n4-exam-16',
+    categoryLabel: 'CONTRAST: NONI VS NODE',
+    type: 'multiple-choice',
+    prompt: "Which sentence accurately expresses frustration: 'Even though I studied hard, I failed the test'?",
+    question: "Which sentence accurately expresses frustration: 'Even though I studied hard, I failed the test'?",
+    options: [
+      "いっしょうけんめい べんきょうした のに、テスト に おちました。",
+      "いっしょうけんめい べんきょうした ので、テスト に おちました。",
+      "いっしょうけんめい べんきょうした から、テスト に おちました。",
+      "いっしょうけんめい べんきょうする ため に、テスト に おちました。"
+    ],
+    correctAnswer: 0,
+    explanation: "～のに expresses unexpected contrast ('even though'), whereas ので and から express cause/reason."
+  },
+  {
+    id: 'n4-exam-17',
+    categoryLabel: 'EXPECTATION (HAZU DESU)',
+    type: 'multiple-choice',
+    prompt: "Choose the best completion for a logical expectation: 'Ms. Tanaka left home early, so she ___ soon.'",
+    question: "たなかさん は はやく いえ を でましたから、もうすぐ ＿＿＿＿＿。",
+    options: [
+      "つく はず です",
+      "つく わけがない です",
+      "つきたい です",
+      "つかないで います"
+    ],
+    correctAnswer: 0,
+    explanation: "Dictionary form + はず です indicates strong logical expectation based on known evidence ('should arrive soon')."
+  },
+  {
+    id: 'n4-exam-18',
+    categoryLabel: 'OBLIGATION (NAKEREBA NARIMASEN)',
+    type: 'multiple-choice',
+    prompt: "How do you say 'I have to submit the report by tomorrow'?",
+    question: "How do you say 'I have to submit the report by tomorrow'?",
+    options: [
+      "あした まで に レポート を ださなければなりません。",
+      "あした まで に レポート を だしてもいいです。",
+      "あした まで に レポート を だしたことがあります。",
+      "あした まで に レポート を ださないほうがいいです。"
+    ],
+    correctAnswer: 0,
+    explanation: "Verb-nai stem + なければなりません expresses necessity or obligation ('must / have to')."
+  },
+  {
+    id: 'n4-exam-19',
+    categoryLabel: 'CONDITIONAL: NARA',
+    type: 'multiple-choice',
+    prompt: "Which sentence uses ～なら naturally to give advice on someone's plan: 'If you are going to Kyoto, I recommend Kinkakuji'?",
+    question: "Which sentence uses ～なら naturally to give advice on someone's plan: 'If you are going to Kyoto, I recommend Kinkakuji'?",
+    options: [
+      "きょうと へ いく なら、きんかくじ が おすすめ です。",
+      "きょうと へ いく のに、きんかくじ が おすすめ です。",
+      "きょうと へ いく ので、きんかくじ が おすすめ です。",
+      "きょうと へ いっても、きんかくじ が おすすめ です。"
+    ],
+    correctAnswer: 0,
+    explanation: "Plain clause + なら responds to a listener's stated plan or assumption ('If it's the case that you're going to Kyoto...')."
+  },
+  {
+    id: 'n4-exam-20',
+    categoryLabel: 'CAUSATIVE-PASSIVE (使役受身)',
+    type: 'multiple-choice',
+    prompt: "How do you express 'I was forced to wait for two hours at the airport'?",
+    question: "How do you express 'I was forced to wait for two hours at the airport'?",
+    options: [
+      "くうこう で 2じかん も またされました。",
+      "くうこう で 2じかん も またせました。",
+      "くうこう で 2じかん も まてました。",
+      "くうこう で 2じかん も まってもらいました。"
+    ],
+    correctAnswer: 0,
+    explanation: "Causative-passive (またされました from まつ) means 'was made/forced to wait'."
+  },
+  {
+    id: 'n4-exam-21',
+    categoryLabel: 'PASSIVE VOICE: CREATOR (～によって)',
+    type: 'multiple-choice',
+    prompt: "Choose the formal passive sentence for: 'The Tale of Genji was written by Murasaki Shikibu.'",
+    question: "Choose the formal passive sentence for: 'The Tale of Genji was written by Murasaki Shikibu.'",
+    options: [
+      "げんじものがたり は むらさきしきぶ によって かかれました。",
+      "げんじものがたり は むらさきしきぶ によって かかせました。",
+      "げんじものがたり は むらさきしきぶ に かきました。",
+      "げんじものがたり は むらさきしきぶ によって よめました。"
+    ],
+    correctAnswer: 0,
+    explanation: "Historical works and inventions created by a person take Author によって + Verb-passive (かかれました)."
+  },
+  {
+    id: 'n4-exam-22',
+    categoryLabel: 'PERMISSIVE CAUSATIVE (～させてください)',
+    type: 'multiple-choice',
+    prompt: "How do you politely ask permission: 'Please let me take the day off tomorrow'?",
+    question: "How do you politely ask permission: 'Please let me take the day off tomorrow'?",
+    options: [
+      "あした やすませてください。",
+      "あした やすまれてください。",
+      "あした やすみさせてください。",
+      "あした やすんだほうがいいです。"
+    ],
+    correctAnswer: 0,
+    explanation: "Group 1 causative (やすませる from やすむ) + てください politely asks 'Please let me rest / take off'."
+  },
+  {
+    id: 'n4-exam-23',
+    categoryLabel: 'PASSIVE CONJUGATION',
+    type: 'multiple-choice',
+    prompt: "What is the polite passive form of the Group 1 verb 'つくります' (to make/produce)?",
+    question: "What is the polite passive form of the Group 1 verb 'つくります' (to make/produce)?",
+    options: [
+      "つくられます (tsukuraremasu)",
+      "つくれます (tsukuremasu)",
+      "つくらせます (tsukurasemasu)",
+      "つくらられます (tsukurararemasu)"
+    ],
+    correctAnswer: 0,
+    explanation: "Group 1 verbs change final -u to -a + れます: つくる -> つくられます ('is made / built')."
+  },
+  {
+    id: 'n4-exam-24',
+    categoryLabel: 'AUXILIARY VERBS (～てしまう)',
+    type: 'multiple-choice',
+    prompt: "Which form conveys regret over an accidental mistake: 'I accidentally left my umbrella on the train'?",
+    question: "でんしゃ に かさ を ＿＿＿＿＿。",
+    options: [
+      "わすれてしまいました",
+      "わすれてみました",
+      "わすれておきました",
+      "わすれてありました"
+    ],
+    correctAnswer: 0,
+    explanation: "Verb-te + しまいました expresses an unintended or regrettable action ('ended up leaving / accidentally forgot')."
+  },
+  {
+    id: 'n4-exam-25',
+    categoryLabel: 'RESPECTFUL SPEECH (SONKEIGO)',
+    type: 'multiple-choice',
+    prompt: "Which respectful (Sonkeigo) verb is used to politely ask a guest: 'What would you like to eat or drink?'",
+    question: "おきゃくさま、なに を ＿＿＿＿＿か。",
+    options: [
+      "めしあがります",
+      "いただきます",
+      "まいります",
+      "もうします"
+    ],
+    correctAnswer: 0,
+    explanation: "めしあがります (召し上がります) is the respectful Sonkeigo verb for eating and drinking (used for guests/superiors)."
   }
 ];
 

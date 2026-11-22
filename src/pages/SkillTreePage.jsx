@@ -36,9 +36,11 @@ export default function SkillTreePage() {
     refreshProgress();
     window.addEventListener('hirakanjee_global_reset', refreshProgress);
     window.addEventListener('hirakanjee_progression_updated', refreshProgress);
+    window.addEventListener('progressionUpdated', refreshProgress);
     return () => {
       window.removeEventListener('hirakanjee_global_reset', refreshProgress);
       window.removeEventListener('hirakanjee_progression_updated', refreshProgress);
+      window.removeEventListener('progressionUpdated', refreshProgress);
     };
   }, []);
 
@@ -134,10 +136,10 @@ export default function SkillTreePage() {
                 padding: '14px 18px',
                 borderRadius: '14px',
                 border: isActive
-                  ? '2px solid var(--accent-color, #ea580c)'
+                  ? '2px solid var(--brand-primary, var(--accent-color, #ea580c))'
                   : '1px solid var(--border-color, #e2e8f0)',
                 background: isActive
-                  ? 'rgba(234, 88, 12, 0.08)'
+                  ? 'var(--brand-subtle, rgba(234, 88, 12, 0.08))'
                   : 'var(--bg-card, #ffffff)',
                 color: 'var(--text-primary, #0f172a)',
                 cursor: 'pointer',
@@ -146,11 +148,11 @@ export default function SkillTreePage() {
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 {!item.unlocked ? (
-                  <AiOutlineLock size={18} style={{ color: '#94a3b8' }} />
+                  <AiOutlineLock size={18} style={{ color: 'var(--text-muted, #94a3b8)' }} />
                 ) : item.stats.percent === 100 ? (
                   <AiOutlineCheckCircle size={18} style={{ color: '#16a34a' }} />
                 ) : (
-                  <AiOutlineBranches size={18} style={{ color: '#ea580c' }} />
+                  <AiOutlineBranches size={18} style={{ color: 'var(--brand-primary, #ea580c)' }} />
                 )}
                 <div style={{ textAlign: 'left' }}>
                   <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>{item.label}</div>

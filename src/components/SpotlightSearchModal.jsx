@@ -9,158 +9,167 @@ import {
   AiOutlineSetting,
   AiOutlineArrowRight,
 } from 'react-icons/ai';
-import { allN5Lessons } from '../data/n5/n5Curriculum';
-import {
-  n4GrammarLessons,
-  n4VerbLessons,
-  n4AdjectiveLessons,
-  n4KanjiLessons,
-  n4ListeningLessons,
-  n4PracticeLessons,
-} from '../data/n4/n4Curriculum';
-import {
-  n3GrammarLessons,
-  n3KanjiVideoLessons,
-  n3DrillLessons,
-  n3StrategyLessons,
-} from '../data/n3/n3Curriculum';
 import './SpotlightSearchModal.css';
+
+const QUICK_LAUNCH_ITEMS = [
+  {
+    id: 'tool-hiragana',
+    category: 'Quick Launch',
+    title: 'Hiragana Study & Character Grid',
+    subtitle: 'Practice all 71 Hiragana characters with AI handwriting',
+    path: '/learn/hiragana',
+    icon: AiOutlineEdit,
+    badge: 'Script',
+  },
+  {
+    id: 'tool-katakana',
+    category: 'Quick Launch',
+    title: 'Katakana Study & Character Grid',
+    subtitle: 'Master all 71 Katakana characters, loanwords, and stroke grading',
+    path: '/learn/katakana',
+    icon: AiOutlineEdit,
+    badge: 'Script',
+  },
+  {
+    id: 'tool-kanji',
+    category: 'Quick Launch',
+    title: 'Kanji Mastery Checklist',
+    subtitle: 'Study all 253 N5 & N4 kanji readings, radicals, and writing drills',
+    path: '/learn/kanji',
+    icon: AiOutlineBook,
+    badge: 'Kanji',
+  },
+  {
+    id: 'tool-sentence-coach',
+    category: 'Quick Launch',
+    title: 'AI Sentence Coach',
+    subtitle: 'Check grammar, particle accuracy, and native phrasing',
+    path: '/learn/sentence-coach',
+    icon: AiOutlineThunderbolt,
+    badge: 'AI Tool',
+  },
+  {
+    id: 'tool-listen',
+    category: 'Quick Launch',
+    title: 'Audio Listening Lab',
+    subtitle: 'Conversational audio tasks and pronunciation drills',
+    path: '/listen',
+    icon: AiOutlineSound,
+    badge: 'Audio',
+  },
+  {
+    id: 'tool-settings',
+    category: 'Quick Launch',
+    title: 'Settings & Voice Preferences',
+    subtitle: 'Configure speech synthesis engine, anime personas, and theme',
+    path: '/settings',
+    icon: AiOutlineSetting,
+    badge: 'Settings',
+  },
+];
+
+let cachedCurriculumItems = null;
+
+async function loadCurriculumSearchIndex() {
+  if (cachedCurriculumItems) return cachedCurriculumItems;
+
+  const [n5Mod, n4Mod, n3Mod] = await Promise.all([
+    import('../data/n5/n5Curriculum'),
+    import('../data/n4/n4Curriculum'),
+    import('../data/n3/n3Curriculum'),
+  ]);
+
+  const items = [];
+
+  (n5Mod.allN5Lessons || []).forEach((l) => {
+    items.push({
+      id: `n5-${l.id}`,
+      category: 'JLPT N5 Lessons',
+      title: l.title || l.shortTitle,
+      subtitle: l.subtitle || l.formula || '',
+      path: `/learn/n5/${l.id}`,
+      icon: AiOutlineBook,
+      badge: `N5 L${l.number}`,
+      tags: [l.shortTitle, l.formula, l.category].filter(Boolean).join(' '),
+    });
+  });
+
+  const allN4 = [
+    ...(n4Mod.n4GrammarLessons || []),
+    ...(n4Mod.n4VerbLessons || []),
+    ...(n4Mod.n4AdjectiveLessons || []),
+    ...(n4Mod.n4KanjiLessons || []),
+    ...(n4Mod.n4ListeningLessons || []),
+    ...(n4Mod.n4PracticeLessons || []),
+  ];
+  allN4.forEach((l) => {
+    items.push({
+      id: `n4-${l.id}`,
+      category: 'JLPT N4 Lessons',
+      title: l.title || l.shortTitle,
+      subtitle: l.subtitle || l.formula || '',
+      path: `/learn/n4/${l.id}`,
+      icon: AiOutlineBook,
+      badge: 'N4',
+      tags: [l.shortTitle, l.formula, l.category].filter(Boolean).join(' '),
+    });
+  });
+
+  const allN3 = [
+    ...(n3Mod.n3GrammarLessons || []),
+    ...(n3Mod.n3KanjiVideoLessons || []),
+    ...(n3Mod.n3DrillLessons || []),
+    ...(n3Mod.n3StrategyLessons || []),
+  ];
+  allN3.forEach((l) => {
+    items.push({
+      id: `n3-${l.id}`,
+      category: 'JLPT N3 Lessons',
+      title: l.title || l.shortTitle,
+      subtitle: l.subtitle || l.formula || '',
+      path: `/learn/n3/${l.id}`,
+      icon: AiOutlineBook,
+      badge: 'N3',
+      tags: [l.shortTitle, l.formula, l.category].filter(Boolean).join(' '),
+    });
+  });
+
+  cachedCurriculumItems = items;
+  return items;
+}
 
 export default function SpotlightSearchModal({ isOpen, onClose }) {
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [curriculumItems, setCurriculumItems] = useState(() => cachedCurriculumItems || []);
   const inputRef = useRef(null);
+  const focusTimerRef = useRef(null);
   const navigate = useNavigate();
 
-  // Focus input on open
+  // Focus input & lazily hydrate curriculum search index only when opened
   useEffect(() => {
-    if (isOpen) {
-      setQuery('');
-      setSelectedIndex(0);
-      setTimeout(() => inputRef.current?.focus(), 50);
+    if (!isOpen) return undefined;
+
+    let active = true;
+    setQuery('');
+    setSelectedIndex(0);
+    focusTimerRef.current = setTimeout(() => inputRef.current?.focus(), 50);
+
+    if (!cachedCurriculumItems) {
+      loadCurriculumSearchIndex()
+        .then((loaded) => {
+          if (active) setCurriculumItems(loaded);
+        })
+        .catch(() => {});
     }
+
+    return () => {
+      active = false;
+      if (focusTimerRef.current) clearTimeout(focusTimerRef.current);
+    };
   }, [isOpen]);
 
-  // Master index of all searchable items
-  const masterIndex = useMemo(() => {
-    const items = [];
-
-    // Quick Tools
-    items.push(
-      {
-        id: 'tool-hiragana',
-        category: 'Quick Launch',
-        title: 'Hiragana Study & Character Grid',
-        subtitle: 'Practice all 46 gojuon characters with AI handwriting',
-        path: '/learn/hiragana',
-        icon: AiOutlineEdit,
-        badge: 'Script',
-      },
-      {
-        id: 'tool-katakana',
-        category: 'Quick Launch',
-        title: 'Katakana Study & Character Grid',
-        subtitle: 'Master loanwords and angular script with stroke grading',
-        path: '/learn/katakana',
-        icon: AiOutlineEdit,
-        badge: 'Script',
-      },
-      {
-        id: 'tool-kanji',
-        category: 'Quick Launch',
-        title: 'Kanji Mastery Checklist',
-        subtitle: 'Study essential N5 & N4 kanji readings and radicals',
-        path: '/learn/kanji',
-        icon: AiOutlineBook,
-        badge: 'Kanji',
-      },
-      {
-        id: 'tool-sentence-coach',
-        category: 'Quick Launch',
-        title: 'AI Sentence Coach',
-        subtitle: 'Check grammar, particle accuracy, and native phrasing',
-        path: '/learn/sentence-coach',
-        icon: AiOutlineThunderbolt,
-        badge: 'AI Tool',
-      },
-      {
-        id: 'tool-listen',
-        category: 'Quick Launch',
-        title: 'Audio Listening Lab',
-        subtitle: 'Conversational audio tasks and pronunciation drills',
-        path: '/listen',
-        icon: AiOutlineSound,
-        badge: 'Audio',
-      },
-      {
-        id: 'tool-settings',
-        category: 'Quick Launch',
-        title: 'Settings & Voice Preferences',
-        subtitle: 'Configure speech synthesis engine, anime personas, and theme',
-        path: '/settings',
-        icon: AiOutlineSetting,
-        badge: 'Settings',
-      }
-    );
-
-    // JLPT N5 Lessons
-    allN5Lessons.forEach((l) => {
-      items.push({
-        id: `n5-${l.id}`,
-        category: 'JLPT N5 Lessons',
-        title: l.title || l.shortTitle,
-        subtitle: l.subtitle || l.formula || '',
-        path: `/learn/n5/${l.id}`,
-        icon: AiOutlineBook,
-        badge: `N5 L${l.number}`,
-        tags: [l.shortTitle, l.formula, l.category].filter(Boolean).join(' '),
-      });
-    });
-
-    // JLPT N4 Lessons
-    const allN4 = [
-      ...n4GrammarLessons,
-      ...n4VerbLessons,
-      ...n4AdjectiveLessons,
-      ...n4KanjiLessons,
-      ...n4ListeningLessons,
-      ...n4PracticeLessons,
-    ];
-    allN4.forEach((l) => {
-      items.push({
-        id: `n4-${l.id}`,
-        category: 'JLPT N4 Lessons',
-        title: l.title || l.shortTitle,
-        subtitle: l.subtitle || l.formula || '',
-        path: `/learn/n4/${l.id}`,
-        icon: AiOutlineBook,
-        badge: 'N4',
-        tags: [l.shortTitle, l.formula, l.category].filter(Boolean).join(' '),
-      });
-    });
-
-    // JLPT N3 Lessons
-    const allN3 = [
-      ...n3GrammarLessons,
-      ...n3KanjiVideoLessons,
-      ...n3DrillLessons,
-      ...n3StrategyLessons,
-    ];
-    allN3.forEach((l) => {
-      items.push({
-        id: `n3-${l.id}`,
-        category: 'JLPT N3 Lessons',
-        title: l.title || l.shortTitle,
-        subtitle: l.subtitle || l.formula || '',
-        path: `/learn/n3/${l.id}`,
-        icon: AiOutlineBook,
-        badge: 'N3',
-        tags: [l.shortTitle, l.formula, l.category].filter(Boolean).join(' '),
-      });
-    });
-
-    return items;
-  }, []);
+  const masterIndex = useMemo(() => [...QUICK_LAUNCH_ITEMS, ...curriculumItems], [curriculumItems]);
 
   // Filtered search results
   const filteredResults = useMemo(() => {

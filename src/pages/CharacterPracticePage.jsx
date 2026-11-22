@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams, useLocation, useNavigate } from 'react-router-dom';
 import {
   AiOutlineArrowLeft,
@@ -26,6 +26,7 @@ import ConfirmModal from '../components/ConfirmModal';
 import './CharacterPracticePage.css';
 
 const hiraganaChars = [
+  // 46 Basic Gojuon
   { char: 'あ', romaji: 'a', strokes: 3 }, { char: 'い', romaji: 'i', strokes: 2 }, { char: 'う', romaji: 'u', strokes: 2 }, { char: 'え', romaji: 'e', strokes: 2 }, { char: 'お', romaji: 'o', strokes: 3 },
   { char: 'か', romaji: 'ka', strokes: 3 }, { char: 'き', romaji: 'ki', strokes: 4 }, { char: 'く', romaji: 'ku', strokes: 1 }, { char: 'け', romaji: 'ke', strokes: 3 }, { char: 'こ', romaji: 'ko', strokes: 2 },
   { char: 'さ', romaji: 'sa', strokes: 3 }, { char: 'し', romaji: 'shi', strokes: 1 }, { char: 'す', romaji: 'su', strokes: 2 }, { char: 'せ', romaji: 'se', strokes: 3 }, { char: 'そ', romaji: 'so', strokes: 1 },
@@ -36,9 +37,16 @@ const hiraganaChars = [
   { char: 'や', romaji: 'ya', strokes: 3 }, { char: 'ゆ', romaji: 'yu', strokes: 2 }, { char: 'よ', romaji: 'yo', strokes: 2 },
   { char: 'ら', romaji: 'ra', strokes: 2 }, { char: 'り', romaji: 'ri', strokes: 2 }, { char: 'る', romaji: 'ru', strokes: 1 }, { char: 'れ', romaji: 're', strokes: 2 }, { char: 'ろ', romaji: 'ro', strokes: 1 },
   { char: 'わ', romaji: 'wa', strokes: 2 }, { char: 'を', romaji: 'wo', strokes: 3 }, { char: 'ん', romaji: 'n', strokes: 1 },
+  // 25 Dakuon & Handakuon
+  { char: 'が', romaji: 'ga', strokes: 5 }, { char: 'ぎ', romaji: 'gi', strokes: 6 }, { char: 'ぐ', romaji: 'gu', strokes: 3 }, { char: 'げ', romaji: 'ge', strokes: 5 }, { char: 'ご', romaji: 'go', strokes: 4 },
+  { char: 'ざ', romaji: 'za', strokes: 5 }, { char: 'じ', romaji: 'ji', strokes: 3 }, { char: 'ず', romaji: 'zu', strokes: 4 }, { char: 'ぜ', romaji: 'ze', strokes: 5 }, { char: 'ぞ', romaji: 'zo', strokes: 3 },
+  { char: 'だ', romaji: 'da', strokes: 6 }, { char: 'ぢ', romaji: 'di', strokes: 4 }, { char: 'づ', romaji: 'du', strokes: 3 }, { char: 'で', romaji: 'de', strokes: 3 }, { char: 'ど', romaji: 'do', strokes: 4 },
+  { char: 'ば', romaji: 'ba', strokes: 5 }, { char: 'び', romaji: 'bi', strokes: 3 }, { char: 'ぶ', romaji: 'bu', strokes: 6 }, { char: 'べ', romaji: 'be', strokes: 3 }, { char: 'ぼ', romaji: 'bo', strokes: 6 },
+  { char: 'ぱ', romaji: 'pa', strokes: 4 }, { char: 'ぴ', romaji: 'pi', strokes: 2 }, { char: 'ぷ', romaji: 'pu', strokes: 5 }, { char: 'ぺ', romaji: 'pe', strokes: 2 }, { char: 'ぽ', romaji: 'po', strokes: 5 },
 ];
 
 const katakanaChars = [
+  // 46 Basic Gojuon
   { char: 'ア', romaji: 'a', strokes: 2 }, { char: 'イ', romaji: 'i', strokes: 2 }, { char: 'ウ', romaji: 'u', strokes: 3 }, { char: 'エ', romaji: 'e', strokes: 3 }, { char: 'オ', romaji: 'o', strokes: 3 },
   { char: 'カ', romaji: 'ka', strokes: 2 }, { char: 'キ', romaji: 'ki', strokes: 3 }, { char: 'ク', romaji: 'ku', strokes: 2 }, { char: 'ケ', romaji: 'ke', strokes: 3 }, { char: 'コ', romaji: 'ko', strokes: 2 },
   { char: 'サ', romaji: 'sa', strokes: 3 }, { char: 'シ', romaji: 'shi', strokes: 3 }, { char: 'ス', romaji: 'su', strokes: 2 }, { char: 'セ', romaji: 'se', strokes: 2 }, { char: 'ソ', romaji: 'so', strokes: 2 },
@@ -49,7 +57,31 @@ const katakanaChars = [
   { char: 'ヤ', romaji: 'ya', strokes: 2 }, { char: 'ユ', romaji: 'yu', strokes: 2 }, { char: 'ヨ', romaji: 'yo', strokes: 3 },
   { char: 'ラ', romaji: 'ra', strokes: 2 }, { char: 'リ', romaji: 'ri', strokes: 2 }, { char: 'ル', romaji: 'ru', strokes: 2 }, { char: 'レ', romaji: 're', strokes: 1 }, { char: 'ロ', romaji: 'ro', strokes: 3 },
   { char: 'ワ', romaji: 'wa', strokes: 2 }, { char: 'ヲ', romaji: 'wo', strokes: 3 }, { char: 'ン', romaji: 'n', strokes: 2 },
+  // 25 Dakuon & Handakuon
+  { char: 'ガ', romaji: 'ga', strokes: 4 }, { char: 'ギ', romaji: 'gi', strokes: 5 }, { char: 'グ', romaji: 'gu', strokes: 4 }, { char: 'ゲ', romaji: 'ge', strokes: 5 }, { char: 'ゴ', romaji: 'go', strokes: 4 },
+  { char: 'ザ', romaji: 'za', strokes: 5 }, { char: 'ジ', romaji: 'ji', strokes: 5 }, { char: 'ズ', romaji: 'zu', strokes: 4 }, { char: 'ゼ', romaji: 'ze', strokes: 4 }, { char: 'ゾ', romaji: 'zo', strokes: 4 },
+  { char: 'ダ', romaji: 'da', strokes: 5 }, { char: 'ヂ', romaji: 'di', strokes: 5 }, { char: 'ヅ', romaji: 'du', strokes: 5 }, { char: 'デ', romaji: 'de', strokes: 5 }, { char: 'ド', romaji: 'do', strokes: 4 },
+  { char: 'バ', romaji: 'ba', strokes: 4 }, { char: 'ビ', romaji: 'bi', strokes: 4 }, { char: 'ブ', romaji: 'bu', strokes: 3 }, { char: 'ベ', romaji: 'be', strokes: 3 }, { char: 'ボ', romaji: 'bo', strokes: 6 },
+  { char: 'パ', romaji: 'pa', strokes: 3 }, { char: 'ピ', romaji: 'pi', strokes: 3 }, { char: 'プ', romaji: 'pu', strokes: 2 }, { char: 'ペ', romaji: 'pe', strokes: 2 }, { char: 'ポ', romaji: 'po', strokes: 5 },
 ];
+
+const EXTRA_KANA_ROMAJI = {
+  きゃ: 'kya', きゅ: 'kyu', きょ: 'kyo',
+  しゃ: 'sha', しゅ: 'shu', しょ: 'sho',
+  ちゃ: 'cha', ちゅ: 'chu', ちょ: 'cho',
+  にゃ: 'nya', にゅ: 'nyu', にょ: 'nyo',
+  ひゃ: 'hya', ひゅ: 'hyu', ひょ: 'hyo',
+  みゃ: 'mya', みゅ: 'myu', みょ: 'myo',
+  りゃ: 'rya', りゅ: 'ryu', りょ: 'ryo',
+  キャ: 'kya', キュ: 'kyu', キョ: 'kyo',
+  シャ: 'sha', シュ: 'shu', ショ: 'sho',
+  チャ: 'cha', チュ: 'chu', チョ: 'cho',
+  ニャ: 'nya', ニュ: 'nyu', ニョ: 'nyo',
+  ヒャ: 'hya', ヒュ: 'hyu', ヒョ: 'hyo',
+  ミャ: 'mya', ミュ: 'myu', ミョ: 'myo',
+  リャ: 'rya', リュ: 'ryu', リョ: 'ryo',
+  ヴ: 'vu', ー: 'prolonged vowel mark',
+};
 
 const kanjiChars = kanjiAllData.map((k) => ({
   char: k.char,
@@ -220,6 +252,8 @@ export default function CharacterPracticePage() {
     navigate(isFromDashboard ? '/dashboard' : `/learn/${script}`);
   };
 
+  const isValidScript = ['hiragana', 'katakana', 'kanji'].includes(script);
+
   const scriptCharList = useMemo(() => {
     if (script === 'katakana') return katakanaChars;
     if (script === 'kanji') return kanjiChars;
@@ -228,7 +262,12 @@ export default function CharacterPracticePage() {
 
   const targetCharObj = useMemo(() => {
     const targetStr = decodeURIComponent(char || '');
-    return scriptCharList.find((item) => item.char === targetStr) || scriptCharList[0];
+    const exactMatch = scriptCharList.find((item) => item.char === targetStr);
+    if (exactMatch) return exactMatch;
+    if (targetStr && EXTRA_KANA_ROMAJI[targetStr]) {
+      return { char: targetStr, romaji: EXTRA_KANA_ROMAJI[targetStr], strokes: null };
+    }
+    return scriptCharList[0];
   }, [scriptCharList, char]);
 
   const currentIndex = scriptCharList.findIndex((item) => item.char === targetCharObj.char);
@@ -237,9 +276,20 @@ export default function CharacterPracticePage() {
       ? scriptCharList[currentIndex + 1]
       : null;
 
+  const hasRecordedCompletionRef = useRef(false);
+  const advanceTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
+    };
+  }, []);
+
   // Initialize lesson that strictly sticks to the selected character
   useEffect(() => {
     if (!scriptCharList.length || !targetCharObj) return;
+    if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
+    hasRecordedCompletionRef.current = false;
     const lessonSteps = buildCharacterLesson(scriptCharList, targetCharObj.char, script);
     setQuestions(lessonSteps);
     setCurrentQuestion(lessonSteps[0]);
@@ -293,11 +343,13 @@ export default function CharacterPracticePage() {
     ? Math.round(finalFeedback.score * 0.6 + calculatedAvg * 0.4)
     : calculatedAvg;
 
-  // Record character mastery on lesson completion
+  // Record character mastery once on lesson completion
   useEffect(() => {
-    if (!completed || !targetCharObj?.char || !script) return;
+    if (!completed || !targetCharObj?.char || !script || hasRecordedCompletionRef.current) return;
+    hasRecordedCompletionRef.current = true;
     const char = targetCharObj.char;
-    const reviewScore = Math.max(finalScore || 85, 75);
+    const reviewScore = Number.isFinite(finalScore) ? Math.max(0, Math.min(100, finalScore)) : 85;
+    const passed = reviewScore >= 70;
 
     if (window.db?.recordReview) {
       window.db.recordReview(script, char, reviewScore).catch((e) => {
@@ -310,10 +362,10 @@ export default function CharacterPracticePage() {
       const current = JSON.parse(localStorage.getItem(storageKey) || '{}');
       current[char] = {
         mastery: reviewScore,
-        srsStage: Math.max(current[char]?.srsStage || 1, 1),
+        srsStage: passed ? Math.max(current[char]?.srsStage || 1, 1) : (current[char]?.srsStage || 0),
         totalReviews: (current[char]?.totalReviews || 0) + 1,
-        correctReviews: (current[char]?.correctReviews || 0) + 1,
-        learned: true,
+        correctReviews: (current[char]?.correctReviews || 0) + (passed ? 1 : 0),
+        learned: Boolean(current[char]?.learned || passed),
         lastPracticedAt: new Date().toISOString(),
       };
       localStorage.setItem(storageKey, JSON.stringify(current));
@@ -351,7 +403,8 @@ export default function CharacterPracticePage() {
       setChoiceFeedback({ isCorrect: true, text: `Correct! '${opt.char}' is '${opt.romaji}'.` });
       const choiceScore = choiceFeedback ? 75 : 100;
       setStepScores((prev) => ({ ...prev, [questionIndex]: choiceScore }));
-      setTimeout(() => nextQuestion(), 750);
+      if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
+      advanceTimerRef.current = setTimeout(() => nextQuestion(), 750);
     } else {
       try { sfx?.playIncorrect?.(); } catch (e) {}
       setChoiceFeedback({ isCorrect: false, text: `Not quite. That character is '${opt.char}'. Try again!` });
@@ -368,7 +421,8 @@ export default function CharacterPracticePage() {
 
     if (gradeData.isCorrect || gradeData.score >= 70) {
       try { sfx?.playCorrect?.(); } catch (e) {}
-      setTimeout(() => nextQuestion(), 850);
+      if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
+      advanceTimerRef.current = setTimeout(() => nextQuestion(), 850);
     } else {
       try { sfx?.playIncorrect?.(); } catch (e) {}
     }
@@ -385,6 +439,8 @@ export default function CharacterPracticePage() {
   };
 
   const handleRestart = () => {
+    if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
+    hasRecordedCompletionRef.current = false;
     const lessonSteps = buildCharacterLesson(scriptCharList, targetCharObj.char, script);
     setQuestions(lessonSteps);
     setCurrentQuestion(lessonSteps[0]);
@@ -419,6 +475,20 @@ export default function CharacterPracticePage() {
     return { name: 'Burned', cls: 'stage-burned', desc: 'Stage 8 • Mastered permanently' };
   };
   const srsData = getSrsStageData(srsStageNumber);
+
+  if (!isValidScript) {
+    return (
+      <div className="page-content" style={{ maxWidth: '640px', margin: '48px auto', textAlign: 'center' }}>
+        <h2>Unsupported Script</h2>
+        <p style={{ color: 'var(--text-muted)', marginBottom: '20px' }}>
+          The script &ldquo;{script}&rdquo; is not available for handwriting practice.
+        </p>
+        <Link to="/learn/characters" className="btn-primary">
+          Browse Character Scripts
+        </Link>
+      </div>
+    );
+  }
 
   const isCharLocked = script === 'kanji' && !isKanjiUnlocked(targetCharObj?.level || 'N5');
 
@@ -867,14 +937,14 @@ export default function CharacterPracticePage() {
                     onClick={() => setShowHint(!showHint)}
                   >
                     <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <AiOutlineBulb size={16} style={{ color: '#ea580c' }} />
+                      <AiOutlineBulb size={16} style={{ color: 'var(--brand-primary, #ea580c)' }} />
                       <span>{showHint ? 'Hide Mnemonic & Stroke Hints' : 'Need help? View Mnemonic Story & Stroke Order'}</span>
                     </span>
                     {showHint ? <AiOutlineUp size={14} /> : <AiOutlineDown size={14} />}
                   </button>
                   {showHint && currentQuestion.pedData && (
                     <div className="mnemonic-hint-content">
-                      <p style={{ margin: '0 0 8px', fontWeight: 600, color: '#ea580c' }}>
+                      <p style={{ margin: '0 0 8px', fontWeight: 600, color: 'var(--brand-primary, #ea580c)' }}>
                         Mnemonic Story:{' '}
                         <span style={{ fontWeight: 400, color: 'inherit' }}>
                           {currentQuestion.pedData.mnemonic}
@@ -901,7 +971,7 @@ export default function CharacterPracticePage() {
                   expectedStrokes={targetCharObj.strokes}
                   script={script}
                   onGradeComplete={handleGradeComplete}
-                  autoRecordSRS={true}
+                  autoRecordSRS={false}
                 />
 
                 <div style={{ marginTop: '1rem', textAlign: 'center' }}>
@@ -910,7 +980,7 @@ export default function CharacterPracticePage() {
                     style={{
                       background: 'none',
                       border: 'none',
-                      color: '#6b7280',
+                      color: 'var(--text-muted, #6b7280)',
                       textDecoration: 'underline',
                       cursor: 'pointer',
                       fontSize: '0.85rem',

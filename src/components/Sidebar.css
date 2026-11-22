@@ -34,7 +34,7 @@
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+  background: var(--brand-gradient, linear-gradient(135deg, #ea580c 0%, #f97316 100%));
   color: white;
   display: flex;
   align-items: center;
@@ -69,8 +69,8 @@
 
 .sidebar-search input:focus,
 .sidebar-search input:focus-visible {
-  border-color: #ea580c;
-  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.2);
+  border-color: var(--brand-primary, #ea580c);
+  box-shadow: 0 0 0 3px var(--brand-subtle, rgba(234, 88, 12, 0.2));
   background: var(--bg-card, #ffffff);
 }
 
@@ -147,8 +147,8 @@
 }
 
 .nav-item.active .nav-link {
-  color: #ea580c;
-  background: #fff7ed;
+  color: var(--brand-primary, #ea580c);
+  background: var(--brand-subtle, #fff7ed);
   font-weight: 700;
 }
 
@@ -201,9 +201,9 @@ button.nav-link {
 }
 
 .badge-info {
-  background: #fff7ed;
-  color: #ea580c;
-  border: 1px solid #fed7aa;
+  background: var(--brand-subtle, #fff7ed);
+  color: var(--brand-primary, #ea580c);
+  border: 1px solid var(--brand-border, #fed7aa);
 }
 
 .badge-success {
@@ -254,7 +254,7 @@ button.nav-link {
 }
 
 .nav-subitem.active {
-  color: #ea580c;
+  color: var(--brand-primary, #ea580c);
   font-weight: 700;
 }
 
@@ -297,7 +297,7 @@ button.nav-link {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+  background: var(--brand-gradient, linear-gradient(135deg, #ea580c 0%, #f97316 100%));
   color: white;
   display: flex;
   align-items: center;
@@ -324,8 +324,8 @@ button.nav-link {
 .user-streak-pill {
   font-size: 11px;
   font-weight: 700;
-  color: #ea580c;
-  background: rgba(234, 88, 12, 0.12);
+  color: var(--brand-primary, #ea580c);
+  background: var(--brand-subtle, rgba(234, 88, 12, 0.12));
   padding: 1px 6px;
   border-radius: 999px;
   flex-shrink: 0;
@@ -374,14 +374,14 @@ button.nav-link {
 }
 
 .theme-dark .nav-item.active .nav-link {
-  background: rgba(234, 88, 12, 0.15);
-  color: #fb923c;
+  background: var(--brand-subtle, rgba(234, 88, 12, 0.15));
+  color: var(--brand-primary, #fb923c);
 }
 
 .theme-dark .badge-info {
-  background: rgba(234, 88, 12, 0.15);
-  color: #fb923c;
-  border-color: rgba(234, 88, 12, 0.35);
+  background: var(--brand-subtle, rgba(234, 88, 12, 0.15));
+  color: var(--brand-primary, #fb923c);
+  border-color: var(--brand-border, rgba(234, 88, 12, 0.35));
 }
 
 .theme-dark .badge-success {
@@ -392,5 +392,45 @@ button.nav-link {
 
 .theme-dark .sidebar-nav::-webkit-scrollbar-thumb {
   background: #334155;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    width: 76px;
+  }
+
+  .sidebar-header {
+    padding: 16px 12px;
+  }
+
+  .sidebar-logo {
+    justify-content: center;
+    margin-bottom: 0;
+  }
+
+  .sidebar-logo span,
+  .sidebar-search,
+  .nav-label,
+  .nav-badge,
+  .chevron,
+  .nav-subitems,
+  .user-info {
+    display: none;
+  }
+
+  .nav-link {
+    justify-content: center;
+    width: calc(100% - 12px);
+    padding: 10px;
+  }
+
+  .sidebar-footer {
+    padding: 10px;
+  }
+
+  .user-profile {
+    justify-content: center;
+    padding: 8px;
+  }
 }
 

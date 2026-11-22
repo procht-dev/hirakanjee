@@ -7,6 +7,18 @@
 import { AI_CONFIG } from '../config/aiConfig.js';
 import { getLearningQuizForLesson } from '../data/n5/learningQuizEngine.js';
 
+function withTimeout(promise, timeoutMs, message) {
+  let timerId = null;
+  const timeoutPromise = new Promise((_, reject) => {
+    timerId = setTimeout(() => reject(new Error(message)), timeoutMs);
+  });
+  return Promise.race([promise, timeoutPromise]).finally(() => {
+    if (timerId !== null) {
+      clearTimeout(timerId);
+    }
+  });
+}
+
 export const aiService = {
   /**
    * Check status of local AI inference server
@@ -79,7 +91,7 @@ export const aiService = {
 
     try {
       if (window.ai && typeof window.ai.explainMistake === 'function') {
-        const result = await Promise.race([
+        const result = await withTimeout(
           window.ai.explainMistake({
             prompt: cleanString(prompt),
             selectedOption: cleanString(selectedOption),
@@ -87,8 +99,9 @@ export const aiService = {
             explanation: cleanString(explanation),
             category: cleanString(category),
           }),
-          new Promise((_, reject) => setTimeout(() => reject(new Error('AI explain timeout')), 6500)),
-        ]);
+          14000,
+          'AI explain timeout'
+        );
 
         if (result && !result.error && result.explanation) {
           return {
@@ -159,7 +172,7 @@ export const aiService = {
       role: 'assistant',
       speaker: scenario?.partnerRole || 'Japanese Partner',
       content: `はい、分かりました！「${userMessage}」ですね。かしこまりました。(Yes, understood! "${userMessage}". Certainly.)`,
-      feedback: 'Your response was grammatically clear and appropriate for this context!',
+      feedback: null,
       isPlaceholder: true,
     };
   },
@@ -186,10 +199,11 @@ export const aiService = {
           count,
         };
 
-        const result = await Promise.race([
+        const result = await withTimeout(
           window.ai.generateLessonQuiz(payload),
-          new Promise((_, reject) => setTimeout(() => reject(new Error('AI quiz gen timeout')), 7500))
-        ]);
+          16000,
+          'AI quiz gen timeout'
+        );
 
         if (Array.isArray(result) && result.length >= 3) {
           return result.map((q, idx) => ({
@@ -210,10 +224,30 @@ export const aiService = {
 };
 
 /**
- * Intelligent pedagogical fallback parser
- * Runs locally with 0 latency to ensure seamless UX even while model is loading.
+ * Rule-based pedagogical heuristic parser when the local SLM is inactive or warming up.
  */
-function generateFallbackAnalysis(input, targetLevel) {
+export function generateFallbackAnalysis(input, targetLevel = 'N5') {
+  const clean = typeof input === 'string' ? input.trim() : '';
+  const hasJapanese = /[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9fff]/.test(clean);
+
+  if (!hasJapanese) {
+    return {
+      original: clean,
+      score: 15,
+      overallVerdict: 'No Japanese Script Detected (Heuristic Check)',
+      politenessLevel: 'Unknown (Non-Japanese Input)',
+      targetLevel,
+      particles: [],
+      grammarPoints: [],
+      corrections: [
+        'Please write your sentence in Hiragana, Katakana, or Kanji so particles and conjugations can be checked accurately.',
+      ],
+      nativeAlternative: '',
+      encouragement: 'Try typing using a Japanese IME or click one of the preset sentences above to test.',
+      isFallback: true,
+    };
+  }
+
   // Known particles
   const particles = [
     { p: 'は', romaji: 'wa', role: 'Topic Marker', desc: 'Identifies the overarching topic of the sentence.' },
@@ -234,7 +268,7 @@ function generateFallbackAnalysis(input, targetLevel) {
 
   const foundParticles = [];
   particles.forEach((item) => {
-    if (input.includes(item.p)) {
+    if (clean.includes(item.p)) {
       foundParticles.push({
         particle: item.p,
         romaji: item.romaji,
@@ -246,74 +280,136 @@ function generateFallbackAnalysis(input, targetLevel) {
   });
 
   // Politeness check
-  let politeness = 'Neutral / Plain';
-  if (input.endsWith('です。') || input.endsWith('です') || input.includes('でした') || input.includes('でしょう')) {
+  let politeness = 'Casual / Incomplete Fragment';
+  let hasPredicateEnding = false;
+  if (/(?:です|でした|でしょう|ではありません|じゃありません)[。！？?!]?$/.test(clean)) {
     politeness = 'Polite (丁寧語 - Desu Copula)';
-  } else if (input.endsWith('ます。') || input.endsWith('ます') || input.includes('ました') || input.includes('ません')) {
+    hasPredicateEnding = true;
+  } else if (/(?:ます|ました|ません|ませんでした|ましょう)[。！？?!]?$/.test(clean)) {
     politeness = 'Polite (丁寧語 - Masu Verb)';
-  } else if (input.includes('ございます') || input.includes('いらっしゃい')) {
+    hasPredicateEnding = true;
+  } else if (clean.includes('ございます') || clean.includes('いらっしゃい')) {
     politeness = 'Honorific / Humble (敬語 - Keigo)';
-  } else if (input.endsWith('だ。') || input.endsWith('だ') || input.endsWith('る。') || input.endsWith('た。')) {
+    hasPredicateEnding = true;
+  } else if (/(?:だ|った|ない|なかった|たい|る|く|す|つ|ぬ|ぶ|む|う)[。！？?!]?$/.test(clean)) {
     politeness = 'Casual / Plain Form (普通形)';
+    hasPredicateEnding = true;
+  }
+
+  const corrections = [];
+  let suggestedRewrite = clean;
+
+  // Common beginner grammar checks (high precision to avoid false positives on Na-adjectives ending in い)
+  const iAdjDeshitaMatch = clean.match(
+    /(おいしい|たのしい|うれしい|かなしい|あつい|さむい|すずしい|あたたかい|たかい|やすい|ながい|みじかい|おおきい|ちいさい|あたらしい|ふるい|おもしろい|つまらない|いそがしい|むずかしい|やさしい|はやい|おそい|すごい|わるい|いたい|ねむい|こわい|かわいい|いい|よい)でした/
+  );
+  if (iAdjDeshitaMatch) {
+    const word = iAdjDeshitaMatch[1];
+    const pastAdj = word === 'いい' || word === 'よい' ? 'よかったです' : `${word.slice(0, -1)}かったです`;
+    corrections.push(
+      `い-adjectives do not conjugate to past tense with 「でした」. Change 「${word}でした」 to 「${pastAdj}」.`
+    );
+    suggestedRewrite = suggestedRewrite.replace(`${word}でした`, pastAdj);
+  }
+
+  if (/[ぁ-んァ-ヶ一-龯]+を(?:好き|すき|嫌い|きらい|上手|じょうず|下手|へた)/.test(clean)) {
+    corrections.push(
+      'Adjectives describing preference or skill (好き, 嫌い, 上手, 下手) normally take 「が」 instead of 「を」.'
+    );
+    suggestedRewrite = suggestedRewrite.replace(/を(好き|すき|嫌い|きらい|上手|じょうず|下手|へた)/, 'が$1');
+  }
+
+  if (/(をが|がを|にを|をに|へを|をへ)/.test(clean)) {
+    corrections.push('Check adjacent particles (such as 「をが」 or 「にを」) — use only one case particle per noun phrase.');
   }
 
   // Grammar points detected
   const grammarPoints = [];
-  if (input.includes('たべます') || input.includes('のみます') || input.includes('いきます') || input.includes('します')) {
+  if (/(?:たべます|のみます|いきます|します|みます|よみます|かきます|ききます|ます[。！？?!]?$)/.test(clean)) {
     grammarPoints.push({
       point: 'Polite Non-Past Verb (-ます)',
       explanation: 'Used for habitual daily actions or future intentions.',
     });
   }
-  if (input.includes('ました')) {
+  if (clean.includes('ました')) {
     grammarPoints.push({
       point: 'Polite Past Verb (-ました)',
       explanation: 'Expresses completed actions in the past.',
     });
   }
-  if (input.includes('ません')) {
+  if (clean.includes('ません')) {
     grammarPoints.push({
       point: 'Polite Negative Verb (-ません)',
       explanation: 'Expresses negative actions in the present or future.',
     });
   }
-  if (input.includes('たいです') || input.includes('たくない')) {
+  if (clean.includes('たいです') || clean.includes('たくない')) {
     grammarPoints.push({
       point: 'Desire / Want to Do (-たい)',
       explanation: 'Attaches to the verb stem to express personal desire.',
     });
   }
-  if (input.includes('てください')) {
+  if (clean.includes('てください') || clean.includes('ています') || clean.includes('てみます')) {
     grammarPoints.push({
-      point: 'Polite Request (-てください)',
-      explanation: 'Attaches to the Te-form of verbs to ask someone politely to do something.',
+      point: 'Te-form Auxiliary Pattern (～て)',
+      explanation: 'Connects the て-form to requests, ongoing states, or trying actions.',
     });
   }
-  if (input.includes('があります') || input.includes('がいます')) {
+  if (clean.includes('があります') || clean.includes('がいます')) {
     grammarPoints.push({
       point: 'Existence (あります / います)',
       explanation: 'あります is used for inanimate objects, while います is used for living things.',
     });
   }
-
-  if (grammarPoints.length === 0) {
+  if (clean.includes('ことができます') || clean.includes('かもしれません') || clean.includes('でしょう')) {
     grammarPoints.push({
-      point: 'General Sentence Structure',
-      explanation: 'Standard Japanese Subject-Object-Verb (SOV) order.',
+      point: 'Modality / Capability Expression',
+      explanation: 'Expresses ability or likelihood/conjecture smoothly.',
     });
   }
 
+  if (grammarPoints.length === 0) {
+    grammarPoints.push({
+      point: hasPredicateEnding ? 'Basic Predicate Structure' : 'Short Phrase / Fragment',
+      explanation: hasPredicateEnding
+        ? 'Follows Japanese head-final clause structure.'
+        : 'Add a copula (です/だ) or conjugated verb at the end to form a complete sentence.',
+    });
+  }
+
+  let score = 62;
+  if (foundParticles.length >= 1) score += 10;
+  if (foundParticles.length >= 2) score += 5;
+  if (hasPredicateEnding) score += 10;
+  if (clean.length >= 6) score += 5;
+  score -= corrections.length * 22;
+  score = Math.max(20, Math.min(92, score));
+
+  const overallVerdict =
+    corrections.length > 0
+      ? 'Grammar Adjustment Suggested (Heuristic)'
+      : score >= 82
+      ? 'Plausible Japanese Structure (Heuristic)'
+      : 'Short Phrase — Expand for Full Check (Heuristic)';
+
+  const encouragement =
+    corrections.length > 0
+      ? 'Review the suggested correction above—fixing small particle or adjective endings makes your Japanese sound natural immediately.'
+      : !hasPredicateEnding
+      ? 'Try completing your thought with a polite ending such as 「です」 or 「～ます」.'
+      : 'Solid structure based on offline particle and ending rules. Start the local SLM engine anytime for deeper semantic nuance checks.';
+
   return {
-    original: input,
-    score: 95,
-    overallVerdict: 'Good Japanese Sentence Structure',
+    original: clean,
+    score,
+    overallVerdict,
     politenessLevel: politeness,
-    targetLevel: targetLevel,
+    targetLevel,
     particles: foundParticles,
-    grammarPoints: grammarPoints,
-    corrections: [],
-    nativeAlternative: input,
-    encouragement: 'Great sentence composition! The word order and particles match natural Japanese patterns.',
+    grammarPoints,
+    corrections,
+    nativeAlternative: corrections.length > 0 ? suggestedRewrite : clean,
+    encouragement,
     isFallback: true,
   };
 }

@@ -66,6 +66,22 @@
   box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2);
 }
 
+.status-dot-warming {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #d97706;
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.2);
+}
+
+.status-dot-offline {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #94a3b8;
+  box-shadow: 0 0 0 2px rgba(148, 163, 184, 0.2);
+}
+
 .coach-hero-title {
   font-size: 1.75rem;
   font-weight: 800;
@@ -728,6 +744,72 @@
 .theme-dark .coach-advice-box {
   background-color: rgba(234, 88, 12, 0.12);
   border-color: rgba(234, 88, 12, 0.35);
+}
+
+.coach-fallback-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.coach-corrections-box {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.corrections-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #b91c1c;
+}
+
+.corrections-title h4 {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.corrections-list {
+  margin: 0;
+  padding-left: 18px;
+  color: #7f1d1d;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.theme-dark .coach-fallback-note {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #94a3b8;
+}
+
+.theme-dark .coach-corrections-box {
+  background-color: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.theme-dark .corrections-title {
+  color: #fca5a5;
+}
+
+.theme-dark .corrections-list {
+  color: #fecaca;
 }
 
 .theme-dark .action-icon-btn {

@@ -62,7 +62,7 @@ export default function LessonHero({
                   ? 'JLPT N5 Listening'
                   : `${(currentSection?.title || 'JLPT N5').replace(/^\d+\.\s*/, '')} #${currentLesson?.number}`}
         </span>
-        {lessonRecord?.completed && (
+        {(isCompleted || lessonRecord?.completed) && (
           <span className="lesson-status-pill completed">
             <AiOutlineCheckCircle size={14} />
             Completed
@@ -186,7 +186,11 @@ export default function LessonHero({
           </h3>
           <p>
             {currentLesson.isExam
-              ? `25 Comprehensive Questions across all ${levelCode} topics • Passing score 80%+ unlocks JLPT ${nextUnlockedLevel}`
+              ? `25 Comprehensive Questions across all ${levelCode} topics • ${
+                  levelCode === 'N3'
+                    ? 'Passing score 80%+ earns JLPT N3 Mastery Capstone certification'
+                    : `Passing score 80%+ unlocks JLPT ${nextUnlockedLevel}`
+                }`
               : currentLesson.id === 'kanji-n5-mastery'
                 ? '10 Randomized Questions across all kanji quiz banks • Updates character mastery & checklist'
                 : currentLesson.id === 'listening-n5-mastery'

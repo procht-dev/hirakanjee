@@ -11,55 +11,147 @@ import {
 } from 'react-icons/ai';
 import './JlptDomainReadiness.css';
 
-export default function JlptDomainReadiness({
-  stats = {},
-  lessonProgress = {},
-  targetLevel = 'N5',
-}) {
-  // Calculate domain readiness scores (0 to 100)
-  const domainScores = useMemo(() => {
-    const lp = lessonProgress || {};
-
-    // 1. Grammar & Syntax Domain
-    const grammarLessons = [
+const LEVEL_DOMAIN_BLUEPRINTS = {
+  N5: {
+    grammar: [
       'basic-structure', 'japanese-pronouns', 'directions-vocabulary',
       'question-words', 'frequency-words', 'demonstratives-kore-sore-are',
       'contrast-but-words', 'choice-or-words', 'verb-movement',
       'verb-arimasu-imasu', 'verb-40-masu', 'verb-give-receive',
       'verb-tai-form', 'verb-te-form', 'verb-plain-forms',
-    ];
-    const completedGrammar = grammarLessons.filter((id) => lp[id]?.completed).length;
-    const grammarScore = Math.min(100, Math.round((completedGrammar / grammarLessons.length) * 100));
-
-    // 2. Kanji & Script Domain
-    // Based on total characters tracked in database and srs tiers
-    const totalChars = stats.totalTracked || 0;
-    const burnedOrMaster = (stats.master || 0) + (stats.burned || 0);
-    const kanjiScore = Math.min(100, Math.round((Math.min(totalChars, 100) * 0.5) + (Math.min(burnedOrMaster, 50) * 1.0)));
-
-    // 3. Particles & Connectors Domain
-    const particleLessons = [
+    ],
+    particles: [
       'part-wa-ga', 'part-essential-15', 'part-de-vs-ni',
       'part-ni-vs-to-aimasu', 'part-made-vs-made-ni',
-    ];
-    const completedParticles = particleLessons.filter((id) => lp[id]?.completed).length;
-    const particleScore = Math.min(100, Math.round((completedParticles / particleLessons.length) * 100));
-
-    // 4. Vocabulary & Expressions Domain
-    const vocabLessons = [
+    ],
+    vocab: [
       'vocab-802-core', 'vocab-family', 'vocab-seasons-weather',
       'numbers-1-100000', 'telling-time', 'calendar-dates',
       'adj-list', 'adj-degree-words',
-    ];
-    const completedVocab = vocabLessons.filter((id) => lp[id]?.completed).length;
-    const vocabScore = Math.min(100, Math.round((completedVocab / vocabLessons.length) * 100));
+    ],
+    listening: ['listening-n5-mastery'],
+    grammarRec: ['Start Basic Structure & Pronouns', 'Review Plain Form & Te-form', '/learn/n5/basic-structure'],
+    particleLabel: 'Particles & Logic',
+    particleRec: ['Study Subject vs Topic (は vs が)', 'Master De vs Ni in context', '/learn/n5/part-wa-ga'],
+    vocabLabel: 'Vocabulary & Descriptors',
+    vocabRec: ['Study Numbers & Telling Time', 'Explore Core 802 Vocabulary', '/learn/n5/numbers-1-100000'],
+    listeningRec: ['Train listening with native dialogues & Te-form tasks', '/learn/n5/listening-n5-mastery'],
+    kanjiLesson: 'kanji-n5-mastery',
+    kanjiLink: '/learn/hiragana',
+    kanjiThreshold: 46,
+    kanjiRecLow: 'Practice Hiragana & Katakana (71 each)',
+    kanjiRecHigh: 'Master N5 Kanji radicals',
+  },
+  N4: {
+    grammar: [
+      'te-agemasu-moraimasu-kuremasu', 'n-desu', 'node-nde', 'noni', 'mou-mada',
+      'have-to-obligation', 'hazu', 'appearance-forms', 'purpose-forms',
+      'tara-conditional', 'ba-conditional', 'to-conditional', 'nara-conditional',
+      'passive-ukemi', 'causative-shieki', 'keigo-polite',
+    ],
+    particles: [
+      'koso-particle', 'n4-node-cause', 'n4-dake-shika-mo',
+      'n4-noni-contrast', 'n4-ka-dou-ka-uncertainty', 'n4-to-omoimasu-opinions',
+    ],
+    vocab: [
+      'potential-form', 'volitional-form', 'verb-plus-verb',
+      'transitive-intransitive', 'verbs-346-plain-forms', 'adjectives-n4-120',
+    ],
+    listening: [
+      'n4-listening-01-10', 'n4-listening-11-20', 'n4-listening-21-30',
+      'n4-listening-31-40', 'n4-listening-41-50',
+    ],
+    grammarRec: ['Practice Te-agemasu & N-desu', 'Master Passive, Causative & Conditionals', '/learn/n4/tara-conditional'],
+    particleLabel: 'Clauses & Connectors',
+    particleRec: ['Study Node, Noni & Dake/Shika', 'Drill Complex N4 Clause Connectors', '/learn/n4/n4-dake-shika-mo'],
+    vocabLabel: 'Verbs & N4 Adjectives',
+    vocabRec: ['Practice Potential & Volitional Forms', 'Drill 346 Verbs & 120 N4 Adjectives', '/learn/n4/potential-form'],
+    listeningRec: ['Complete JLPT N4 Conversational Listening 01-50', '/learn/n4/n4-listening-01-10'],
+    kanjiLessons: ['n4-kanji-quiz-100', 'n4-kanji-quiz-150-mobile', 'n4-kanji-quiz-34-days-email', 'n4-kanji-videos-flashcards-youtube'],
+    kanjiLink: '/learn/kanji',
+    kanjiThreshold: 96,
+    kanjiRecLow: 'Finish N5 Kanji prerequisites',
+    kanjiRecHigh: 'Review 157 N4 Kanji quizzes & readings',
+  },
+  N3: {
+    grammar: [
+      'n3-grammar-time-opportunity', 'n3-grammar-cause-consequence',
+      'n3-grammar-substitution-contrast', 'n3-grammar-tendencies-impressions',
+      'n3-grammar-limitation-emphasis', 'n3-grammar-nominalization-rules',
+      'n3-grammar-degree-extent', 'n3-grammar-topic-reference',
+    ],
+    particles: [
+      'n3-grammar-wake-family', 'n3-grammar-obligation-imperative',
+      'n3-grammar-expectation-belief', 'n3-grammar-passive-causative',
+      'n3-grammar-moment-and-state', 'n3-grammar-change-and-habit',
+      'n3-grammar-scope-and-inclusion', 'n3-grammar-concession-and-despite',
+    ],
+    vocab: [
+      'n3-grammar-drills-set-a', 'n3-grammar-drills-set-b',
+      'n3-grammar-drills-set-c', 'n3-grammar-drills-set-d',
+    ],
+    listening: ['n3-study-plan-timeline'],
+    grammarRec: ['Start N3 Time, Cause & Contrast Patterns', 'Review Nominalization & Degree Extent', '/learn/n3/n3-grammar-time-opportunity'],
+    particleLabel: 'Modal & Nuance Patterns',
+    particleRec: ['Study Wake Family & Obligation Nuances', 'Drill Concession & Expectation Clauses', '/learn/n3/n3-grammar-wake-family'],
+    vocabLabel: 'Grammar Drills & Sets',
+    vocabRec: ['Complete N3 Grammar Drill Set A', 'Finish Problem Sets C & D', '/learn/n3/n3-grammar-drills-set-a'],
+    listeningRec: ['Follow N3 Study Plan & Capstone Prep', '/learn/n3/n3-study-plan-timeline'],
+    kanjiLessons: [
+      'n3-kanji-quiz-vol1-youtube', 'n3-kanji-quiz-vol2-youtube',
+      'n3-kanji-quiz-vol3-youtube', 'n3-kanji-quiz-vol4-youtube',
+      'n3-kanji-150-speed-challenge-youtube',
+    ],
+    kanjiLink: '/learn/n3/n3-kanji-quiz-vol1-youtube',
+    kanjiThreshold: 180,
+    kanjiRecLow: 'Build N5/N4 foundation toward N3 Kanji',
+    kanjiRecHigh: 'Tackle N3 Kanji Speed Challenge',
+  },
+};
 
-    // 5. Listening Comprehension Domain
-    const listeningLessons = ['listening-n5-mastery'];
-    const completedListening = listeningLessons.filter((id) => lp[id]?.completed).length;
-    // factor in quiz accuracy if available
-    const baseListening = completedListening > 0 ? 85 : 0;
-    const listeningScore = Math.min(100, baseListening + Math.round((stats.accuracy || 0) * 0.15));
+export default function JlptDomainReadiness({
+  stats = {},
+  lessonProgress = {},
+  progressionLessons = {},
+  targetLevel = 'N5',
+}) {
+  // Calculate domain readiness scores (0 to 100) tailored to the selected JLPT level
+  const domainScores = useMemo(() => {
+    const lp = lessonProgress || {};
+    const prog = progressionLessons || {};
+    const blueprint = LEVEL_DOMAIN_BLUEPRINTS[targetLevel] || LEVEL_DOMAIN_BLUEPRINTS.N5;
+
+    const isDone = (id) => Boolean(lp[id]?.completed || lp[`${targetLevel}-${id}`]?.completed || prog[id]?.completed);
+    const countDone = (ids) => ids.filter(isDone).length;
+
+    // 1. Grammar & Syntax Domain
+    const completedGrammar = countDone(blueprint.grammar);
+    const grammarScore = Math.min(100, Math.round((completedGrammar / blueprint.grammar.length) * 100));
+
+    // 2. Kanji & Script Domain
+    const totalChars = stats.totalTracked || 0;
+    const burnedOrMaster = (stats.master || 0) + (stats.burned || 0);
+    const charRatioScore = Math.min(100, Math.round((Math.min(totalChars, 100) * 0.5) + (Math.min(burnedOrMaster, 50) * 1.0)));
+    const kanjiLessonIds = blueprint.kanjiLessons || (blueprint.kanjiLesson ? [blueprint.kanjiLesson] : []);
+    const completedKanjiLessons = countDone(kanjiLessonIds);
+    const kanjiLessonScore = kanjiLessonIds.length ? Math.round((completedKanjiLessons / kanjiLessonIds.length) * 100) : 0;
+    const kanjiScore = targetLevel === 'N5'
+      ? charRatioScore
+      : Math.min(100, Math.round(kanjiLessonScore * 0.65 + charRatioScore * 0.35));
+
+    // 3. Particles / Clauses / Modals Domain
+    const completedParticles = countDone(blueprint.particles);
+    const particleScore = Math.min(100, Math.round((completedParticles / blueprint.particles.length) * 100));
+
+    // 4. Vocabulary / Verbs / Drills Domain
+    const completedVocab = countDone(blueprint.vocab);
+    const vocabScore = Math.min(100, Math.round((completedVocab / blueprint.vocab.length) * 100));
+
+    // 5. Listening & Comprehension / Strategy Domain
+    const completedListening = countDone(blueprint.listening);
+    const listeningPct = blueprint.listening.length ? (completedListening / blueprint.listening.length) : 0;
+    const baseListening = Math.round(listeningPct * 85);
+    const listeningScore = Math.min(100, baseListening + (listeningPct > 0 ? Math.round((stats.accuracy || 0) * 0.15) : 0));
 
     return [
       {
@@ -68,9 +160,9 @@ export default function JlptDomainReadiness({
         score: grammarScore,
         icon: AiOutlineRead,
         color: '#4f46e5',
-        desc: `${completedGrammar}/${grammarLessons.length} core grammar patterns completed`,
-        recommendation: completedGrammar < 3 ? 'Start Basic Structure & Pronouns' : 'Review Plain Form & Te-form',
-        recLink: '/learn/n5/basic-structure',
+        desc: `${completedGrammar}/${blueprint.grammar.length} core ${targetLevel} grammar patterns completed`,
+        recommendation: completedGrammar < 3 ? blueprint.grammarRec[0] : blueprint.grammarRec[1],
+        recLink: blueprint.grammarRec[2],
       },
       {
         id: 'kanji',
@@ -78,42 +170,44 @@ export default function JlptDomainReadiness({
         score: kanjiScore,
         icon: AiOutlineEdit,
         color: '#ea580c',
-        desc: `${totalChars} characters tracked, ${stats.burned || 0} burned`,
-        recommendation: totalChars < 46 ? 'Practice Gojuon Hiragana & Katakana' : 'Master N5 Kanji radicals',
-        recLink: '/learn/hiragana',
+        desc: targetLevel === 'N5'
+          ? `${totalChars} characters tracked, ${stats.burned || 0} burned`
+          : `${completedKanjiLessons}/${kanjiLessonIds.length} ${targetLevel} kanji modules, ${totalChars} chars tracked`,
+        recommendation: totalChars < blueprint.kanjiThreshold ? blueprint.kanjiRecLow : blueprint.kanjiRecHigh,
+        recLink: blueprint.kanjiLink,
       },
       {
         id: 'particles',
-        name: 'Particles & Logic',
+        name: blueprint.particleLabel,
         score: particleScore,
         icon: AiOutlineThunderbolt,
         color: '#8b5cf6',
-        desc: `${completedParticles}/${particleLessons.length} particle lessons completed`,
-        recommendation: completedParticles < 1 ? 'Study Subject vs Topic (は vs が)' : 'Master De vs Ni in context',
-        recLink: '/learn/n5/part-wa-ga',
+        desc: `${completedParticles}/${blueprint.particles.length} ${targetLevel} modules completed`,
+        recommendation: completedParticles < 1 ? blueprint.particleRec[0] : blueprint.particleRec[1],
+        recLink: blueprint.particleRec[2],
       },
       {
         id: 'vocab',
-        name: 'Vocabulary & Descriptors',
+        name: blueprint.vocabLabel,
         score: vocabScore,
         icon: AiOutlineTrophy,
         color: '#10b981',
-        desc: `${completedVocab}/${vocabLessons.length} vocabulary & number sets completed`,
-        recommendation: completedVocab < 2 ? 'Study Numbers & Telling Time' : 'Explore Core 802 Vocabulary',
-        recLink: '/learn/n5/numbers-1-100000',
+        desc: `${completedVocab}/${blueprint.vocab.length} ${targetLevel} modules completed`,
+        recommendation: completedVocab < 2 ? blueprint.vocabRec[0] : blueprint.vocabRec[1],
+        recLink: blueprint.vocabRec[2],
       },
       {
         id: 'listening',
-        name: 'Listening & Audio Comprehension',
+        name: targetLevel === 'N3' ? 'Strategy & Readiness' : 'Listening & Audio Comprehension',
         score: listeningScore,
         icon: AiOutlineSound,
         color: '#06b6d4',
-        desc: completedListening > 0 ? 'Completed Listening Lab' : 'Listening lab pending',
-        recommendation: 'Train listening with native dialogues & Te-form tasks',
-        recLink: '/learn/n5/listening-n5-mastery',
+        desc: `${completedListening}/${blueprint.listening.length} ${targetLevel} modules completed`,
+        recommendation: blueprint.listeningRec[0],
+        recLink: blueprint.listeningRec[1],
       },
     ];
-  }, [lessonProgress, stats]);
+  }, [lessonProgress, progressionLessons, stats, targetLevel]);
 
   // Overall Composite Score
   const overallReadiness = useMemo(() => {

@@ -30,13 +30,15 @@ export default function UnifiedReviewModal({ isOpen, onClose }) {
 
     // 1. Add ghost mistake cards
     mistakes.forEach((m) => {
+      const hasOptions = Array.isArray(m.options) && m.options.length >= 2;
       reviewCards.push({
         id: m.id,
         source: 'ghost',
         type: m.type || 'grammar',
         prompt: m.prompt,
         question: m.question,
-        options: m.options?.length > 0 ? m.options : [m.correctAnswer, 'Incorrect option 1', 'Incorrect option 2', 'Incorrect option 3'],
+        options: hasOptions ? m.options : [],
+        isSelfCheck: !hasOptions,
         correctAnswer: m.correctAnswer,
         explanation: m.explanation,
       });
@@ -148,6 +150,21 @@ export default function UnifiedReviewModal({ isOpen, onClose }) {
     }
   };
 
+  const handleSelfCheckVerdict = (recalled) => {
+    if (isAnswered) return;
+    setSelectedOption(recalled ? currentCard.correctAnswer : '__missed__');
+    setIsAnswered(true);
+    if (recalled) {
+      sfx.playCorrect();
+      setScoreCount((c) => c + 1);
+    } else {
+      sfx.playIncorrect();
+    }
+    if (currentCard.source === 'ghost') {
+      recordMistakeReview(currentCard.id, recalled);
+    }
+  };
+
   const handleNext = () => {
     if (currentIndex + 1 < cards.length) {
       setCurrentIndex((i) => i + 1);
@@ -205,37 +222,73 @@ export default function UnifiedReviewModal({ isOpen, onClose }) {
               </div>
             )}
 
-            {/* Options Grid */}
-            <div className="review-options-grid">
-              {currentCard.shuffledOptions.map((opt, idx) => {
-                const isSelected = selectedOption === opt;
-                const isCorrect = opt === currentCard.correctAnswer;
-                let optClass = 'review-option-btn';
+            {/* Options Grid or Flashcard Self-Check */}
+            {currentCard.isSelfCheck ? (
+              <div className="review-options-grid">
+                {!isAnswered ? (
+                  <>
+                    <div className="review-question-box">
+                      <span className="review-question-text" style={{ fontSize: '0.98rem', color: 'var(--text-secondary)' }}>
+                        Recall the correct Japanese answer, then reveal and grade yourself.
+                      </span>
+                    </div>
+                    <div className="review-action-row" style={{ gap: '10px', justifyContent: 'flex-start' }}>
+                      <button
+                        type="button"
+                        className="review-option-btn"
+                        style={{ flex: 1, justifyContent: 'center', fontWeight: 700 }}
+                        onClick={() => handleSelfCheckVerdict(true)}
+                      >
+                        Recalled Correctly ({currentCard.correctAnswer})
+                      </button>
+                      <button
+                        type="button"
+                        className="review-option-btn"
+                        style={{ flex: 1, justifyContent: 'center' }}
+                        onClick={() => handleSelfCheckVerdict(false)}
+                      >
+                        Reveal Answer / Needs Review
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <div className={`review-option-btn ${selectedOption === currentCard.correctAnswer ? 'correct' : 'incorrect'}`}>
+                    <span className="opt-label">Correct Answer: <strong>{currentCard.correctAnswer}</strong></span>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="review-options-grid">
+                {currentCard.shuffledOptions.map((opt, idx) => {
+                  const isSelected = selectedOption === opt;
+                  const isCorrect = opt === currentCard.correctAnswer;
+                  let optClass = 'review-option-btn';
 
-                if (isAnswered) {
-                  if (isCorrect) optClass += ' correct';
-                  else if (isSelected) optClass += ' incorrect';
-                  else optClass += ' disabled';
-                }
+                  if (isAnswered) {
+                    if (isCorrect) optClass += ' correct';
+                    else if (isSelected) optClass += ' incorrect';
+                    else optClass += ' disabled';
+                  }
 
-                return (
-                  <button
-                    key={idx}
-                    type="button"
-                    className={optClass}
-                    onClick={() => handleSelectOption(opt)}
-                    disabled={isAnswered}
-                  >
-                    <span className="opt-key">{idx + 1}</span>
-                    <span className="opt-label">{opt}</span>
-                    {isAnswered && isCorrect && <AiOutlineCheckCircle className="opt-status-icon" size={18} />}
-                    {isAnswered && isSelected && !isCorrect && (
-                      <AiOutlineCloseCircle className="opt-status-icon" size={18} />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      className={optClass}
+                      onClick={() => handleSelectOption(opt)}
+                      disabled={isAnswered}
+                    >
+                      <span className="opt-key">{idx + 1}</span>
+                      <span className="opt-label">{opt}</span>
+                      {isAnswered && isCorrect && <AiOutlineCheckCircle className="opt-status-icon" size={18} />}
+                      {isAnswered && isSelected && !isCorrect && (
+                        <AiOutlineCloseCircle className="opt-status-icon" size={18} />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
             {/* Explanation Drawer */}
             {isAnswered && (

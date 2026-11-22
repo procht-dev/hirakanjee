@@ -32,6 +32,22 @@ export default function TimedFlashcardModal({
   const [feedback, setFeedback] = useState(null);
 
   const timerRef = useRef(null);
+  const advanceTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+      if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) {
+      if (timerRef.current) clearInterval(timerRef.current);
+      if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
+      setGameState('ready');
+    }
+  }, [isOpen]);
 
   // Filter pool of single characters
   const activePool = useMemo(() => {
@@ -52,6 +68,8 @@ export default function TimedFlashcardModal({
   };
 
   const handleStartGame = (chosenDuration = duration) => {
+    if (!activePool.length) return;
+    if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
     setDuration(chosenDuration);
     setTimeLeft(chosenDuration);
     setScore(0);
@@ -108,7 +126,7 @@ export default function TimedFlashcardModal({
       setCorrectCount((c) => c + 1);
       setFeedback('correct');
 
-      setTimeout(() => {
+      advanceTimerRef.current = setTimeout(() => {
         generateCard();
       }, 350);
     } else {
@@ -118,7 +136,7 @@ export default function TimedFlashcardModal({
       setStreak(0);
       setFeedback('incorrect');
 
-      setTimeout(() => {
+      advanceTimerRef.current = setTimeout(() => {
         generateCard();
       }, 700);
     }
@@ -179,13 +197,19 @@ export default function TimedFlashcardModal({
               </div>
             </div>
 
-            <button
-              type="button"
-              className="blitz-start-btn"
-              onClick={() => handleStartGame(duration)}
-            >
-              Start Sprint Now
-            </button>
+            {activePool.length === 0 ? (
+              <p style={{ color: 'var(--brand-primary, #ea580c)', fontWeight: 600 }}>
+                Unlock {scriptName === 'kanji' ? 'JLPT N5 or N4 Kanji lessons' : `${scriptName} characters`} on the Learn page first to start this drill.
+              </p>
+            ) : (
+              <button
+                type="button"
+                className="blitz-start-btn"
+                onClick={() => handleStartGame(duration)}
+              >
+                Start Sprint Now
+              </button>
+            )}
           </div>
         )}
 
