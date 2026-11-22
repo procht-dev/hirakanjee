@@ -336,7 +336,7 @@ export default function N5LessonPage({ settings = {} }) {
 
   // Start Skip Exam Session
   const handleStartSkipExam = useCallback(() => {
-    if (!currentLesson || !levelAllowed || isGeneratingQuiz) return;
+    if (!currentLesson || !levelAllowed) return;
     quizRequestTokenRef.current += 1;
     setIsGeneratingQuiz(false);
     let questionsToUse = [];
@@ -352,7 +352,7 @@ export default function N5LessonPage({ settings = {} }) {
     setAttemptNonce((n) => n + 1);
     setIsPracticing(true);
     scrollToPageTop();
-  }, [currentLesson, levelAllowed, isGeneratingQuiz, scrollToPageTop]);
+  }, [currentLesson, levelAllowed, scrollToPageTop]);
 
   // Start Learning Quiz Session
   const handleStartLearning = useCallback(() => {
@@ -610,6 +610,17 @@ export default function N5LessonPage({ settings = {} }) {
 
   const lessonRecord = currentLesson ? (dbProgress[currentLesson.id] || null) : null;
 
+  const handleExitQuizSession = useCallback(() => {
+    setIsPracticing(false);
+    if (!isUnlocked) {
+      setQuizMode(isUpperLevel ? 'practice' : 'learning');
+    }
+    if (modeParam === 'skip' && currentLesson) {
+      navigate(`/learn/${levelPrefix}/${currentLesson.id}`, { replace: true });
+    }
+    scrollToPageTop();
+  }, [isUnlocked, isUpperLevel, modeParam, currentLesson, levelPrefix, navigate, scrollToPageTop]);
+
   if (!currentLesson) {
     return (
       <div className="n5-lesson-page">
@@ -639,7 +650,7 @@ export default function N5LessonPage({ settings = {} }) {
   // =========================================================
   // VIEW: LOCKED LESSON SCREEN (GATED PROGRESSION BEFORE QUIZ)
   // =========================================================
-  const isSkipSessionAllowed = (quizMode === 'skip' || modeParam === 'skip') && levelAllowed;
+  const isSkipSessionAllowed = isPracticing && quizMode === 'skip' && levelAllowed;
   if (!isUnlocked && !isSkipSessionAllowed) {
     const requiredPrevExam = levelCode === 'N3' ? 'N4' : 'N5';
     return (
@@ -702,10 +713,7 @@ export default function N5LessonPage({ settings = {} }) {
         localShowRomaji={localShowRomaji}
         toggleRomaji={toggleRomaji}
         isGeneratingQuiz={isGeneratingQuiz}
-        onExit={() => {
-          setIsPracticing(false);
-          scrollToPageTop();
-        }}
+        onExit={handleExitQuizSession}
         onComplete={handleQuizComplete}
         onRecordKanjiReview={recordKanjiReview}
         onLearnAgain={handleStartLearning}
@@ -713,10 +721,7 @@ export default function N5LessonPage({ settings = {} }) {
         onStartLearning={handleStartLearning}
         onStartSkipExam={handleStartSkipExam}
         onStartChain={handleStartChain}
-        onReviewGuide={() => {
-          setIsPracticing(false);
-          scrollToPageTop();
-        }}
+        onReviewGuide={handleExitQuizSession}
         onNextLesson={(next) => {
           const nextLevel = allN3Lessons.some((l) => l.id === next.id)
             ? 'n3'

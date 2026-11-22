@@ -571,7 +571,7 @@ export default function DrawingCanvas({
           }`}
         >
           {feedback.error ? (
-            <p className="feedback-msg" style={{ color: '#dc2626' }}>
+            <p className="feedback-msg" style={{ color: 'var(--danger-color, #dc2626)' }}>
               {feedback.error}
             </p>
           ) : (

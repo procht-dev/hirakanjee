@@ -790,32 +790,41 @@ export default function CharacterPracticePage() {
           </div>
         ) : (
           <>
-            {/* Character Title & Pronunciation Header */}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}>
-              <h1 style={{ margin: 0, fontSize: '2.2rem' }}>
-                {labelForScript(script)}: {targetCharObj.char}
-              </h1>
-              <button
-                type="button"
-                className="practice-char-sound-btn"
-                onClick={() =>
-                  speakJapanese(
-                    targetCharObj.kunyomi?.split(',')[0] ||
-                      targetCharObj.char
-                  )
-                }
-                title={`Pronounce ${targetCharObj.char}`}
-                aria-label={`Pronounce ${targetCharObj.char}`}
-              >
-                <AiOutlineSound size={22} />
-              </button>
-            </div>
+            {(() => {
+              const shouldMaskTargetChar =
+                (currentQuestion.type === 'choice' && !choiceFeedback?.isCorrect) ||
+                currentQuestion.type === 'prompt';
+              return (
+                <>
+                  {/* Character Title & Pronunciation Header */}
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}>
+                    <h1 style={{ margin: 0, fontSize: '2.2rem' }}>
+                      {labelForScript(script)}: {shouldMaskTargetChar ? '?' : targetCharObj.char}
+                    </h1>
+                    <button
+                      type="button"
+                      className="practice-char-sound-btn"
+                      onClick={() =>
+                        speakJapanese(
+                          targetCharObj.kunyomi?.split(',')[0] ||
+                            targetCharObj.char
+                        )
+                      }
+                      title={shouldMaskTargetChar ? 'Pronounce target character' : `Pronounce ${targetCharObj.char}`}
+                      aria-label={shouldMaskTargetChar ? 'Pronounce target character' : `Pronounce ${targetCharObj.char}`}
+                    >
+                      <AiOutlineSound size={22} />
+                    </button>
+                  </div>
 
-            <p className="practice-target">
-              Reading / Meaning: <strong>{targetCharObj.romaji}</strong>
-              {targetCharObj.strokes && ` • ${targetCharObj.strokes} strokes`}
-              {targetCharObj.onyomi && ` • 音: ${targetCharObj.onyomi}`}
-            </p>
+                  <p className="practice-target">
+                    Reading / Meaning: <strong>{targetCharObj.romaji}</strong>
+                    {!shouldMaskTargetChar && targetCharObj.strokes && ` • ${targetCharObj.strokes} strokes`}
+                    {targetCharObj.onyomi && ` • 音: ${targetCharObj.onyomi}`}
+                  </p>
+                </>
+              );
+            })()}
 
             <h2 style={{ fontSize: '1.15rem', color: 'var(--text-secondary, #374151)', margin: '0.6rem 0 1.2rem' }}>
               {currentQuestion.prompt}
@@ -1035,7 +1044,7 @@ export default function CharacterPracticePage() {
                   key={`${currentQuestion.target}-${questionIndex}`}
                   targetChar={currentQuestion.target}
                   overlayChar={currentQuestion.showWatermark ? currentQuestion.target : null}
-                  expectedStrokes={targetCharObj.strokes}
+                  expectedStrokes={currentQuestion.type === 'prompt' ? null : targetCharObj.strokes}
                   script={script}
                   onGradeComplete={handleGradeComplete}
                   autoRecordSRS={false}
