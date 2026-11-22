@@ -79,24 +79,29 @@ export const lesson = {
   ],
   "examples": [
     {
-      "ja": "わたし は にほんじん です。",
+      "jp": "わたし は にほんじん です。",
       "romaji": "watashi wa nihonjin desu.",
       "en": "I am Japanese (topic: I)."
     },
     {
-      "ja": "だれ が ケーキ を たべました か？",
+      "jp": "だれ が ケーキ を たべました か？",
       "romaji": "dare ga keeki o tabemashita ka?",
       "en": "Who ate the cake?"
     },
     {
-      "ja": "やまださん が たべました。",
+      "jp": "やまださん が たべました。",
       "romaji": "yamada-san ga tabemashita.",
       "en": "Mr. Yamada is the one who ate it."
     },
     {
-      "ja": "あめ が ふって います。",
+      "jp": "あめ が ふって います。",
       "romaji": "ame ga futte imasu.",
       "en": "Rain is falling (immediate observation)."
+    },
+    {
+      "jp": "にほんご は すき です が、かんじ は むずかしい です。",
+      "romaji": "nihongo wa suki desu ga, kanji wa muzukashii desu.",
+      "en": "I like Japanese, but kanji is difficult. (Contrastive は)"
     }
   ],
   "quiz": [
@@ -125,6 +130,10 @@ export const lesson = {
         "きました",
         "たなかさん は",
         "きます"
+      ],
+      "correctOrder": [
+        "たなかさん が",
+        "きました"
       ],
       "correctAnswerSentence": "たなかさん が きました",
       "explanation": "Answering a \"Who came?\" question focuses on the specific subject using が."
@@ -202,6 +211,11 @@ export const lesson = {
         "あります か？",
         "なに は",
         "います"
+      ],
+      "correctOrder": [
+        "はこ の なか に",
+        "なに が",
+        "あります か？"
       ],
       "correctAnswerSentence": "はこ の なか に なに が あります か？",
       "explanation": "なに is an interrogative pronoun, requiring が + あります か？."

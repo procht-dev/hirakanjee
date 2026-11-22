@@ -60,22 +60,22 @@ export const lesson = {
   ],
   "examples": [
     {
-      "ja": "わたし は でんしゃ で かいしゃ に いきます。",
+      "jp": "わたし は でんしゃ で かいしゃ に いきます。",
       "romaji": "watashi wa densha de kaisha ni ikimasu.",
       "en": "I go to the company by train."
     },
     {
-      "ja": "なんじ に うち へ かえります か？",
+      "jp": "なんじ に うち へ かえります か？",
       "romaji": "nanji ni uchi e kaerimasu ka?",
       "en": "What time will you return home?"
     },
     {
-      "ja": "ともだち が にほん に きました。",
+      "jp": "ともだち が にほん に きました。",
       "romaji": "tomodachi ga nihon ni kimashita.",
       "en": "My friend came to Japan."
     },
     {
-      "ja": "えき から あるいて いきました。",
+      "jp": "えき から あるいて いきました。",
       "romaji": "eki kara aruite ikimashita.",
       "en": "I went on foot from the station."
     }
@@ -93,6 +93,12 @@ export const lesson = {
         "いきます",
         "じてんしゃ に",
         "でんしゃ"
+      ],
+      "correctOrder": [
+        "わたし は",
+        "じてんしゃ で",
+        "がっこう に",
+        "いきます"
       ],
       "correctAnswerSentence": "わたし は じてんしゃ で がっこう に いきます",
       "explanation": "Vehicle uses で (じてんしゃ で) and destination uses に (がっこう に)."
@@ -155,8 +161,8 @@ export const lesson = {
     {
       "id": "verb1-q5",
       "type": "multiple-choice",
-      "prompt": "What is the irregular kanji reading of the particle \"へ\"?",
-      "question": "What is the irregular kanji reading of the particle \"へ\"?",
+      "prompt": "What is the irregular historical kana reading of the directional particle \"へ\"?",
+      "question": "What is the irregular historical kana reading of the directional particle \"へ\"?",
       "options": [
         "e",
         "he",
@@ -164,7 +170,7 @@ export const lesson = {
         "de"
       ],
       "correctAnswer": 0,
-      "explanation": "When written as a direction particle, へ is pronounced \"e\" (never \"he\").",
+      "explanation": "へ is hiragana (not kanji). When written as a directional particle, へ uses its irregular historical kana reading \"e\" (rather than \"he\").",
       "romajiOptions": [
         "e",
         "he",
@@ -184,6 +190,12 @@ export const lesson = {
         "か？",
         "きました",
         "いきます"
+      ],
+      "correctOrder": [
+        "たなかさん は",
+        "うち に",
+        "かえりました",
+        "か？"
       ],
       "correctAnswerSentence": "たなかさん は うち に かえりました か？",
       "explanation": "Returning home uses the verb かえりました + か？."

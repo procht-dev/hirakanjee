@@ -54,10 +54,30 @@ export const lesson = {
     {
       "title": "2. Minutes (分 - ふん / ぷん) & Half Past (半 - はん)",
       "content": "Minutes fluctuate between ふん (fun) and ぷん (pun). Half-past is expressed with はん (han).\nPoint in Time vs Duration:\n  さんじ (3:00) = Point in time\n  さんじかん (3 hours) = Duration",
+      "table": {
+        "headers": [
+          "Minutes",
+          "Kanji",
+          "Reading",
+          "Pattern"
+        ],
+        "rows": [
+          ["1 min", "一分", "いっぷん (ippun)", "Geminate + ぷん"],
+          ["2 min", "二分", "にふん (nifun)", "Regular ふん"],
+          ["3 min", "三分", "さんぷん (sanpun)", "After ん -> ぷん"],
+          ["4 min", "四分", "よんぷん (yonpun)", "After ん -> ぷん"],
+          ["5 min", "五分", "ごふん (gofun)", "Regular ふん"],
+          ["6 min", "六分", "ろっぷん (roppun)", "Geminate + ぷん"],
+          ["7 min", "七分", "ななふん (nanafun)", "Regular ふん (never しちふん)"],
+          ["8 min", "八分", "はっぷん / はちふん (happun / hachifun)", "はっぷん most common"],
+          ["9 min", "九分", "きゅうふん (kyuufun)", "Regular ふん (never くふん)"],
+          ["10 min", "十分", "じゅっぷん / じっぷん (juppun / jippun)", "Geminate + ぷん; 何分 = なんぷん"]
+        ]
+      },
       "examples": [
         {
           "jp": "いま なんじ です か？",
-          "romaji": "Ima nanji desu ka.",
+          "romaji": "Ima nanji desu ka?",
           "en": "What time is it right now?"
         },
         {

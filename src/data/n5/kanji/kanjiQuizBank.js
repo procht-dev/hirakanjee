@@ -315,7 +315,7 @@ export const kanjiQuizBank = [
       "さんびゃくえん",
       "さんひゃくえん",
       "さんぴゃくえん",
-      "さん百えん"
+      "みひゃくえん"
     ],
     "correctAnswer": 0,
     "explanation": "300円は音便化して「さんびゃくえん」(300 yen) と濁音になります。"
@@ -885,7 +885,7 @@ export const kanjiQuizBank = [
     "part": 6,
     "kanjiChar": "父",
     "type": "multiple-choice",
-    "prompt": "わたしのは「父」は かいしゃいんです。",
+    "prompt": "わたしの「父」は かいしゃいんです。",
     "romaji": "watashi no chichi wa kaishain desu.",
     "options": [
       "ちち",
@@ -1477,7 +1477,7 @@ export const kanjiQuizBank = [
     "part": 10,
     "kanjiChar": "言",
     "type": "multiple-choice",
-    "prompt": "「もういちど」いってください。",
+    "prompt": "もういちど「言って」ください。",
     "romaji": "mou ichido itte kudasai.",
     "options": [
       "いって",
@@ -1599,6 +1599,198 @@ export const kanjiQuizBank = [
     ],
     "correctAnswer": 0,
     "explanation": "「牛肉」は「ぎゅうにく」(beef) と読みます。「肉」は「にく」です。"
+  },
+  {
+    "id": "kq-101",
+    "part": 2,
+    "kanjiChar": "千",
+    "type": "multiple-choice",
+    "prompt": "この かばん は 三「千」えん です。",
+    "romaji": "kono kaban wa sanzen en desu.",
+    "options": [
+      "せん",
+      "ぜん",
+      "ひゃく",
+      "まん"
+    ],
+    "correctAnswer": 1,
+    "explanation": "千 is normally せん, but after 三 (3) it voices to ぜん -> さんぜん (3,000)."
+  },
+  {
+    "id": "kq-102",
+    "part": 2,
+    "kanjiChar": "万",
+    "type": "multiple-choice",
+    "prompt": "パソコン は 十「万」えん でした。",
+    "romaji": "pasokon wa juuman en deshita.",
+    "options": [
+      "まん",
+      "せん",
+      "ひゃく",
+      "えん"
+    ],
+    "correctAnswer": 0,
+    "explanation": "万 (10,000) is read まん. 10 × 10,000 = じゅうまん (100,000)."
+  },
+  {
+    "id": "kq-103",
+    "part": 2,
+    "kanjiChar": "円",
+    "type": "multiple-choice",
+    "prompt": "コーヒー は 五百「円」です。",
+    "romaji": "koohii wa gohyaku en desu.",
+    "options": [
+      "えん",
+      "まる",
+      "ぜん",
+      "せん"
+    ],
+    "correctAnswer": 0,
+    "explanation": "円 means yen (or circle). As the currency counter, it is always read えん."
+  },
+  {
+    "id": "kq-104",
+    "part": 6,
+    "kanjiChar": "子",
+    "type": "multiple-choice",
+    "prompt": "「子」ども が こうえん で あそんでいます。",
+    "romaji": "kodomo ga kouen de asonde imasu.",
+    "options": [
+      "こ",
+      "お",
+      "し",
+      "ひと"
+    ],
+    "correctAnswer": 0,
+    "explanation": "子 (child) uses its kunyomi こ in こども (child/children)."
+  },
+  {
+    "id": "kq-105",
+    "part": 6,
+    "kanjiChar": "名",
+    "type": "multiple-choice",
+    "prompt": "お「名」前 を かいて ください。",
+    "romaji": "onamae o kaite kudasai.",
+    "options": [
+      "な",
+      "めい",
+      "みょう",
+      "まえ"
+    ],
+    "correctAnswer": 0,
+    "explanation": "名 (name) is read な in 名前 (なまえ, name)."
+  },
+  {
+    "id": "kq-106",
+    "part": 3,
+    "kanjiChar": "東",
+    "type": "multiple-choice",
+    "prompt": "「東」きょう に すんでいます。",
+    "romaji": "toukyou ni sunde imasu.",
+    "options": [
+      "とう",
+      "ひがし",
+      "にし",
+      "きた"
+    ],
+    "correctAnswer": 0,
+    "explanation": "In the compound 東京 (Tokyo, lit. 'Eastern Capital'), 東 uses its onyomi とう."
+  },
+  {
+    "id": "kq-107",
+    "part": 3,
+    "kanjiChar": "西",
+    "type": "multiple-choice",
+    "prompt": "えき の 「西」ぐち で あいましょう。",
+    "romaji": "eki no nishiguchi de aimashou.",
+    "options": [
+      "にし",
+      "ひがし",
+      "みなみ",
+      "きた"
+    ],
+    "correctAnswer": 0,
+    "explanation": "西 (west) is read にし on its own and in 西口 (にしぐち, west exit)."
+  },
+  {
+    "id": "kq-108",
+    "part": 3,
+    "kanjiChar": "南",
+    "type": "multiple-choice",
+    "prompt": "「南」から あたたかい かぜ が ふきます。",
+    "romaji": "minami kara atatakai kaze ga fukimasu.",
+    "options": [
+      "みなみ",
+      "きた",
+      "ひがし",
+      "にし"
+    ],
+    "correctAnswer": 0,
+    "explanation": "南 (south) is read みなみ (kunyomi)."
+  },
+  {
+    "id": "kq-109",
+    "part": 3,
+    "kanjiChar": "北",
+    "type": "multiple-choice",
+    "prompt": "ふゆ に 「北」かいどう へ いきました。",
+    "romaji": "fuyu ni hokkaidou e ikimashita.",
+    "options": [
+      "ほっ",
+      "きた",
+      "なん",
+      "とう"
+    ],
+    "correctAnswer": 0,
+    "explanation": "In 北海道 (Hokkaido), 北 changes from ほく to ほっ before か."
+  },
+  {
+    "id": "kq-110",
+    "part": 5,
+    "kanjiChar": "買",
+    "type": "multiple-choice",
+    "prompt": "スーパー で くだもの を 「買」います。",
+    "romaji": "suupaa de kudamono o kaimasu.",
+    "options": [
+      "か",
+      "う",
+      "も",
+      "た"
+    ],
+    "correctAnswer": 0,
+    "explanation": "買 (buy) has kunyomi か-う (かう / かいます)."
+  },
+  {
+    "id": "kq-111",
+    "part": 10,
+    "kanjiChar": "本",
+    "type": "multiple-choice",
+    "prompt": "としょかん で 「本」を かりました。",
+    "romaji": "toshokan de hon o karimashita.",
+    "options": [
+      "ほん",
+      "もと",
+      "ぼん",
+      "ぽん"
+    ],
+    "correctAnswer": 0,
+    "explanation": "本 means 'book' when read ほん (and 'origin' in 日本 にほん)."
+  },
+  {
+    "id": "kq-112",
+    "part": 9,
+    "kanjiChar": "何",
+    "type": "multiple-choice",
+    "prompt": "いま 「何」じ です か。",
+    "romaji": "ima nanji desu ka.",
+    "options": [
+      "なん",
+      "なに",
+      "いつ",
+      "どれ"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Before counters like 時 (じ), 人 (にん), or です, 何 is read なん rather than なに."
   }
 ];
 

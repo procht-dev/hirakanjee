@@ -79,22 +79,22 @@ export const lesson = {
   ],
   "examples": [
     {
-      "ja": "テスト で まる を たくさん もらいました。",
+      "jp": "テスト で まる を たくさん もらいました。",
       "romaji": "tesuto de maru o takusan moraimashita.",
       "en": "I received many circles (correct marks) on the test."
     },
     {
-      "ja": "この こたえ は ばつ です。",
+      "jp": "この こたえ は ばつ です。",
       "romaji": "kono kotae wa batsu desu.",
       "en": "This answer is incorrect (cross)."
     },
     {
-      "ja": "かんじ が すこし まちがって いるので、さんかく です。",
+      "jp": "かんじ が すこし まちがって いるので、さんかく です。",
       "romaji": "kanji ga sukoshi machigatte iru node, sankaku desu.",
       "en": "The kanji has a small mistake, so it's a triangle (partial credit)."
     },
     {
-      "ja": "ぜんぶ ただしい ので、はなまる を あげます。",
+      "jp": "ぜんぶ ただしい ので、はなまる を あげます。",
       "romaji": "zenbu tadashii node, hanamaru o agemasu.",
       "en": "Everything is correct, so I give you a flower circle!"
     }
@@ -150,6 +150,10 @@ export const lesson = {
         "ばつ です",
         "さんかく です"
       ],
+      "correctOrder": [
+        "こたえ は",
+        "まる です"
+      ],
       "correctAnswerSentence": "こたえ は まる です",
       "explanation": "「こたえ は まる です」means \"The answer is correct\"."
     },
@@ -204,6 +208,10 @@ export const lesson = {
         "まる です",
         "テスト です"
       ],
+      "correctOrder": [
+        "この もんだい は",
+        "ばつ です"
+      ],
       "correctAnswerSentence": "この もんだい は ばつ です",
       "explanation": "「この もんだい は ばつ です」means this question is incorrect."
     },
@@ -218,7 +226,7 @@ export const lesson = {
         "にほん では「さんかく (△)」は はんぶん ただしい です。"
       ],
       "correctAnswer": 0,
-      "explanation": "Statement A claims 〇 means a mistake, which is false! 〇 means correct."
+      "explanation": "「にほん では『まる (〇)』は まちがい を いみします。」falsely claims 〇 means a mistake! In reality, 〇 (まる) means correct."
     },
     {
       "id": "sym-q10",

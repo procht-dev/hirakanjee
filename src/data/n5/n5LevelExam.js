@@ -80,8 +80,8 @@ export const curatedN5ExamQuestions = [
     prompt: "Choose the particle that expresses a deadline ('Submit the report by 5 o'clock'):",
     question: "Choose the particle that expresses a deadline ('Submit the report by 5 o'clock'):",
     options: [
-      "5時 まで に レポート を だしてください。",
-      "5時 まで レポート を だしてください。",
+      "5時までに レポート を だしてください。",
+      "5時まで レポート を だしてください。",
       "5時 から レポート を だしてください。",
       "5時 に レポート を よみます。"
     ],
@@ -222,9 +222,75 @@ export const curatedN5ExamQuestions = [
     categoryLabel: 'SENTENCE BUILDER',
     type: 'word-bank',
     prompt: "Construct the sentence: 'I go to the university by train.'",
-    chips: ["でんしゃ", "で", "だいがく", "へ", "いきます", "に"],
+    chips: ["でんしゃ", "で", "だいがく", "へ", "いきます", "を"],
     correctOrder: ["でんしゃ", "で", "だいがく", "へ", "いきます"],
     explanation: "でんしゃ で (by train) + だいがく へ (towards university) + いきます (go)."
+  },
+  {
+    id: 'n5-exam-26',
+    categoryLabel: 'TE-FORM PERMISSION',
+    type: 'fill-blank',
+    prompt: 'Ask politely if you may take a photo here:',
+    question: 'Ask politely if you may take a photo here: ここ で しゃしん を ___ いい です か。',
+    sentence: 'ここ で しゃしん を ___ いい です か。',
+    blankWord: 'とっても',
+    options: ['とって', 'とる', 'とらない', 'とっても'],
+    correctAnswer: 3,
+    explanation: 'Permission is formed with Verb て-form + も いい です か ("May I ...?"). とって + も -> とっても いい です か。',
+  },
+  {
+    id: 'n5-exam-27',
+    categoryLabel: 'DESIRE (~TAI FORM)',
+    type: 'multiple-choice',
+    prompt: 'Which sentence correctly expresses "I want to drink cold water"?',
+    question: 'Which sentence correctly expresses "I want to drink cold water"?',
+    options: [
+      'つめたい みず を のみたい です。',
+      'つめたい みず が のむたい です。',
+      'つめたい みず を のみほしい です。',
+      'つめたい みず に のみたい です。',
+    ],
+    correctAnswer: 0,
+    explanation: 'Desire to do an action uses Verb stem + たい です (のみ + たい). Both を and が are grammatical before のみたい, while のむたい and のみほしい are ungrammatical.',
+  },
+  {
+    id: 'n5-exam-28',
+    categoryLabel: 'ACTION SEQUENCE (~TE KARA)',
+    type: 'multiple-choice',
+    prompt: 'Choose the correct sequence: "After finishing homework, I will watch TV."',
+    question: 'Choose the correct sequence: "After finishing homework, I will watch TV."',
+    options: [
+      'しゅくだい を してから、テレビ を みます。',
+      'しゅくだい を してまえに、テレビ を みます。',
+      'しゅくだい を するあとで、テレビ を みます。',
+      'しゅくだい を したまえに、テレビ を みます。',
+    ],
+    correctAnswer: 0,
+    explanation: 'Verb て-form + から means "after doing ...". あとで requires ta-form (した あとで), and まえに requires dictionary form (する まえに).',
+  },
+  {
+    id: 'n5-exam-29',
+    categoryLabel: 'KANJI READING',
+    type: 'multiple-choice',
+    prompt: 'How do you read 「新しい 車」?',
+    question: 'How do you read 「新しい 車」?',
+    options: [
+      'あたらしい くるま',
+      'ふるい くるま',
+      'あたたかい くるま',
+      'おおきい くるま',
+    ],
+    correctAnswer: 0,
+    explanation: '新 (あたら-しい) means "new" and 車 (くるま) means "car".',
+  },
+  {
+    id: 'n5-exam-30',
+    categoryLabel: 'SENTENCE BUILDER',
+    type: 'word-bank',
+    prompt: 'Build the Japanese sentence: "Among Japanese foods, I like sushi best."',
+    chips: ['にほんりょうり', 'の', 'なかで', 'すし', 'が', 'いちばん', 'すき', 'です', 'を', 'より'],
+    correctOrder: ['にほんりょうり', 'の', 'なかで', 'すし', 'が', 'いちばん', 'すき', 'です'],
+    explanation: 'Superlative comparisons use [Category] の なかで [Item] が いちばん [Adjective] です.',
   }
 ];
 
@@ -285,7 +351,7 @@ export const n5LevelExamLesson = {
       headers: ['Domain', 'Topics Covered', 'Sample Questions'],
       rows: [
         ['Grammar & Particles', 'は/が, に/で, まで/までに, と/や, Topic-comment', '14 questions'],
-        ['Kanji Readings', '86 N5 characters, On/Kun readings, calendar compounds', '5 questions'],
+        ['Kanji Readings', '96 N5 characters, On/Kun readings, calendar compounds', '5 questions'],
         ['Listening Comprehension', 'Authentic dialogues, directions, time, Te-form', '4 questions'],
         ['Sentence Construction', 'Word order, relative clauses, particle placement', '2 questions']
       ]

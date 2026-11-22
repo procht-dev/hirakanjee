@@ -119,26 +119,78 @@ export const lesson = {
           "7じ に おきます"
         ]
       ]
+    },
+    {
+      "title": "Complete 40 Essential N5 Verbs Reference",
+      "headers": [
+        "Verb (Masu)",
+        "Dictionary / Kanji",
+        "Romaji",
+        "Meaning",
+        "Group"
+      ],
+      "rows": [
+        ["あいます", "会う (あう)", "aimasu", "to meet", "Group 1"],
+        ["かいます", "買う (かう)", "kaimasu", "to buy", "Group 1"],
+        ["つかいます", "使う (つかう)", "tsukaimasu", "to use", "Group 1"],
+        ["いいます", "言う (いう)", "iimasu", "to say", "Group 1"],
+        ["まちます", "待つ (まつ)", "machimasu", "to wait", "Group 1"],
+        ["もちます", "持つ (もつ)", "mochimasu", "to hold / have", "Group 1"],
+        ["かえります", "帰る (かえる)", "kaerimasu", "to return home (exception)", "Group 1"],
+        ["はいります", "入る (はいる)", "hairimasu", "to enter (exception)", "Group 1"],
+        ["しります", "知る (しる)", "shirimasu", "to know (exception)", "Group 1"],
+        ["きります", "切る (きる)", "kirimasu", "to cut (exception)", "Group 1"],
+        ["はしります", "走る (はしる)", "hashirimasu", "to run (exception)", "Group 1"],
+        ["つくります", "作る (つくる)", "tsukurimasu", "to make", "Group 1"],
+        ["とります", "取る (とる)", "torimasu", "to take", "Group 1"],
+        ["のります", "乗る (のる)", "norimasu", "to ride / get on", "Group 1"],
+        ["かきます", "書く (かく)", "kakimasu", "to write", "Group 1"],
+        ["ききます", "聞く (きく)", "kikimasu", "to listen / ask", "Group 1"],
+        ["いきます", "行く (いく)", "ikimasu", "to go", "Group 1"],
+        ["およぎます", "泳ぐ (およぐ)", "oyogimasu", "to swim", "Group 1"],
+        ["はなします", "話す (はなす)", "hanashimasu", "to speak / talk", "Group 1"],
+        ["だします", "出す (だす)", "dashimasu", "to take out / hand in", "Group 1"],
+        ["のみます", "飲む (のむ)", "nomimasu", "to drink", "Group 1"],
+        ["よみます", "読む (よむ)", "yomimasu", "to read", "Group 1"],
+        ["やすみます", "休む (やすむ)", "yasumimasu", "to rest / be absent", "Group 1"],
+        ["あそびます", "遊ぶ (あそぶ)", "asobimasu", "to play / hang out", "Group 1"],
+        ["たべます", "食べる (たべる)", "tabemasu", "to eat", "Group 2"],
+        ["ねます", "寝る (ねる)", "nemasu", "to sleep", "Group 2"],
+        ["みます", "見る (みる)", "mimasu", "to see / watch", "Group 2"],
+        ["おきます", "起きる (おきる)", "okimasu", "to wake up", "Group 2"],
+        ["おしえます", "教える (おしえる)", "oshiemasu", "to teach / tell", "Group 2"],
+        ["おぼえます", "覚える (おぼえる)", "oboemasu", "to memorize / remember", "Group 2"],
+        ["あけます", "開ける (あける)", "akemasu", "to open", "Group 2"],
+        ["しめます", "閉める (しめる)", "shimemasu", "to close", "Group 2"],
+        ["でかけます", "出かける (でかける)", "dekakemasu", "to go out", "Group 2"],
+        ["かります", "借りる (かりる)", "karimasu", "to borrow", "Group 2"],
+        ["います", "いる", "imasu", "to exist (animate)", "Group 2"],
+        ["します", "する", "shimasu", "to do", "Group 3"],
+        ["きます", "来る (くる)", "kimasu", "to come", "Group 3"],
+        ["べんきょうします", "勉強する (べんきょうする)", "benkyou shimasu", "to study", "Group 3"],
+        ["さんぽします", "散歩する (さんぽする)", "sanpo shimasu", "to take a walk", "Group 3"],
+        ["けっこんします", "結婚する (けっこんする)", "kekkon shimasu", "to get married", "Group 3"]
+      ]
     }
   ],
   "examples": [
     {
-      "ja": "まいあさ コーヒー を のみます。",
+      "jp": "まいあさ コーヒー を のみます。",
       "romaji": "maiasa koohii o nomimasu.",
       "en": "I drink coffee every morning."
     },
     {
-      "ja": "きのう えいが を みました。",
+      "jp": "きのう えいが を みました。",
       "romaji": "kinou eiga o mimashita.",
       "en": "I watched a movie yesterday."
     },
     {
-      "ja": "としょかん で ほん を よみます。",
+      "jp": "としょかん で ほん を よみます。",
       "romaji": "toshokan de hon o yomimasu.",
       "en": "I read books in the library."
     },
     {
-      "ja": "まいばん 10じ に ねます。",
+      "jp": "まいばん 10じ に ねます。",
       "romaji": "maiban juuji ni nemasu.",
       "en": "I go to sleep at 10 o'clock every night."
     }
@@ -156,6 +208,12 @@ export const lesson = {
         "のみました",
         "のみます",
         "に"
+      ],
+      "correctOrder": [
+        "きのう",
+        "こうちゃ",
+        "を",
+        "のみました"
       ],
       "correctAnswerSentence": "きのう こうちゃ を のみました",
       "explanation": "Past affirmative of のみます is のみました."
@@ -214,10 +272,16 @@ export const lesson = {
       "prompt": "Which of the following belongs to Group 3 (Irregular Verbs)?",
       "question": "Which of the following belongs to Group 3 (Irregular Verbs)?",
       "options": [
-        "します (to do)",
-        "たべます (to eat)",
-        "のみます (to drink)",
-        "かきます (to write)"
+        "します — to do",
+        "たべます — to eat",
+        "のみます — to drink",
+        "かきます — to write"
+      ],
+      "romajiOptions": [
+        "shimasu",
+        "tabemasu",
+        "nomimasu",
+        "kakimasu"
       ],
       "correctAnswer": 0,
       "explanation": "Group 3 consists strictly of します (suru) and きます (kuru)."
@@ -249,6 +313,11 @@ export const lesson = {
         "とります",
         "に",
         "は"
+      ],
+      "correctOrder": [
+        "こうえん で",
+        "しゃしん を",
+        "とりました"
       ],
       "correctAnswerSentence": "こうえん で しゃしん を とりました",
       "explanation": "Action location takes で, object takes を, past action takes とりました."

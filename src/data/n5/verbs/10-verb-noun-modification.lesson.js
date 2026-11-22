@@ -20,7 +20,7 @@ export const lesson = {
     {
       "title": "Subject Inside the Clause Takes が",
       "formula": "[Subclause Subject] が [Verb] + [Noun]",
-      "explanation": "The topic marker は is replaced by が for the subject inside the relative clause: \"はは が つくった りょうり\" (the meal my mother made)."
+      "explanation": "The topic marker は is replaced by が for the subject inside the relative clause: \"はは が つくった りょうり\" (the meal my mother made). (In short noun-modifying clauses, の can sometimes replace が, though が is the standard N5 form.)"
     }
   ],
   "tables": [
@@ -68,22 +68,22 @@ export const lesson = {
   ],
   "examples": [
     {
-      "ja": "これ は きのう かった ほん です。",
+      "jp": "これ は きのう かった ほん です。",
       "romaji": "kore wa kinou katta hon desu.",
       "en": "This is the book I bought yesterday."
     },
     {
-      "ja": "あそこ で はなしている ひと は だれ です か？",
+      "jp": "あそこ で はなしている ひと は だれ です か？",
       "romaji": "asoko de hanashite iru hito wa dare desu ka?",
       "en": "Who is the person talking over there?"
     },
     {
-      "ja": "はは が つくった りょうり は おいしい です。",
+      "jp": "はは が つくった りょうり は おいしい です。",
       "romaji": "haha ga tsukutta ryouri wa oishii desu.",
       "en": "The meal that my mother made is delicious."
     },
     {
-      "ja": "あした いく ところ は しずかな まち です。",
+      "jp": "あした いく ところ は しずかな まち です。",
       "romaji": "ashita iku tokoro wa shizukana machi desu.",
       "en": "The place I will go tomorrow is a quiet town."
     }
@@ -117,6 +117,13 @@ export const lesson = {
         "です",
         "はは は",
         "つくりました"
+      ],
+      "correctOrder": [
+        "これ は",
+        "はは が",
+        "つくった",
+        "ケーキ",
+        "です"
       ],
       "correctAnswerSentence": "これ は はは が つくった ケーキ です",
       "explanation": "Subclause subject takes が (はは が), verb is plain past (つくった)."
@@ -195,6 +202,13 @@ export const lesson = {
         "きょうと",
         "です",
         "いきます"
+      ],
+      "correctOrder": [
+        "あした",
+        "いく",
+        "ところ は",
+        "きょうと",
+        "です"
       ],
       "correctAnswerSentence": "あした いく ところ は きょうと です",
       "explanation": "あした いく (go tomorrow) directly modifies ところ (place)."

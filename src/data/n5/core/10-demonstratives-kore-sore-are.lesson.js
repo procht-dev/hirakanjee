@@ -22,37 +22,71 @@ export const lesson = {
           [
             "Ko (Near me)",
             "これ (this)",
-            "この [Noun] (this)",
+            "この (Noun — this)",
             "ここ (here)",
             "こちら (this way)"
           ],
           [
             "So (Near you)",
             "それ (that)",
-            "その [Noun] (that)",
+            "その (Noun — that)",
             "そこ (there)",
             "そちら (that way)"
           ],
           [
             "A (Far away)",
             "あれ (that over there)",
-            "あの [Noun] (that)",
+            "あの (Noun — that)",
             "あそこ (over there)",
             "あちら (that way)"
           ],
           [
             "Do (Question)",
             "どれ (which one)",
-            "どの [Noun] (which)",
+            "どの (Noun — which)",
             "どこ (where)",
             "どちら (which way)"
           ]
         ]
-      }
+      },
+      "examples": [
+        {
+          "jp": "これ は わたし の かばん です。",
+          "romaji": "Kore wa watashi no kaban desu.",
+          "en": "This (near me) is my bag."
+        },
+        {
+          "jp": "それ は だれ の かさ です か。",
+          "romaji": "Sore wa dare no kasa desu ka?",
+          "en": "Whose umbrella is that (near you)?"
+        },
+        {
+          "jp": "あれ は とうきょうタワー です。",
+          "romaji": "Are wa Toukyou Tawaa desu.",
+          "en": "That (over there, far from both of us) is Tokyo Tower."
+        }
+      ]
     },
     {
       "title": "2. Critical Rule: これ vs この",
-      "content": "これ stands alone as a noun.\nこの CANNOT stand alone — it MUST be immediately followed by a noun!\n  Correct: これ は ほん desu. (This is a book.)\n  Correct: この ほん は わたし の desu. (This book is mine.)\n  WRONG: これ ほん は... [Incorrect]"
+      "content": "これ stands alone as a noun.\nこの CANNOT stand alone — it MUST be immediately followed by a noun!\n  Correct: これ は ほん です. (This is a book.)\n  Correct: この ほん は わたし の です. (This book is mine.)\n  WRONG: これ ほん は... [Incorrect]",
+      "examples": [
+        {
+          "jp": "この ほん は とても おもしろい です。",
+          "romaji": "Kono hon wa totemo omoshiroi desu.",
+          "en": "This book is very interesting. (この + Noun)"
+        },
+        {
+          "jp": "その とけい は いくら です か。",
+          "romaji": "Sono tokei wa ikura desu ka?",
+          "en": "How much is that watch (near you)?"
+        },
+        {
+          "jp": "あの レストラン は おいしい です。",
+          "romaji": "Ano resutoran wa oishii desu.",
+          "en": "That restaurant over there is delicious."
+        }
+      ]
     }
   ],
   "quiz": [
@@ -166,11 +200,11 @@ export const lesson = {
       "type": "fill-blank",
       "prompt": "What spatial location does あそこ represent?",
       "sentence": "あそこ = ___。",
-      "blankWord": "Over there (far from both)",
+      "blankWord": "Over there — far from both",
       "options": [
-        "Over there (far from both)",
-        "Here (near speaker)",
-        "There (near listener)",
+        "Over there — far from both",
+        "Here — near speaker",
+        "There — near listener",
         "Where"
       ],
       "correctAnswer": 0,

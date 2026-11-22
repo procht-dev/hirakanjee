@@ -85,7 +85,7 @@ export const kanjiAllData = [
     "onyomi": "シ",
     "kunyomi": "よ, よっつ, よん",
     "meaning": "Four",
-    "strokes": 4,
+    "strokes": 5,
     "category": "Numbers & Counting",
     "examples": [
       {
@@ -1248,7 +1248,7 @@ export const kanjiAllData = [
   {
     "char": "足",
     "onyomi": "ソク",
-    "kunyomi": "あし, たす",
+    "kunyomi": "あし, た-す, た-りる",
     "meaning": "Foot, Leg, Sufficient",
     "strokes": 7,
     "category": "Body & Health",
@@ -1377,7 +1377,7 @@ export const kanjiAllData = [
   },
   {
     "char": "中",
-    "onyomi": "チュウ",
+    "onyomi": "チュウ, ジュウ",
     "kunyomi": "なか",
     "meaning": "Middle, Inside",
     "strokes": 4,
@@ -1869,7 +1869,7 @@ export const kanjiAllData = [
       },
       {
         "word": "飲み物",
-        "reading": "飲みもの",
+        "reading": "のみもの",
         "meaning": "beverage, drink"
       },
       {

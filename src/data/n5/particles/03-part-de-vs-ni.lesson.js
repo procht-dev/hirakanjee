@@ -57,22 +57,22 @@ export const lesson = {
   ],
   "examples": [
     {
-      "ja": "としょかん で ほん を よみます。",
+      "jp": "としょかん で ほん を よみます。",
       "romaji": "toshokan de hon o yomimasu.",
       "en": "I read books at the library (active action -> で)."
     },
     {
-      "ja": "としょかん に たくさん ほん が あります。",
+      "jp": "としょかん に たくさん ほん が あります。",
       "romaji": "toshokan ni takusan hon ga arimasu.",
       "en": "There are many books in the library (existence -> に)."
     },
     {
-      "ja": "きのう レストラン で ともだち と ばんごはん を たべました。",
+      "jp": "きのう レストラン で ともだち と ばんごはん を たべました。",
       "romaji": "kinou resutoran de tomodachi to bangohan o tabemashita.",
       "en": "Yesterday I ate dinner with my friend at a restaurant."
     },
     {
-      "ja": "7じ に えき に つきました。",
+      "jp": "7じ に えき に つきました。",
       "romaji": "shichiji ni eki ni tsukimashita.",
       "en": "I arrived at the station at 7:00."
     }
@@ -120,6 +120,11 @@ export const lesson = {
         "デパート に",
         "ノート に"
       ],
+      "correctOrder": [
+        "デパート で",
+        "ノート を",
+        "かいました"
+      ],
       "correctAnswerSentence": "デパート で ノート を かいました",
       "explanation": "Buying is an action taking place at the department store: デパート で."
     },
@@ -148,10 +153,16 @@ export const lesson = {
       "prompt": "Which verb of arrival takes に for the destination?",
       "question": "Which verb of arrival takes に for the destination?",
       "options": [
-        "つきます (arrive)",
-        "はなします (speak)",
-        "たべます (eat)",
-        "のみます (drink)"
+        "つきます — arrive",
+        "はなします — speak",
+        "たべます — eat",
+        "のみます — drink"
+      ],
+      "romajiOptions": [
+        "tsukimasu",
+        "hanashimasu",
+        "tabemasu",
+        "nomimasu"
       ],
       "correctAnswer": 0,
       "explanation": "つきます (to arrive) focuses on the endpoint of arrival: えき に つきます."
@@ -196,6 +207,11 @@ export const lesson = {
         "います",
         "こうえん で",
         "あります"
+      ],
+      "correctOrder": [
+        "こうえん に",
+        "いぬ が",
+        "います"
       ],
       "correctAnswerSentence": "こうえん に いぬ が います",
       "explanation": "Animate existence at a location: こうえん に ... が います."

@@ -56,14 +56,14 @@ export const lesson = {
           "い-adj"
         ],
         [
-          "あつい (atsui)",
-          "hot (weather/food)",
+          "あつい・暑い (atsui)",
+          "hot (weather)",
           "さむい (samui)",
           "cold (weather)",
           "い-adj"
         ],
         [
-          "あつい (atsui)",
+          "あつい・熱い (atsui)",
           "hot (food/liquid)",
           "つめたい (tsumetai)",
           "cold to touch/drink",
@@ -98,23 +98,23 @@ export const lesson = {
           "い-adj"
         ],
         [
-          "しずか[な] (shizuka)",
+          "しずか(な) (shizuka)",
           "quiet",
-          "にぎやか[な] (nigiyaka)",
+          "にぎやか(な) (nigiyaka)",
           "lively / bustling",
           "な-adj"
         ],
         [
-          "じょうず[な] (jouzu)",
+          "じょうず(な) (jouzu)",
           "skillful / good at",
-          "へた[な] (heta)",
+          "へた(な) (heta)",
           "unskillful / poor at",
           "な-adj"
         ],
         [
-          "すき[な] (suki)",
+          "すき(な) (suki)",
           "liked / fond of",
-          "きらい[な] (kirai)",
+          "きらい(な) (kirai)",
           "disliked / hate",
           "な-adj"
         ]
@@ -123,22 +123,22 @@ export const lesson = {
   ],
   "examples": [
     {
-      "ja": "この かばん は おもい です が、その かばん は かるい です。",
+      "jp": "この かばん は おもい です が、その かばん は かるい です。",
       "romaji": "kono kaban wa omoi desu ga, sono kaban wa karui desu.",
       "en": "This bag is heavy, but that bag is light."
     },
     {
-      "ja": "つめたい ジュース を のみました。",
+      "jp": "つめたい ジュース を のみました。",
       "romaji": "tsumetai juusu o nomimashita.",
       "en": "I drank cold juice."
     },
     {
-      "ja": "ぎんこう は えき から ちかい です。",
+      "jp": "ぎんこう は えき から ちかい です。",
       "romaji": "ginkou wa eki kara chikai desu.",
       "en": "The bank is near the station."
     },
     {
-      "ja": "ひるま は にぎやか です が、よる は しずか です。",
+      "jp": "ひるま は にぎやか です が、よる は しずか です。",
       "romaji": "hiruma wa nigiyaka desu ga, yoru wa shizuka desu.",
       "en": "It is lively during daytime, but quiet at night."
     }
@@ -198,7 +198,13 @@ export const lesson = {
         "おもい",
         "やすい"
       ],
-      "correctAnswerSentence": "わたし の えき は ちかい です が、 たなかさん の は とおい です",
+      "correctOrder": [
+        "わたし の えき は",
+        "ちかい です が、",
+        "たなかさん の は",
+        "とおい です"
+      ],
+      "correctAnswerSentence": "わたし の えき は ちかい です が、たなかさん の は とおい です",
       "explanation": "ちかい (near) pairs with とおい (far)."
     },
     {
@@ -289,7 +295,13 @@ export const lesson = {
         "たかい",
         "やすい"
       ],
-      "correctAnswerSentence": "この ほん は やさしい です が、 あの ほん は むずかしい です",
+      "correctOrder": [
+        "この ほん は",
+        "やさしい です が、",
+        "あの ほん は",
+        "むずかしい です"
+      ],
+      "correctAnswerSentence": "この ほん は やさしい です が、あの ほん は むずかしい です",
       "explanation": "やさしい (easy) <---> むずかしい (difficult)."
     },
     {
@@ -313,10 +325,16 @@ export const lesson = {
       "prompt": "Which pair consists of exact antonyms?",
       "question": "Which pair consists of exact antonyms?",
       "options": [
-        "たかい (expensive) <---> やすい (cheap)",
-        "おおきい (big) <---> あたらしい (new)",
-        "あつい (hot) <---> にぎやか (lively)",
-        "きれい (pretty) <---> へた (unskillful)"
+        "たかい (expensive) <---> やすい — cheap",
+        "おおきい (big) <---> あたらしい — new",
+        "あつい (hot) <---> にぎやか — lively",
+        "きれい (pretty) <---> へた — unskillful"
+      ],
+      "romajiOptions": [
+        "takai (expensive) <---> yasui (cheap)",
+        "ookii (big) <---> atarashii (new)",
+        "atsui (hot) <---> nigiyaka (lively)",
+        "kirei (pretty) <---> heta (unskillful)"
       ],
       "correctAnswer": 0,
       "explanation": "たかい and やすい are exact antonyms (expensive vs cheap)."

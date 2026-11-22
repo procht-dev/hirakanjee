@@ -150,18 +150,18 @@ export const lesson = {
       "prompt": "What are the Japanese words for 'right' and 'left'?",
       "question": "What are the Japanese words for 'right' and 'left'?",
       "options": [
-        "みぎ (right) and ひだり (left)",
-        "ひだり (right) and みぎ (left)",
-        "まえ (right) and うしろ (left)",
-        "きた (right) and みなみ (left)"
+        "みぎ = right, ひだり = left",
+        "ひだり = right, みぎ = left",
+        "まえ = right, うしろ = left",
+        "きた = right, みなみ = left"
       ],
       "correctAnswer": 0,
       "explanation": "'みぎ' is right and 'ひだり' is left.",
       "romajiOptions": [
-        "migi (right) and hidari (left)",
-        "hidari (right) and migi (left)",
-        "mae (right) and ushiro (left)",
-        "kita (right) and minami (left)"
+        "migi = right, hidari = left",
+        "hidari = right, migi = left",
+        "mae = right, ushiro = left",
+        "kita = right, minami = left"
       ]
     },
     {

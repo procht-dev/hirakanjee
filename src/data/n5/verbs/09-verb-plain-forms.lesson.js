@@ -60,7 +60,7 @@ export const lesson = {
           "かく",
           "かかない",
           "かいた",
-          "かなかた"
+          "かかなかった"
         ],
         [
           "はなす (speak)",
@@ -109,22 +109,22 @@ export const lesson = {
   ],
   "examples": [
     {
-      "ja": "あした ともだち と あう。",
+      "jp": "あした ともだち と あう。",
       "romaji": "ashita tomodachi to au.",
       "en": "I will meet a friend tomorrow (casual)."
     },
     {
-      "ja": "きのう なにも たべなかった。",
+      "jp": "きのう なにも たべなかった。",
       "romaji": "kinou nanimo tabenakatta.",
       "en": "I didn't eat anything yesterday (casual)."
     },
     {
-      "ja": "その えいが を もう みた？",
+      "jp": "その えいが を もう みた？",
       "romaji": "sono eiga o mou mita?",
       "en": "Did you already see that movie? (casual)."
     },
     {
-      "ja": "きょう は がっこう に いかない。",
+      "jp": "きょう は がっこう に いかない。",
       "romaji": "kyou wa gakkou ni ikanai.",
       "en": "I will not go to school today (casual)."
     }
@@ -170,6 +170,11 @@ export const lesson = {
         "たべなかった",
         "たべない",
         "でした"
+      ],
+      "correctOrder": [
+        "きのう",
+        "なにも",
+        "たべなかった"
       ],
       "correctAnswerSentence": "きのう なにも たべなかった",
       "explanation": "Past negative plain form of たべる is たべなかった."
@@ -277,6 +282,12 @@ export const lesson = {
         "みた？",
         "みない？",
         "を"
+      ],
+      "correctOrder": [
+        "その",
+        "えいが",
+        "もう",
+        "みた？"
       ],
       "correctAnswerSentence": "その えいが もう みた？",
       "explanation": "みる plain past is みた？."

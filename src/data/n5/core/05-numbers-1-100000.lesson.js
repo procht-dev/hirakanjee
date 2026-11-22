@@ -8,6 +8,31 @@ export const lesson = {
   "description": "Learn base digits, tens, hundreds (百), thousands (千), and ten-thousands (万). Pay close attention to irregular rendaku sound shifts for 300, 600, 800, 3000, and 8000.",
   "sections": [
     {
+      "title": "0. Foundational Numbers: 0–10 & Dual Readings",
+      "content": "Master 0–10 first, including dual readings for 4 (よん/し), 7 (なな/しち), and 9 (きゅう/く). Combine tens + ones for 11–99 (e.g., 11 = じゅういち, 20 = にじゅう, 99 = きゅうじゅうきゅう).",
+      "table": {
+        "headers": [
+          "Number",
+          "Kanji",
+          "Reading",
+          "Usage Note"
+        ],
+        "rows": [
+          ["0", "〇 / 零", "ゼロ / れい (zero / rei)", "ゼロ is common in daily life; れい in math/time"],
+          ["1", "一", "いち (ichi)", "Regular"],
+          ["2", "二", "に (ni)", "Regular"],
+          ["3", "三", "さん (san)", "Regular"],
+          ["4", "四", "よん / し (yon / shi)", "よん preferred; し used in April (しがつ) & 4:00 (よじ)"],
+          ["5", "五", "ご (go)", "Regular"],
+          ["6", "六", "ろく (roku)", "Regular"],
+          ["7", "七", "なな / しち (nana / shichi)", "なな preferred; しち used in July (しちがつ) & 7:00 (しちじ)"],
+          ["8", "八", "はち (hachi)", "Regular"],
+          ["9", "九", "きゅう / く (kyuu / ku)", "きゅう preferred; く used in Sept (くがつ) & 9:00 (くじ)"],
+          ["10", "十", "じゅう (juu)", "11 = じゅういち, 20 = にじゅう, 99 = きゅうじゅうきゅう"]
+        ]
+      }
+    },
+    {
       "title": "1. Hundreds (百 - ひゃく) & Irregular Readings",
       "content": "Numbers in the hundreds count with ひゃく (hyaku). Note the three irregular sound changes:\n  300: さんびゃく (sanbyaku) - b sound\n  600: ろっぴゃく (roppyaku) - pp sound\n  800: はっぴゃく (happyaku) - pp sound",
       "table": {
@@ -80,13 +105,13 @@ export const lesson = {
       "content": "Thousands use せん (sen). Watch for two sound changes:\n  3,000: さんぜん (sanzen) - z sound\n  8,000: はっせん (hassen) - ss sound\n\nCrucial Concept - The 10,000 Unit (万 - まん):\n  Japanese groups large numbers by 4 zeros (10,000s), NOT 3 zeros!\n  10,000 = いちまん (1万)\n  50,000 = ごまん (5万)\n  100,000 = じゅうまん (10万)",
       "examples": [
         {
-          "jp": "この ほん は せんごひゃく えん です。",
-          "romaji": "Kono hon wa sengohyaku en desu.",
+          "jp": "この ほん は せんごひゃくえん です。",
+          "romaji": "Kono hon wa sengohyakuen desu.",
           "en": "This book is 1,500 yen."
         },
         {
-          "jp": "カメラ は さんまん えん でした。",
-          "romaji": "Kamera wa sanman en deshita.",
+          "jp": "カメラ は さんまんえん でした。",
+          "romaji": "Kamera wa sanmanen deshita.",
           "en": "The camera was 30,000 yen."
         }
       ]

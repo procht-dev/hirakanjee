@@ -122,56 +122,56 @@ export const lesson = {
       ],
       "rows": [
         [
-          "しずか[な]",
-          "shizuka [na]",
+          "しずか(な)",
+          "shizuka (na)",
           "quiet / peaceful",
           "しずかな へや (quiet room)"
         ],
         [
-          "べんり[な]",
-          "benri [na]",
+          "べんり(な)",
+          "benri (na)",
           "convenient",
           "べんりな ちかてつ (convenient subway)"
         ],
         [
-          "ゆうめい[な]",
-          "yuumei [na]",
+          "ゆうめい(な)",
+          "yuumei (na)",
           "famous",
           "ゆうめいな ひと (famous person)"
         ],
         [
-          "きれい[な]",
-          "kirei [na]",
+          "きれい(な)",
+          "kirei (na)",
           "clean / pretty",
           "きれいな はな (pretty flower)"
         ],
         [
-          "げんき[な]",
-          "genki [na]",
+          "げんき(な)",
+          "genki (na)",
           "energetic / healthy",
           "げんきな こども (energetic child)"
         ],
         [
-          "ひま[な]",
-          "hima [na]",
+          "ひま(な)",
+          "hima (na)",
           "free / not busy",
           "ひまな じかん (free time)"
         ],
         [
-          "すき[な]",
-          "suki [na]",
+          "すき(な)",
+          "suki (na)",
           "liked / favorite",
           "すきな たべもの (favorite food)"
         ],
         [
-          "じょうず[な]",
-          "jouzu [na]",
+          "じょうず(な)",
+          "jouzu (na)",
           "skillful / good at",
           "じょうずな え (skillful drawing)"
         ],
         [
-          "へた[な]",
-          "heta [na]",
+          "へた(な)",
+          "heta (na)",
           "unskillful / poor at",
           "へたな うた (poor singing)"
         ]
@@ -180,22 +180,22 @@ export const lesson = {
   ],
   "examples": [
     {
-      "ja": "この レストラン は とても おいしい です。",
+      "jp": "この レストラン は とても おいしい です。",
       "romaji": "kono resutoran wa totemo oishii desu.",
       "en": "This restaurant is very delicious."
     },
     {
-      "ja": "きょう は いい てんき です ね。",
+      "jp": "きょう は いい てんき です ね。",
       "romaji": "kyou wa ii tenki desu ne.",
       "en": "The weather is nice today, isn't it?"
     },
     {
-      "ja": "たなかさん は きれいな まち に すんでいます。",
+      "jp": "たなかさん は きれいな まち に すんでいます。",
       "romaji": "tanaka-san wa kireina machi ni sunde imasu.",
       "en": "Mr. Tanaka lives in a clean and beautiful town."
     },
     {
-      "ja": "ふじさん は ゆうめいな やま です。",
+      "jp": "ふじさん は ゆうめいな やま です。",
       "romaji": "fujisan wa yuumeina yama desu.",
       "en": "Mount Fuji is a famous mountain."
     }
@@ -214,6 +214,13 @@ export const lesson = {
         "です",
         "しずか",
         "な"
+      ],
+      "correctOrder": [
+        "これ",
+        "は",
+        "しずかな",
+        "へや",
+        "です"
       ],
       "correctAnswerSentence": "これ は しずかな へや です",
       "explanation": "Before the noun へや (room), the な-adjective しずか requires な (しずかな へや)."
@@ -280,18 +287,18 @@ export const lesson = {
       "prompt": "What is the opposite/antonym of たかい (expensive)?",
       "question": "What is the opposite/antonym of たかい (expensive)?",
       "options": [
-        "やすい (cheap)",
-        "ひくい (low)",
-        "ちいさい (small)",
-        "ふるい (old)"
+        "やすい — cheap",
+        "ひくい — low",
+        "ちいさい — small",
+        "ふるい — old"
       ],
       "correctAnswer": 0,
       "explanation": "The opposite of たかい (expensive) is やすい (cheap/inexpensive).",
       "romajiOptions": [
-        "yasui",
-        "hikui",
-        "chiisai",
-        "furui"
+        "yasui — cheap",
+        "hikui — low",
+        "chiisai — small",
+        "furui — old"
       ]
     },
     {
@@ -306,6 +313,12 @@ export const lesson = {
         "かいました",
         "たかな",
         "は"
+      ],
+      "correctOrder": [
+        "たかい",
+        "とけい",
+        "を",
+        "かいました"
       ],
       "correctAnswerSentence": "たかい とけい を かいました",
       "explanation": "たかい directly modifies とけい without any particle: たかい とけい."
@@ -344,7 +357,7 @@ export const lesson = {
       "explanation": "In predicative position, an い-adjective ends with い followed by です: やさしい です.",
       "romajiOptions": [
         "watashi no sensei wa yasashii desu.",
-        "watashi no sensei wa yasashiina desu.",
+        "watashi no sensei wa yasashii na desu.",
         "watashi no sensei wa yasashi desu.",
         "watashi no sensei wa yasashii da desu."
       ]
