@@ -1,7 +1,7 @@
 // JLPT N3 Lesson Module
 export const lesson = {
   "id": "n3-study-plan-timeline",
-  "number": 22,
+  "number": 26,
   "title": "Official JLPT N3 Step-by-Step 9–12 Month Study Plan & Preparation Guide",
   "shortTitle": "Step-by-Step Study Plan (9–12 Months)",
   "category": "Strategy & Roadmap",
@@ -30,7 +30,7 @@ export const lesson = {
             "Phase 2",
             "Months 4–7",
             "Jukugo Vocabulary & Sentence Connectors",
-            "Reach 500 kanji, complete all 32 grammar guides & video drills"
+            "Reach 500 kanji, complete all 16 grammar guides, 5 kanji video modules, and 4 drill sets"
           ],
           [
             "Phase 3",
@@ -56,13 +56,26 @@ export const lesson = {
     },
     {
       "title": "2. Downloadable Study Resources & Recommended Materials",
-      "content": "Curated JLPT study resources are available. Recommended materials:\n\n• Downloadable Resource: [JLPT N3 Study Plan (PDF)](https://www.mlcjapanese.co.jp/Download/JLPT_N3_Study_Plan.pdf)\n• Recommended Book Series:\n  1. Shin Kanzen Master N3 (新完全マスター): Rigorous exam-level grammar explanations and authentic reading drills.\n  2. Nihongo Sou Matome N3 (日本語総まとめ): Bite-sized daily 8-week structured review.\n  3. Try! Japanese Language Proficiency Test N3: Great contextual approach connecting grammar to natural conversations.\n• Practice Quizzes: Utilize the integrated kanji reading and grammar drill banks in this app!",
+      "content": "Curated JLPT study resources are available. Recommended materials:\n\n• Downloadable Resource: JLPT N3 Study Plan (PDF) — https://www.mlcjapanese.co.jp/Download/JLPT_N3_Study_Plan.pdf\n• Recommended Book Series:\n  1. Shin Kanzen Master N3 (新完全マスター): Rigorous exam-level grammar explanations and authentic reading drills.\n  2. Nihongo Sou Matome N3 (日本語総まとめ): Bite-sized daily 8-week structured review.\n  3. Try! Japanese Language Proficiency Test N3: Great contextual approach connecting grammar to natural conversations.\n• Practice Quizzes: Utilize the integrated kanji reading and grammar drill banks in this app!",
       "table": null,
       "examples": []
     },
     {
-      "title": "3. Exam Day Time Allocation Strategy",
-      "content": "The JLPT N3 is divided into three test sections:\n\n1. Language Knowledge (Vocabulary & Kanji) - 30 Minutes:\n• Kanji Reading (Q1–8): ~5 minutes (under 30 sec per question).\n• Kanji Orthography (Q9–14): ~4 minutes.\n• Contextual Vocabulary (Q15–24): ~8 minutes.\n• Paraphrases & Word Usage (Q25–35): ~12 minutes.\n\n2. Language Knowledge (Grammar) & Reading - 70 Minutes:\n• Grammar Forms & Sentence Composition: ~25 minutes.\n• Short & Medium Reading Passages: ~35 minutes.\n• Information Retrieval (Bulletins/Notices): ~10 minutes.\n\n3. Listening Comprehension - 40 Minutes:\n• Task-based, key-point, summary, and quick response questions.",
+      "title": "3. Official Exam Structure, Scoring & Time Allocation",
+      "content": "The JLPT N3 lasts 140 minutes across three test booklets and three 60-point scoring sections (180 points total). To pass, you need at least 95/180 overall AND at least 19/60 in EVERY individual section:\n\n1. Language Knowledge (Vocabulary) — 30 Minutes:\n• Mondai 1 (Kanji Reading), Mondai 2 (Orthography), Mondai 3 (Context), Mondai 4 (Paraphrases), Mondai 5 (Word Usage).\n• Target pace: Finish in 20–25 minutes so you start Section 2 fresh.\n\n2. Language Knowledge (Grammar) & Reading — 70 Minutes (Time Crunch Section!):\n• Grammar (Mondai 6 Sentential Grammar, Mondai 7 Sentence Scramble ★, Mondai 8 Text Grammar): ~20–25 minutes.\n• Reading (Mondai 9 Short Passages, Mondai 10 Mid-size Passages, Mondai 11 Information Retrieval): ~45–50 minutes.\n\n3. Listening Comprehension — 40 Minutes:\n• Mondai 1 (Task-based), Mondai 2 (Key Point), Mondai 3 (Outline/Summary), Mondai 4 (Verbal Expressions), Mondai 5 (Quick Response).",
+      "table": {
+        "headers": ["Scoring Category", "Max Score", "Sectional Pass Min", "Overall Pass Mark"],
+        "rows": [
+          ["Language Knowledge (Vocab + Grammar)", "60 pts", "19 pts", "95 / 180 total"],
+          ["Reading Comprehension", "60 pts", "19 pts", "Must pass all 3"],
+          ["Listening Comprehension", "60 pts", "19 pts", "Scaled IRT scoring"]
+        ]
+      },
+      "examples": []
+    },
+    {
+      "title": "4. Reading & Listening Execution Tactics",
+      "content": "Reading Tactics (Mondai 9–11):\n• Read the questions first on Mondai 10 (medium passages) and Mondai 11 (information retrieval flyers/tables) before scanning the text.\n• Track discourse markers carefully: しかし / ところが (contrast), つまり / 要するに (summary), なぜなら (reason), and demonstratives (これ・それ・その).\n• Never spend more than 2 minutes stuck on a single ★ sentence-ordering item—mark your best guess and protect your 45 minutes for reading.\n\nListening Tactics (Mondai 1–5 — Audio plays ONLY once):\n• Pre-read printed answer choices during the narrator's example/intro pause.\n• In Mondai 1 & 2, listen for speaker corrections (「あ、やっぱり…」「すみません、変更で…」) and final confirmations.\n• In Mondai 4 & 5, pay close attention to keigo subject/object direction (誰が誰にするか) and polite refusal cues (「ちょっと…」).",
       "table": null,
       "examples": []
     }
@@ -127,6 +140,45 @@ export const lesson = {
         "Yaku rokujuugo fun",
         "Yaku nijuppun"
       ]
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "What are the official passing requirements for JLPT N3 (out of 180 points)?",
+      "question": "JLPT N3の合格基準（180点満点）として正しいものはどれですか。",
+      "options": [
+        "総合95点以上、かつ各セクション（言語知識・読解・聴解）で19点以上",
+        "総合90点以上であれば、各セクションの点数は問わない",
+        "総合120点以上、かつ聴解のみ30点以上",
+        "総合80点以上、かつ各セクション10点以上"
+      ],
+      "correctAnswer": 0,
+      "explanation": "JLPT N3 requires an overall scaled score of at least 95/180 AND at least 19/60 in each of the 3 sections."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "What is the best strategy for Mondai 11 (Information Retrieval) in Reading?",
+      "question": "読解の「情報検索」問題で最も効率的な解き方はどれですか。",
+      "options": [
+        "先に設問と条件を確認してから、表や案内文の該当箇所を探す",
+        "案内文の最初から最後まで一字一句すべて精読してから設問を見る",
+        "文法問題と同じ1問30秒で勘に頼って解く",
+        "最後の問題なので時間が余ったときだけ読む"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Scanning conditions in the question first lets you locate matching dates, fees, or exceptions rapidly in schedules and notices."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "How should you handle a missed audio detail during the 40-minute Listening section?",
+      "question": "聴解試験（40分）で、ある問題の音声を聞き逃してしまったときはどうするべきですか。",
+      "options": [
+        "すぐに切り替えて、次の問題の選択肢を先読みする",
+        "前の問題を思い出しながら次の音声を待つ",
+        "音声がもう一度流れるのを待つ",
+        "試験官に聞き直しをお願いする"
+      ],
+      "correctAnswer": 0,
+      "explanation": "JLPT listening audio plays only once. Dwelling on a missed item causes you to miss the next question's setup."
     }
   ]
 };

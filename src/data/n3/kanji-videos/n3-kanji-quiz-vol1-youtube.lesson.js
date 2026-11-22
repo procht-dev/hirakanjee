@@ -1,7 +1,7 @@
 // JLPT N3 Lesson Module
 export const lesson = {
   "id": "n3-kanji-quiz-vol1-youtube",
-  "number": 13,
+  "number": 17,
   "title": "JLPT N3 Kanji Quiz Vol. 1: Sentence Reading Drills (YouTube Practice)",
   "shortTitle": "Kanji Quiz Vol. 1 (YouTube)",
   "category": "Kanji & Video",
@@ -89,21 +89,21 @@ export const lesson = {
   "quiz": [
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "１か月で漢字を全部おぼえられるわけがない。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "１か月で漢字を全部【おぼえられる】わけがない。",
       "options": [
         "思えられる",
         "覚えられる",
-        "資えられる",
+        "考えられる",
         "忘えられる"
       ],
       "correctAnswer": 1,
-      "explanation": "Correct kanji is 覚えられる."
+      "explanation": "覚えられる (oboerareru) means 'can memorize/remember'. 覚 uses 見 (see) at the bottom."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "ＰＣのおかげで、スケジュールのかんりが簡単になった。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "ＰＣのおかげで、スケジュールの【かんり】が簡単になった。",
       "options": [
         "官理",
         "菅理",
@@ -111,12 +111,12 @@ export const lesson = {
         "管理"
       ],
       "correctAnswer": 3,
-      "explanation": "Correct kanji is 管理."
+      "explanation": "管理 (kanri) means management/administration. 管 has 竹 (bamboo) on top, unlike 官 or 棺."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "あ、ふうとうに切手はるの忘れちゃった。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "あ、【ふうとう】に切手をはるの忘れちゃった。",
       "options": [
         "封筒",
         "封同",
@@ -124,12 +124,12 @@ export const lesson = {
         "卦同"
       ],
       "correctAnswer": 0,
-      "explanation": "Correct kanji is 封筒."
+      "explanation": "封筒 (fuutou) means envelope. 筒 uses the 竹 (bamboo) radical over 同."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "あの先生はせいとに対してとてもきびしい。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "あの先生は【せいと】に対してとてもきびしい。",
       "options": [
         "生徒",
         "先往",
@@ -137,12 +137,12 @@ export const lesson = {
         "先徒"
       ],
       "correctAnswer": 0,
-      "explanation": "Correct kanji is 生徒."
+      "explanation": "生徒 (seito) means pupil/student. Note 徒 uses 彳 (step) + 走's bottom."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "あの人はじまんばかりするから、あまり好きじゃない。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "あの人は【じまん】ばかりするから、あまり好きじゃない。",
       "options": [
         "自萬",
         "自漫",
@@ -150,12 +150,12 @@ export const lesson = {
         "自満"
       ],
       "correctAnswer": 2,
-      "explanation": "Correct kanji is 自慢."
+      "explanation": "自慢 (jiman) means boasting/pride. 慢 uses 忄 (heart radical), unlike 漫 (氵 water)."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "あの二人は、ふうふみたいに仲(なか)がいいですね。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "あの二人は、【ふうふ】みたいに仲(なか)がいいですね。",
       "options": [
         "婦夫",
         "夫婦",
@@ -163,12 +163,12 @@ export const lesson = {
         "妻夫"
       ],
       "correctAnswer": 1,
-      "explanation": "Correct kanji is 夫婦."
+      "explanation": "夫婦 (fuufu) means married couple (夫 husband + 婦 wife)."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "一か月に1回、書類をせいりすることにしている。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "一か月に1回、書類を【せいり】することにしている。",
       "options": [
         "整理",
         "政理",
@@ -176,25 +176,25 @@ export const lesson = {
         "制理"
       ],
       "correctAnswer": 0,
-      "explanation": "Correct kanji is 整理."
+      "explanation": "整理 (seiri) means sorting/organizing. 整 combines 束 + 攵 + 正."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "一週間前から足のいたみが続いている。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "一週間前から足の【いたみ】が続いている。",
       "options": [
         "痛み",
         "病み",
         "疼み",
-        "疲み"
+        "傷み"
       ],
       "correctAnswer": 0,
-      "explanation": "Correct kanji is 痛み."
+      "explanation": "痛み (itami) means physical pain/ache (痛 uses the 疒 illness radical)."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "一般に、日本の住宅は欧米とひかくして狭い。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "一般に、日本の住宅は欧米と【ひかく】して狭い。",
       "options": [
         "比確",
         "批確",
@@ -202,12 +202,12 @@ export const lesson = {
         "比較"
       ],
       "correctAnswer": 3,
-      "explanation": "Correct kanji is 比較."
+      "explanation": "比較 (hikaku) means comparison. 較 uses the 車 (vehicle) radical."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "妹さん、イギリスにりゅうがくしているんだって。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "妹さん、イギリスに【りゅうがく】しているんだって。",
       "options": [
         "瑠学",
         "流学",
@@ -215,7 +215,7 @@ export const lesson = {
         "琉学"
       ],
       "correctAnswer": 2,
-      "explanation": "Correct kanji is 留学."
+      "explanation": "留学 (ryuugaku) means studying abroad (留 to stay + 学 study)."
     }
   ]
 };

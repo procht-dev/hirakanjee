@@ -6,12 +6,12 @@ export const lesson = {
   "shortTitle": "Degree & Proportions (~さ, ~み, ~ば~ほど)",
   "category": "Degree & Scale",
   "subtitle": "Measure objective vs emotional qualities (~さ vs ~み), express extreme preferences (~くらいなら), and describe proportional growth (~ば~ほど).",
-  "formula": "いAdj-語幹 + さ/み • V-辞書形 + くらいなら • V-ば + V-辞書形 + ほど",
+  "formula": "いAdj/なAdj語幹 + さ/み • V-辞書形 + くらいなら • V-ば/いAdj-ければ/なAdj-なら + 同語 + ほど",
   "description": "Transform adjectives into objective scales with ～さ or emotional depth with ～み, reject distasteful options with ～くらいなら, and express proportional increases with ～ば～ほど.",
   "sections": [
     {
       "title": "1. ～さ (Objective Measurement) vs ～み (Emotional / Subjective State)",
-      "content": "Nominalizing suffixes attached to adjective stems:\n\n• ～さ: Expresses measurable degree, scale, or objective fact: 高さ (height in meters), 深さ (depth), 重さ (weight), 正確さ (accuracy).\n• ～み: Expresses emotional flavor, feeling, physical texture, or state: 温かみ (warmth of character), 悲しみ (sorrow), 苦しみ (pain), 重み (gravity/weight of words).",
+      "content": "Nominalizing suffixes attached to adjective stems:\n\n• ～さ: Attaches productively to almost all い-adjectives and な-adjectives (e.g., 静かさ, 便利さ) to express measurable degree, scale, or objective fact: 高さ (height in meters), 深さ (depth), 重さ (weight), 正確さ (accuracy).\n• ～み: Attaches ONLY to a fixed, limited set of adjectives (such as 痛み, 悲しみ, 深み, 重み, 温かみ, 高み, 強み, 弱み) to express emotional flavor, feeling, physical sensation, or subjective depth: 温かみ (warmth of character), 悲しみ (sorrow), 苦しみ (pain), 重み (gravity/weight of words).",
       "table": {
         "headers": [
           "Root Adjective",
@@ -56,7 +56,7 @@ export const lesson = {
     },
     {
       "title": "2. ～ば～ほど (Proportional Increase) & ～くらいなら (Rather Than)",
-      "content": "• ～ば～ほど: \"The more X, the more Y happens\": 勉強すればするほど、日本語が面白くなる (The more I study, the more interesting Japanese becomes).\n• ～くらいなら: Strongly rejects an intolerable condition (\"If it comes to X, I'd rather Y\"): 嘘をつくくらいなら、本当のことを言って怒られた方がいい (Rather than telling a lie, I'd rather tell the truth and get scolded).",
+      "content": "• ～ば～ほど: \"The more X, the more Y happens\": Connects to verbs (V-ば + V-辞書形 + ほど), い-adjectives (いAdj-ければ + いAdj + ほど: 安ければ安いほどいい), and な-adjectives (なAdj-なら + なAdj-な + ほど: 静かなら静かなほどいい). Example: 勉強すればするほど、日本語が面白くなる (The more I study, the more interesting Japanese becomes).\n• ～くらいなら: Strongly rejects an intolerable condition (\"If it comes to X, I'd rather Y\"): 嘘をつくくらいなら、本当のことを言って怒られた方がいい (Rather than telling a lie, I'd rather tell the truth and get scolded).",
       "table": null,
       "examples": [
         {
@@ -112,7 +112,9 @@ export const lesson = {
         "atatakai",
         "atatakaku"
       ]
-    }
+    },
+    { "type": "multiple-choice", "prompt": "Choose the pattern rejecting an unacceptable option ('rather than...'):", "question": "あんな失礼な人に頼む（　　　）、全部自分でやった方がましだ。", "options": ["くらいなら", "ほど", "ついでに", "うちに"], "correctAnswer": 0, "explanation": "V-辞書形 + くらいなら expresses 'rather than doing X, I would prefer Y'.", "romaji": "Anna shitsurei na hito ni tanomu _____, zenbu jibun de yatta hou ga mashi da.", "romajiOptions": ["kurai nara", "hodo", "tsuide ni", "uchi ni"] },
+    { "type": "multiple-choice", "prompt": "Choose the objective measurement noun:", "question": "このプールの（　　　）は2メートルあります。", "options": ["深さ", "深み", "深い", "深く"], "correctAnswer": 0, "explanation": "深さ (fukasa) measures objective physical depth in meters, whereas 深み (fukami) describes emotional or artistic depth.", "romaji": "Kono puuru no _____ wa ni-meetoru arimasu.", "romajiOptions": ["fukasa", "fukami", "fukai", "fukaku"] }
   ]
 };
 

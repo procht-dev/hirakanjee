@@ -1,7 +1,7 @@
 // JLPT N3 Lesson Module
 export const lesson = {
   "id": "n3-grammar-scope-and-inclusion",
-  "number": 25,
+  "number": 15,
   "title": "JLPT N3 Grammar: Scope, Inclusion & Stance (~だけでなく, ~をはじめ, ~にとって, ~に対して)",
   "shortTitle": "Scope, Inclusion & Stance (~だけでなく, ~をはじめ, etc.)",
   "category": "Scope & Stance",
@@ -11,7 +11,7 @@ export const lesson = {
   "sections": [
     {
       "title": "1. ～だけでなく～も (Not Only... But Also...)",
-      "content": "Expands the scope of a statement from one primary element to another surprising or additive element.\n\nConnection: Noun / Verb (Plain) / Adjectives + だけでなく ～ も.",
+      "content": "Expands the scope of a statement from one primary element to another surprising or additive element.\n\nConnection: Noun / Verb (Plain) / い-Adj / な-Adj + な + だけでなく ～ も (e.g., 便利なだけでなく). A more formal written synonym is ～ばかりでなく.",
       "table": null,
       "examples": [
         {
@@ -45,7 +45,7 @@ export const lesson = {
     },
     {
       "title": "3. ～にとって (From the Standpoint Of / For Someone)",
-      "content": "Marks the person or entity from whose perspective an evaluation, judgment, or feeling is made. The following clause typically expresses value judgments (大切, 難しい, 必要, 有利).\n\nConnection: Noun (person/group) + にとって.",
+      "content": "Marks the person or entity from whose perspective an evaluation, judgment, or feeling is made. The following clause typically expresses value judgments (大切, 難しい, 必要, 有利). Contrast with ～に関して, which marks an objective informational topic ('regarding / concerning') rather than a personal standpoint.\n\nConnection: Noun (person/group) + にとって.",
       "table": null,
       "examples": [
         {
@@ -125,7 +125,7 @@ export const lesson = {
     {
       "type": "multiple-choice",
       "prompt": "Which grammar introduces a prime representative example for a larger category?",
-      "question": "「富士山___、日本には名所が多い。」 Which pattern fits best?",
+      "question": "富士山___、日本には名所が多い。",
       "options": [
         "をはじめ",
         "にとって",
@@ -185,14 +185,7 @@ export const lesson = {
         "They have identical meaning and usage"
       ],
       "correctAnswer": 0,
-      "explanation": "～にとって expresses value judgments from someone's viewpoint ('for me, it is important'). ～に関して introduces an informational topic ('concerning the exam').",
-      "romaji": "How does ni totte differ from ni kanshite?",
-      "romajiOptions": [
-        "Evaluative standpoint vs topic domain",
-        "Only used with adjectives",
-        "Cannot follow person nouns",
-        "Identical meaning"
-      ]
+      "explanation": "～にとって expresses value judgments from someone's viewpoint ('for me, it is important'). ～に関して introduces an informational topic ('concerning the exam')."
     },
     {
       "type": "multiple-choice",

@@ -6,12 +6,12 @@ export const lesson = {
   "shortTitle": "Expectation & Limitations (~はずだ, ~とは限らない)",
   "category": "Conjecture & Belief",
   "subtitle": "Convey strong logical expectations (~はずだ), disclaim sweeping generalizations (~とは限らない), and describe personal convictions (~つもり).",
-  "formula": "普通形 + はずだ • 普通形 + とは限らない • V-(た/ている) + つもり",
+  "formula": "V/いAdj/なAdj-な/N-の + はずだ • 普通形 + とは限らない • V-(辞書/ない/た/ている)/Adj/N-の + つもり",
   "description": "Learn to voice firm deductions with ～はずだ, debunk assumptions with ～とは限らない, and explain actions done under the belief of ～つもり.",
   "sections": [
     {
       "title": "1. ～はずだ (Expectation) vs ～とは限らない (Not Necessarily)",
-      "content": "• ～はずだ: \"Should be / Ought to be so\": Based on knowledge, schedules, or facts, there is strong objective reason to expect an outcome: 荷物は明日届くはずです (The package is expected to arrive tomorrow).\n• ～とは限らない: \"It doesn't necessarily mean that... / Not always true\": Frequently paired with 必ずしも (kanarazushimo): 高い店が必ずしも美味しいとは限らない (Expensive restaurants are not necessarily always delicious).",
+      "content": "• ～はずだ (V/いAdj + はずだ, なAdj-な + はずだ, N-の + はずだ): \"Should be / Ought to be so\": Based on knowledge, schedules, or facts, there is strong objective reason to expect an outcome: 荷物は明日届くはずです (The package is expected to arrive tomorrow).\n• ～とは限らない: \"It doesn't necessarily mean that... / Not always true\": Frequently paired with 必ずしも (kanarazushimo): 高い店が必ずしも美味しいとは限らない (Expensive restaurants are not necessarily always delicious).",
       "table": null,
       "examples": [
         {
@@ -28,7 +28,7 @@ export const lesson = {
     },
     {
       "title": "2. ～つもり (Intention vs In My Mind / Acting as if)",
-      "content": "• Intention (with dictionary form): \"Plan / Intend to do\": 明日は家で休むつもりです (I intend to rest at home tomorrow).\n• Belief / Under the impression (with V-た / V-ている): \"Acting as if / Believed I had done so in my mind\": 鍵をかけた親切のつもりだったが、かえって迷惑をかけた (I intended it as a kindness, but instead caused trouble).",
+      "content": "• Intention (with dictionary/ない form): \"Plan / Intend to do\": 明日は家で休むつもりです (I intend to rest at home tomorrow).\n• Belief / Under the impression (with V-た / V-ている / Adj / N-の): \"Acting as if / Believed I had done so in my mind\": 鍵をかけたつもりだったが、開いていた (I thought I had locked it, but it was open); 親切のつもりだったが、かえって迷惑をかけた (I intended it as a kindness, but instead caused trouble).",
       "table": null,
       "examples": [
         {
@@ -72,14 +72,16 @@ export const lesson = {
       ],
       "correctAnswer": 0,
       "explanation": "届くはずだ expresses high confidence expectation based on express delivery.",
-      "romaji": "Kinou sokutatsu de okotta kara, shorui wa kyou aite ni todoku _____.",
+      "romaji": "Kinou sokutatsu de okutta kara, shorui wa kyou aite ni todoku _____.",
       "romajiOptions": [
         "hazu da",
         "sei de",
         "okage de",
         "hanmen"
       ]
-    }
+    },
+    { "type": "multiple-choice", "prompt": "Choose the form for an unfulfilled past expectation:", "question": "3時に着く（　　　）が、電車が遅れて4時になった。", "options": ["はずだった", "つもりだ", "とは限らない", "わけだった"], "correctAnswer": 0, "explanation": "～はずだった expresses something expected according to schedule that turned out differently.", "romaji": "San-ji ni tsuku _____ ga, densha ga okurete yo-ji ni natta.", "romajiOptions": ["hazu datta", "tsumori da", "towa kagiranai", "wake datta"] },
+    { "type": "multiple-choice", "prompt": "Choose the expression for acting under a mistaken belief:", "question": "メールを送った（　　　）が、下書きに残ったままだった。", "options": ["つもりだった", "はずだった", "わけだった", "とは限らない"], "correctAnswer": 0, "explanation": "V-た + つもりだった means 'I was under the impression that I had sent it'.", "romaji": "Meeru o okutta _____ ga, shitagaki ni nokotta mama datta.", "romajiOptions": ["tsumori datta", "hazu datta", "wake datta", "towa kagiranai"] }
   ]
 };
 

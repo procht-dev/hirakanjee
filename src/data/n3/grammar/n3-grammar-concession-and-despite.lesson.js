@@ -1,7 +1,7 @@
 // JLPT N3 Lesson Module
 export const lesson = {
   "id": "n3-grammar-concession-and-despite",
-  "number": 26,
+  "number": 16,
   "title": "JLPT N3 Grammar: Concession & Despite (~にもかかわらず, ~としても, ~さえ~ば)",
   "shortTitle": "Concession & Despite (~にもかかわらず, etc.)",
   "category": "Concession",
@@ -11,7 +11,7 @@ export const lesson = {
   "sections": [
     {
       "title": "1. ～にもかかわらず (Despite / Regardless Of)",
-      "content": "A formal, literary expression indicating that an action or situation occurs in spite of an adverse or contradictory circumstance.\n\nConnection: Plain Form / Noun / Na-adj (である) + にもかかわらず.",
+      "content": "A formal, literary expression indicating that an action or situation occurs in spite of an adverse or contradictory circumstance.\n\nConnection: Verb/い-Adj (Plain Form) + にもかかわらず • な-Adj + な/である + にもかかわらず • Noun (no だ) / Noun + である + にもかかわらず.",
       "table": null,
       "examples": [
         {
@@ -72,17 +72,17 @@ export const lesson = {
     {
       "type": "fill-blank",
       "prompt": "Fill in the blank with formal concession (\"despite there being many problems\"): ",
-      "sentence": "多くの問題が___、彼は前向きだ。",
+      "sentence": "多くの問題が___、彼は前向きに努力を続けている。",
       "blankWord": "あるにもかかわらず",
       "options": [
         "あるにもかかわらず",
-        "あっても",
-        "あるのに",
-        "あればこそ"
+        "あるおかげで",
+        "あるついでに",
+        "あるとおりに"
       ],
       "correctAnswer": 0,
       "explanation": "～にもかかわらず is the formal written pattern meaning 'in spite of / despite'.",
-      "romaji": "Ooku no mondai ga ___, kare wa maemuki da."
+      "romaji": "Ooku no mondai ga ___, kare wa maemuki ni doryoku o tsuzukete iru."
     },
     {
       "type": "multiple-choice",
@@ -95,14 +95,7 @@ export const lesson = {
         "～のに"
       ],
       "correctAnswer": 0,
-      "explanation": "～にもかかわらず belongs to formal, written, and oratorical Japanese, whereas ～ても and ～のに are conversational or neutral.",
-      "romaji": "Which expression is the most formal?",
-      "romajiOptions": [
-        "~ni mo kakawarazu",
-        "~temo",
-        "~kedo",
-        "~noni"
-      ]
+      "explanation": "～にもかかわらず belongs to formal, written, and oratorical Japanese, whereas ～ても and ～のに are conversational or neutral."
     },
     {
       "type": "fill-blank",
@@ -130,14 +123,7 @@ export const lesson = {
         "Neither"
       ],
       "correctAnswer": 0,
-      "explanation": "～のに requires an actual, established fact in the first clause. ～としても treats the premise as a hypothetical possibility.",
-      "romaji": "Which expresses hypothetical concession?",
-      "romajiOptions": [
-        "to shitemo (hypothetical)",
-        "noni (factual)",
-        "Both are factual",
-        "Neither"
-      ]
+      "explanation": "～のに requires an actual, established fact in the first clause. ～としても treats the premise as a hypothetical possibility."
     },
     {
       "type": "fill-blank",

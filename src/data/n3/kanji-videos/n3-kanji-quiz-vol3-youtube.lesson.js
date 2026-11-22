@@ -1,7 +1,7 @@
 // JLPT N3 Lesson Module
 export const lesson = {
   "id": "n3-kanji-quiz-vol3-youtube",
-  "number": 15,
+  "number": 19,
   "title": "JLPT N3 Kanji Quiz Vol. 3: Homophones & Similar Kanji Nuances (YouTube Practice)",
   "shortTitle": "Kanji Quiz Vol. 3 (YouTube)",
   "category": "Kanji & Video",
@@ -24,7 +24,7 @@ export const lesson = {
       "examples": [
         {
           "jp": "足の痛みが続いているので病院へ行きます。",
-          "romaji": "Ashi no itami ga tsuite iru node byouin e ikimasu.",
+          "romaji": "Ashi no itami ga tsuzuite iru node byouin e ikimasu.",
           "en": "My leg pain continues, so I'm going to the hospital."
         },
         {
@@ -105,8 +105,8 @@ export const lesson = {
   "quiz": [
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "かんコーヒーはあますぎる。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "かんコーヒーは【あますぎる】。",
       "options": [
         "甘すぎる",
         "辛すぎる",
@@ -114,12 +114,12 @@ export const lesson = {
         "臭すぎる"
       ],
       "correctAnswer": 0,
-      "explanation": "Correct kanji is 甘すぎる. In \"かんコーヒーはあますぎる。\", \"甘すぎる\" is required by the sentence grammar and context."
+      "explanation": "甘すぎる (amasugiru) means too sweet (甘 sweet, vs 辛 spicy, 苦 bitter, 臭 smelly)."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "かんじょうをおさえることができず、泣いてしまった。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "【かんじょう】をおさえることができず、泣いてしまった。",
       "options": [
         "感条",
         "感状",
@@ -127,12 +127,12 @@ export const lesson = {
         "感情"
       ],
       "correctAnswer": 3,
-      "explanation": "Correct kanji is 感情. In \"かんじょうをおさえることができず、泣いてしまった。\", \"感情\" is required by the sentence grammar and context."
+      "explanation": "感情 (kanjou) means emotion/feeling. 情 uses the 忄 (heart radical) + 青."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "帰国するというのはほんとうですか。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "帰国するというのは【ほんとう】ですか。",
       "options": [
         "本討",
         "本戸",
@@ -140,12 +140,12 @@ export const lesson = {
         "本当"
       ],
       "correctAnswer": 3,
-      "explanation": "Correct kanji is 本当. In \"帰国するというのはほんとうですか。\", \"本当\" is required by the sentence grammar and context."
+      "explanation": "本当 (hontou) means truth/really (本 origin + 当 hit/proper)."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "昨日はお酒を飲みすぎて、きおくがない。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "昨日はお酒を飲みすぎて、【きおく】がない。",
       "options": [
         "記億",
         "紀億",
@@ -153,12 +153,12 @@ export const lesson = {
         "紀憶"
       ],
       "correctAnswer": 2,
-      "explanation": "Correct kanji is 記憶. In \"昨日はお酒を飲みすぎて、きおくがない。\", \"記憶\" is required by the sentence grammar and context."
+      "explanation": "記憶 (kioku) means memory. 記 uses 言 (words) and 憶 uses 忄 (heart/mind), unlike 億 (亻 hundred million)."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "昨日はれんらくもせずに休んですみませんでした。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "昨日は【れんらく】もせずに休んですみませんでした。",
       "options": [
         "運絡",
         "連絡",
@@ -166,12 +166,12 @@ export const lesson = {
         "連結"
       ],
       "correctAnswer": 1,
-      "explanation": "Correct kanji is 連絡. In \"昨日はれんらくもせずに休んですみませんでした。\", \"連絡\" is required by the sentence grammar and context."
+      "explanation": "連絡 (renraku) means contact/communication. 連 uses 辶 (road) + 車, and 絡 uses 糸 (thread)."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "給料は経験(けいけん)とのうりょくによって決まります。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "給料は経験(けいけん)と【のうりょく】によって決まります。",
       "options": [
         "罷力",
         "態力",
@@ -179,12 +179,12 @@ export const lesson = {
         "能力"
       ],
       "correctAnswer": 3,
-      "explanation": "Correct kanji is 能力. In \"給料は経験(けいけん)とのうりょくによって決まります。\", \"能力\" is required by the sentence grammar and context."
+      "explanation": "能力 (nouryoku) means ability/capability (能 ability + 力 power)."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "今日は雨がふるから洗濯物をほさないほうがいい。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "今日は雨がふるから洗濯物を【ほさない】ほうがいい。",
       "options": [
         "干さない",
         "平さない",
@@ -192,12 +192,12 @@ export const lesson = {
         "千さない"
       ],
       "correctAnswer": 0,
-      "explanation": "Correct kanji is 干さない. In \"今日は雨がふるから洗濯物をほさないほうがいい。\", \"干さない\" is required by the sentence grammar and context."
+      "explanation": "干さない (hosanai) is the negative of 干す (to air/hang out to dry)."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "強風で木がもう少しでたおれるところだった。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "強風で木がもう少しで【たおれる】ところだった。",
       "options": [
         "至れる",
         "倒れる",
@@ -205,12 +205,12 @@ export const lesson = {
         "到れる"
       ],
       "correctAnswer": 1,
-      "explanation": "Correct kanji is 倒れる. In \"強風で木がもう少しでたおれるところだった。\", \"倒れる\" is required by the sentence grammar and context."
+      "explanation": "倒れる (taoreru) means to fall down/collapse. 倒 combines 亻 (person) + 到."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "きらいなものはむりに食べることはない。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "きらいなものは【むり】に食べることはない。",
       "options": [
         "無裡",
         "無里",
@@ -218,12 +218,12 @@ export const lesson = {
         "無狸"
       ],
       "correctAnswer": 2,
-      "explanation": "Correct kanji is 無理. In \"きらいなものはむりに食べることはない。\", \"無理\" is required by the sentence grammar and context."
+      "explanation": "無理 (muri) means unreasonable/impossible/forced. 理 uses the 王 (jade) radical."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "会議は来月のじょうじゅんに行われることになっている。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "会議は来月の【じょうじゅん】に行われることになっている。",
       "options": [
         "上筍",
         "上匂",
@@ -231,7 +231,24 @@ export const lesson = {
         "上句"
       ],
       "correctAnswer": 2,
-      "explanation": "Correct kanji is 上旬. In \"会議は来月のじょうじゅんに行われることになっている。\", \"上旬\" is required by the sentence grammar and context."
+      "explanation": "上旬 (joujun) means the first ten days of a month. 旬 combines 勹 + 日 (ten-day period)."
     }
   ]
 };
+
+export const lessonMeta = {
+  "id": "n3-kanji-quiz-vol3-youtube",
+  "jlptLevel": "N3",
+  "grammarPoints": [
+    "Kanji Quiz Vol. 3 (YouTube)"
+  ],
+  "generationConfig": {
+    "sentenceTemplates": [],
+    "vocabularyScope": [
+      "n3"
+    ],
+    "difficulty": "intermediate"
+  }
+};
+
+export default lesson;

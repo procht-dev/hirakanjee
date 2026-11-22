@@ -1,7 +1,7 @@
 // JLPT N3 Lesson Module
 export const lesson = {
   "id": "n3-grammar-drills-set-d",
-  "number": 21,
+  "number": 25,
   "title": "JLPT N3 Grammar Skill Building: Business Japanese & Keigo Forms (Quiz Sets 10–12)",
   "shortTitle": "Grammar Drills: Business & Keigo (Sets 10–12)",
   "category": "Grammar Drills",
@@ -86,21 +86,21 @@ export const lesson = {
   "quiz": [
     {
       "type": "multiple-choice",
-      "prompt": "＿に入れるのに最もよいものを選んでください。",
-      "question": "この文法は難しいので何度　　　　　　わからない。",
+      "prompt": "（　）に入れるのに最もよいものを選んでください。",
+      "question": "明日の会議では、私の方から資料を（　　　）いただきます。",
       "options": [
-        "勉強したら",
-        "勉強しても",
-        "勉強しては",
-        "勉強すれば"
+        "ご説明させて",
+        "ご説明して",
+        "ご説明なさって",
+        "ご説明されて"
       ],
-      "correctAnswer": 1,
-      "explanation": "Correct answer is option 2: 勉強しても. In \"この文法は難しいので何度　　　　　　わからない。\", \"勉強しても\" is required by the sentence grammar and context."
+      "correctAnswer": 0,
+      "explanation": "～させていただく is the humble business expression meaning 'allow me to (explain)'."
     },
     {
       "type": "multiple-choice",
-      "prompt": "＿に入れるのに最もよいものを選んでください。",
-      "question": "友達に聞いて　　　　　　ところ、まだ予約は始まっていませんでした。",
+      "prompt": "（　）に入れるのに最もよいものを選んでください。",
+      "question": "友達に聞いて（　　　）ところ、まだ予約は始まっていませんでした。",
       "options": [
         "みる",
         "みた",
@@ -108,25 +108,25 @@ export const lesson = {
         "みなかった"
       ],
       "correctAnswer": 1,
-      "explanation": "Correct answer is option 2: みた. In \"友達に聞いて　　　　　　ところ、まだ予約は始まっていませんでした。\", \"みた\" is required by the sentence grammar and context."
+      "explanation": "V-てみたところ expresses trying something out and discovering the outcome ('when I asked my friend, I found out...')."
     },
     {
       "type": "multiple-choice",
-      "prompt": "＿に入れるのに最もよいものを選んでください。",
-      "question": "もっと話したかったのに、電話が　　　　　　んです。",
+      "prompt": "（　）に入れるのに最もよいものを選んでください。",
+      "question": "お忙しいところ、わざわざお越し（　　　）誠にありがとうございます。",
       "options": [
-        "切らせた",
-        "切っといた",
-        "切らない",
-        "切れちゃった"
+        "いただき",
+        "申し上げ",
+        "参り",
+        "なさり"
       ],
-      "correctAnswer": 3,
-      "explanation": "Correct answer is option 4: 切れちゃった. In \"もっと話したかったのに、電話が　　　　　　んです。\", \"切れちゃった\" is required by the sentence grammar and context."
+      "correctAnswer": 0,
+      "explanation": "お/ご + [Action] + いただきありがとうございます humbly thanks a superior or guest for coming."
     },
     {
       "type": "multiple-choice",
-      "prompt": "＿に入れるのに最もよいものを選んでください。",
-      "question": "今電話中なので、後にして　　　　　　んですが。",
+      "prompt": "（　）に入れるのに最もよいものを選んでください。",
+      "question": "今電話中なので、後にして（　　　）んですが。",
       "options": [
         "もらえたい",
         "くれたい",
@@ -134,12 +134,12 @@ export const lesson = {
         "くれない"
       ],
       "correctAnswer": 2,
-      "explanation": "Correct answer is option 3: もらいたい. In \"今電話中なので、後にして　　　　　　んですが。\", \"もらいたい\" is required by the sentence grammar and context."
+      "explanation": "V-てもらいたいんですが politely expresses wanting someone to do something ('I'd like you to call back later')."
     },
     {
       "type": "multiple-choice",
-      "prompt": "＿に入れるのに最もよいものを選んでください。",
-      "question": "朝の電車に　　　　　　通勤ラッシュの大変さがわかった。",
+      "prompt": "（　）に入れるのに最もよいものを選んでください。",
+      "question": "朝の電車に（　　　）通勤ラッシュの大変さがわかった。",
       "options": [
         "乗ってみてはじめて",
         "乗るついでに",
@@ -147,12 +147,12 @@ export const lesson = {
         "乗るというより"
       ],
       "correctAnswer": 0,
-      "explanation": "Correct answer is option 1: 乗ってみてはじめて. In \"朝の電車に　　　　　　通勤ラッシュの大変さがわかった。\", \"乗ってみてはじめて\" is required by the sentence grammar and context."
+      "explanation": "V-てみてはじめて means 'only after trying riding it did I realize...'."
     },
     {
       "type": "multiple-choice",
-      "prompt": "＿に入れるのに最もよいものを選んでください。",
-      "question": "テレビの前に　　　　　　じゃまなんだけど・・・",
+      "prompt": "（　）に入れるのに最もよいものを選んでください。",
+      "question": "テレビの前に（　　　）じゃまなんだけど・・・",
       "options": [
         "いさせると",
         "いられると",
@@ -160,12 +160,12 @@ export const lesson = {
         "いられないと"
       ],
       "correctAnswer": 1,
-      "explanation": "Correct answer is option 2: いられると. In \"テレビの前に　　　　　　じゃまなんだけど・・・\", \"いられると\" is required by the sentence grammar and context."
+      "explanation": "いられる is the adversity/suffering passive of いる ('when someone stands in front of the TV, it gets in my way')."
     },
     {
       "type": "multiple-choice",
-      "prompt": "＿に入れるのに最もよいものを選んでください。",
-      "question": "昨日事故があった。　　　　　　最近は子どもの事故が多いですね。",
+      "prompt": "（　）に入れるのに最もよいものを選んでください。",
+      "question": "昨日事故があった。（　　　）最近は子どもの事故が多いですね。",
       "options": [
         "そのたびに",
         "そのために",
@@ -173,12 +173,12 @@ export const lesson = {
         "それにしても"
       ],
       "correctAnswer": 3,
-      "explanation": "Correct answer is option 4: それにしても. In \"昨日事故があった。　　　　　　最近は子どもの事故が多いですね。\", \"それにしても\" is required by the sentence grammar and context."
+      "explanation": "それにしても shifts to a broader reflection ('even so / still, there have been many accidents involving children lately')."
     },
     {
       "type": "multiple-choice",
-      "prompt": "＿に入れるのに最もよいものを選んでください。",
-      "question": "疲れているんだから、テレビ見ていないでもう少し早く寝れば　　　　　　。",
+      "prompt": "（　）に入れるのに最もよいものを選んでください。",
+      "question": "疲れているんだから、テレビ見ていないでもう少し早く寝れば（　　　）。",
       "options": [
         "よかったこと",
         "いいかも",
@@ -186,12 +186,12 @@ export const lesson = {
         "いいのに"
       ],
       "correctAnswer": 3,
-      "explanation": "Correct answer is option 4: いいのに. In \"疲れているんだから、テレビ見ていないでもう少し早く寝れば　　　　　　。\", \"いいのに\" is required by the sentence grammar and context."
+      "explanation": "V-ばいいのに expresses mild advice or wishful criticism ('you ought to go to bed earlier instead of watching TV')."
     },
     {
       "type": "multiple-choice",
-      "prompt": "＿に入れるのに最もよいものを選んでください。",
-      "question": "ここでは電話をしてはいけない　　　　　　。",
+      "prompt": "（　）に入れるのに最もよいものを選んでください。",
+      "question": "ここでは電話をしてはいけない（　　　）。",
       "options": [
         "ことにしている",
         "ことになっている",
@@ -199,20 +199,37 @@ export const lesson = {
         "わけにはいかない"
       ],
       "correctAnswer": 1,
-      "explanation": "Correct answer is option 2: ことになっている. In \"ここでは電話をしてはいけない　　　　　　。\", \"ことになっている\" is required by the sentence grammar and context."
+      "explanation": "V-てはいけないことになっている states an established rule or regulation ('the rule is that you must not make phone calls here')."
     },
     {
       "type": "multiple-choice",
-      "prompt": "＿に入れるのに最もよいものを選んでください。",
-      "question": "来年海外旅行に　　　　　　つもりです。",
+      "prompt": "（　）に入れるのに最もよいものを選んでください。",
+      "question": "社長はただいま会議室に（　　　）ので、少々お待ちください。",
       "options": [
-        "行く",
-        "行って",
-        "行こう",
-        "行きたい"
+        "いらっしゃいます",
+        "まいります",
+        "おります",
+        "いたします"
       ],
       "correctAnswer": 0,
-      "explanation": "Correct answer is option 1: 行く. In \"来年海外旅行に　　　　　　つもりです。\", \"行く\" is required by the sentence grammar and context."
+      "explanation": "いらっしゃる is the respectful (尊敬語) equivalent of いる/行く/来る for superiors such as the company president."
     }
   ]
 };
+
+export const lessonMeta = {
+  "id": "n3-grammar-drills-set-d",
+  "jlptLevel": "N3",
+  "grammarPoints": [
+    "Grammar Drills: Business & Keigo (Sets 10–12)"
+  ],
+  "generationConfig": {
+    "sentenceTemplates": [],
+    "vocabularyScope": [
+      "n3"
+    ],
+    "difficulty": "intermediate"
+  }
+};
+
+export default lesson;

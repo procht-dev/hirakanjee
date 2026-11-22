@@ -1,7 +1,7 @@
 // JLPT N3 Lesson Module
 export const lesson = {
   "id": "n3-kanji-quiz-vol4-youtube",
-  "number": 16,
+  "number": 20,
   "title": "JLPT N3 Kanji Quiz Vol. 4: Speed Reading & Writing Recognition (YouTube Practice)",
   "shortTitle": "Kanji Quiz Vol. 4 (YouTube)",
   "category": "Kanji & Video",
@@ -28,7 +28,7 @@ export const lesson = {
           "en": "Japanese housing is narrow compared to Western countries."
         },
         {
-          "jp": "健康を維持するために毎日三十歩いている。",
+          "jp": "健康を維持するために毎日三十分歩いている。",
           "romaji": "Kenkou o iji suru tame ni mainichi sanjuppun aruite iru.",
           "en": "I walk thirty minutes every day to maintain my health."
         },
@@ -105,8 +105,8 @@ export const lesson = {
   "quiz": [
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "苦しいことからにげるなと言われた。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "苦しいことから【にげるな】と言われた。",
       "options": [
         "挑げるな",
         "眺げるな",
@@ -114,12 +114,12 @@ export const lesson = {
         "兆げるな"
       ],
       "correctAnswer": 2,
-      "explanation": "Correct kanji is 逃げるな. In \"苦しいことからにげるなと言われた。\", \"逃げるな\" is required by the sentence grammar and context."
+      "explanation": "逃げるな (nigeru na) means 'don't run away!'. 逃 uses 辶 (road/movement) + 兆."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "今朝、電車で足をふまれた。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "今朝、電車で足を【ふまれた】。",
       "options": [
         "路まれた",
         "踏まれた",
@@ -127,12 +127,12 @@ export const lesson = {
         "躍まれた"
       ],
       "correctAnswer": 1,
-      "explanation": "Correct kanji is 踏まれた. In \"今朝、電車で足をふまれた。\", \"踏まれた\" is required by the sentence grammar and context."
+      "explanation": "踏まれた (fumareta) means 'was stepped on'. 踏 uses ⻊ (foot radical) + 水 + 日."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "高校を卒業したら、しゅうしょくするつもりです。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "高校を卒業したら、【しゅうしょく】するつもりです。",
       "options": [
         "習職",
         "習織",
@@ -140,12 +140,12 @@ export const lesson = {
         "就職"
       ],
       "correctAnswer": 3,
-      "explanation": "Correct kanji is 就職. In \"高校を卒業したら、しゅうしょくするつもりです。\", \"就職\" is required by the sentence grammar and context."
+      "explanation": "就職 (shuushoku) means finding employment. 職 uses 耳 (ear radical), unlike 織 (糸)."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "工場が機械化され、多くの従業員がしつぎょうした。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "工場が機械化され、多くの従業員が【しつぎょう】した。",
       "options": [
         "矢業",
         "疾業",
@@ -153,12 +153,12 @@ export const lesson = {
         "失業"
       ],
       "correctAnswer": 3,
-      "explanation": "Correct kanji is 失業. In \"工場が機械化され、多くの従業員がしつぎょうした。\", \"失業\" is required by the sentence grammar and context."
+      "explanation": "失業 (shitsugyou) means unemployment (失 lose + 業 work/business)."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "ここ数年、ろうどうじかんが短くなってきている。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "ここ数年、【ろうどうじかん】が短くなってきている。",
       "options": [
         "労働時間",
         "栄働時間",
@@ -166,12 +166,12 @@ export const lesson = {
         "栄動時間"
       ],
       "correctAnswer": 0,
-      "explanation": "Correct kanji is 労働時間. In \"ここ数年、ろうどうじかんが短くなってきている。\", \"労働時間\" is required by the sentence grammar and context."
+      "explanation": "労働時間 (roudou jikan) means working hours. Note 働 uses 亻 (person) + 動."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "今年の夏は昨年にくらべてすずしい。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "今年の夏は昨年にくらべて【すずしい】。",
       "options": [
         "清しい",
         "潔しい",
@@ -179,12 +179,12 @@ export const lesson = {
         "涼しい"
       ],
       "correctAnswer": 3,
-      "explanation": "Correct kanji is 涼しい. In \"今年の夏は昨年にくらべてすずしい。\", \"涼しい\" is required by the sentence grammar and context."
+      "explanation": "涼しい (suzushii) means cool/refreshing. 涼 uses 氵 (water) + 京."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "この意見に関して私はさんせいできません。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "この意見に関して私は【さんせい】できません。",
       "options": [
         "賛成",
         "参政",
@@ -192,12 +192,12 @@ export const lesson = {
         "賛政"
       ],
       "correctAnswer": 0,
-      "explanation": "Correct kanji is 賛成. In \"この意見に関して私はさんせいできません。\", \"賛成\" is required by the sentence grammar and context."
+      "explanation": "賛成 (sansei) means agreement/approval (賛 approve + 成). Distinguish from 参政 (political participation)."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "このカメラにはでんちが２本必要です。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "このカメラには【でんち】が２本必要です。",
       "options": [
         "雷池",
         "電池",
@@ -205,12 +205,12 @@ export const lesson = {
         "電地"
       ],
       "correctAnswer": 1,
-      "explanation": "Correct kanji is 電池. In \"このカメラにはでんちが２本必要です。\", \"電池\" is required by the sentence grammar and context."
+      "explanation": "電池 (denchi) means battery (電 electricity + 池 pool/cell)."
     },
     {
       "type": "multiple-choice",
-      "prompt": "赤い部分の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
-      "question": "このスープはからすぎるばかりかまずい。",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "このスープは【からすぎる】ばかりかまずい。",
       "options": [
         "熱すぎる",
         "辛すぎる",
@@ -218,7 +218,37 @@ export const lesson = {
         "甘すぎる"
       ],
       "correctAnswer": 1,
-      "explanation": "Correct kanji is 辛すぎる. In \"このスープはからすぎるばかりかまずい。\", \"辛すぎる\" is required by the sentence grammar and context."
+      "explanation": "辛すぎる (karasugiru) means too spicy/salty (辛 spicy, vs 熱 hot, 苦 bitter, 甘 sweet)."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "【 】の言葉を漢字で書くとき、最もよいものをひとつ選んでください。",
+      "question": "このスーパーは【しんせん】な野菜がたくさん並んでいる。",
+      "options": [
+        "新線",
+        "新鮮",
+        "親鮮",
+        "新選"
+      ],
+      "correctAnswer": 1,
+      "explanation": "新鮮 (shinsen) means fresh. 鮮 combines 魚 (fish) + 羊 (sheep)."
     }
   ]
 };
+
+export const lessonMeta = {
+  "id": "n3-kanji-quiz-vol4-youtube",
+  "jlptLevel": "N3",
+  "grammarPoints": [
+    "Kanji Quiz Vol. 4 (YouTube)"
+  ],
+  "generationConfig": {
+    "sentenceTemplates": [],
+    "vocabularyScope": [
+      "n3"
+    ],
+    "difficulty": "intermediate"
+  }
+};
+
+export default lesson;

@@ -11,7 +11,7 @@ export const lesson = {
   "sections": [
     {
       "title": "1. おかげで (Thanks to) vs せいで (Because of / Fault)",
-      "content": "Both express cause and effect, but with opposite psychological stances:\n\n• おかげで (おかげだ): Used for positive, desirable outcomes. Expresses gratitude or appreciation: 先生のおかげで合格できました (Thanks to my teacher, I passed).\n• せいで (せいだ): Used for negative, undesirable outcomes. Expresses blame, frustration, or fault: 寝坊したせいで遅刻した (Because I oversleep, I was late).",
+      "content": "Both express cause and effect, but with opposite psychological stances:\n\n• おかげで (おかげだ): Used for positive, desirable outcomes. Expresses gratitude or appreciation: 先生のおかげで合格できました (Thanks to my teacher, I passed).\n• せいで (せいだ): Used for negative, undesirable outcomes. Expresses blame, frustration, or fault: 寝坊したせいで遅刻した (Because I overslept, I was late).",
       "table": {
         "headers": [
           "Expression",
@@ -54,8 +54,8 @@ export const lesson = {
       ]
     },
     {
-      "title": "2. ～によって / ～による (Means, Cause, Agent, Diversity)",
-      "content": "～によって is a vital formal intermediate pattern with 4 key meanings:\n1. Cause / Reason: 地震によって建物が倒壊した (Buildings collapsed due to the earthquake).\n2. Method / Means: インターネットによって世界中と繋がる (Connect globally through the internet).\n3. Depending on (Diversity): 国によって習慣が異なる (Customs differ depending on the country).\n4. Passive Agent: この本は夏目漱石によって書かれた (Written by Natsume Soseki).",
+      "title": "2. ～によって / ～による (Means, Cause, Agent, Diversity) vs ～によると / ～によっては",
+      "content": "～によって is a vital formal intermediate pattern with 4 key meanings:\n1. Cause / Reason: 地震によって建物が倒壊した (Buildings collapsed due to the earthquake).\n2. Method / Means: インターネットによって世界中と繋がる (Connect globally through the internet).\n3. Depending on (Diversity): 国によって習慣が異なる (Customs differ depending on the country).\n4. Passive Agent: この本は夏目漱石によって書かれた (Written by Natsume Soseki).\n\nRelated Forms:\n• ～によると / ～によれば (Source of Information): Cites hearsay/reports (often ending in ～そうだ): 天気予報によると明日は晴れるそうだ (According to the weather forecast, it will be sunny tomorrow).\n• ～によっては (Depending on the Case / Sometimes): Highlights exceptions or variable outcomes: 日によっては遅れることもある (Depending on the day, it can be delayed).",
       "table": {
         "headers": [
           "Usage",
@@ -142,13 +142,13 @@ export const lesson = {
     },
     {
       "type": "multiple-choice",
-      "prompt": "Select the proper expression for an unfortunate fault:",
+      "prompt": "Choose the best expression to complete the sentence:",
       "question": "目覚まし時計が鳴らなかった＿＿＿＿＿、会社に遅刻してしまった。",
       "options": [
         "せいで",
         "おかげで",
         "ついでに",
-        "ために"
+        "わりに"
       ],
       "correctAnswer": 0,
       "explanation": "せいで is used because arriving late is a negative, undesirable consequence.",
@@ -157,9 +157,11 @@ export const lesson = {
         "sei de",
         "okage de",
         "tsuide ni",
-        "tame ni"
+        "wari ni"
       ]
-    }
+    },
+    { "type": "multiple-choice", "prompt": "Choose the pattern meaning 'depending on the case / sometimes':", "question": "天気予報が当たることもあるが、日（　　　）外れることもある。", "options": ["によっては", "のおかげで", "のせいで", "によると"], "correctAnswer": 0, "explanation": "～によっては expresses 'depending on the specific case/day, sometimes...'. ～によると cites a source.", "romaji": "Tenki yohou ga ataru koto mo aru ga, hi _____ hazureru koto mo aru.", "romajiOptions": ["ni yotte wa", "no okage de", "no sei de", "ni yoru to"] },
+    { "type": "multiple-choice", "prompt": "Choose the pattern that cites an information source:", "question": "今朝のニュース（　　　）、明日は台風が近づくそうだ。", "options": ["によると", "のせいで", "のおかげで", "によっても"], "correctAnswer": 0, "explanation": "N + によると (or によれば) cites the source of hearsay information (often ending in ～そうだ).", "romaji": "Kesa no nyuusu _____, ashita wa taifuu ga chikazuku sou da.", "romajiOptions": ["ni yoru to", "no sei de", "no okage de", "ni yotte mo"] }
   ]
 };
 

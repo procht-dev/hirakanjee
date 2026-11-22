@@ -28,7 +28,7 @@ export const lesson = {
     },
     {
       "title": "2. 使役受身 (Causative-Passive: Coerced Action)",
-      "content": "Expresses being forced to do an action against one's will, or experiencing an inevitable emotional reaction:\n\nConjugation:\n• Group 1: 書く → 書かせられる / 書かされる (Shortened form: -される)\n• Group 2: 食べる → 食べさせられる\n• Group 3: させられる, こさせられる",
+      "content": "Expresses being forced to do an action against one's will, or experiencing an inevitable emotional reaction:\n\nConjugation:\n• Group 1: 書く → 書かせられる / 書かされる (Shortened form: -される, EXCEPT verbs ending in -す such as 話す → 話させられる, NOT *話さされる)\n• Group 2: 食べる → 食べさせられる\n• Group 3: させられる, こさせられる",
       "table": {
         "headers": [
           "Verb Group",
@@ -75,6 +75,15 @@ export const lesson = {
           "en": "I was made to wait for two full hours at the hospital and got completely exhausted."
         }
       ]
+    },
+    {
+      "title": "3. ～させていただく (Humble Permission & Business Requests)",
+      "content": "Combining causative + いただく (humble receive) expresses respectfully doing something with the listener's permission.\n\nRules:\n• Group 1: 書く → 書かせていただく\n• Group 2: 調べる → 調べさせていただく\n• Group 3: する → させていただく / 来る → こさせていただく\n• Note on Group 1 -す verbs: Shortened -される is NOT used for verbs ending in -す (話す → 話させられる, not *話さされる).",
+      "table": null,
+      "examples": [
+        { "jp": "体調が悪いので、本日は早退させていただきます。", "romaji": "Taichou ga warui node, honjitsu wa soutai sasete itadakimasu.", "en": "Since I am feeling unwell, please allow me to leave early today." },
+        { "jp": "詳しい日程については、後ほどご連絡させていただきます。", "romaji": "Kuwashii nittei ni tsuite wa, nochihodo gorenraku sasete itadakimasu.", "en": "Regarding the detailed schedule, allow me to contact you later." }
+      ]
     }
   ],
   "quiz": [
@@ -95,7 +104,7 @@ export const lesson = {
         "taterareta",
         "tatterareta",
         "tachirareta",
-        "tachiraremosu"
+        "tachiraremasu"
       ]
     },
     {
@@ -117,7 +126,9 @@ export const lesson = {
         "matareta",
         "matta"
       ]
-    }
+    },
+    { "type": "multiple-choice", "prompt": "Choose the polite humble expression asking permission in business:", "question": "それでは、私から結果をご説明（　　　）。", "options": ["させていただきます", "させられます", "させます", "されます"], "correctAnswer": 0, "explanation": "～させていただきます humbly asks/announces permission to perform an action.", "romaji": "Sore dewa, watashi kara kekka o gosetsumei _____.", "romajiOptions": ["sasete itadakimasu", "saseraremasu", "sasemasu", "saremasu"] },
+    { "type": "multiple-choice", "prompt": "Choose the suffering passive (迷惑の受身) form:", "question": "帰り道で急に雨に（　　　）、服が濡れてしまった。", "options": ["降られて", "降らせて", "降って", "降らされて"], "correctAnswer": 0, "explanation": "雨に降られる is the classic adversity/suffering passive ('got rained on').", "romaji": "Kaerimichi de kyuu ni ame ni _____, fuku ga nurete shimatta.", "romajiOptions": ["furarete", "furasete", "futte", "furasarete"] }
   ]
 };
 

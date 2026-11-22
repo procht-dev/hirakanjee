@@ -6,7 +6,7 @@ export const lesson = {
   "shortTitle": "Decisions & Rules (~ことだ, ~ことになる)",
   "category": "Decisions & Advice",
   "subtitle": "Learn the critical differences between personal decisions, external schedules, strong advice, and lack of necessity.",
-  "formula": "V-辞書形 + ことだ • V-辞書形 + ことにする • V-辞書形 + ことになる • V-辞書形 + ことはない",
+  "formula": "V-(辞書形/ない形) + ことだ • V-(辞書形/ない形) + ことにする • V-(辞書形/ない形) + ことになる • V-辞書形 + ことはない",
   "description": "Master the four pillar \"こと\" grammar patterns: giving strong advice with ～ことだ, personal resolutions with ～ことにする, external circumstances with ～ことになる, and no need to worry with ～ことはない.",
   "sections": [
     {
@@ -111,7 +111,9 @@ export const lesson = {
         "koto ni shita",
         "koto da"
       ]
-    }
+    },
+    { "type": "multiple-choice", "prompt": "Choose the pattern giving strong sincere advice:", "question": "日本語を上達させたいなら、毎日少しずつでも話す（　　　）。", "options": ["ことだ", "ことはない", "ことになった", "ばかりだ"], "correctAnswer": 0, "explanation": "V-辞書形 + ことだ gives strong advice: 'the best thing to do is...'.", "romaji": "Nihongo o joutatsu sasetai nara, mainichi sukoshi zutsu demo hanasu _____.", "romajiOptions": ["koto da", "koto wa nai", "koto ni natta", "bakari da"] },
+    { "type": "multiple-choice", "prompt": "Choose the personal resolution form:", "question": "太り始めたので、寝る前に甘いものを食べない（　　　）。", "options": ["ことにした", "ことになった", "ことだ", "ことはない"], "correctAnswer": 0, "explanation": "V-ない形 + ことにした expresses a personal decision not to do something.", "romaji": "Futori hajimeta node, neru mae ni amai mono o tabenai _____.", "romajiOptions": ["koto ni shita", "koto ni natta", "koto da", "koto wa nai"] }
   ]
 };
 

@@ -42,12 +42,21 @@ export const lesson = {
           "en": "As long as you have your passport and ticket, you can travel."
         }
       ]
+    },
+    {
+      "title": "3. ～こそ (Precisely / Strong Emphasis)",
+      "content": "Attaches to nouns, particles, or ～から (～からこそ) to single something out with strong emphasis (\"precisely X\", \"this time for sure\").\n\nCommon Forms:\n• N + こそ: 今年こそ合格したい (This year of all years, I want to pass!).\n• こちらこそ: Thank YOU / Nice to meet you too.\n• ～からこそ: 努力したからこそ成功できた (Precisely because I made the effort, I succeeded).",
+      "table": null,
+      "examples": [
+        { "jp": "今年こそJLPT N3に絶対合格してみせる。", "romaji": "Kotoshi koso JLPT N3 ni zettai goukaku shite miseru.", "en": "This year for sure, I will definitely pass JLPT N3." },
+        { "jp": "あなたのことを思っているからこそ、厳しく注意するのです。", "romaji": "Anata no koto o omotte iru kara koso, kibishiku chuui suru no desu.", "en": "Precisely because I care about you, I caution you strictly." }
+      ]
     }
   ],
   "quiz": [
     {
       "type": "multiple-choice",
-      "prompt": "Choose the correct form for having no other option:",
+      "prompt": "Choose the best expression to complete the sentence:",
       "question": "終電に乗り遅れたので、タクシーで帰る＿＿＿＿＿。",
       "options": [
         "しかない",
@@ -84,7 +93,9 @@ export const lesson = {
         "bakari",
         "dake"
       ]
-    }
+    },
+    { "type": "multiple-choice", "prompt": "Choose the emphatic particle meaning 'precisely / this time for sure':", "question": "去年は不合格だったが、今年（　　　）合格したい。", "options": ["こそ", "きり", "さえ", "ばかり"], "correctAnswer": 0, "explanation": "N + こそ strongly emphasizes 'this year of all years / this time for sure'.", "romaji": "Kyonen wa fugoukaku datta ga, kotoshi _____ goukaku shitai.", "romajiOptions": ["koso", "kiri", "sae", "bakari"] },
+    { "type": "multiple-choice", "prompt": "Choose the pattern meaning an action happened once and no follow-up occurred:", "question": "兄は朝部屋に入った（　　　）、一度も出てこない。", "options": ["きり", "こそ", "しかない", "さえ"], "correctAnswer": 0, "explanation": "V-た + きり indicates an action occurred and the resulting state has continued unchanged without follow-up.", "romaji": "Ani wa asa heya ni haitta _____, ichido mo dete konai.", "romajiOptions": ["kiri", "koso", "shikanai", "sae"] }
   ]
 };
 

@@ -1,17 +1,17 @@
 // JLPT N3 Lesson Module
 export const lesson = {
   "id": "n3-grammar-drills-set-b",
-  "number": 19,
+  "number": 23,
   "title": "JLPT N3 Grammar Skill Building: Time Relations & Contrasts (Quiz Sets 04–06)",
   "shortTitle": "Grammar Drills: Time & Contrast (Sets 04–06)",
   "category": "Grammar Drills",
-  "subtitle": "Practice drills on immediate succession (~たとたん), repeated action (~たびに), and midst of action (~最中に).",
+  "subtitle": "Practice drills on personal rules (~ことにしている), concession (~にしても, ~といっても), effort (~ようにする), and minimal conditions (~さえ).",
   "formula": "10 Authentic Exam-Style Questions • In-depth Tips & Explanations",
   "description": "Consolidate your mastery over temporal conjunctions, condition sequences, and contrastive sentence pairs.",
   "sections": [
     {
-      "title": "1. Focus Areas: Sets 04–06",
-      "content": "Key grammar patterns drilled in this section:\n• ～たとたん(に): Just as X happened, unexpected event Y occurred.\n• ～たびに: Every single time X occurs, Y happens.\n• ～最中に: Right in the middle of an action, an interruption occurred.\n• ～わりに(は): Surprisingly / unexpectedly considering the premise.",
+      "title": "1. Companion Reference: Time & Contrast (Sets 04–06)",
+      "content": "Companion reference for temporal and contrastive patterns alongside the Sets 04–06 drill items:\n• ～たとたん(に): Just as X happened, unexpected event Y occurred.\n• ～たびに: Every single time X occurs, Y happens.\n• ～最中に: Right in the middle of an action, an interruption occurred.\n• ～わりに(は): Surprisingly / unexpectedly considering the premise.",
       "table": null,
       "examples": [
         {
@@ -86,8 +86,8 @@ export const lesson = {
   "quiz": [
     {
       "type": "multiple-choice",
-      "prompt": "＿に入れるのに最もよいものを選んでください。",
-      "question": "毎朝、新聞を読んでから、仕事に行く　　　　　　。",
+      "prompt": "（　）に入れるのに最もよいものを選んでください。",
+      "question": "毎朝、新聞を読んでから、仕事に行く（　　　）。",
       "options": [
         "ことにしている",
         "ことがしている",
@@ -95,12 +95,12 @@ export const lesson = {
         "ことのしている"
       ],
       "correctAnswer": 0,
-      "explanation": "Correct answer is option 1: ことにしている. In \"毎朝、新聞を読んでから、仕事に行く　　　　　　。\", \"ことにしている\" is required by the sentence grammar and context."
+      "explanation": "V-辞書形 + ことにしている expresses a conscious daily rule or personal habit."
     },
     {
       "type": "multiple-choice",
-      "prompt": "＿に入れるのに最もよいものを選んでください。",
-      "question": "駅から近くて夜景がきれいなところに住みたい。",
+      "prompt": "（　）に入れるのに最もよいものを選んでください。",
+      "question": "（　　　）、駅から近くて夜景がきれいなところに住みたい。",
       "options": [
         "どんなに家賃が高かったら",
         "必ずしも家賃が高かったら",
@@ -108,12 +108,12 @@ export const lesson = {
         "必ずしも家賃が高くても"
       ],
       "correctAnswer": 2,
-      "explanation": "Correct answer is option 3: どんなに家賃が高くても."
+      "explanation": "どんなに～ても means 'no matter how expensive the rent may be, ...'."
     },
     {
       "type": "multiple-choice",
-      "prompt": "＿に入れるのに最もよいものを選んでください。",
-      "question": "がんばったのなら、負けてもがっかり　　　　　　。",
+      "prompt": "（　）に入れるのに最もよいものを選んでください。",
+      "question": "がんばったのなら、負けてもがっかり（　　　）。",
       "options": [
         "するのに",
         "することはない",
@@ -121,12 +121,12 @@ export const lesson = {
         "するんだもん"
       ],
       "correctAnswer": 1,
-      "explanation": "Correct answer is option 2: することはない. In \"がんばったのなら、負けてもがっかり　　　　　　。\", \"することはない\" is required by the sentence grammar and context."
+      "explanation": "V-辞書形 + ことはない means 'there is no need to (be disappointed)'."
     },
     {
       "type": "multiple-choice",
-      "prompt": "＿に入れるのに最もよいものを選んでください。",
-      "question": "大事なお客様との食事で、お酒を飲んでも酔う　　　　　　。",
+      "prompt": "（　）に入れるのに最もよいものを選んでください。",
+      "question": "大事なお客様との食事で、お酒を飲んでも酔う（　　　）。",
       "options": [
         "わけだ",
         "わけがある",
@@ -134,12 +134,12 @@ export const lesson = {
         "わけにはいかない"
       ],
       "correctAnswer": 3,
-      "explanation": "Correct answer is option 4: わけにはいかない. In \"大事なお客様との食事で、お酒を飲んでも酔う　　　　　　。\", \"わけにはいかない\" is required by the sentence grammar and context."
+      "explanation": "V-辞書形 + わけにはいかない means 'cannot afford to get drunk' due to social or professional duty."
     },
     {
       "type": "multiple-choice",
-      "prompt": "＿に入れるのに最もよいものを選んでください。",
-      "question": "スイッチをオン　　　　　　オフ　　　　　　動かない。",
+      "prompt": "（　）に入れるのに最もよいものを選んでください。",
+      "question": "スイッチをオン（　　　）オフ（　　　）動かない。",
       "options": [
         "にしても／にしても",
         "にしたら／にしたら",
@@ -147,12 +147,12 @@ export const lesson = {
         "によっても／によっても"
       ],
       "correctAnswer": 0,
-      "explanation": "Correct answer is option 1: にしても／にしても. In \"スイッチをオン　　　　　　オフ　　　　　　動かない。\", \"にしても／にしても\" is required by the sentence grammar and context."
+      "explanation": "AにしてもBにしても means 'whether A or B, (either way)...'."
     },
     {
       "type": "multiple-choice",
-      "prompt": "＿に入れるのに最もよいものを選んでください。",
-      "question": "パソコンが使える　　　　　　、Excel, Word, Mailができるだけです。",
+      "prompt": "（　）に入れるのに最もよいものを選んでください。",
+      "question": "パソコンが使える（　　　）、Excel、Word、メールができるだけです。",
       "options": [
         "といっても",
         "にしても",
@@ -160,12 +160,12 @@ export const lesson = {
         "わりに"
       ],
       "correctAnswer": 0,
-      "explanation": "Correct answer is option 1: といっても. In \"パソコンが使える　　　　　　、Excel, Word, Mailができるだけです。\", \"といっても\" is required by the sentence grammar and context."
+      "explanation": "～といっても qualifies a prior statement: 'even though I say I can use a PC, it's only basic Excel, Word, and email'."
     },
     {
       "type": "multiple-choice",
-      "prompt": "＿に入れるのに最もよいものを選んでください。",
-      "question": "かぜをひいて熱があって、　　　　　　昨日から歯が痛いんですよ。",
+      "prompt": "（　）に入れるのに最もよいものを選んでください。",
+      "question": "かぜをひいて熱があって、（　　　）昨日から歯が痛いんですよ。",
       "options": [
         "ところが",
         "かわりに",
@@ -173,12 +173,12 @@ export const lesson = {
         "その上"
       ],
       "correctAnswer": 3,
-      "explanation": "Correct answer is option 4: その上. In \"かぜをひいて熱があって、　　　　　　昨日から歯が痛いんですよ。\", \"その上\" is required by the sentence grammar and context."
+      "explanation": "その上 means 'on top of that / furthermore', adding another problem to the cold and fever."
     },
     {
       "type": "multiple-choice",
-      "prompt": "＿に入れるのに最もよいものを選んでください。",
-      "question": "明日から毎日夜１２時前に　　　　　　します。",
+      "prompt": "（　）に入れるのに最もよいものを選んでください。",
+      "question": "明日から毎日夜１２時前に（　　　）します。",
       "options": [
         "寝るために",
         "寝ることを",
@@ -186,12 +186,12 @@ export const lesson = {
         "寝るばかりに"
       ],
       "correctAnswer": 2,
-      "explanation": "Correct answer is option 3: 寝るように. In \"明日から毎日夜１２時前に　　　　　　します。\", \"寝るように\" is required by the sentence grammar and context."
+      "explanation": "V-辞書形 + ようにする expresses making a conscious effort to form a habit."
     },
     {
       "type": "multiple-choice",
-      "prompt": "＿に入れるのに最もよいものを選んでください。",
-      "question": "ハワイに行ったら、スキューバダイビングを　　　　　　。",
+      "prompt": "（　）に入れるのに最もよいものを選んでください。",
+      "question": "ハワイに行ったら、スキューバダイビングを（　　　）。",
       "options": [
         "してみようと思います",
         "したことがあります",
@@ -199,12 +199,12 @@ export const lesson = {
         "するところです"
       ],
       "correctAnswer": 0,
-      "explanation": "Correct answer is option 1: してみようと思います. In \"ハワイに行ったら、スキューバダイビングを　　　　　　。\", \"してみようと思います\" is required by the sentence grammar and context."
+      "explanation": "たら introduces a future condition ('when/if I go to Hawaii'), pairing naturally with ～てみようと思います ('I think I'll try...')."
     },
     {
       "type": "multiple-choice",
-      "prompt": "＿に入れるのに最もよいものを選んでください。",
-      "question": "彼女　　　　　　よければ問題ない。",
+      "prompt": "（　）に入れるのに最もよいものを選んでください。",
+      "question": "彼女（　　　）よければ問題ない。",
       "options": [
         "だけど",
         "さえ",
@@ -212,7 +212,24 @@ export const lesson = {
         "っぽく"
       ],
       "correctAnswer": 1,
-      "explanation": "Correct answer is option 2: さえ. In \"彼女　　　　　　よければ問題ない。\", \"さえ\" is required by the sentence grammar and context."
+      "explanation": "N + さえ + Adj-ば forms ～さえ～ば ('if only she is okay with it, there is no problem')."
     }
   ]
 };
+
+export const lessonMeta = {
+  "id": "n3-grammar-drills-set-b",
+  "jlptLevel": "N3",
+  "grammarPoints": [
+    "Grammar Drills: Time & Contrast (Sets 04–06)"
+  ],
+  "generationConfig": {
+    "sentenceTemplates": [],
+    "vocabularyScope": [
+      "n3"
+    ],
+    "difficulty": "intermediate"
+  }
+};
+
+export default lesson;
