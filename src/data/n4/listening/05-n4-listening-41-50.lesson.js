@@ -45,6 +45,36 @@ export const lesson = {
             "雨が降ってきました"
           ],
           [
+            "No. 45",
+            "飛行機の時間",
+            "Airport announcements & gates",
+            "搭乗口が変更になりました"
+          ],
+          [
+            "No. 46",
+            "社長の予定",
+            "Keigo honorifics (いらっしゃる)",
+            "社長は3時にいらっしゃいます"
+          ],
+          [
+            "No. 47",
+            "車を修理する",
+            "Repair estimate & timeline",
+            "修理に三日ほどかかります"
+          ],
+          [
+            "No. 48",
+            "アパートの契約",
+            "Lease contract explanations",
+            "毎月25日までに家賃を払います"
+          ],
+          [
+            "No. 49",
+            "面接",
+            "Job interview polite responses",
+            "大学で経済を勉強いたしました"
+          ],
+          [
             "No. 50",
             "総合テスト",
             "Comprehensive N4 Dialogue Review",
@@ -60,17 +90,17 @@ export const lesson = {
       "table": null,
       "examples": [
         {
-          "jp": "大切な書類を家に忘れてしまいました。",
+          "jp": "大切な 書類を 家に 忘れてしまいました。",
           "romaji": "Taisetsu na shorui o ie ni wasurete shimaimashita.",
           "en": "I accidentally left an important document at home."
         },
         {
-          "jp": "この文法を教えていただけませんか。",
+          "jp": "この 文法を 教えて いただけませんか。",
           "romaji": "Kono bunpou o oshiete itadakemasen ka.",
           "en": "Could you please teach me this grammar point (polite request)?"
         },
         {
-          "jp": "スピーチコンテストで先生に褒められました。",
+          "jp": "スピーチコンテストで 先生に 褒められました。",
           "romaji": "Supiichi kontesuto de sensei ni homeraremashita.",
           "en": "I was praised by my teacher at the speech contest."
         }
@@ -79,24 +109,17 @@ export const lesson = {
   ],
   "quiz": [
     {
-      "type": "multiple-choice",
-      "prompt": "In the sentence \"先生に褒められました\", who performed the action of praising?",
-      "question": "「せんせいに ほめられました」で、ほめたのは だれですか。",
+      "type": "audio-listening",
+      "prompt": "Listen to the student's story. Who praised their pronunciation at the speech contest?",
+      "audioText": "スピーチコンテストで、先生に発音をほめられました。とてもうれしかったです。",
       "options": [
-        "先生 (the teacher)",
-        "わたし (myself)",
-        "ともだち (a friend)",
-        "がくせい (the student)"
+        "The teacher (先生)",
+        "The student's friend",
+        "The student's parents",
+        "Nobody praised them"
       ],
       "correctAnswer": 0,
-      "explanation": "In passive sentences, the person who did the action is marked with に (先生に).",
-      "romaji": "\"Sensei ni homeraremashita\" de, hometa no wa dare desu ka.",
-      "romajiOptions": [
-        "sensei (the teacher)",
-        "watashi (myself)",
-        "tomodachi (a friend)",
-        "gakusei (the student)"
-      ]
+      "explanation": "In passive sentences (先生にほめられました), the agent performing the action is marked with に (先生 = the teacher)."
     },
     {
       "type": "audio-listening",
@@ -119,11 +142,37 @@ export const lesson = {
       "options": [
         "ていただけ",
         "てあげ",
-        "てもらえ",
+        "てしまい",
         "てくださら"
       ],
       "correctAnswer": 0,
-      "explanation": "～ていただけませんか is the standard N4 polite request formula."
+      "explanation": "～ていただけませんか is the standard N4 very polite request formula ('Could you kindly do X for me?')."
+    },
+    {
+      "type": "audio-listening",
+      "prompt": "Listen to the receptionist's update. When will the company president arrive?",
+      "audioText": "ただいま社長は外出しております。午後3時ごろにお戻りになる予定です。",
+      "options": [
+        "Around 3:00 PM",
+        "Right now in the office",
+        "Tomorrow morning",
+        "At 5:00 PM"
+      ],
+      "correctAnswer": 0,
+      "explanation": "午後3時ごろにお戻りになる予定です = 'He is scheduled to return around 3:00 PM' (Honorific お戻りになる)."
+    },
+    {
+      "type": "audio-listening",
+      "prompt": "Listen to the speaker's mistake. What happened to the important document?",
+      "audioText": "すみません、大切な書類を家に忘れてしまいました。すぐ取りに帰ります。",
+      "options": [
+        "They accidentally left it at home",
+        "They mailed it to the wrong office",
+        "They finished copying it early",
+        "They left it on the train"
+      ],
+      "correctAnswer": 0,
+      "explanation": "大切な書類を家に忘れてしまいました = 'I accidentally left the important document at home.'"
     }
   ]
 };

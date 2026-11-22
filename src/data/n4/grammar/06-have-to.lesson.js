@@ -24,6 +24,31 @@ export const lesson = {
           "en": "I must take my medicine."
         }
       ]
+    },
+    {
+      "title": "2. Variations, Absence of Obligation & Prohibition",
+      "content": "• ～ないといけません: Conversational equivalent of ～なければなりません (早く帰らないといけません). In casual speech, this shortens to ～ないと, ～なくちゃ, or ～なきゃ.\n• ～なくてもいいです: 'Do not have to' (absence of obligation: 明日は来なくてもいいです).\n• ～てはいけません: 'Must not' (prohibition: ここで写真を撮ってはいけません).",
+      "table": {
+        "headers": ["Meaning", "Pattern", "Example (行く)", "Polite Translation"],
+        "rows": [
+          ["Must / Have to (Formal)", "V-なければなりません", "行かなければなりません", "must go"],
+          ["Must / Have to (Spoken)", "V-ないといけません", "行かないといけません", "have to go"],
+          ["Don't have to", "V-なくてもいいです", "行かなくてもいいです", "don't have to go"],
+          ["Must not (Prohibition)", "V-てはいけません", "行ってはいけません", "must not go"]
+        ]
+      },
+      "examples": [
+        {
+          "jp": "日曜日は 仕事に 行かなくてもいいです。",
+          "romaji": "Nichiyoubi wa shigoto ni ikanakutemo ii desu.",
+          "en": "You do not have to go to work on Sunday."
+        },
+        {
+          "jp": "もう 遅いから、 帰らないと いけません。",
+          "romaji": "Mou osoi kara, kaeranai to ikemasen.",
+          "en": "It's already late, so I have to go home."
+        }
+      ]
     }
   ],
   "quiz": [
@@ -59,7 +84,6 @@ export const lesson = {
       ],
       "correctAnswer": 0,
       "explanation": "～なくてもいいです means 'do not have to' (absence of obligation).",
-      "romaji": "Which sentence means \"You don't have to go\"?",
       "romajiOptions": [
         "Ikanakutemo ii desu",
         "Ikanakereba narimasen",

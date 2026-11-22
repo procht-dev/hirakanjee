@@ -164,6 +164,41 @@ export const lesson = {
         "のもう。"
       ],
       "explanation": "Standard word order: いっしょに (together) おちゃを (tea) のもう (let’s drink)."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "What is the plain volitional form of the irregular verb 来る (くる - to come)?",
+      "question": "来年も また ここに ＿＿＿ね。",
+      "options": [
+        "来よう",
+        "来ろう",
+        "来ようる",
+        "来う"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Irregular Group 3: 来る (kuru) → 来よう (koyou); する → しよう (shiyou).",
+      "romaji": "Rainen mo mata koko ni ___ ne.",
+      "romajiOptions": [
+        "koyou",
+        "kurou",
+        "koyouru",
+        "kuu"
+      ]
+    },
+    {
+      "type": "fill-blank",
+      "prompt": "Complete the ongoing personal plan: \"I have been thinking of studying abroad next year.\"",
+      "sentence": "来年 留学しようと ＿＿＿。",
+      "blankWord": "思っています",
+      "options": [
+        "思っています",
+        "思いました",
+        "しました",
+        "なりました"
+      ],
+      "correctAnswer": 0,
+      "explanation": "[Volitional] + と思っています expresses an ongoing, previously decided personal intention.",
+      "romaji": "Rainen ryuugaku shiyou to ___."
     }
   ]
 };

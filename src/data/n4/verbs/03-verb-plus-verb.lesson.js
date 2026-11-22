@@ -33,7 +33,7 @@ export const lesson = {
     },
     {
       "title": "2. Modifying Action: Redoing, Bursting, and Excess",
-      "content": "• 〜出す (dasu): Suddenly start doing / burst into an action spontaneously (泣き出す: burst into tears; 走り出す: start dashing).\n• 〜直す (naosu): To redo or do an action over again to correct it (やり直す: redo; 書き直す: rewrite; 考え直す: reconsider).\n• 〜過ぎる (sugiru): To do too much / excessively (食べ過ぎる: overeat; 飲み過ぎる: drink too much; 働き過ぎる: overwork).",
+      "content": "• 〜出す (dasu): Suddenly start doing / burst into an action spontaneously (泣き出す: burst into tears; 走り出す: start dashing). Unlike 〜始める (intentional/gradual start), 〜出す implies sudden or unexpected onset and cannot be used for scheduled plans (✕ 9時に会議をし出す).\n• 〜直す (naosu): To redo or do an action over again to correct it (やり直す: redo; 書き直す: rewrite; 考え直す: reconsider).\n• 〜過ぎる (sugiru): To do too much / excessively (食べ過ぎる: overeat; 飲み過ぎる: drink too much; 働き過ぎる: overwork). Note: 〜過ぎる also attaches to adjective stems (高過ぎる = too expensive; 静か過ぎる = too quiet).",
       "table": null,
       "examples": [
         {
@@ -145,7 +145,7 @@ export const lesson = {
       ],
       "correctAnswer": 0,
       "explanation": "〜出す indicates a sudden, spontaneous outburst of an action (泣き出す).",
-      "romaji": "Aka-chan ga kyuu ni naki ___.",
+      "romaji": "Akachan ga kyuu ni naki ___.",
       "romajiOptions": [
         "dashimashita",
         "naoshimashita",
@@ -167,6 +167,41 @@ export const lesson = {
         "はじめました。"
       ],
       "explanation": "雨が (rain) + 降り (stem of 降る) + 始めました (began)."
+    },
+    {
+      "type": "fill-blank",
+      "prompt": "Complete the sentence (\"Please rewrite it cleanly\"): ",
+      "sentence": "字が きたないので、 書き＿＿＿ください。",
+      "blankWord": "直して",
+      "options": [
+        "直して",
+        "始めて",
+        "続けて",
+        "過ぎて"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Verb-stem + 直す means 'to redo / rewrite' (書き直してください = please rewrite it).",
+      "romaji": "Ji ga kitanai node, kaki___ kudasai."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Choose the compound verb meaning \"ate too much\":",
+      "question": "昨日 ケーキを ＿＿＿、おなかが 痛いです。",
+      "options": [
+        "食べ過ぎて",
+        "食べ出して",
+        "食べ終わって",
+        "食べ直して"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Verb-stem + 過ぎる expresses doing an action excessively (食べ過ぎて = overate).",
+      "romaji": "Kinou keeki o ___, onaka ga itai desu.",
+      "romajiOptions": [
+        "tabesugite",
+        "tabedashite",
+        "tabeowatte",
+        "tabenaoshite"
+      ]
     }
   ]
 };

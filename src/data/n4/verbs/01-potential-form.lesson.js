@@ -171,6 +171,41 @@ export const lesson = {
         "はなせます。"
       ],
       "explanation": "Standard order: [Subject] は [Language] が [Adverb] [Potential Verb]."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Choose the spontaneous perception verb: \"Mt. Fuji can be seen (is visible) from this window.\"",
+      "question": "この まどから ふじさんが ＿＿＿。",
+      "options": [
+        "見えます",
+        "見られます",
+        "見ます",
+        "見させます"
+      ],
+      "correctAnswer": 0,
+      "explanation": "見える (mieru) expresses natural, spontaneous visibility without deliberate effort. 見られる expresses having the opportunity or ability to watch something.",
+      "romaji": "Kono mado kara Fujisan ga ___.",
+      "romajiOptions": [
+        "miemasu",
+        "miraremasu",
+        "mimasu",
+        "misasemasu"
+      ]
+    },
+    {
+      "type": "fill-blank",
+      "prompt": "Complete the sentence (opportunity/ability to listen on a smartphone):",
+      "sentence": "この アプリで 日本の ラジオが ＿＿＿。",
+      "blankWord": "聞けます",
+      "options": [
+        "聞けます",
+        "聞こえます",
+        "聞かれます",
+        "聞かせます"
+      ],
+      "correctAnswer": 0,
+      "explanation": "聞ける (kikeru) is the potential form of 聞く ('able/permitted to listen to'), whereas 聞こえる is spontaneous hearing (ambient sounds reaching the ears).",
+      "romaji": "Kono apuri de Nihon no rajio ga ___."
     }
   ]
 };

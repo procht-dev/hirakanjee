@@ -10,8 +10,17 @@ export const lesson = {
   "description": "Add strong, decisive emphasis to a noun or reason. Commonly heard in daily greetings such as こちらこそ (\"it is I who should say so / likewise!\").",
   "sections": [
     {
-      "title": "1. Emphasizing Identity and Resolutions",
-      "content": "• こちらこそ よろしく おねがいします。(It is I who should say so; nice to meet you too!)\n• こんどこそ がんばります。(This time for sure, I will do my best!)",
+      "title": "1. Emphasizing Identity, Resolutions & Reasons (～からこそ)",
+      "content": "• Noun + こそ: Singles out one thing above all else ('precisely X / this very X').\n  - こちらこそ よろしく おねがいします。(It is I who should say so; nice to meet you too!)\n  - こんどこそ がんばります。(This time for sure, I will do my best!)\n• Plain Reason + からこそ: Emphasizes the exact reason ('precisely because...').\n  - 難しいからこそ、やりがいがあります。(Precisely because it is difficult, it is worth doing.)",
+      "table": {
+        "headers": ["Expression", "Pattern", "Meaning", "Usage Context"],
+        "rows": [
+          ["こちらこそ", "Pronoun + こそ", "The pleasure is mine / Likewise", "Responding to thanks or greetings"],
+          ["今度こそ", "Noun + こそ", "This time for sure", "Expressing determination after past attempts"],
+          ["今年こそ", "Time + こそ", "This year for sure", "New Year / exam resolutions"],
+          ["～からこそ", "Plain + から + こそ", "Precisely because...", "Highlighting the true reason"]
+        ]
+      },
       "examples": [
         {
           "jp": "こちらこそ、ありがとうございました。",
@@ -22,6 +31,11 @@ export const lesson = {
           "jp": "らいねんこそ にほんへ いきたいです。",
           "romaji": "Rainen koso Nihon e ikitai desu.",
           "en": "Next year for sure, I want to go to Japan."
+        },
+        {
+          "jp": "難しいからこそ、毎日 練習しています。",
+          "romaji": "Muzukashii kara koso, mainichi renshuu shite imasu.",
+          "en": "Precisely because it is difficult, I practice every day."
         }
       ]
     }
@@ -73,34 +87,21 @@ export const lesson = {
         "Negative understatement"
       ],
       "correctAnswer": 2,
-      "explanation": "こそ singles out the preceding word with emphatic focus ('this very thing / none other than this').",
-      "romaji": "What does the particle koso emphasize?",
-      "romajiOptions": [
-        "Quantity or numerical extent",
-        "Degree of comparison",
-        "The specific element being singled out with determination or contrast",
-        "Negative understatement"
-      ]
+      "explanation": "こそ singles out the preceding word with emphatic focus ('this very thing / none other than this')."
     },
     {
       "type": "multiple-choice",
-      "prompt": "Analyze the meaning of こそ in: 「あなたこそが問題です」",
-      "question": "In 「あなたこそが問題です」, what is the exact nuance of こそ?",
+      "prompt": "Analyze the meaning of こそ in: 「あなたの努力こそが大切です」",
+      "question": "In 「あなたの努力こそが大切です」, what is the exact nuance of こそ?",
       "options": [
-        "Only you (and no one else existed)",
-        "Precisely / definitely you (emphatic focus on the exact individual)",
-        "Nobody but you was invited",
-        "Not you at all"
+        "Only your effort (nothing else exists)",
+        "Precisely / above all your effort (emphatic focus)",
+        "Not your effort at all",
+        "Less than your effort"
       ],
       "correctAnswer": 1,
-      "explanation": "あなたこそ emphasizes 'it is precisely you / you above all others'.",
-      "romaji": "In \"Anata koso ga mondai desu\", what is the nuance?",
-      "romajiOptions": [
-        "Only you (and no one else existed)",
-        "Precisely / definitely you (emphatic focus on the exact individual)",
-        "Nobody but you was invited",
-        "Not you at all"
-      ]
+      "explanation": "努力こそ emphasizes 'it is precisely your effort / your effort above all else that matters'.",
+      "romaji": "Anata no doryoku koso ga taisetsu desu."
     },
     {
       "type": "word-bank",

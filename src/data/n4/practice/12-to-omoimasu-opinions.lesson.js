@@ -10,26 +10,35 @@ export const lesson = {
   "description": "〜と思います expresses personal opinions, conjectures, and ideas (\"I think that...\"). In Japanese society, stating personal perspectives with と思います softens direct statements, sounding humble, considerate, and culturally appropriate.",
   "sections": [
     {
-      "title": "1. Connections to Plain Form",
-      "content": "• Verb: できると思います (I think I can do it)\n• I-adj: おもしろいと思います (I think it is interesting)\n• Na-adj: きれい「だ」と思います (I think it is beautiful - Note: keep だ!)\n• Noun: 日曜日「だ」と思います (I think it is Sunday - Note: keep だ!)\n\nNuance Difference:\n- 〜と思います: Speaker's thought at this exact moment.\n- 〜と思っています: Ongoing plan, continuous thought, or third-person's opinion.",
+      "title": "1. Connections to Plain Form & Negative Opinion Nuance",
+      "content": "• Verb: できると思います (I think I can do it)\n• I-adj: おもしろいと思います (I think it is interesting)\n• Na-adj: きれい「だ」と思います (I think it is beautiful — MUST keep だ in present affirmative!)\n• Noun: 日曜日「だ」と思います (I think it is Sunday — MUST keep だ in present affirmative!)\n\nNuance Differences:\n• 〜と思います vs. 〜と思っています: 〜と思います states the speaker's immediate thought right now. 〜と思っています expresses a continuous thought held over time or a third party's opinion (田中さんは〜と思っています).\n• Negative Opinions: Put the negative INSIDE the quoted clause (来ないと思います = I don't think they will come), rather than negating 思います.",
+      "table": {
+        "headers": ["Word Type", "Connection", "Example", "Meaning"],
+        "rows": [
+          ["Verb", "V-plain + と思います", "明日は 雨が 降る と 思います", "I think it will rain tomorrow"],
+          ["I-adjective", "I-adj + と思います", "この 本は おもしろい と 思います", "I think this book is interesting"],
+          ["Na-adjective", "Na-adj + だ + と思います", "あの 人は 親切だ と 思います", "I think that person is kind"],
+          ["Noun", "Noun + だ + と思います", "明日は 日曜日だ と 思います", "I think tomorrow is Sunday"]
+        ]
+      },
       "examples": [
         {
-          "jp": "これはおもしろいと思います。",
+          "jp": "これは おもしろいと 思います。",
           "romaji": "Kore wa omoshiroi to omoimasu.",
           "en": "I think that this is interesting."
         },
         {
-          "jp": "明日は寒いと思います。",
+          "jp": "明日は 寒いと 思います。",
           "romaji": "Ashita wa samui to omoimasu.",
           "en": "I think that tomorrow will be cold."
         },
         {
-          "jp": "彼女は親切な人だと思います。",
+          "jp": "彼女は 親切な 人だと 思います。",
           "romaji": "Kanojo wa shinsetsu na hito da to omoimasu.",
           "en": "I think that she is a kind person."
         },
         {
-          "jp": "会議は5時からだと思います。",
+          "jp": "会議は 5時からだと 思います。",
           "romaji": "Kaigi wa go-ji kara da to omoimasu.",
           "en": "I think the meeting starts from 5:00."
         }
@@ -76,6 +85,56 @@ export const lesson = {
         "samui da",
         "samui"
       ]
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Choose the correct Na-adjective connection before と思います (\"I think that town is quiet\"):",
+      "question": "あの 町は ＿＿＿ と 思います。",
+      "options": [
+        "静かだ",
+        "静かな",
+        "静か",
+        "静かです"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Na-adjectives and Nouns MUST keep だ before と思います in the present affirmative: 静かだと思います.",
+      "romaji": "Ano machi wa ___ to omoimasu.",
+      "romajiOptions": [
+        "shizuka da",
+        "shizuka na",
+        "shizuka",
+        "shizuka desu"
+      ]
+    },
+    {
+      "type": "fill-blank",
+      "prompt": "Complete the Noun opinion sentence (\"I think tomorrow is Sunday\"):",
+      "sentence": "明日は ＿＿＿ と 思います。",
+      "blankWord": "日曜日だ",
+      "options": [
+        "日曜日だ",
+        "日曜日な",
+        "日曜日",
+        "日曜日です"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Nouns require plain copula だ before と思います: 日曜日だと思います.",
+      "romaji": "Ashita wa ___ to omoimasu."
+    },
+    {
+      "type": "word-bank",
+      "prompt": "Build the sentence: \"I don't think Tanaka-san will come.\"",
+      "chips": [
+        "田中さんは",
+        "来ないと",
+        "思います"
+      ],
+      "correctOrder": [
+        "田中さんは",
+        "来ないと",
+        "思います"
+      ],
+      "explanation": "In Japanese, negate the inner verb (来ない) before と思います ('I think he won't come')."
     }
   ]
 };

@@ -24,6 +24,31 @@ export const lesson = {
           "en": "If it’s cameras (you want), it’s good to buy them in Akihabara."
         }
       ]
+    },
+    {
+      "title": "2. 4-Way Conditional Comparison Matrix (～と / ～ば / ～たら / ～なら)",
+      "content": "Choose the right conditional by timing and speaker intent:\n• ～と: Automatic, inevitable consequence (machine, direction, natural law). No requests/commands.\n• ～ば: General hypothetical or proverb ('If X, then Y'). Focuses on the condition itself.\n• ～たら: Most flexible ('Once/after X happens, then Y'). Allows requests, invitations, and past discoveries.\n• ～なら: Topic-based response ('If it is true that X / before doing X...'). Often used for advice before someone departs or acts.",
+      "table": {
+        "headers": ["Conditional", "Core Trigger / Timing", "Commands/Requests?", "Contrast Example"],
+        "rows": [
+          ["～と", "Automatic / Habitual result", "No", "ボタンを押すと、切符が出ます"],
+          ["～ば", "General hypothetical condition", "Limited (non-volitional)", "安ければ、買います"],
+          ["～たら", "After X completes (one-time / general)", "Yes (freely)", "日本に行ったら、お土産を買います (after arriving)"],
+          ["～なら", "Responding to partner's topic / plan", "Yes (freely)", "日本に行くなら、パスポートが要ります (before departure)"]
+        ]
+      },
+      "examples": [
+        {
+          "jp": "日本へ 行くなら、京都が おすすめです。",
+          "romaji": "Nihon e iku nara, Kyouto ga osusume desu.",
+          "en": "If you're going to Japan (before you go), Kyoto is recommended."
+        },
+        {
+          "jp": "日本へ 行ったら、すしを 食べてください。",
+          "romaji": "Nihon e ittara, sushi o tabete kudasai.",
+          "en": "Once you get to Japan (after arriving), please eat sushi."
+        }
+      ]
     }
   ],
   "quiz": [
@@ -73,19 +98,12 @@ export const lesson = {
         "When expressing an unexpected surprise in the past"
       ],
       "correctAnswer": 1,
-      "explanation": "～なら takes the topic or circumstance raised by the conversational partner ('If that's what you mean/plan...') to give advice or evaluation.",
-      "romaji": "When is ~nara uniquely used?",
-      "romajiOptions": [
-        "When the condition is always an invariable law of nature",
-        "When the speaker is responding directly to information just provided by the interlocutor",
-        "When the event in the main clause occurs chronologically after condition completion only",
-        "When expressing an unexpected surprise in the past"
-      ]
+      "explanation": "～なら takes the topic or circumstance raised by the conversational partner ('If that's what you mean/plan...') to give advice or evaluation."
     },
     {
       "type": "multiple-choice",
       "prompt": "Choose the natural response offering advice:",
-      "question": "「来週パリに行くんですが…」「___、エッフェル塔に行くべきです」",
+      "question": "「来週パリに行くんですが…」「___、エッフェル塔に行ったほうがいいですよ」",
       "options": [
         "パリに行くなら",
         "行ったら",
@@ -93,8 +111,8 @@ export const lesson = {
         "行くと"
       ],
       "correctAnswer": 0,
-      "explanation": "Responding to someone's plans with recommendations takes [Destination + 行くなら].",
-      "romaji": "\"Raishuu Pari ni iku n desu ga...\" \"___, Efferu-tou ni iku beki desu.\"",
+      "explanation": "Responding to someone's plans with recommendations takes [Destination + 行くなら] and natural N4 advice (～たほうがいいですよ / おすすめです).",
+      "romaji": "\"Raishuu Pari ni iku n desu ga...\" \"___, Efferu-tou ni itta hou ga ii desu yo.\"",
       "romajiOptions": [
         "Pari ni iku nara",
         "Ittara",
@@ -104,18 +122,18 @@ export const lesson = {
     },
     {
       "type": "word-bank",
-      "prompt": "Build the sentence: \"If you are going to Paris, you should go to the Eiffel Tower.\"",
+      "prompt": "Build the sentence: \"If you are going to Paris, the Eiffel Tower is recommended.\"",
       "chips": [
         "パリに",
         "行くなら",
-        "エッフェル塔に",
-        "行くべきです"
+        "エッフェル塔が",
+        "おすすめです"
       ],
       "correctOrder": [
         "パリに",
         "行くなら",
-        "エッフェル塔に",
-        "行くべきです"
+        "エッフェル塔が",
+        "おすすめです"
       ],
       "explanation": "Structure: [Topic/Context なら] [Recommendation]."
     }

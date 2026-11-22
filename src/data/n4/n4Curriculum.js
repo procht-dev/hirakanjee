@@ -54,8 +54,8 @@ export const n4StudyComponents = {
       "id": "grammar-control",
       "title": "1. Grammar Control & Nuance",
       "badge": "Core Priority",
-      "desc": "Master 16 foundational N4 grammar patterns: conditionals (~たら, ~ば, ~と, ~なら), giving/receiving (~てあげる/~てもらう/~てくれる), passive, causative, explanations (~んです), and keigo.",
-      "actionLabel": "16 Lessons Below"
+      "desc": "Master 17 foundational N4 grammar patterns: conditionals (~たら, ~ば, ~と, ~なら), giving/receiving (~てあげる/~てもらう/~てくれる), passive, causative, explanations (~んです), and keigo.",
+      "actionLabel": "17 Lessons Below"
     },
     {
       "id": "kanji-vocab",

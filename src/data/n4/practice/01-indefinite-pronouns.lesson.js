@@ -12,24 +12,33 @@ export const lesson = {
     {
       "title": "1. The 4 Essential Indefinite Pronouns",
       "content": "• 何か (なにか / nanika): something, anything\n• どこか (どこか / dokoka): somewhere, anywhere\n• だれか (だれか / dareka): someone, anyone\n• いつか (いつか / itsuka): sometime, someday\n\nParticles Note:\n- 何か(を) 飲みますか。 (Particle を is frequently dropped)\n- どこか(へ/に) 行きましたか。 (Particles に/へ are optional)\n- だれか(が) 手伝ってください。 (Someone please help)",
+      "table": {
+        "headers": ["Pronoun", "Reading", "Meaning", "Example"],
+        "rows": [
+          ["何か", "なにか (nanika)", "something / anything", "何か 飲みますか"],
+          ["どこか", "どこか (dokoka)", "somewhere / anywhere", "週末 どこかに 行きましたか"],
+          ["だれか", "だれか (dareka)", "someone / anyone", "だれか 手伝って ください"],
+          ["いつか", "いつか (itsuka)", "sometime / someday", "いつか 日本へ 行きたいです"]
+        ]
+      },
       "examples": [
         {
-          "jp": "何か飲みますか。",
+          "jp": "何か 飲みますか。",
           "romaji": "Nanika nomimasu ka.",
           "en": "Would you like something to drink?"
         },
         {
-          "jp": "週末はどこかに行きましたか。",
+          "jp": "週末は どこかに 行きましたか。",
           "romaji": "Shuumatsu wa dokoka ni ikimashita ka.",
           "en": "Did you go somewhere over the weekend?"
         },
         {
-          "jp": "だれか手伝ってください。",
+          "jp": "だれか 手伝って ください。",
           "romaji": "Dareka tetsudatte kudasai.",
           "en": "Someone please help me."
         },
         {
-          "jp": "いつか富士山に登りたいです。",
+          "jp": "いつか 富士山に 登りたいです。",
           "romaji": "Itsuka Fujisan ni noboritai desu.",
           "en": "I want to climb Mount Fuji someday."
         }
@@ -37,15 +46,15 @@ export const lesson = {
     },
     {
       "title": "2. Indefinite vs. Negative (〜も)",
-      "content": "Compare with the negative counterpart formed with も:\n• 何か (something) vs 何も〜ない (nothing)\n• どこか (somewhere) vs どこも〜ない (nowhere)\n• だれか (someone) vs だれも〜ない (no one)\n• いつか (sometime) vs いつも (always)",
+      "content": "Compare with the negative counterpart formed with も:\n• 何か (something) vs 何も〜ない (nothing)\n• どこか (somewhere) vs どこにも〜ない / どこへも〜ない (nowhere — motion verbs like 行く / 来る require に or へ before も!)\n• だれか (someone) vs だれも〜ない (no one)\n• いつか (sometime) vs 一度も〜ない (never / not even once) [Note: いつも means 'always', used with affirmative verbs!]",
       "examples": [
         {
-          "jp": "かばんの中に何がありますか。― 何もありません。",
+          "jp": "かばんの 中に 何が ありますか。 ― 何も ありません。",
           "romaji": "Kaban no naka ni nani ga arimasu ka. - Nani mo arimasen.",
           "en": "What is inside the bag? - There is nothing."
         },
         {
-          "jp": "昨日はどこにも行きませんでした。",
+          "jp": "昨日は どこにも 行きませんでした。",
           "romaji": "Kinou wa doko ni mo ikimasen deshita.",
           "en": "Yesterday I did not go anywhere."
         }
@@ -95,7 +104,7 @@ export const lesson = {
     },
     {
       "type": "word-bank",
-      "prompt": "Build the sentence: \"Someone please help me.\"",
+      "prompt": "Build the sentence: \"Someone please help me with my homework.\"",
       "chips": [
         "だれか",
         "しゅくだいを",
@@ -109,6 +118,41 @@ export const lesson = {
         "ください"
       ],
       "explanation": "だれか (someone) + 宿題を (homework) + 手伝って (help) + ください (please)."
+    },
+    {
+      "type": "fill-blank",
+      "prompt": "Complete the negative pronoun sentence (\"There is nothing inside the bag\"): ",
+      "sentence": "かばんの 中に ＿＿＿ ありません。",
+      "blankWord": "何も",
+      "options": [
+        "何も",
+        "何か",
+        "だれも",
+        "どこか"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Question word + も + negative verb expresses total negation: 何もありません (there is nothing).",
+      "romaji": "Kaban no naka ni ___ arimasen."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Complete the motion sentence: \"Yesterday I did not go anywhere.\"",
+      "question": "昨日は ＿＿＿ 行きませんでした。",
+      "options": [
+        "どこにも",
+        "どこかも",
+        "どこでも",
+        "いつも"
+      ],
+      "correctAnswer": 0,
+      "explanation": "With motion verbs like 行く / 来る, 'nowhere' requires に or へ before も: どこにも行きませんでした / どこへも行きませんでした.",
+      "romaji": "Kinou wa ___ ikimasen deshita.",
+      "romajiOptions": [
+        "doko ni mo",
+        "dokoka mo",
+        "doko demo",
+        "itsumo"
+      ]
     }
   ]
 };

@@ -142,6 +142,61 @@ export const lesson = {
         "います。"
       ],
       "explanation": "毎朝 (every morning) + 電車で (by train) + 通勤 (commute) + しています (am doing)."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Choose the correct reading for「病院」:",
+      "question": "熱があるので、＿＿＿へ 行きます。",
+      "options": [
+        "びょういん",
+        "びょうき",
+        "びょいん",
+        "ひょういん"
+      ],
+      "correctAnswer": 0,
+      "explanation": "病院 (びょういん) means hospital (病 = illness + 院 = institution).",
+      "romaji": "Netsu ga aru node, ___ e ikimasu.",
+      "romajiOptions": [
+        "byouin",
+        "byouki",
+        "byoin",
+        "hyouin"
+      ]
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Choose the correct reading for「予定」(schedule/plan):",
+      "question": "明日の ＿＿＿を 教えて ください。",
+      "options": [
+        "よてい",
+        "よじょう",
+        "よだい",
+        "ゆてい"
+      ],
+      "correctAnswer": 0,
+      "explanation": "予定 (よてい) means schedule or plan (予 = beforehand + 定 = fix/decide).",
+      "romaji": "Ashita no ___ o oshiete kudasai.",
+      "romajiOptions": [
+        "yotei",
+        "yojou",
+        "yodai",
+        "yutei"
+      ]
+    },
+    {
+      "type": "fill-blank",
+      "prompt": "Choose the correct kanji for「やくそく」(promise/appointment):",
+      "sentence": "友達と 遊ぶ ＿＿＿が あります。",
+      "blankWord": "約束",
+      "options": [
+        "約束",
+        "予定",
+        "研究",
+        "質問"
+      ],
+      "correctAnswer": 0,
+      "explanation": "約束 (やくそく) means promise or appointment.",
+      "romaji": "Tomodachi to asobu ___ ga arimasu."
     }
   ]
 };

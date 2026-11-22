@@ -22,11 +22,11 @@ export const curatedN4ExamQuestions = [
     options: [
       "まど を あけたら、ゆき が ふっていました。",
       "まど を あければ、ゆき が ふっていました。",
-      "まど を あけると、ゆき が ふっていました。",
+      "まど を あけても、ゆき が ふっていました。",
       "まど を あけるなら、ゆき が ふっていました。"
     ],
     correctAnswer: 0,
-    explanation: "～たら is uniquely suited for past unexpected discoveries (when X happened, Y resulted)."
+    explanation: "～たら is used for one-time past sequential discoveries (when X happened, Y was discovered). ～ば and ～なら cannot express a past factual discovery, and ～ても means 'even if'."
   },
   {
     id: 'n4-exam-02',
@@ -77,16 +77,16 @@ export const curatedN4ExamQuestions = [
     id: 'n4-exam-05',
     categoryLabel: 'HEARSAY VS APPEARANCE (SOU DESU)',
     type: 'multiple-choice',
-    prompt: "Which sentence means 'It looks like it will rain' (visual appearance based on dark clouds)?",
-    question: "Which sentence means 'It looks like it will rain' (visual appearance based on dark clouds)?",
+    prompt: "Which sentence means 'It looks like it will rain' (immediate visual appearance based on dark clouds)?",
+    question: "Which sentence means 'It looks like it will rain' (immediate visual appearance based on dark clouds)?",
     options: [
       "あめ が ふりそう です。",
       "あめ が ふるそう です。",
       "あめ が ふったそう です。",
-      "あめ が ふるよう です。"
+      "あめ が ふらないそう です。"
     ],
     correctAnswer: 0,
-    explanation: "Verb-stem + そう です indicates visual conjecture ('looks like'): ふりそう です. (ふるそう です means 'I heard it will rain')."
+    explanation: "Verb-stem + そう です indicates immediate visual conjecture ('looks like'): ふりそう です. (ふるそう です / ふったそう です / ふらないそう です express hearsay: 'I heard...')."
   },
   {
     id: 'n4-exam-06',
@@ -152,16 +152,16 @@ export const curatedN4ExamQuestions = [
     id: 'n4-exam-10',
     categoryLabel: 'COMPOUND VERBS',
     type: 'multiple-choice',
-    prompt: "How do you say 'I started reading this novel'?",
-    question: "How do you say 'I started reading this novel'?",
+    prompt: "How do you say 'I started reading this novel' (deliberate beginning)?",
+    question: "How do you say 'I started reading this novel' (deliberate beginning)?",
     options: [
       "この しょうせつ を よみはじめました。",
       "この しょうせつ を よみおわりました。",
       "この しょうせつ を よみつづけました。",
-      "この しょうせつ を よみだしました。"
+      "この しょうせつ を よみなおしました。"
     ],
     correctAnswer: 0,
-    explanation: "Verb-stem + はじめます expresses beginning an intentional action: よみはじめました."
+    explanation: "Verb-stem + はじめます expresses beginning an intentional action: よみはじめました (よみなおしました means 're-read')."
   },
   {
     id: 'n4-exam-11',
@@ -273,10 +273,10 @@ export const curatedN4ExamQuestions = [
   },
   {
     id: 'n4-exam-19',
-    categoryLabel: 'CONDITIONAL: NARA',
+    categoryLabel: 'CONDITIONAL: CONTEXTUAL ADVICE',
     type: 'multiple-choice',
-    prompt: "Which sentence uses ～なら naturally to give advice on someone's plan: 'If you are going to Kyoto, I recommend Kinkakuji'?",
-    question: "Which sentence uses ～なら naturally to give advice on someone's plan: 'If you are going to Kyoto, I recommend Kinkakuji'?",
+    prompt: "Choose the most natural sentence to give advice on someone's stated plan: 'If you are going to Kyoto, I recommend Kinkakuji.'",
+    question: "Choose the most natural sentence to give advice on someone's stated plan: 'If you are going to Kyoto, I recommend Kinkakuji.'",
     options: [
       "きょうと へ いく なら、きんかくじ が おすすめ です。",
       "きょうと へ いく のに、きんかくじ が おすすめ です。",
@@ -284,7 +284,7 @@ export const curatedN4ExamQuestions = [
       "きょうと へ いっても、きんかくじ が おすすめ です。"
     ],
     correctAnswer: 0,
-    explanation: "Plain clause + なら responds to a listener's stated plan or assumption ('If it's the case that you're going to Kyoto...')."
+    explanation: "Plain clause + なら picks up a listener's stated plan or topic ('If it's the case that you're going to Kyoto...') to offer advice."
   },
   {
     id: 'n4-exam-20',
@@ -375,6 +375,111 @@ export const curatedN4ExamQuestions = [
     ],
     correctAnswer: 0,
     explanation: "めしあがります (召し上がります) is the respectful Sonkeigo verb for eating and drinking (used for guests/superiors)."
+  },
+  {
+    id: 'n4-exam-26',
+    categoryLabel: 'TRYING: TE-MIRU VS YOU-TO-SURU',
+    type: 'multiple-choice',
+    prompt: "Which sentence means 'I will try eating natto (to see what it tastes like)'?",
+    question: "Which sentence means 'I will try eating natto (to see what it tastes like)'?",
+    options: [
+      "なっとう を たべてみます。",
+      "なっとう を たべようとします。",
+      "なっとう を たべておきます。",
+      "なっとう を たべてしまいます。"
+    ],
+    correctAnswer: 0,
+    explanation: "V-て + みます means trying an experience to see how it turns out. ～ようとします means attempting an effortful action or being about to."
+  },
+  {
+    id: 'n4-exam-27',
+    categoryLabel: 'TIME: NAGARA VS AIDA NI',
+    type: 'multiple-choice',
+    prompt: "Complete the sentence where two different people are involved: 'While the baby is sleeping, the mother cleans the room.'",
+    question: "あかちゃん が ねている ＿＿＿＿＿、はは は へや を そうじします。",
+    options: [
+      "あいだ に",
+      "ながら",
+      "まえ に",
+      "ところ"
+    ],
+    correctAnswer: 0,
+    explanation: "Use ～あいだに when an action happens within a time window (allows different subjects). ～ながら requires the exact same subject doing two actions simultaneously."
+  },
+  {
+    id: 'n4-exam-28',
+    categoryLabel: 'TIMING: BAKARI VS TOKORO',
+    type: 'multiple-choice',
+    prompt: "How do you say 'I am just about to leave the house now'?",
+    question: "いま から いえ を でる ＿＿＿＿＿ です。",
+    options: [
+      "ところ",
+      "ばかり",
+      "はず",
+      "もの"
+    ],
+    correctAnswer: 0,
+    explanation: "Dictionary form + ところです expresses an action about to happen right now ('just about to'). ～たばかり only attaches to the past た-form."
+  },
+  {
+    id: 'n4-exam-29',
+    categoryLabel: 'N4 ADJECTIVE CONJUGATION',
+    type: 'multiple-choice',
+    prompt: "Choose the correct past negative form of いい (good): 'The weather yesterday was not good.'",
+    question: "きのう は てんき が ＿＿＿＿＿。",
+    options: [
+      "よくなかった です",
+      "いくなかった です",
+      "いいじゃなかった です",
+      "よかったない です"
+    ],
+    correctAnswer: 0,
+    explanation: "いい conjugates from its stem よい: よくない (not good) → よくなかった (was not good)."
+  },
+  {
+    id: 'n4-exam-30',
+    categoryLabel: 'INDIRECT QUESTIONS (～かどうか)',
+    type: 'multiple-choice',
+    prompt: "Choose the grammatical sentence for: 'I don't know whether he will come tomorrow.'",
+    question: "Choose the grammatical sentence for: 'I don't know whether he will come tomorrow.'",
+    options: [
+      "かれ が あした くる か どうか わかりません。",
+      "かれ が あした くる だ か どうか わかりません。",
+      "かれ が あした くる どうか わかりません。",
+      "いつ かれ が くる か どうか わかりません。"
+    ],
+    correctAnswer: 0,
+    explanation: "Yes/no indirect questions use Plain form + かどうか. Question words like いつ cannot be combined with かどうか (use いつ来るか)."
+  },
+  {
+    id: 'n4-exam-31',
+    categoryLabel: 'N4 KANJI READING',
+    type: 'multiple-choice',
+    prompt: "What is the correct reading for 「習慣」 in: 「毎朝 走る [習慣] が あります」?",
+    question: "What is the correct reading for 「習慣」 in: 「毎朝 走る [習慣] が あります」?",
+    options: [
+      "しゅうかん (shuukan)",
+      "しゅうけん (shuuken)",
+      "じゅうかん (juukan)",
+      "しゅかん (shukan)"
+    ],
+    correctAnswer: 0,
+    explanation: "「習慣」is read「しゅうかん」(habit / custom)."
+  },
+  {
+    id: 'n4-exam-32',
+    categoryLabel: 'LIMITATION (～しか vs ～だけ)',
+    type: 'multiple-choice',
+    prompt: "Complete the sentence highlighting scarcity: 'I only have 500 yen left.'",
+    question: "さいふ に 500えん ＿＿＿＿＿ ありません。",
+    options: [
+      "しか",
+      "だけ",
+      "も",
+      "こそ"
+    ],
+    correctAnswer: 0,
+    explanation: "～しか always pairs with a negative verb (ありません) to express 'only / nothing more than'."
   }
 ];
 
@@ -390,14 +495,14 @@ export const n4LevelExamLesson = {
   title: 'JLPT N4 Comprehensive Level Exam',
   shortTitle: 'JLPT N4 Level Exam',
   subtitle: 'The capstone certification exam covering all N4 lessons. Score 80%+ to unlock JLPT N3.',
-  shortDescription: '25 randomized questions covering conditionals, giving/receiving, passive/causative, potential, and reading.',
+  shortDescription: '25 randomized questions drawn from a 32-item N4 bank covering grammar, voice, verbs, adjectives, kanji, and nuance.',
   isExam: true,
   passingScore: 80,
   rules: [
     {
       title: 'Exam Structure & Content Domains',
-      formula: 'Conditionals (24%) • Passive/Causative (24%) • Verbs & Keigo (20%) • Kanji & Vocabulary (20%) • Reading (12%)',
-      explanation: 'Evaluates complete competence across all JLPT N4 grammar structures, verb conjugations, and practical sentence patterns.'
+      formula: 'Conditionals & Clauses • Voice & Mood (Passive/Causative) • Verbs, Aspect & Adjectives • Kanji, Keigo & Nuance',
+      explanation: 'Evaluates complete competence across a 32-question curated N4 bank (25 randomized items per attempt) covering conditionals, voice, verb aspect, adjectives, kanji readings, and keigo.'
     },
     {
       title: 'Passing Threshold & Progression',
@@ -407,13 +512,13 @@ export const n4LevelExamLesson = {
   ],
   tables: [
     {
-      title: 'JLPT N4 Exam Domains',
-      headers: ['Domain', 'Topics Covered', 'Sample Questions'],
+      title: 'JLPT N4 Exam Domains (32-Item Curated Bank → 25 per Attempt)',
+      headers: ['Domain', 'Topics Covered', 'Bank Pool'],
       rows: [
-        ['Complex Grammar', '～たら, ～ば, ～なら, ～と, giving/receiving, purpose', '10 questions'],
-        ['Voice & Mood', 'Passive (受身), Causative (使役), Causative-Passive', '6 questions'],
-        ['Verb Inflexions', 'Potential, Volitional, Compound verbs, Transitive pairs', '5 questions'],
-        ['Kanji & Keigo', 'Essential N4 kanji readings, sonkeigo/kenjougo basics', '4 questions']
+        ['Conditionals & Clauses', '～たら, ～ば, ～なら, ～のに, ～はず, ～かどうか, sentence building', '9 items'],
+        ['Voice & Mood', 'Passive (受身 / によって), Causative (使役), Causative-Passive, Giving/Receiving', '7 items'],
+        ['Verbs, Aspect & Adjectives', 'Potential, Volitional, Compound verbs, Transitive pairs, ～てみる/～ところ, Adjectives', '9 items'],
+        ['Kanji, Keigo & Nuance', 'Essential N4 kanji readings, Sonkeigo/Kenjougo, ～しか vs ～だけ, ～ながら vs ～間に', '7 items']
       ]
     }
   ],

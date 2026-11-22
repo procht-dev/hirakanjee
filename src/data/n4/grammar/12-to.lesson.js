@@ -11,7 +11,16 @@ export const lesson = {
   "sections": [
     {
       "title": "1. Inevitable Consequences with ～と",
-      "content": "Used for:\n1. Machine operations: ボタンを おすと、きっぷが でます。(Press button → ticket comes out).\n2. Directions: まっすぐ いくと、みぎに あります。(Go straight → it is on the right).\n3. Natural laws: はるに なると、さくらが さきます。(When spring comes → cherry blossoms bloom).",
+      "content": "Used for:\n1. Machine operations: ボタンを おすと、きっぷが でます。(Press button → ticket comes out).\n2. Directions: まっすぐ いくと、みぎに あります。(Go straight → it is on the right).\n3. Natural laws: はるに なると、さくらが さきます。(When spring comes → cherry blossoms bloom).\n4. Negative necessity (～ないと): 早く 行かないと、間に合いません。(If we don't go early, we won't make it in time).",
+      "table": {
+        "headers": ["Use Case", "Pattern", "Example", "Meaning"],
+        "rows": [
+          ["Machine Operation", "V-dict + と", "スイッチを 入れると、つきます", "When you turn on the switch, it turns on"],
+          ["Directions", "V-dict + と", "まっすぐ 行くと、駅があります", "If you go straight, there is a station"],
+          ["Natural Law", "V-dict + と", "冬に なると、雪が 降ります", "When winter comes, it snows"],
+          ["Negative Warning", "V-ない + と", "急がないと、遅れますよ", "If you don't hurry, you'll be late"]
+        ]
+      },
       "examples": [
         {
           "jp": "この ボタンを おすと、ドアが あきます。",
@@ -33,18 +42,18 @@ export const lesson = {
       "question": "みぎへ まがる＿＿＿、えきが あります。",
       "options": [
         "と",
-        "たら",
-        "なら",
-        "ば"
+        "のに",
+        "ので",
+        "から"
       ],
       "correctAnswer": 0,
       "explanation": "Giving physical directions uses Dictionary form + と.",
       "romaji": "Migi e magaru ___, eki ga arimasu.",
       "romajiOptions": [
         "to",
-        "tara",
-        "nara",
-        "ba"
+        "noni",
+        "node",
+        "kara"
       ]
     },
     {
@@ -68,18 +77,18 @@ export const lesson = {
       "question": "右に曲がる___、郵便局があります。",
       "options": [
         "と",
-        "ば",
-        "たら",
-        "なら"
+        "のに",
+        "ので",
+        "ても"
       ],
       "correctAnswer": 0,
       "explanation": "Directions describing inevitable findings routinely use Dictionary form + と.",
       "romaji": "Migi ni magaru ___, yuubinkyoku ga arimasu.",
       "romajiOptions": [
         "to",
-        "ba",
-        "tara",
-        "nara"
+        "noni",
+        "node",
+        "temo"
       ]
     },
     {
@@ -87,15 +96,15 @@ export const lesson = {
       "prompt": "Which sentence misuses the ～と conditional?",
       "options": [
         "雨が降ると、洪水になる",
-        "もっと練習すると上手になってください",
+        "駅に着くと、電話してください",
         "ボタンを押すと画面が変わる",
         "春になると暖かくなる"
       ],
       "correctAnswer": 1,
-      "explanation": "～と cannot be followed by a request, command, or invitation (～てください). Use ～たら instead.",
+      "explanation": "～と cannot be followed by a request, command, or invitation (～てください). Say 「駅に着いたら、電話してください」.",
       "romajiOptions": [
         "Ame ga furu to, kouzui ni naru",
-        "Motto renshuu suru to jouzu ni natte kudasai",
+        "Eki ni tsuku to, denwa shite kudasai",
         "Botan o osu to gamen ga kawaru",
         "Haru ni naru to atatakaku naru"
       ]

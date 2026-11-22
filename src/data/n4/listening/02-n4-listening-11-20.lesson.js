@@ -49,6 +49,36 @@ export const lesson = {
             "お見舞い",
             "Wishing Recovery (~ように)",
             "早く元気になりますように"
+          ],
+          [
+            "No. 16",
+            "出張",
+            "Business trip & tickets",
+            "来週大阪へ出張します"
+          ],
+          [
+            "No. 17",
+            "おごり",
+            "Treating to lunch & gratitude",
+            "今日は私がおごりますよ"
+          ],
+          [
+            "No. 18",
+            "引っ越し",
+            "Moving & greeting neighbors",
+            "これからよろしくお願いします"
+          ],
+          [
+            "No. 19",
+            "鍵を忘れた",
+            "Lost key & manager help",
+            "部屋の鍵を忘れてしまいました"
+          ],
+          [
+            "No. 20",
+            "パーティーの準備",
+            "Dividing tasks (~ておく)",
+            "飲み物を買っておきます"
           ]
         ]
       },
@@ -60,22 +90,22 @@ export const lesson = {
       "table": null,
       "examples": [
         {
-          "jp": "日本語が本当に上手になりましたね。",
+          "jp": "日本語が 本当に 上手に なりましたね。",
           "romaji": "Nihongo ga hontou ni jouzu ni narimashita ne.",
           "en": "Your Japanese has really improved, hasn’t it!"
         },
         {
-          "jp": "ちょっと待って。まだ帰らないで。",
+          "jp": "ちょっと 待って。 まだ 帰らないで。",
           "romaji": "Chotto matte. Mada kaeranaide.",
           "en": "Wait a moment. Please don’t go home yet."
         },
         {
-          "jp": "これをコピーしてから帰ってください。",
+          "jp": "これを コピーしてから 帰って ください。",
           "romaji": "Kore o kopii shite kara kaette kudasai.",
           "en": "Please make copies of this before you head home."
         },
         {
-          "jp": "困ったなぁ。じゃあ、私がしましょうか。",
+          "jp": "困ったなぁ。 じゃあ、 私が しましょうか。",
           "romaji": "Komatta naa. Jaa, watashi ga shimashou ka.",
           "en": "I am in trouble... Well then, shall I do it for you?"
         }
@@ -84,24 +114,17 @@ export const lesson = {
   ],
   "quiz": [
     {
-      "type": "multiple-choice",
-      "prompt": "In Dialogue 12, why did the supervisor ask Kuroda \"まだ帰らないで\"?",
-      "question": "どうして「まだ かえらないで」と いいましたか。",
+      "type": "audio-listening",
+      "prompt": "Listen to the office dialogue. Why must the employee wait before going home?",
+      "audioText": "A: お先に失礼します。 B: あ、ちょっと待って。まだ帰らないで。明日の朝の会議で使う資料をコピーしてから帰ってください。",
       "options": [
-        "明日の会議で使う資料のコピーが必要だから",
-        "雨が降っているから",
-        "一緒にご飯を食べたいから",
-        "鍵をなくしたから"
+        "They need to copy documents for tomorrow morning's meeting",
+        "It is raining heavily outside right now",
+        "The boss wants to invite everyone for dinner",
+        "They forgot to lock the conference room"
       ],
       "correctAnswer": 0,
-      "explanation": "The materials are needed for tomorrow morning’s first meeting (明日の朝一の会議で使うから).",
-      "romaji": "Doushite \"mada kaeranaide\" to iimashita ka.",
-      "romajiOptions": [
-        "ashita no kaigi de tsukau shiryou no kopii ga hitsuyou da kara",
-        "ame ga futte iru kara",
-        "issho ni gohan o tabetai kara",
-        "kagi o nakushita kara"
-      ]
+      "explanation": "Speaker B asks: 明日の朝の会議で使う資料をコピーしてから帰ってください ('Please copy the meeting handouts before going home')."
     },
     {
       "type": "audio-listening",
@@ -124,11 +147,37 @@ export const lesson = {
       "options": [
         "てから",
         "ながら",
-        "たあと",
+        "たばかり",
         "まえに"
       ],
       "correctAnswer": 0,
       "explanation": "～てから indicates performing an action after completing the preceding action."
+    },
+    {
+      "type": "audio-listening",
+      "prompt": "Listen to the colleague's announcement. What news did they share?",
+      "audioText": "A: みなさん、実は来年、結婚することになりました。 B: ええっ、本当ですか！おめでとうございます。",
+      "options": [
+        "They are getting married next year",
+        "They are moving to a new apartment next month",
+        "They are going on a business trip tomorrow",
+        "They bought a new computer"
+      ],
+      "correctAnswer": 0,
+      "explanation": "来年、結婚することになりました = 'It has been decided that I am getting married next year.'"
+    },
+    {
+      "type": "audio-listening",
+      "prompt": "Listen to the office problem. Why is the speaker asking for help?",
+      "audioText": "すみません、パソコンが動かなくなってしまったんですが、どうしたらいいでしょうか。",
+      "options": [
+        "Their computer stopped working and they don't know what to do",
+        "They forgot their apartment key at the office",
+        "They finished all the party preparations early",
+        "They want to treat everyone to lunch"
+      ],
+      "correctAnswer": 0,
+      "explanation": "パソコンが動かなくなってしまったんです = 'My computer stopped working.'"
     }
   ]
 };

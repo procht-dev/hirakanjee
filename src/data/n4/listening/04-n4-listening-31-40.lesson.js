@@ -49,6 +49,36 @@ export const lesson = {
             "美術館のルール",
             "Prohibitions (~てはいけません)",
             "写真を撮ってはいけません"
+          ],
+          [
+            "No. 36",
+            "旅行の計画",
+            "Intention (~ようと思っています)",
+            "北海道へ行こうと思っています"
+          ],
+          [
+            "No. 37",
+            "財布を落とした",
+            "Reporting lost wallet at police box",
+            "駅の前の交番へ行きました"
+          ],
+          [
+            "No. 38",
+            "趣味",
+            "Nominalizer (~ことです)",
+            "私の趣味は写真を撮ることです"
+          ],
+          [
+            "No. 39",
+            "エアコンの使い方",
+            "Device operation (~と)",
+            "このボタンを押すとつきます"
+          ],
+          [
+            "No. 40",
+            "残業",
+            "Deadline completion (~までに)",
+            "5時までに終わらせます"
           ]
         ]
       },
@@ -60,17 +90,17 @@ export const lesson = {
       "table": null,
       "examples": [
         {
-          "jp": "どうしたんですか。バスが来なかったんです。",
+          "jp": "どうしたんですか。 バスが 来なかったんです。",
           "romaji": "Doushitan desu ka. Basu ga konakattan desu.",
           "en": "What happened? - The bus did not come (that is why I am late)."
         },
         {
-          "jp": "田中さんは熱があるので休むと言っていました。",
+          "jp": "田中さんは 熱が あるので 休むと 言っていました。",
           "romaji": "Tanaka-san wa netsu ga aru node yasumu to itte imashita.",
           "en": "Mr. Tanaka said he would be absent because he has a fever."
         },
         {
-          "jp": "交差点を右に曲がったら、銀行があります。",
+          "jp": "交差点を 右に 曲がったら、 銀行が あります。",
           "romaji": "Kousaten o migi ni magattara, ginkou ga arimasu.",
           "en": "If you turn right at the intersection, there is a bank."
         }
@@ -79,24 +109,17 @@ export const lesson = {
   ],
   "quiz": [
     {
-      "type": "multiple-choice",
-      "prompt": "In Dialogue 31, why was the speaker late?",
-      "question": "どうして おくれたのですか。",
+      "type": "audio-listening",
+      "prompt": "Listen to the conversation at school. Why did the student arrive late?",
+      "audioText": "A: どうしたんですか。遅かったですね。 B: すみません。事故があって、バスがなかなか来なかったんです。",
       "options": [
-        "バスが来なかったから",
-        "寝坊したから",
-        "道に迷ったから",
-        "忘れ物をしたから"
+        "There was an accident and the bus didn't come for a long time",
+        "They overslept this morning",
+        "They got lost on the way to the station",
+        "They forgot their bag at home and went back"
       ],
       "correctAnswer": 0,
-      "explanation": "The speaker explained: バスが来なかったんです (The bus did not arrive).",
-      "romaji": "Doushite okureta no desu ka.",
-      "romajiOptions": [
-        "basu ga konakatta kara",
-        "nebou shita kara",
-        "michi ni mayotta kara",
-        "wasuremono o shita kara"
-      ]
+      "explanation": "Speaker B explains with ～んです: 事故があって、バスがなかなか来なかったんです."
     },
     {
       "type": "audio-listening",
@@ -124,6 +147,32 @@ export const lesson = {
       ],
       "correctAnswer": 0,
       "explanation": "Quotation particle と is used before 言っていました to report what someone said."
+    },
+    {
+      "type": "audio-listening",
+      "prompt": "Listen to the relayed message. Why is Tanaka-san absent today?",
+      "audioText": "さっき田中さんから電話があって、熱があるので今日は会社を休むと言っていました。",
+      "options": [
+        "He has a fever",
+        "He is on a business trip",
+        "His train was delayed",
+        "He is preparing for a meeting"
+      ],
+      "correctAnswer": 0,
+      "explanation": "熱があるので今日は会社を休むと言っていました = 'He said he's taking off work today because he has a fever.'"
+    },
+    {
+      "type": "audio-listening",
+      "prompt": "Listen to the museum announcement. What is NOT allowed inside?",
+      "audioText": "美術館の中では、フラッシュを使って写真を撮ってはいけません。お静かにお願いします。",
+      "options": [
+        "Taking photos",
+        "Looking at the paintings",
+        "Walking slowly",
+        "Entering with a bag"
+      ],
+      "correctAnswer": 0,
+      "explanation": "写真を撮ってはいけません = 'You must not take photographs.'"
     }
   ]
 };

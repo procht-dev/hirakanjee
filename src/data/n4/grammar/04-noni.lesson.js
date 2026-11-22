@@ -24,6 +24,26 @@ export const lesson = {
           "en": "Even though he promised, he did not come."
         }
       ]
+    },
+    {
+      "title": "2. Connection Rules & Usage Restrictions",
+      "content": "• Just like ～ので and ～んです, Na-adjectives and Nouns take な before のに in the present affirmative (静かなのに / 雨なのに).\n• Important Restriction: The clause after ～のに states an observed unexpected fact, NOT commands, requests, invitations, or personal volition (✕ 雨なのに、出かけましょう → ○ 雨ですが、出かけましょう).",
+      "table": {
+        "headers": ["Word Type", "Connection", "Example", "Meaning"],
+        "rows": [
+          ["Verb", "Plain form + のに", "練習したのに負けた", "Even though I practiced, I lost"],
+          ["I-adj", "Plain form + のに", "安いのに買わなかった", "Even though it was cheap, I didn't buy it"],
+          ["Na-adj", "Na-adj + な + のに", "便利なのにあまり使わない", "Even though it's convenient, I rarely use it"],
+          ["Noun", "Noun + な + のに", "日曜日なのに仕事がある", "Even though it's Sunday, I have work"]
+        ]
+      },
+      "examples": [
+        {
+          "jp": "この へやは 静かなのに、 あまり 眠れません。",
+          "romaji": "Kono heya wa shizuka na noni, amari nemuremasen.",
+          "en": "Even though this room is quiet, I can't sleep very well."
+        }
+      ]
     }
   ],
   "quiz": [
@@ -94,7 +114,6 @@ export const lesson = {
       ],
       "correctAnswer": 1,
       "explanation": "たくさん練習したのに、失敗した uses ～のに to express frustration/disappointment at failing despite practicing a lot.",
-      "romaji": "Which sentence expresses disappointment at an unexpected result?",
       "romajiOptions": [
         "Kare wa konai node, saki ni kaerimasu.",
         "Takusan renshuu shita noni, shippai shita.",

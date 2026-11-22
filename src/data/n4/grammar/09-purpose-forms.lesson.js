@@ -75,13 +75,29 @@ export const lesson = {
       "examples": [
         {
           "jp": "忘れないように メモを します。",
-          "romaji": "Wasurenai you ni memo wo shimasu.",
+          "romaji": "Wasurenai you ni memo o shimasu.",
           "en": "I take notes so as not to forget."
         },
         {
           "jp": "日本語が 上手に なるように 毎日 勉強します。",
           "romaji": "Nihongo ga jouzu ni naru you ni mainichi benkyou shimasu.",
           "en": "I study every day so that my Japanese improves."
+        }
+      ]
+    },
+    {
+      "title": "3. Same vs. Different Subjects & 'Because of' (ために)",
+      "content": "• Subject Rule: ～ために requires the SAME subject in both clauses (私が日本に行くために、私がお金を貯める). When someone acts so that ANOTHER person reaches a goal or state, use ～ように (みんながわかるように、大きく書きました = I wrote it large so everyone could understand).\n• Secondary Meaning of ～ために: When attached to past verbs, adjectives, or nouns denoting events/weather, ために means 'because of / due to' (台風のために、電車が止まりました = Because of the typhoon, the trains stopped).",
+      "examples": [
+        {
+          "jp": "みんなが わかるように、 大きく 書きました。",
+          "romaji": "Minna ga wakaru you ni, ookiku kakimashita.",
+          "en": "I wrote it big so that everyone can understand."
+        },
+        {
+          "jp": "台風の ために、 試合が 中止に なりました。",
+          "romaji": "Taifuu no tame ni, shiai ga chuushi ni narimashita.",
+          "en": "Because of the typhoon, the match was canceled."
         }
       ]
     }
@@ -91,7 +107,7 @@ export const lesson = {
       "type": "multiple-choice",
       "prompt": "Choose the correct purpose form: \"I am saving money to buy a car (deliberate volitional goal).\"",
       "question": "車を 買う＿＿＿、お金を ためています。",
-      "romaji": "Kuruma wo kau ___, okane wo tamete imasu.",
+      "romaji": "Kuruma o kau ___, okane o tamete imasu.",
       "options": [
         "ために",
         "ように",
