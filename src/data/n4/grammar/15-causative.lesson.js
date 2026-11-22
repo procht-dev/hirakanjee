@@ -10,8 +10,8 @@ export const lesson = {
   "description": "Express making someone do an action (coercion) or allowing someone to do an action (permission). Pair with ～ていただく / ください to ask for permission (\"Please let me do...\").",
   "sections": [
     {
-      "title": "1. Conjugating Causative Verbs",
-      "content": "• Group 1: のむ → のませる (make/let drink).\n• Group 2: たべる → たべさせる (make/let eat).\n• Group 3: する → させる, くる → こさせる.",
+      "title": "1. Conjugating Causative Verbs & Causee Particles (を vs. に)",
+      "content": "• Group 1 (-u → -aseru): のむ → のませる. CRITICAL -u Exception: Verbs ending in -う change to -わ before せる: 買う → 買わせる (kawaseru), 言う → 言わせる.\n• Group 2 (-ru → -saseru): たべる → たべさせる.\n• Group 3: する → させる, くる → こさせる.\n• Causee Particle Rule:\n  - Intransitive verbs (no を object) can mark the causee with を (permission/compulsion): 子供を買い物に行かせる / 妹を笑わせる.\n  - Transitive verbs (already have を object) mark the causee with に (to avoid double を): 子供に野菜を食べさせる.",
       "examples": [
         {
           "jp": "おとうさんは こどもに やさいを たべさせました。",
@@ -22,6 +22,26 @@ export const lesson = {
           "jp": "きょうは はやく かえらせてください。",
           "romaji": "Kyou wa hayaku kaerasete kudasai.",
           "en": "Please let me go home early today."
+        }
+      ]
+    },
+    {
+      "title": "2. Causative-Passive (使役受身: ～させられる / ～される)",
+      "content": "Combines Causative + Passive to express being forced or obliged to do something against your will.\n\n• Group 1: V-a + せられる (long) OR V-a + される (common spoken short form): 待つ → 待たせられる / 待たされる (was made to wait). Note: verbs ending in -す (e.g. 話す) do NOT contract (話させられる).\n• Group 2: V-させられる (no short form): 食べる → 食べさせられる.\n• Group 3: する → させられる / 来る → 来させられる (こさせられる).",
+      "table": {
+        "headers": ["Group", "Dictionary", "Causative (Make/Let)", "Causative-Passive (Forced to)", "English"],
+        "rows": [
+          ["Group 1 (-u)", "買う (kau)", "買わせる (kawaseru)", "買わされる (kawasareru)", "be forced to buy"],
+          ["Group 1 (-tsu)", "待つ (matsu)", "待たせる (mataseru)", "待たされる (matasareru)", "be forced to wait"],
+          ["Group 2", "食べる (taberu)", "食べさせる (tabesaseru)", "食べさせられる (tabesaserareru)", "be forced to eat"],
+          ["Group 3", "する (suru)", "させる (saseru)", "させられる (saserareru)", "be forced to do"]
+        ]
+      },
+      "examples": [
+        {
+          "jp": "空港で 2時間も 待たされました。",
+          "romaji": "Kuukou de ni-jikan mo matasaremashita.",
+          "en": "I was made to wait for two hours at the airport."
         }
       ]
     }
@@ -74,13 +94,7 @@ export const lesson = {
       ],
       "correctAnswer": 1,
       "explanation": "The causative form (～せる/～させる) expresses either making someone do something (compulsion) or letting/permitting them to do it (permission).",
-      "romaji": "Kodomo ni yasai o tabesaseru. What nuance does this carry?",
-      "romajiOptions": [
-        "Polite inquiry",
-        "Permission or compulsion (making or letting them eat)",
-        "Receiving a favor",
-        "Refusing an offer"
-      ]
+      "romaji": "Kodomo ni yasai o tabesaseru."
     },
     {
       "type": "word-bank",
@@ -110,14 +124,7 @@ export const lesson = {
         "There is no difference in meaning"
       ],
       "correctAnswer": 1,
-      "explanation": "In causative-passive (～させられる), the grammatical subject is the person made or forced to do something against their will.",
-      "romaji": "How does causative-passive differ from causative?",
-      "romajiOptions": [
-        "The subject is the one who forces someone else in causative-passive",
-        "The subject is the one who is forced/compelled to do the action",
-        "Causative-passive is only used for inanimate objects",
-        "There is no difference in meaning"
-      ]
+      "explanation": "In causative-passive (～させられる), the grammatical subject is the person made or forced to do something against their will."
     }
   ]
 };

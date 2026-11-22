@@ -11,7 +11,19 @@ export const lesson = {
   "sections": [
     {
       "title": "1. Essential Special Keigo Verbs",
-      "content": "• いく/くる/いる → Respectful: いらっしゃる / Humble: まいる (go/come), おる (be).\n• たべる/のむ → Respectful: めしあがる / Humble: いただく.\n• いう → Respectful: おっしゃる / Humble: もうす / もうしあげる.\n• みる → Respectful: ごらんになる / Humble: はいけんする.",
+      "content": "• いく / くる / いる → Respectful: いらっしゃる / Humble: まいる (go/come), おる (be).\n• たべる / のむ → Respectful: めしあがる / Humble: いただく.\n• いう → Respectful: おっしゃる / Humble: もうす / もうしあげる.\n• みる → Respectful: ごらんになる / Humble: はいけんする.\n• する → Respectful: なさる / Humble: いたす.\n• くれる → Respectful: くださる / もらう → Humble: いただく.\n• Important Conjugation Note: いらっしゃる, おっしゃる, なさる, and くださる drop る before ます: いらっしゃいます, おっしゃいます, なさいます, くださいます (NOT いらっしゃります).",
+      "table": {
+        "headers": ["Plain Verb", "Sonkeigo (Respectful)", "Kenjougo (Humble)", "Meaning"],
+        "rows": [
+          ["いく / くる", "いらっしゃる", "まいる (参る)", "go / come"],
+          ["いる", "いらっしゃる", "おる", "be / exist"],
+          ["たべる / のむ", "めしあがる (召し上がる)", "いただく (頂く)", "eat / drink"],
+          ["いう", "おっしゃる", "もうす / もうしあげる", "say"],
+          ["みる", "ごらんになる (ご覧になる)", "はいけんする (拝見する)", "look / see"],
+          ["する", "なさる", "いたす (致す)", "do"],
+          ["くれる / もらう", "くださる (下さる)", "いただく (頂く)", "give (to me) / receive"]
+        ]
+      },
       "examples": [
         {
           "jp": "せんせいは もう おかえりになりました。",
@@ -22,6 +34,22 @@ export const lesson = {
           "jp": "わたしが ごあんないいたします。",
           "romaji": "Watashi ga go-annai itashimasu.",
           "en": "I will guide you (Kenjougo)."
+        }
+      ]
+    },
+    {
+      "title": "2. Regular Honorific & Humble Formulas",
+      "content": "When a verb has no special irregular Keigo form, use these regular patterns:\n• Sonkeigo (Respectful): お + [V-masu stem] + になります (e.g., お読みになります = reads; お帰りになります = returns home).\n• Kenjougo (Humble): お + [V-masu stem] + します / いたします (or ご + [Noun-する] + します / いたします, e.g., お持ちします = I will carry it; ご案内いたします = I will guide you).",
+      "examples": [
+        {
+          "jp": "社長は もう 資料を お読みになりましたか。",
+          "romaji": "Shachou wa mou shiryou o oyomi ni narimashita ka.",
+          "en": "Has the president already read the documents? (Regular Sonkeigo)"
+        },
+        {
+          "jp": "お荷物を お持ちしましょうか。",
+          "romaji": "Onimotsu o omochi shimashou ka.",
+          "en": "Shall I carry your luggage? (Regular Kenjougo)"
         }
       ]
     }
@@ -74,7 +102,6 @@ export const lesson = {
       ],
       "correctAnswer": 1,
       "explanation": "いただきます is humble (Kenjougo) for eating/drinking, whereas めしあがります is honorific (Sonkeigo).",
-      "romaji": "Which is the humble form of taberu / nomu?",
       "romajiOptions": [
         "Meshiagarimasu",
         "Itadakimasu",
@@ -94,7 +121,6 @@ export const lesson = {
       ],
       "correctAnswer": 1,
       "explanation": "なさる (なさいます) is the Sonkeigo form of する. いたします is the humble (Kenjougo) form.",
-      "romaji": "Which is the special honorific (Sonkeigo) form of suru?",
       "romajiOptions": [
         "Itashimasu",
         "Nasaimasu",
@@ -104,18 +130,18 @@ export const lesson = {
     },
     {
       "type": "fill-blank",
-      "prompt": "Complete the honorific verb (いらっしゃる):",
-      "sentence": "先生がいらっ___ます。",
-      "blankWord": "しゃい",
+      "prompt": "Fill in the blank with the respectful (Sonkeigo) verb meaning 'is here':",
+      "sentence": "先生は 会議室に ＿＿＿。",
+      "blankWord": "いらっしゃいます",
       "options": [
-        "しゃい",
-        "さい",
-        "まい",
-        "たし"
+        "いらっしゃいます",
+        "まいります",
+        "おります",
+        "いたします"
       ],
       "correctAnswer": 0,
-      "explanation": "いらっしゃいます is the Sonkeigo form for いる, くる, and いく.",
-      "romaji": "Sensei ga iras___masu."
+      "explanation": "いらっしゃいます is the Sonkeigo (respectful) form of いる, くる, and いく used for teachers and superiors.",
+      "romaji": "Sensei wa kaigishitsu ni ___."
     },
     {
       "type": "error-hunt",

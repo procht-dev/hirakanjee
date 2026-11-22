@@ -49,6 +49,36 @@ export const lesson = {
             "お土産",
             "Receiving Favors (~てくれました)",
             "お土産を買ってきてくれました"
+          ],
+          [
+            "No. 26",
+            "車の運転",
+            "Driving directions & advice",
+            "次の交差点を左に曲がってください"
+          ],
+          [
+            "No. 27",
+            "ペットの世話",
+            "Asking neighbor for help (~てもらう)",
+            "犬の世話をしてもらえませんか"
+          ],
+          [
+            "No. 28",
+            "ホテルのフロント",
+            "Front desk baggage check",
+            "荷物を預かっていただけますか"
+          ],
+          [
+            "No. 29",
+            "料理の作り方",
+            "Recipe sequence (まず/つぎに)",
+            "まず野菜を細かく切ります"
+          ],
+          [
+            "No. 30",
+            "天気予報",
+            "Typhoon warnings & preparation",
+            "台風が来るので気をつけてください"
           ]
         ]
       },
@@ -60,17 +90,17 @@ export const lesson = {
       "table": null,
       "examples": [
         {
-          "jp": "傘を持っていませんか。貸してあげましょうか。",
+          "jp": "傘を 持っていませんか。 貸してあげましょうか。",
           "romaji": "Kasa o motte imasen ka. Kashite agemashou ka.",
           "en": "Don’t you have an umbrella? Shall I lend you one?"
         },
         {
-          "jp": "電車の中に黒いかばんを忘れてしまいました。",
+          "jp": "電車の 中に 黒い かばんを 忘れてしまいました。",
           "romaji": "Densha no naka ni kuroi kaban o wasurete shimaimashita.",
           "en": "I accidentally left a black bag in the train."
         },
         {
-          "jp": "食後にこの薬を二錠飲んでください。",
+          "jp": "食後に この 薬を 二錠 飲んで ください。",
           "romaji": "Shokugo ni kono kusuri o nijou nonde kudasai.",
           "en": "Please take two tablets of this medicine after meals."
         }
@@ -79,24 +109,17 @@ export const lesson = {
   ],
   "quiz": [
     {
-      "type": "multiple-choice",
-      "prompt": "In Dialogue 21, what does the speaker offer when it begins raining?",
-      "question": "雨が 降ってきたとき、なにを しようと しましたか。",
+      "type": "audio-listening",
+      "prompt": "Listen to the conversation outside the office. What does the speaker offer to do?",
+      "audioText": "A: あっ、雨が降ってきましたね。傘を持っていませんか。よかったら、私のを貸してあげましょうか。 B: ありがとうございます。助かります。",
       "options": [
-        "傘を貸してあげようとした",
-        "タクシーを呼んであげようとした",
-        "駅まで送ってあげようとした",
-        "傘を買ってあげようとした"
+        "Lend their umbrella to the listener",
+        "Call a taxi to the station",
+        "Drive the listener home by car",
+        "Buy a new umbrella at the convenience store"
       ],
       "correctAnswer": 0,
-      "explanation": "The speaker offered to lend an umbrella (傘を貸してあげましょうか).",
-      "romaji": "Ame ga futte kita toki, nani o shiyou to shimashita ka.",
-      "romajiOptions": [
-        "kasa o kashite ageyou to shita",
-        "takushii o yonde ageyou to shita",
-        "eki made okutte ageyou to shita",
-        "kasa o katte ageyou to shita"
-      ]
+      "explanation": "Speaker A offers: 私のを貸してあげましょうか ('Shall I lend you mine?')."
     },
     {
       "type": "audio-listening",
@@ -124,6 +147,32 @@ export const lesson = {
       ],
       "correctAnswer": 0,
       "explanation": "～てしまう expresses regretful, accidental, or irreversible completion of an action."
+    },
+    {
+      "type": "audio-listening",
+      "prompt": "Listen to the hotel front desk conversation. What does the guest ask?",
+      "audioText": "すみません、チェックインまで時間があるんですが、この荷物を預かっていただけますか。",
+      "options": [
+        "To store their luggage until check-in",
+        "To change their room to a quieter floor",
+        "To call a taxi to the airport",
+        "To cancel tonight's dinner reservation"
+      ],
+      "correctAnswer": 0,
+      "explanation": "この荷物を預かっていただけますか = 'Could you please hold/store this luggage for me?'"
+    },
+    {
+      "type": "audio-listening",
+      "prompt": "Listen to the appointment change call. What is the new meeting time?",
+      "audioText": "すみません、電車が遅れているので、約束の時間を3時から3時半に変えてもいいですか。",
+      "options": [
+        "3:30",
+        "3:00",
+        "2:30",
+        "4:00"
+      ],
+      "correctAnswer": 0,
+      "explanation": "3時から3時半に変えてもいいですか = 'May I change our appointment from 3:00 to 3:30?'"
     }
   ]
 };

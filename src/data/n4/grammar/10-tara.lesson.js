@@ -11,7 +11,16 @@ export const lesson = {
   "sections": [
     {
       "title": "1. Formation and Flexibility of ～たら",
-      "content": "Take the plain past (Ta-form) and add ら.\n\n• いきます → いった → いったら (If/when I go)\n• あめです → あめだった → あめだったら (If it rains)",
+      "content": "Take the plain past (Ta-form) and add ら.\n\n• いきます → いった → いったら (If/when I go)\n• いい → よかった → よかったら (If it is good / if you'd like)\n• あめです → あめだった → あめだったら (If it rains)",
+      "table": {
+        "headers": ["Category", "Base Form", "Plain Past (Ta-form)", "～たら Form"],
+        "rows": [
+          ["Verb (Affirmative)", "行く / 食べる", "行った / 食べた", "行ったら / 食べたら"],
+          ["Verb (Negative)", "行かない", "行かなかった", "行かなかったら"],
+          ["I-adjective", "高い / いい", "高かった / よかった", "高かったら / よかったら"],
+          ["Na-adj / Noun", "暇 / 雨", "暇だった / 雨だった", "暇だったら / 雨だったら"]
+        ]
+      },
       "examples": [
         {
           "jp": "あめが ふったら、うちに います。",
@@ -64,42 +73,41 @@ export const lesson = {
     },
     {
       "type": "multiple-choice",
-      "prompt": "Choose the conditional for a one-time past discovery:",
-      "question": "家に帰っ___、誰もいなかった。",
+      "prompt": "Choose the conditional that allows a polite request after an action: \"When you get home, please call me.\"",
+      "question": "うちに ＿＿＿、すぐ でんわして ください。",
       "options": [
-        "たら",
-        "ば",
-        "と",
-        "なら"
+        "かえったら",
+        "かえれば",
+        "かえると",
+        "かえるなら"
       ],
       "correctAnswer": 0,
-      "explanation": "帰ったら、誰もいなかった: ～たら is used for a one-time sequential discovery in the past ('When I got home, nobody was there').",
-      "romaji": "Ie ni kaet___, dare mo inakatta.",
+      "explanation": "With an action verb followed by a request (～てください), use ～たら (かえったら). ～と and ～ば cannot precede commands/requests with action verbs.",
+      "romaji": "Uchi ni ___, sugu denwa shite kudasai.",
       "romajiOptions": [
-        "tara",
-        "ba",
-        "to",
-        "nara"
+        "kaettara",
+        "kaereba",
+        "kaeru to",
+        "kaeru nara"
       ]
     },
     {
       "type": "multiple-choice",
-      "prompt": "Which conditional can express a one-time past unexpected discovery?",
-      "question": "Which conditional can express a one-time past unexpected discovery?",
+      "prompt": "Which conditional can freely be followed by commands, requests, or invitations even with action verbs?",
+      "question": "Which conditional can freely be followed by commands, requests, or invitations even with action verbs?",
       "options": [
         "～ば",
         "～と",
         "～たら",
-        "～なら"
+        "～ながら"
       ],
       "correctAnswer": 2,
-      "explanation": "～たら can be used with a past tense main clause to express discovering an unexpected fact upon completing an action.",
-      "romaji": "Which conditional can express a one-time past unexpected discovery?",
+      "explanation": "～たら is the most versatile conditional and can freely pair with requests (～てください), invitations (～ましょう), and commands even after action verbs.",
       "romajiOptions": [
         "~ba",
         "~to",
         "~tara",
-        "~nara"
+        "~nagara"
       ]
     },
     {

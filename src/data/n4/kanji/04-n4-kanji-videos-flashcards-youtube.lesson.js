@@ -62,14 +62,14 @@ export const lesson = {
           ],
           [
             "JLPT N4 Kanji Quiz Vol. 2",
-            "Reading in complete sentences",
-            "youtu.be/jTLMYkizoNk",
-            "Timed exam simulation drill"
+            "Reading in complete sentences (in verified playlist)",
+            "https://youtube.com/playlist?list=PLx2HM-ubAFNDwLmk4i_ypyW3N9DIfLw8m",
+            "Timed exam simulation drill from the full playlist"
           ],
           [
             "Full YouTube Playlist",
             "Complete 60+ video library",
-            "playlist?list=PLx2HM-ubAFNDwLmk4i_ypyW3N9DIfLw8m",
+            "https://youtube.com/playlist?list=PLx2HM-ubAFNDwLmk4i_ypyW3N9DIfLw8m",
             "Weekly weekend marathon review session"
           ]
         ]
@@ -138,6 +138,61 @@ export const lesson = {
         "はつおんします。"
       ],
       "explanation": "音声を (audio) 聞いて (listen to) 発音します (pronounce)."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Choose the correct reading for 動画 (video):",
+      "question": "＿＿＿ を 見ながら、漢字を 練習します。",
+      "options": [
+        "どうが",
+        "どうわ",
+        "うごきが",
+        "とうが"
+      ],
+      "correctAnswer": 0,
+      "explanation": "動画 (どうが: douga) means video / moving picture (動 = move + 画 = picture).",
+      "romaji": "___ o minagara, kanji o renshuu shimasu.",
+      "romajiOptions": [
+        "douga",
+        "douwa",
+        "ugokiga",
+        "touga"
+      ]
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Choose the correct reading for 復習 (review):",
+      "question": "毎日 フラッシュカードで ＿＿＿ しましょう。",
+      "options": [
+        "ふくしゅう",
+        "ふくしゅ",
+        "ぶくしゅう",
+        "よみしゅう"
+      ],
+      "correctAnswer": 0,
+      "explanation": "復習 (ふくしゅう: fukushuu) means review/revision (vs. 予習 yoshuu = preview/preparation).",
+      "romaji": "Mainichi furasshu kaado de ___ shimashou.",
+      "romajiOptions": [
+        "fukushuu",
+        "fukushu",
+        "bukushuu",
+        "yomishuu"
+      ]
+    },
+    {
+      "type": "fill-blank",
+      "prompt": "Choose the kanji for「いみ」(meaning):",
+      "sentence": "この 漢字の ＿＿＿ を 調べて ください。",
+      "blankWord": "意味",
+      "options": [
+        "意味",
+        "復習",
+        "動画",
+        "音声"
+      ],
+      "correctAnswer": 0,
+      "explanation": "意味 (いみ: imi) means meaning or sense.",
+      "romaji": "Kono kanji no ___ o shirabete kudasai."
     }
   ]
 };

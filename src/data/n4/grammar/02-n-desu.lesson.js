@@ -24,6 +24,31 @@ export const lesson = {
           "en": "It is because the bus did not come."
         }
       ]
+    },
+    {
+      "title": "2. ～のです vs ～んです & Softening Requests (～んですが)",
+      "content": "• ～んです is the spoken form of ～のです (used in writing, news, and formal speeches).\n• ～んですが... is one of the most useful N4 patterns: it provides background context before asking a question, making a request, or declining gently.",
+      "table": {
+        "headers": ["Word Type", "Present Affirmative", "Present Negative", "Past Affirmative"],
+        "rows": [
+          ["Verb (行く)", "いくんです", "いかないんです", "いったんです"],
+          ["I-adj (忙しい)", "いそがしいんです", "いそがしくないんです", "いそがしかったんです"],
+          ["Na-adj (暇)", "ひまなんです", "ひまじゃないんです", "ひまだったんです"],
+          ["Noun (病気)", "びょうきなんです", "びょうきじゃないんです", "びょうきだったんです"]
+        ]
+      },
+      "examples": [
+        {
+          "jp": "駅へ 行きたいんですが、 どの バスに 乗れば いいですか。",
+          "romaji": "Eki e ikitai n desu ga, dono basu ni noreba ii desu ka.",
+          "en": "I want to go to the station—which bus should I take?"
+        },
+        {
+          "jp": "すみません、 ちょっと お願いが あるんですが。",
+          "romaji": "Sumimasen, chotto onegai ga aru n desu ga.",
+          "en": "Excuse me, I have a small favor to ask..."
+        }
+      ]
     }
   ],
   "quiz": [
@@ -88,14 +113,7 @@ export const lesson = {
         "Noun + いんです"
       ],
       "correctAnswer": 0,
-      "explanation": "Nouns (and na-adjectives) require な before んです in present affirmative (e.g. 学生なんです).",
-      "romaji": "How do nouns connect to ~n desu?",
-      "romajiOptions": [
-        "Noun + na n desu",
-        "Noun + da n desu",
-        "Noun + n desu",
-        "Noun + in desu"
-      ]
+      "explanation": "Nouns (and na-adjectives) require な before んです in present affirmative (e.g. 学生なんです)."
     },
     {
       "type": "multiple-choice",

@@ -11,7 +11,17 @@ export const lesson = {
   "sections": [
     {
       "title": "1. Conjugating the Ba-form",
-      "content": "• かく → かけば\n• たべる → たべれば\n• する → すれば / くる → くれば\n• やすい → やすければ",
+      "content": "• Group 1 (-u → -eba): かく → かけば / いく → いけば\n• Group 2 (-ru → -reba): たべる → たべれば\n• Group 3: する → すれば / くる → くれば\n• Negative (-ない → -なければ): いかなくてはいけない → いかなければ\n• I-adj (-い → -ければ): やすい → やすければ (Irregular: いい → よければ)\n• Na-adj / Noun: ～なら(ば) / ～であれば\n• ～ば ～ほど: 'The more..., the more...' (練習すればするほど、上手になります).",
+      "table": {
+        "headers": ["Category", "Dictionary / Plain", "～ば Form", "Negative (If not)"],
+        "rows": [
+          ["Group 1", "書く (kaku)", "書けば (kakeba)", "書かなければ"],
+          ["Group 2", "食べる (taberu)", "食べれば (tabereba)", "食べなければ"],
+          ["Group 3", "する / 来る", "すれば / 来れば", "しなければ / 来なければ"],
+          ["I-adj", "安い / いい", "安ければ / よければ", "安くなければ / よくなければ"],
+          ["Na-adj / N", "静か / 学生", "静かなら(ば) / であれば", "静かでなければ"]
+        ]
+      },
       "examples": [
         {
           "jp": "やすければ、かいます。",
@@ -93,14 +103,7 @@ export const lesson = {
         "A general truth"
       ],
       "correctAnswer": 0,
-      "explanation": "If the condition verb is volitional (e.g. going), ～ば cannot be followed by speaker requests/wishes (use ～たら instead).",
-      "romaji": "~ba cannot be used if the result clause expresses speaker volition/wish when subjects are volitional.",
-      "romajiOptions": [
-        "The speaker's wish/volition/request",
-        "A natural law",
-        "A predictable outcome",
-        "A general truth"
-      ]
+      "explanation": "If the condition verb is volitional (e.g. going), ～ば cannot be followed by speaker requests/wishes (use ～たら instead)."
     },
     {
       "type": "word-bank",

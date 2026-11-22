@@ -24,6 +24,26 @@ export const lesson = {
           "en": "Because I have an errand, I will take my leave early."
         }
       ]
+    },
+    {
+      "title": "2. ～んで (Spoken) & ～ので vs ～から",
+      "content": "• ～んで is the casual conversational contraction of ～ので (used with friends and family): 急いでいるんで、またあとで話そう。\n• ～ので vs. ～から: ～から expresses subjective reasons and can be followed by direct commands, invitations, or guesses (危ないから触るな / 寒いから窓を閉めよう). ～ので presents an objective cause and is preferred for polite apologies, requests, and softening explanations.",
+      "table": {
+        "headers": ["Category", "Polite / Neutral (～ので)", "Casual Spoken (～んで)", "Example"],
+        "rows": [
+          ["Verb", "行くので", "行くんで", "時間がないので先に行きます"],
+          ["I-adj", "忙しいので", "忙しいんで", "高いので買いませんでした"],
+          ["Na-adj", "静かなので", "静かなんで", "便利なのでここに住んでいます"],
+          ["Noun", "雨なので", "雨なんで", "日曜日なので店が閉まっています"]
+        ]
+      },
+      "examples": [
+        {
+          "jp": "ちょっと 用事が あるんで、 先に 帰るね。",
+          "romaji": "Chotto youji ga aru n de, saki ni kaeru ne.",
+          "en": "Since I have an errand, I'm heading home first (casual)."
+        }
+      ]
     }
   ],
   "quiz": [
@@ -73,14 +93,7 @@ export const lesson = {
         "Na-adj + い + ので (e.g. 暇いので)"
       ],
       "correctAnswer": 0,
-      "explanation": "Na-adjectives (and nouns) require な before ので in the present affirmative.",
-      "romaji": "How do Na-adjectives connect to ~node?",
-      "romajiOptions": [
-        "Na-adj + na + node",
-        "Na-adj + da + node",
-        "Na-adj + node",
-        "Na-adj + i + node"
-      ]
+      "explanation": "Na-adjectives (and nouns) require な before ので in the present affirmative."
     },
     {
       "type": "multiple-choice",
@@ -93,14 +106,7 @@ export const lesson = {
         "It can only be used by superiors to subordinates"
       ],
       "correctAnswer": 0,
-      "explanation": "～ので sounds milder and more objective than ～から, making it ideal for polite apologies and business interactions.",
-      "romaji": "Why is ~node preferred over ~kara?",
-      "romajiOptions": [
-        "It frames the reason as an objective natural fact",
-        "It is only used with past tense verbs",
-        "It expresses frustration and regret",
-        "It can only be used by superiors to subordinates"
-      ]
+      "explanation": "～ので sounds milder and more objective than ～から, making it ideal for polite apologies and business interactions."
     },
     {
       "type": "word-bank",

@@ -29,6 +29,30 @@ export const lesson = {
           "en": "Ms. Yamada kindly helped me with my homework."
         }
       ]
+    },
+    {
+      "title": "2. Particle Rules (に vs. から) & Politeness Trap",
+      "content": "• ～てもらいます can mark the giver with either に (interpersonal) or から (source/institution, e.g., 会社から資料を送ってもらいました). ～てあげます and ～てくれます take に, NOT から.\n• Social Register Warning: Avoid saying ～てあげます to teachers, bosses, or customers—it sounds condescending, as if bestowing a favor from above. Offer politely with ～ましょうか instead (e.g., お持ちしましょうか = Shall I carry that for you?).\n• ～てやります is only used downward (to younger siblings, pets, or plants).",
+      "table": {
+        "headers": ["Pattern", "Grammatical Subject", "Partner Particle", "Example", "Meaning"],
+        "rows": [
+          ["V-て あげます", "Giver (I / someone)", "Receiver + に", "ともだちに 本を かしてあげました", "I lent a book to my friend"],
+          ["V-て もらいます", "Receiver (I / someone)", "Giver + に / から", "せんせいに なおしてもらいました", "I had the teacher correct it"],
+          ["V-て くれます", "Giver (someone else)", "Receiver + に (me/in-group)", "ははが おべんとうを つくってくれました", "My mother made a bento for me"]
+        ]
+      },
+      "examples": [
+        {
+          "jp": "せんせいに さくぶんを なおしてもらいました。",
+          "romaji": "Sensei ni sakubun o naoshite moraimashita.",
+          "en": "I had the teacher correct my essay."
+        },
+        {
+          "jp": "にもつを おもちしましょうか。",
+          "romaji": "Nimotsu o omochi shimashou ka.",
+          "en": "Shall I carry your luggage for you? (Polite offer instead of ～てあげます)"
+        }
+      ]
     }
   ],
   "quiz": [
@@ -94,7 +118,7 @@ export const lesson = {
     {
       "type": "fill-blank",
       "prompt": "Fill in the blank (\"Mother knit a sweater for me\"): ",
-      "sentence": "母が私にセーターを編んで___。",
+      "sentence": "母が私にセーターを編（あ）んで___。",
       "blankWord": "くれました",
       "options": [
         "くれました",
@@ -112,15 +136,15 @@ export const lesson = {
       "options": [
         "友達が私にプレゼントをくれました",
         "私は妹に宿題を教えてあげました",
-        "田中さんが私に教えてもらいました",
+        "私は友達に写真を撮ってくれました",
         "私は友達に写真を撮ってもらいました"
       ],
       "correctAnswer": 2,
-      "explanation": "「田中さんが私に教えてもらいました」 has mismatched particles and viewpoint. To express Tanaka teaching me, say 「田中さんが私に教えてくれました」 or 「私は田中さんに教えてもらいました」.",
+      "explanation": "「私は友達に写真を撮ってくれました」 is invalid because ～てくれる cannot be used when the speaker (私) is the one doing the favor. Say 「私は友達に写真を撮ってあげました」 or 「友達が私に写真を撮ってくれました」.",
       "romajiOptions": [
         "Tomodachi ga watashi ni purezento o kuremashita",
         "Watashi wa imouto ni shukudai o oshiete agemashita",
-        "Tanaka-san ga watashi ni oshiete moraimashita",
+        "Watashi wa tomodachi ni shashin o totte kuremashita",
         "Watashi wa tomodachi ni shashin o totte moraimashita"
       ]
     }

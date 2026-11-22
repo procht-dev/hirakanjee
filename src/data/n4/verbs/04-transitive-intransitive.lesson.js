@@ -185,6 +185,41 @@ export const lesson = {
         "います。"
       ],
       "explanation": "電気が (the light) + ついて (te-form of つく) + います (is in that state)."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Choose the intentional prepared state (\"The window has been opened [on purpose for fresh air]\"):",
+      "question": "かぜを いれる ために、 まどが ＿＿＿。",
+      "options": [
+        "開けてあります",
+        "開いています",
+        "開きます",
+        "開けます"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Transitive verb + てある (開けてあります) indicates that someone intentionally performed the action and left the resulting state as preparation/purpose.",
+      "romaji": "Kaze o ireru tame ni, mado ga ___.",
+      "romajiOptions": [
+        "akete arimasu",
+        "aite imasu",
+        "akimasu",
+        "akemasu"
+      ]
+    },
+    {
+      "type": "fill-blank",
+      "prompt": "Fill in the intransitive verb: \"Suddenly, all the lights in the room went out.\"",
+      "sentence": "きゅうに へやの でんきが ＿＿＿。",
+      "blankWord": "消えました",
+      "options": [
+        "消えました",
+        "消しました",
+        "消してあります",
+        "止まりました"
+      ],
+      "correctAnswer": 0,
+      "explanation": "消える (kieru) is the intransitive partner of 消す (kesu) and takes subject particle が.",
+      "romaji": "Kyuu ni heya no denki ga ___."
     }
   ]
 };

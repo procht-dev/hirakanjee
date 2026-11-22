@@ -72,7 +72,7 @@ export const lesson = {
             "かく (kaku)",
             "かかない (kakanai)",
             "かいた (kaita)",
-            "かなかかった (kakanakatta)",
+            "かかなかった (kakanakatta)",
             "write"
           ],
           [
@@ -155,6 +155,24 @@ export const lesson = {
             "きた (kita)",
             "こなかった (konakatta)",
             "come"
+          ],
+          [
+            "帰る",
+            "Group 1 (-eru trap)",
+            "かえる (kaeru)",
+            "かえらない (kaeranai)",
+            "かえった (kaetta)",
+            "かえらなかった (kaeranakatta)",
+            "return home"
+          ],
+          [
+            "死ぬ",
+            "Group 1 (-nu)",
+            "しぬ (shinu)",
+            "しなない (shinanai)",
+            "しんだ (shinda)",
+            "しななかった (shinanakatta)",
+            "die"
           ]
         ]
       },
@@ -168,7 +186,7 @@ export const lesson = {
       "question": "高かったので、何も ＿＿＿。",
       "options": [
         "買わなかった",
-        "買わなかったです",
+        "買わないかった",
         "買えなかった",
         "買いたかった"
       ],
@@ -177,7 +195,7 @@ export const lesson = {
       "romaji": "Takakatta node, nani mo ___.",
       "romajiOptions": [
         "kawanakatta",
-        "kawanakatta desu",
+        "kawanaikatta",
         "kaenakatta",
         "kaitakatta"
       ]
@@ -197,8 +215,8 @@ export const lesson = {
       "romaji": "Kyonen Nihon e ___.",
       "romajiOptions": [
         "itta",
-        "ikitata",
-        "ikitatta",
+        "iita",
+        "iitatta",
         "ikita"
       ]
     },
@@ -216,6 +234,41 @@ export const lesson = {
         "たべなかった。"
       ],
       "explanation": "きのうは (yesterday) + なにも (nothing) + たべなかった (did not eat)."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Choose the plain negative (ない形) of the Group 1 '-eru' trap verb 帰る (かえる - to return home):",
+      "question": "今日は まだ 家に ＿＿＿。",
+      "options": [
+        "帰らない",
+        "帰ない",
+        "帰らなかった",
+        "帰れない"
+      ],
+      "correctAnswer": 0,
+      "explanation": "帰る (kaeru) is a Group 1 verb despite ending in -eru, so its Nai-form is 帰らない (kaeranai), NOT 帰ない.",
+      "romaji": "Kyou wa mada ie ni ___.",
+      "romajiOptions": [
+        "kaeranai",
+        "kaenai",
+        "kaeranakatta",
+        "kaerenai"
+      ]
+    },
+    {
+      "type": "fill-blank",
+      "prompt": "Fill in the plain past (た形) of 死ぬ (しぬ - to die):",
+      "sentence": "ペットの 金魚が ＿＿＿。",
+      "blankWord": "死んだ",
+      "options": [
+        "死んだ",
+        "死んた",
+        "死いだ",
+        "死った"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Verbs ending in -ぬ, -ぶ, -む change to -んだ in the Ta-form: 死ぬ → 死んだ (shinda).",
+      "romaji": "Petto no kingyo ga ___."
     }
   ]
 };

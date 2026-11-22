@@ -24,6 +24,31 @@ export const lesson = {
           "en": "This problem is supposed to be simple."
         }
       ]
+    },
+    {
+      "title": "2. ～はずがない (Impossible) & ～はずだったのに",
+      "content": "• ～はずがない / ～はずがありません: Expresses strong logical disbelief ('There is no way X is true!').\n• ～はずだったのに: Expresses regret or surprise when an expectation did not happen ('It was supposed to be X, yet...').\n• Usage Note: Do NOT use ～はずだ for your own deliberate plans (use つもり instead), and avoid using it to lecture superiors about what they 'should' do.",
+      "table": {
+        "headers": ["Pattern", "Nuance", "Example", "Meaning"],
+        "rows": [
+          ["Plain + はずです", "Logical expectation", "もうすぐ 着くはずです", "They should arrive soon"],
+          ["Na-adj な / N の + はずです", "Expected state", "日曜日は 休みの はずです", "Sunday is supposed to be a day off"],
+          ["Plain + はずがありません", "Impossible / No way", "彼が 忘れる はずがありません", "There's no way he would forget"],
+          ["Plain + はずだったのに", "Unmet expectation", "今日 届く はずだったのに…", "It was supposed to arrive today, yet..."]
+        ]
+      },
+      "examples": [
+        {
+          "jp": "そんな ことは あるはずがありません。",
+          "romaji": "Sonna koto wa aru hazu ga arimasen.",
+          "en": "There is no way such a thing could happen."
+        },
+        {
+          "jp": "かれは きょう 来るはずだったのに、来ませんでした。",
+          "romaji": "Kare wa kyou kuru hazu datta noni, kimasen deshita.",
+          "en": "He was supposed to come today, yet he didn't come."
+        }
+      ]
     }
   ],
   "quiz": [
@@ -74,7 +99,6 @@ export const lesson = {
       ],
       "correctAnswer": 1,
       "explanation": "～はず conveys expectation based on objective reasons, schedules, or known premises.",
-      "romaji": "Which expression is based on logical deduction from facts?",
       "romajiOptions": [
         "deshou",
         "hazu",

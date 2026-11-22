@@ -49,6 +49,36 @@ export const lesson = {
             "宅配便",
             "Re-delivery scheduling (~てもらえますか)",
             "明日届けてもらえますか"
+          ],
+          [
+            "No. 06",
+            "駅の案内",
+            "Station transfers & announcements",
+            "次の駅で乗り換えてください"
+          ],
+          [
+            "No. 07",
+            "病院",
+            "Symptoms & medicine instructions",
+            "食後にこの薬を飲んでください"
+          ],
+          [
+            "No. 08",
+            "週末の予定",
+            "Weekend plans & weather",
+            "雨が降ったら中止にします"
+          ],
+          [
+            "No. 09",
+            "買い物",
+            "Shopping, prices & sizes",
+            "もう少し大きいサイズはありますか"
+          ],
+          [
+            "No. 10",
+            "電話の取り次ぎ",
+            "Phone calls & messages",
+            "あとで折り返しお電話します"
           ]
         ]
       },
@@ -60,22 +90,22 @@ export const lesson = {
       "table": null,
       "examples": [
         {
-          "jp": "日光に行ったことがありますか。",
+          "jp": "日光に 行った ことが ありますか。",
           "romaji": "Nikkou ni itta koto ga arimasu ka.",
           "en": "Have you ever been to Nikko?"
         },
         {
-          "jp": "道が混んでいるし、電車で行ったほうがいいですよ。",
+          "jp": "道が 混んでいるし、 電車で 行ったほうが いいですよ。",
           "romaji": "Michi ga konde iru shi, densha de itta hou ga ii desu yo.",
           "en": "The roads are crowded, so you should go by train."
         },
         {
-          "jp": "今度、飲みにいかない？いつ暇？",
+          "jp": "今度、 飲みに いかない？ いつ 暇？",
           "romaji": "Kondo, nomi ni ikanai? Itsu hima?",
           "en": "Shall we go for a drink sometime? When are you free?"
         },
         {
-          "jp": "出ないほうがいいですよ。危ないですから。",
+          "jp": "出ないほうが いいですよ。 危ないですから。",
           "romaji": "Denai hou ga ii desu yo. Abunai desu kara.",
           "en": "You should not go outside. Because it is dangerous."
         }
@@ -84,24 +114,17 @@ export const lesson = {
   ],
   "quiz": [
     {
-      "type": "multiple-choice",
-      "prompt": "In Dialogue 01, what advice did the speaker give regarding traveling to Nikko?",
-      "question": "かねださんは どんな アドバイスを しましたか。",
+      "type": "audio-listening",
+      "prompt": "Listen to the dialogue about traveling to Nikko. What advice does the friend give?",
+      "audioText": "A: 今度の日曜日に日光へ行くんですが、車と電車とどちらがいいですか。 B: 日曜日は道が混んでいるし、駐車場も少ないから、電車で行ったほうがいいですよ。",
       "options": [
-        "電車で行ったほうがいい",
-        "車で行ったほうがいい",
-        "バスで行ったほうがいい",
-        "行かないほうがいい"
+        "Take the train because roads are crowded and parking is limited",
+        "Drive a car because it is faster on Sunday",
+        "Take a highway bus early in the morning",
+        "Wait until next month to visit Nikko"
       ],
       "correctAnswer": 0,
-      "explanation": "The speaker explained that roads are crowded and parking is scarce, so taking the train is better (電車で行ったほうがいいですよ).",
-      "romaji": "Kaneda-san wa donna adobaisu o shimashita ka.",
-      "romajiOptions": [
-        "densha de itta hou ga ii",
-        "kuruma de itta hou ga ii",
-        "basu de itta hou ga ii",
-        "ikanai hou ga ii"
-      ]
+      "explanation": "Speaker B advises: 道が混んでいるし、駐車場も少ないから、電車で行ったほうがいいですよ ('You should go by train')."
     },
     {
       "type": "audio-listening",
@@ -129,6 +152,32 @@ export const lesson = {
       ],
       "correctAnswer": 0,
       "explanation": "～たほうがいい expresses that doing something is the better choice/advice."
+    },
+    {
+      "type": "audio-listening",
+      "prompt": "Listen to the restaurant reservation call. For what time and how many people does the caller reserve?",
+      "audioText": "すみません、今週の土曜日の7時に、4名で予約したいんですが、席は空いていますか。",
+      "options": [
+        "Saturday at 7:00 for 4 people",
+        "Sunday at 7:00 for 4 people",
+        "Saturday at 4:00 for 7 people",
+        "Friday at 6:00 for 2 people"
+      ],
+      "correctAnswer": 0,
+      "explanation": "土曜日の7時に4名で予約したいんですが = 'I would like to reserve for Saturday at 7:00 for 4 people.'"
+    },
+    {
+      "type": "audio-listening",
+      "prompt": "Listen to the safety warning during an earthquake. What should the listener avoid doing?",
+      "audioText": "地震ですね。今は危ないですから、外へ出ないほうがいいですよ。テーブルの下に入ってください。",
+      "options": [
+        "Going outside right now",
+        "Getting under the table",
+        "Turning off the stove",
+        "Checking the radio"
+      ],
+      "correctAnswer": 0,
+      "explanation": "外へ出ないほうがいいですよ = 'You had better not go outside.'"
     }
   ]
 };

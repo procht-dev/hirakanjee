@@ -11,7 +11,7 @@ export const lesson = {
   "sections": [
     {
       "title": "1. The 100 Kanji Challenge Framework",
-      "content": "The N4 Kanji Challenge divides essential N4 kanji into 10 structured sets of 10 questions each.\n\nKey focus points:\n• Contextual Reading: Selecting the correct kanji for hiragana readings embedded in full sentences.\n• Lookalike Distinctions: Distinguishing deceptively similar radicals and components (e.g. 立てる vs. 建てる vs. 健てる; 医者 vs. 臣者; 部屋 vs. 屋部).\n• Transitive / Intransitive Kanji: Recognizing verbs like 集める (gather vt) vs. 集まる (gather vi), 閉める vs. 閉まる.",
+      "content": "The N4 Kanji Challenge divides essential N4 kanji into 10 structured sets of 10 questions each.\n\nKey focus points:\n• Contextual Reading: Selecting the correct kanji for hiragana readings embedded in full sentences.\n• Lookalike Distinctions: Distinguishing deceptively similar radicals and components (e.g. 立てる vs. 建てる; 医 vs. 臣; 使う vs. 便).\n• Transitive / Intransitive Kanji: Recognizing verbs like 集める (gather vt) vs. 集まる (gather vi), 閉める vs. 閉まる.",
       "table": null,
       "examples": [
         {
@@ -197,6 +197,41 @@ export const lesson = {
         "ください。"
       ],
       "explanation": "私の (my) 部屋に (to room) 来るように (to come) 伝えてください (please convey)."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Choose the correct reading for「運ぶ」(to carry/transport):",
+      "question": "重い 荷物を ＿＿＿ました。",
+      "options": [
+        "はこび",
+        "あつみ",
+        "かんがえ",
+        "とおし"
+      ],
+      "correctAnswer": 0,
+      "explanation": "運ぶ is read はこぶ (hakobu: to carry/transport).",
+      "romaji": "Omoi nimotsu o ___mashita.",
+      "romajiOptions": [
+        "hakobi",
+        "atsumi",
+        "kangae",
+        "tooshi"
+      ]
+    },
+    {
+      "type": "fill-blank",
+      "prompt": "Choose the kanji meaning 'borrowed' (貸す vs 借りる):",
+      "sentence": "友だちに 傘を ＿＿＿ました。",
+      "blankWord": "借り",
+      "options": [
+        "借り",
+        "貸し",
+        "運び",
+        "通り"
+      ],
+      "correctAnswer": 0,
+      "explanation": "借りる (かりる) means to borrow (from someone); 貸す (かす) means to lend (to someone).",
+      "romaji": "Tomodachi ni kasa o ___mashita."
     }
   ]
 };

@@ -11,7 +11,7 @@ export const lesson = {
   "sections": [
     {
       "title": "1. Conjugation System for i-Adjectives & na-Adjectives",
-      "content": "In Japanese, adjectives function like descriptive verbs and conjugate for tense and polarity:\n\n• i-Adjectives (い形容詞) end in ~い. Drop ~い to attach suffixes:\n  - Present (+): 寒い (samui: cold)\n  - Present (-): 寒くない (samukunai: not cold)\n  - Past (+): 寒かった (samukatta: was cold)\n  - Past (-): 寒くなかった (samukanakatta: was not cold)\n  - Adverbial (+ Verb): 寒く (samuku: coldly / 寒くなる: become cold)\n\n• na-Adjectives (な形容詞) attach な directly before nouns, and take copula だ/ではない/だった/ではなかった:\n  - Modify Noun: 静かな 部屋 (shizuka na heya: quiet room)\n  - Present (+): 静かだ (shizuka da: is quiet)\n  - Present (-): 静かではない / じゃない (shizuka dewa nai: is not quiet)\n  - Past (+): 静かだった (shizuka datta: was quiet)\n  - Past (-): 静かではなかった (shizuka dewa nakatta: was not quiet)\n  - Adverbial (+ Verb): 静かに (shizuka ni: quietly / 静かにする: be quiet)",
+      "content": "In Japanese, adjectives function like descriptive verbs and conjugate for tense and polarity:\n\n• i-Adjectives (い形容詞) end in ~い. Drop ~い to attach suffixes:\n  - Present (+): 寒い (samui: cold)\n  - Present (-): 寒くない (samukunai: not cold)\n  - Past (+): 寒かった (samukatta: was cold)\n  - Past (-): 寒くなかった (samukunakatta: was not cold)\n  - Adverbial (+ Verb): 寒く (samuku: coldly / 寒くなる: become cold)\n  - Irregular いい (good): Always conjugates from its stem よい → よくない (not good) → よかった (was good) → よくなかった (was not good) → よくなる (become good).\n\n• na-Adjectives (な形容詞) attach な directly before nouns, and take copula だ/ではない/だった/ではなかった:\n  - Modify Noun: 静かな 部屋 (shizuka na heya: quiet room)\n  - Present (+): 静かだ (shizuka da: is quiet)\n  - Present (-): 静かではない / じゃない (shizuka dewa nai: is not quiet)\n  - Past (+): 静かだった (shizuka datta: was quiet)\n  - Past (-): 静かではなかった (shizuka dewa nakatta: was not quiet)\n  - Adverbial (+ Verb): 静かに (shizuka ni: quietly / 静かにする: be quiet)",
       "table": {
         "headers": [
           "Form",
@@ -40,7 +40,7 @@ export const lesson = {
           ],
           [
             "Past (-)",
-            "寒くなかった (samukanakatta)",
+            "寒くなかった (samukunakatta)",
             "静かではなかった",
             "was not cold / was not quiet"
           ],
@@ -136,6 +136,66 @@ export const lesson = {
             "こい",
             "strong / dark / thick",
             "濃いお茶 (strong green tea)"
+          ],
+          [
+            "眠い",
+            "ねむい",
+            "sleepy",
+            "朝は眠い (sleepy in the morning)"
+          ],
+          [
+            "苦い",
+            "にがい",
+            "bitter",
+            "苦い薬 (bitter medicine)"
+          ],
+          [
+            "辛い",
+            "からい",
+            "spicy / hot",
+            "辛いカレー (spicy curry)"
+          ],
+          [
+            "薄い",
+            "うすい",
+            "thin / weak / pale",
+            "薄い味 (light/weak flavor)"
+          ],
+          [
+            "涼しい",
+            "すずしい",
+            "cool (weather)",
+            "涼しい風 (cool breeze)"
+          ],
+          [
+            "蒸し暑い",
+            "むしあつい",
+            "humid and hot",
+            "蒸し暑い夏 (humid summer)"
+          ],
+          [
+            "優しい",
+            "やさしい",
+            "kind / gentle",
+            "優しい友達 (kind friend)"
+          ],
+          [
+            "素晴らしい",
+            "すばらしい",
+            "wonderful / splendid",
+            "素晴らしい景色 (wonderful view)"
+          ],
+          [
+            "正しい",
+            "ただしい",
+            "correct / right",
+            "正しい答え (correct answer)"
+          ],
+          [
+            "危ない",
+            "あぶない",
+            "dangerous",
+            "危ない場所 (dangerous place)"
           ]
         ]
       },
@@ -222,6 +282,66 @@ export const lesson = {
             "ふべん",
             "inconvenient",
             "交通が不便 (transport is inconvenient)"
+          ],
+          [
+            "簡単[な]",
+            "かんたん",
+            "simple / easy",
+            "簡単な問題 (simple problem)"
+          ],
+          [
+            "自由[な]",
+            "じゆう",
+            "free / unrestricted",
+            "自由な時間 (free time)"
+          ],
+          [
+            "適当[な]",
+            "てきとう",
+            "suitable / appropriate",
+            "適当な大きさ (suitable size)"
+          ],
+          [
+            "丁寧[な]",
+            "ていねい",
+            "polite / careful",
+            "丁寧な言葉 (polite language)"
+          ],
+          [
+            "丈夫[な]",
+            "じょうぶ",
+            "sturdy / healthy",
+            "丈夫な体 (healthy body)"
+          ],
+          [
+            "無理[な]",
+            "むり",
+            "impossible / unreasonable",
+            "無理な計画 (unreasonable plan)"
+          ],
+          [
+            "大事[な]",
+            "だいじ",
+            "important / precious",
+            "大事な約束 (important promise)"
+          ],
+          [
+            "大変[な]",
+            "たいへん",
+            "tough / serious",
+            "大変な仕事 (tough work)"
+          ],
+          [
+            "真っ直ぐ[な]",
+            "まっすぐ",
+            "straight",
+            "真っ直ぐな道 (straight road)"
+          ],
+          [
+            "安心[な]",
+            "あんしん",
+            "relieved / peace of mind",
+            "安心な場所 (reassuring place)"
           ]
         ]
       },
@@ -314,6 +434,41 @@ export const lesson = {
         "にぎやかです。"
       ],
       "explanation": "便利 (べんり: na-adj te-form べんりで) + にぎやかです (is lively)."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Choose the correct past negative form of the irregular adjective いい (good):",
+      "question": "昨日の 天気は あまり ＿＿＿。",
+      "options": [
+        "よくなかったです",
+        "いくなかったです",
+        "いいじゃなかったです",
+        "よかったないです"
+      ],
+      "correctAnswer": 0,
+      "explanation": "いい always conjugates from its stem よい: よくない → よかった → よくなかったです.",
+      "romaji": "Kinou no tenki wa amari ___.",
+      "romajiOptions": [
+        "yokunakatta desu",
+        "ikunakatta desu",
+        "ii ja nakatta desu",
+        "yokatta nai desu"
+      ]
+    },
+    {
+      "type": "fill-blank",
+      "prompt": "Complete the state-change sentence (\"It gradually became cool\"): ",
+      "sentence": "秋になって、だんだん ＿＿＿なりました。",
+      "blankWord": "涼しく",
+      "options": [
+        "涼しく",
+        "涼しに",
+        "涼しい",
+        "涼しかった"
+      ],
+      "correctAnswer": 0,
+      "explanation": "i-adjectives drop い and add く before なる (涼しくなりました = became cool); na-adjectives take に before なる.",
+      "romaji": "Aki ni natte, dandan ___ narimashita."
     }
   ]
 };
