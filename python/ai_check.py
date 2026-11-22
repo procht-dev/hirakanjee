@@ -7,12 +7,18 @@ import os
 import sys
 import io
 import json
+import math
 import base64
 import platform
 import argparse
 from pathlib import Path
 import numpy as np
 from PIL import Image
+
+Image.MAX_IMAGE_PIXELS = 4096 * 4096
+MAX_IMAGE_DIMENSION = 2048
+MAX_BASE64_LENGTH = 5_000_000
+MAX_TARGET_CHAR_LEN = 16
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -22,6 +28,24 @@ if hasattr(sys.stdin, 'reconfigure'):
 _SESSION = None
 _LABELS = None
 _FONT_CACHE = {}
+
+
+def _sanitize_json_value(obj):
+    """Ensure all floats are finite before serializing with allow_nan=False."""
+    if isinstance(obj, float):
+        return obj if math.isfinite(obj) else 0.0
+    if isinstance(obj, np.floating):
+        val = float(obj)
+        return val if math.isfinite(val) else 0.0
+    if isinstance(obj, dict):
+        return {k: _sanitize_json_value(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_sanitize_json_value(v) for v in obj]
+    return obj
+
+
+def _json_dumps(obj, **kwargs):
+    return json.dumps(_sanitize_json_value(obj), allow_nan=False, **kwargs)
 
 def find_japanese_font(size=72):
     """Find and cache a readable Japanese system font across Windows, macOS, and Linux."""
@@ -36,7 +60,7 @@ def find_japanese_font(size=72):
         fonts_dir = os.path.join(os.environ.get('WINDIR', 'C:/Windows'), 'Fonts')
         candidates = [
             os.path.join(fonts_dir, name)
-            for name in ('meiryo.ttc', 'YuGothM.ttc', 'YuGothR.ttc', 'msgothic.ttc', 'msmincho.ttc', 'arial.ttf')
+            for name in ('meiryo.ttc', 'YuGothM.ttc', 'YuGothR.ttc', 'msgothic.ttc', 'msmincho.ttc')
         ]
     elif system == 'Darwin':
         candidates = [
@@ -97,15 +121,38 @@ def _crop_and_center_array(arr, target_size=(64, 64), threshold=25.0):
     pil_square = Image.fromarray(np.uint8(np.clip(square, 0, 255)))
     return pil_square.resize(target_size, Image.Resampling.BILINEAR)
 
-def _open_image_source(image_path=None, image_b64=None):
+def _convert_loaded_to_grayscale(img):
+    """Validate image dimensions and return an independent grayscale Image."""
+    if img.width < 1 or img.height < 1 or img.width > MAX_IMAGE_DIMENSION or img.height > MAX_IMAGE_DIMENSION:
+        raise ValueError(
+            f"Image dimensions ({img.width}x{img.height}) exceed maximum allowed ({MAX_IMAGE_DIMENSION}x{MAX_IMAGE_DIMENSION})"
+        )
+    img.load()
+    if img.mode == 'RGBA':
+        bg = Image.new('RGB', img.size, (255, 255, 255))
+        bg.paste(img, mask=img.split()[3])
+        return bg.convert('L')
+    if img.mode != 'L':
+        return img.convert('L')
+    return img.copy()
+
+def _open_image_source(image_path=None, image_b64=None, allow_path=True):
     """Open an image either from an in-memory base64/data-URL payload or a file path."""
-    if image_b64:
+    if image_b64 is not None:
+        if not isinstance(image_b64, str) or not image_b64.strip():
+            raise ValueError("Invalid base64 image payload")
+        if len(image_b64) > MAX_BASE64_LENGTH:
+            raise ValueError("Base64 image payload exceeds maximum allowed size")
         payload = image_b64.split(',', 1)[1] if ',' in image_b64 else image_b64
-        raw_bytes = base64.b64decode(payload)
-        return Image.open(io.BytesIO(raw_bytes))
+        raw_bytes = base64.b64decode(payload, validate=True)
+        with Image.open(io.BytesIO(raw_bytes)) as img:
+            return _convert_loaded_to_grayscale(img)
+    if not allow_path:
+        raise ValueError("Local file path input is disallowed; provide image_b64")
     if not image_path:
         raise ValueError("No image path or image_b64 provided")
-    return Image.open(image_path)
+    with Image.open(image_path) as img:
+        return _convert_loaded_to_grayscale(img)
 
 def get_model_and_labels():
     global _SESSION, _LABELS
@@ -125,13 +172,14 @@ def get_model_and_labels():
             _LABELS = json.load(f)
             
         opts = ort.SessionOptions()
+        opts.log_severity_level = 3
         opts.inter_op_num_threads = 2
         opts.intra_op_num_threads = 2
         _SESSION = ort.InferenceSession(str(model_path), sess_options=opts, providers=['CPUExecutionProvider'])
         
     return _SESSION, _LABELS
 
-def preprocess_canvas_image(image_path=None, target_size=(64, 64), image_b64=None):
+def preprocess_canvas_image(image_path=None, target_size=(64, 64), image_b64=None, allow_path=True):
     """
     Preprocess drawn canvas image from Electron:
     1. Load image (supports transparent RGBA, RGB, or L) from path or base64 payload.
@@ -141,22 +189,17 @@ def preprocess_canvas_image(image_path=None, target_size=(64, 64), image_b64=Non
     5. Resize to model target_size.
     6. Normalize to [0.0, 1.0].
     """
-    img = _open_image_source(image_path=image_path, image_b64=image_b64)
-    
-    # Handle RGBA with transparency
-    if img.mode == 'RGBA':
-        # Create white background canvas
-        bg = Image.new('RGB', img.size, (255, 255, 255))
-        bg.paste(img, mask=img.split()[3])
-        img = bg.convert('L')
-    elif img.mode != 'L':
-        img = img.convert('L')
-        
+    img = _open_image_source(image_path=image_path, image_b64=image_b64, allow_path=allow_path)
     arr = np.array(img, dtype=np.float32)
-    
-    # The canvas in React usually has white background (255) and black stroke (0).
-    # If the image is mostly light (>128 mean), invert it so strokes are white (>0) on black (0).
-    if np.mean(arr) > 128:
+
+    # Sample border/corner pixels to detect background polarity robustly even for dense drawings
+    h, w = arr.shape
+    if h >= 2 and w >= 2:
+        border_pixels = np.concatenate([arr[0, :], arr[-1, :], arr[:, 0], arr[:, -1]])
+        bg_estimate = float(np.median(border_pixels))
+    else:
+        bg_estimate = float(np.mean(arr))
+    if bg_estimate > 128.0:
         arr = 255.0 - arr
         
     resized = _crop_and_center_array(arr, target_size=target_size, threshold=25.0)
@@ -188,17 +231,24 @@ def evaluate_structural_similarity(input_tensor, target_char):
     Applies bbox-centered alignment matching preprocess_canvas_image and stricter thresholds for lookalike pairs.
     """
     from PIL import ImageDraw, ImageFilter
-    user_img = Image.fromarray((input_tensor[0, 0] * 255).astype(np.uint8))
+    if not target_char or not isinstance(target_char, str):
+        return False, 0.0, 0.0
+    safe_target = target_char.strip()[:MAX_TARGET_CHAR_LEN]
+    if not safe_target:
+        return False, 0.0, 0.0
 
     font = find_japanese_font(72)
-    render_w = max(160, 96 * max(1, len(target_char)) + 48)
+    if font is None:
+        # Never grade against Pillow's missing-glyph tofu box (□)
+        return False, 0.0, 0.0
+
+    user_img = Image.fromarray((input_tensor[0, 0] * 255).astype(np.uint8))
+
+    render_w = max(160, 96 * max(1, len(safe_target)) + 48)
     render_h = 160
     raw_ref = Image.new('L', (render_w, render_h), 0)
     draw = ImageDraw.Draw(raw_ref)
-    if font:
-        draw.text((24, 24), target_char, fill=255, font=font)
-    else:
-        draw.text((16, 16), target_char, fill=255)
+    draw.text((24, 24), safe_target, fill=255, font=font)
 
     ref_arr = np.array(raw_ref, dtype=np.float32)
     ref_centered = _crop_and_center_array(ref_arr, target_size=(64, 64), threshold=20.0)
@@ -232,11 +282,20 @@ def evaluate_structural_similarity(input_tensor, target_char):
         
     return is_match, score, min(0.98, max(0.40, iou * 1.6))
 
-def grade_image(image_path=None, target_char=None, script=None, image_b64=None):
+def grade_image(image_path=None, target_char=None, script=None, image_b64=None, allow_path=True):
     """
     Grades an input image against a target character or finds the best character match.
     Applies script masking so Hiragana drawings are evaluated within Hiragana, Kanji within Kanji, etc.
     """
+    if target_char is not None:
+        if not isinstance(target_char, str):
+            return {
+                "error": "Invalid target character.",
+                "identity": None,
+                "quality": {"percent": 0.0}
+            }
+        target_char = target_char.strip()[:MAX_TARGET_CHAR_LEN] or None
+
     try:
         session, labels_meta = get_model_and_labels()
     except Exception as e:
@@ -254,6 +313,7 @@ def grade_image(image_path=None, target_char=None, script=None, image_b64=None):
             image_path=image_path,
             target_size=(64, 64),
             image_b64=image_b64,
+            allow_path=allow_path,
         )
     except Exception as e:
         return {
@@ -278,15 +338,16 @@ def grade_image(image_path=None, target_char=None, script=None, image_b64=None):
             "message": "No character detected. Please draw on the pad before grading."
         }
         
-    target = target_char.strip() if target_char else None
+    target = target_char if target_char else None
     
     # Auto-infer script from target if not explicitly passed
     if not script and target:
-        if '\u3040' <= target[0] <= '\u309f':
+        ch = target[0]
+        if '\u3040' <= ch <= '\u309f':
             script = 'hiragana'
-        elif '\u30a0' <= target[0] <= '\u30ff':
+        elif '\u30a0' <= ch <= '\u30ff':
             script = 'katakana'
-        elif '\u4e00' <= target[0] <= '\u9fff':
+        elif ch == '\u3005' or '\u3400' <= ch <= '\u4dbf' or '\u4e00' <= ch <= '\u9fff':
             script = 'kanji'
             
     # Run CNN inference
@@ -301,7 +362,7 @@ def grade_image(image_path=None, target_char=None, script=None, image_b64=None):
         hira_mask = np.array([('\u3040' <= c <= '\u309f') for c in chars])
         masked_logits[0, ~hira_mask] = -1e9
     elif script == 'kanji':
-        kanji_mask = np.array([('\u4e00' <= c <= '\u9fff') for c in chars])
+        kanji_mask = np.array([(c == '\u3005' or '\u3400' <= c <= '\u4dbf' or '\u4e00' <= c <= '\u9fff') for c in chars])
         masked_logits[0, ~kanji_mask] = -1e9
         
     probs = softmax(masked_logits)[0]
@@ -322,6 +383,13 @@ def grade_image(image_path=None, target_char=None, script=None, image_b64=None):
         target = pred_char
         
     is_target_in_vocab = bool(target) and len(target) == 1 and (target in char_to_id)
+
+    if (not is_target_in_vocab or script == 'katakana') and find_japanese_font(72) is None:
+        return {
+            "error": "No Japanese font available for structural character grading.",
+            "identity": None,
+            "quality": {"percent": 0.0}
+        }
     
     # Structural similarity evaluation against target template
     struct_match, struct_score, struct_conf = (False, 0.0, 0.0)
@@ -432,47 +500,55 @@ def run_worker():
     except Exception:
         pass
 
-    for raw_line in sys.stdin:
-        line = raw_line.strip()
-        if not line:
-            continue
+    try:
+        for raw_line in sys.stdin:
+            line = raw_line.strip()
+            if not line:
+                continue
 
-        req_id = None
-        try:
-            req = json.loads(line)
-            req_id = req.get('id')
-            cmd = req.get('command', 'grade')
+            req_id = None
+            try:
+                req = json.loads(line)
+                if not isinstance(req, dict):
+                    raise ValueError("Worker request must be a JSON object")
+                req_id = req.get('id')
+                cmd = req.get('command', 'grade')
 
-            if cmd == 'ping':
-                session, labels = get_model_and_labels()
+                if cmd == 'ping':
+                    session, labels = get_model_and_labels()
+                    resp = {
+                        "id": req_id,
+                        "status": "ready",
+                        "num_classes": labels["num_classes"],
+                    }
+                elif cmd == 'shutdown':
+                    resp = {"id": req_id, "status": "bye"}
+                    sys.stdout.write(_json_dumps(resp, ensure_ascii=False) + '\n')
+                    sys.stdout.flush()
+                    break
+                else:
+                    if req.get('image') is not None:
+                        raise ValueError("Local image_path is not allowed in worker mode; use image_b64")
+                    resp = grade_image(
+                        image_path=None,
+                        target_char=req.get('target'),
+                        script=req.get('script'),
+                        image_b64=req.get('image_b64'),
+                        allow_path=False,
+                    )
+                    resp["id"] = req_id
+            except Exception as e:
                 resp = {
                     "id": req_id,
-                    "status": "ready",
-                    "num_classes": labels["num_classes"],
+                    "error": str(e),
+                    "identity": None,
+                    "quality": {"percent": 0.0},
                 }
-            elif cmd == 'shutdown':
-                resp = {"id": req_id, "status": "bye"}
-                sys.stdout.write(json.dumps(resp, ensure_ascii=False) + '\n')
-                sys.stdout.flush()
-                break
-            else:
-                resp = grade_image(
-                    image_path=req.get('image'),
-                    target_char=req.get('target'),
-                    script=req.get('script'),
-                    image_b64=req.get('image_b64'),
-                )
-                resp["id"] = req_id
-        except Exception as e:
-            resp = {
-                "id": req_id,
-                "error": str(e),
-                "identity": None,
-                "quality": {"percent": 0.0},
-            }
 
-        sys.stdout.write(json.dumps(resp, ensure_ascii=False) + '\n')
-        sys.stdout.flush()
+            sys.stdout.write(_json_dumps(resp, ensure_ascii=False) + '\n')
+            sys.stdout.flush()
+    except BrokenPipeError:
+        pass
 
 def main():
     parser = argparse.ArgumentParser(description="Japanese Character AI Grader")
@@ -490,10 +566,10 @@ def main():
     
     if args.command == 'grade':
         res = grade_image(args.image, target_char=args.target, script=args.script)
-        print(json.dumps(res, ensure_ascii=False, indent=2))
+        print(_json_dumps(res, ensure_ascii=False, indent=2))
     elif args.command == 'test':
         session, labels = get_model_and_labels()
-        print(json.dumps({
+        print(_json_dumps({
             "status": "ready",
             "num_classes": labels["num_classes"],
             "classes_sample": labels["chars"][:10],

@@ -17,18 +17,50 @@ const DEFAULT_SETTINGS = {
   selectedWebVoice: '',
 };
 
+const VOICEVOX_FETCH_TIMEOUT_MS = 5000;
+
+function clampNumber(value, min, max, fallback) {
+  const num = Number(value);
+  if (!Number.isFinite(num)) return fallback;
+  return Math.max(min, Math.min(max, num));
+}
+
+function normalizeLoopbackVoicevoxUrl(rawUrl) {
+  if (typeof rawUrl !== 'string' || !rawUrl.trim()) {
+    return DEFAULT_SETTINGS.voicevoxUrl;
+  }
+  const parsed = new URL(rawUrl.trim());
+  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+    throw new Error('VOICEVOX URL must use http or https');
+  }
+  const host = parsed.hostname.toLowerCase();
+  if (host !== '127.0.0.1' && host !== 'localhost' && host !== '::1' && host !== '[::1]') {
+    throw new Error('VOICEVOX URL must point to a loopback host (127.0.0.1 or localhost)');
+  }
+  const port = parsed.port ? Number(parsed.port) : (parsed.protocol === 'https:' ? 443 : 80);
+  if (port >= 8080 && port <= 8089) {
+    throw new Error('VOICEVOX URL cannot target local LLM server ports (8080-8089)');
+  }
+  const cleanPath = parsed.pathname.replace(/\/+$/, '');
+  return `${parsed.origin}${cleanPath}`;
+}
+
 class JapaneseAudioPlayer {
   constructor() {
     this.voice = null;
     this.allVoices = [];
     this.currentAudio = null;
     this.currentAudioUrl = null;
+    this.playbackSeq = 0;
+    this.activeController = null;
     this.isSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
     this.settings = this.loadSettings();
 
     if (this.isSupported) {
       this.initVoice();
-      if (window.speechSynthesis.onvoiceschanged !== undefined) {
+      if (typeof window.speechSynthesis.addEventListener === 'function') {
+        window.speechSynthesis.addEventListener('voiceschanged', () => this.initVoice());
+      } else if (window.speechSynthesis.onvoiceschanged !== undefined) {
         window.speechSynthesis.onvoiceschanged = () => this.initVoice();
       }
     }
@@ -38,7 +70,10 @@ class JapaneseAudioPlayer {
     try {
       const saved = localStorage.getItem('hirakanjee_voice_settings');
       if (saved) {
-        return { ...DEFAULT_SETTINGS, ...JSON.parse(saved) };
+        const merged = { ...DEFAULT_SETTINGS, ...JSON.parse(saved) };
+        merged.rate = clampNumber(merged.rate, 0.4, 2.0, DEFAULT_SETTINGS.rate);
+        merged.pitch = clampNumber(merged.pitch, 0.5, 2.0, DEFAULT_SETTINGS.pitch);
+        return merged;
       }
     } catch (e) {
       console.warn('Could not read voice settings from localStorage:', e);
@@ -47,7 +82,10 @@ class JapaneseAudioPlayer {
   }
 
   saveSettings(newSettings) {
-    this.settings = { ...this.settings, ...newSettings };
+    const merged = { ...this.settings, ...newSettings };
+    merged.rate = clampNumber(merged.rate, 0.4, 2.0, DEFAULT_SETTINGS.rate);
+    merged.pitch = clampNumber(merged.pitch, 0.5, 2.0, DEFAULT_SETTINGS.pitch);
+    this.settings = merged;
     if (newSettings.selectedWebVoice !== undefined) {
       this.initVoice();
     }
@@ -114,7 +152,8 @@ class JapaneseAudioPlayer {
     const controller = new AbortController();
     const id = setTimeout(() => controller.abort(), 1200);
     try {
-      const res = await fetch(`${url.replace(/\/+$/, '')}/version`, {
+      const baseUrl = normalizeLoopbackVoicevoxUrl(url);
+      const res = await fetch(`${baseUrl}/version`, {
         signal: controller.signal,
       });
       return res.ok;
@@ -151,29 +190,46 @@ class JapaneseAudioPlayer {
       this.settings.pitch !== DEFAULT_SETTINGS.pitch;
 
     return {
-      rate: options.rate ?? (hasCustomRate ? this.settings.rate : personaMod.rate),
-      pitch: options.pitch ?? (hasCustomPitch ? this.settings.pitch : personaMod.pitch),
+      rate: clampNumber(options.rate ?? (hasCustomRate ? this.settings.rate : personaMod.rate), 0.4, 2.0, DEFAULT_SETTINGS.rate),
+      pitch: clampNumber(options.pitch ?? (hasCustomPitch ? this.settings.pitch : personaMod.pitch), 0.5, 2.0, DEFAULT_SETTINGS.pitch),
     };
   }
 
   async speakVoicevox(text, options = {}) {
-    const url = (options.voicevoxUrl || this.settings.voicevoxUrl || 'http://127.0.0.1:50021').replace(/\/+$/, '');
-    const speaker = options.speaker || this.settings.voicevoxSpeaker || 3;
+    if (!text) return false;
 
+    this.stop();
+    const seq = this.playbackSeq;
+    const controller = new AbortController();
+    this.activeController = controller;
+
+    let audioUrl = null;
     try {
-      this.stop();
+      const baseUrl = normalizeLoopbackVoicevoxUrl(
+        options.voicevoxUrl ?? this.settings.voicevoxUrl ?? DEFAULT_SETTINGS.voicevoxUrl
+      );
+      const speakerNum = Number(options.speaker ?? this.settings.voicevoxSpeaker ?? DEFAULT_SETTINGS.voicevoxSpeaker);
+      const speaker = Number.isInteger(speakerNum) && speakerNum >= 0 ? speakerNum : DEFAULT_SETTINGS.voicevoxSpeaker;
 
       // Step 1: Request audio query synthesis params
-      const queryRes = await fetch(
-        `${url}/audio_query?text=${encodeURIComponent(text)}&speaker=${speaker}`,
-        { method: 'POST', headers: { accept: 'application/json' } }
-      );
+      const queryTimer = setTimeout(() => controller.abort(), VOICEVOX_FETCH_TIMEOUT_MS);
+      let queryRes;
+      try {
+        queryRes = await fetch(
+          `${baseUrl}/audio_query?text=${encodeURIComponent(text)}&speaker=${speaker}`,
+          { method: 'POST', headers: { accept: 'application/json' }, signal: controller.signal }
+        );
+      } finally {
+        clearTimeout(queryTimer);
+      }
 
+      if (seq !== this.playbackSeq) return false;
       if (!queryRes.ok) {
         throw new Error(`VOICEVOX audio_query failed with status ${queryRes.status}`);
       }
 
       const queryJson = await queryRes.json();
+      if (seq !== this.playbackSeq) return false;
 
       // Apply effective speed / pitch modifiers honoring persona preset
       const effectiveParams = this.resolveEffectiveSpeechParams(options);
@@ -181,21 +237,37 @@ class JapaneseAudioPlayer {
       queryJson.pitchScale = effectiveParams.pitch - 1.0;
 
       // Step 2: Request synthesized WAV audio binary
-      const synthRes = await fetch(`${url}/synthesis?speaker=${speaker}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          accept: 'audio/wav',
-        },
-        body: JSON.stringify(queryJson),
-      });
+      const synthTimer = setTimeout(() => controller.abort(), VOICEVOX_FETCH_TIMEOUT_MS);
+      let synthRes;
+      try {
+        synthRes = await fetch(`${baseUrl}/synthesis?speaker=${speaker}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            accept: 'audio/wav',
+          },
+          body: JSON.stringify(queryJson),
+          signal: controller.signal,
+        });
+      } finally {
+        clearTimeout(synthTimer);
+      }
 
+      if (seq !== this.playbackSeq) return false;
       if (!synthRes.ok) {
         throw new Error(`VOICEVOX synthesis failed with status ${synthRes.status}`);
       }
 
       const audioBlob = await synthRes.blob();
-      const audioUrl = URL.createObjectURL(audioBlob);
+      if (seq !== this.playbackSeq) return false;
+
+      audioUrl = URL.createObjectURL(audioBlob);
+      if (seq !== this.playbackSeq) {
+        URL.revokeObjectURL(audioUrl);
+        audioUrl = null;
+        return false;
+      }
+
       const audio = new Audio(audioUrl);
       this.currentAudio = audio;
       this.currentAudioUrl = audioUrl;
@@ -204,7 +276,9 @@ class JapaneseAudioPlayer {
         if (this.currentAudioUrl === audioUrl) {
           this.currentAudioUrl = null;
         }
-        URL.revokeObjectURL(audioUrl);
+        try {
+          URL.revokeObjectURL(audioUrl);
+        } catch (e) {}
         if (this.currentAudio === audio) {
           this.currentAudio = null;
         }
@@ -215,11 +289,23 @@ class JapaneseAudioPlayer {
       await audio.play();
       return true;
     } catch (err) {
+      if (audioUrl && this.currentAudioUrl !== audioUrl) {
+        try {
+          URL.revokeObjectURL(audioUrl);
+        } catch (e) {}
+      }
+      if (seq !== this.playbackSeq) {
+        return false;
+      }
       console.warn('VOICEVOX audio failed or server offline. Falling back to Web Speech:', err.message);
       this.stop();
       // Seamless graceful fallback
       this.speakWebSpeech(text, options);
       return false;
+    } finally {
+      if (this.activeController === controller) {
+        this.activeController = null;
+      }
     }
   }
 
@@ -268,6 +354,13 @@ class JapaneseAudioPlayer {
   }
 
   stop() {
+    this.playbackSeq += 1;
+    if (this.activeController) {
+      try {
+        this.activeController.abort();
+      } catch (e) {}
+      this.activeController = null;
+    }
     if (this.currentAudio) {
       try {
         this.currentAudio.onended = null;

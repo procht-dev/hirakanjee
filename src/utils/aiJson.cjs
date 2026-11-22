@@ -83,6 +83,7 @@ function extractJsonFromLLM(rawText, expectArray = false) {
 function sanitizeAiField(text) {
   if (typeof text !== 'string') return '';
   return text
+    .replace(/<\/?[a-zA-Z][^>]*>/g, '')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&mdash;/g, '—')
@@ -90,7 +91,6 @@ function sanitizeAiField(text) {
     .replace(/&amp;/g, '&')
     .replace(/&quot;/g, '"')
     .replace(/&#39;|&apos;/g, "'")
-    .replace(/<[^>]+>/g, '')
     .replace(/::[a-z0-9_.-]+::/gi, '')
     .trim();
 }

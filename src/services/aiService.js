@@ -6,6 +6,9 @@
 
 import { AI_CONFIG } from '../config/aiConfig.js';
 import { getLearningQuizForLesson } from '../data/n5/learningQuizEngine.js';
+import aiJsonUtils from '../utils/aiJson.cjs';
+
+const { sanitizeAiField } = aiJsonUtils;
 
 function withTimeout(promise, timeoutMs, message) {
   let timerId = null;
@@ -58,7 +61,11 @@ export const aiService = {
 
     try {
       if (window.ai && typeof window.ai.checkSentence === 'function') {
-        const result = await window.ai.checkSentence(cleanInput, targetLevel);
+        const result = await withTimeout(
+          window.ai.checkSentence(cleanInput, targetLevel),
+          14000,
+          'AI sentence check timeout'
+        );
         if (result && !result.error) {
           return result;
         }
@@ -76,28 +83,15 @@ export const aiService = {
    * Can be modified or expanded in future iterations.
    */
   async explainQuizMistake({ prompt, selectedOption, correctOption, explanation, category }) {
-    const cleanString = (str) => {
-      if (!str || typeof str !== 'string') return '';
-      return str
-        .replace(/&lt;/g, '<')
-        .replace(/&gt;/g, '>')
-        .replace(/&mdash;/g, '—')
-        .replace(/&amp;/g, '&')
-        .replace(/&quot;/g, '"')
-        .replace(/&apos;/g, "'")
-        .replace(/<[^>]+>/g, '')
-        .trim();
-    };
-
     try {
       if (window.ai && typeof window.ai.explainMistake === 'function') {
         const result = await withTimeout(
           window.ai.explainMistake({
-            prompt: cleanString(prompt),
-            selectedOption: cleanString(selectedOption),
-            correctOption: cleanString(correctOption),
-            explanation: cleanString(explanation),
-            category: cleanString(category),
+            prompt: sanitizeAiField(prompt),
+            selectedOption: sanitizeAiField(selectedOption),
+            correctOption: sanitizeAiField(correctOption),
+            explanation: sanitizeAiField(explanation),
+            category: sanitizeAiField(category),
           }),
           14000,
           'AI explain timeout'
@@ -105,10 +99,10 @@ export const aiService = {
 
         if (result && !result.error && result.explanation) {
           return {
-            title: cleanString(result.title) || 'AI Coach Breakdown',
-            explanation: cleanString(result.explanation),
-            tip: cleanString(result.tip) || `Keep in mind: "${cleanString(correctOption)}" is the standard form.`,
-            nextStep: cleanString(result.nextStep) || 'Practice pronouncing the sentence out loud to solidify the pattern.',
+            title: sanitizeAiField(result.title) || 'AI Coach Breakdown',
+            explanation: sanitizeAiField(result.explanation),
+            tip: sanitizeAiField(result.tip) || `Keep in mind: "${sanitizeAiField(correctOption)}" is the standard form.`,
+            nextStep: sanitizeAiField(result.nextStep) || 'Practice pronouncing the sentence out loud to solidify the pattern.',
           };
         }
       }
@@ -117,9 +111,9 @@ export const aiService = {
     }
 
     // High-quality pedagogical fallback response
-    const cleanSel = cleanString(selectedOption);
-    const cleanCorr = cleanString(correctOption);
-    const cleanExpl = cleanString(explanation);
+    const cleanSel = sanitizeAiField(selectedOption);
+    const cleanCorr = sanitizeAiField(correctOption);
+    const cleanExpl = sanitizeAiField(explanation);
 
     const isPronunciation = (category || '').toLowerCase().includes('pronunciation') || (prompt || '').toLowerCase().includes('pronunciation');
 
@@ -153,11 +147,15 @@ export const aiService = {
   async sendChatMessage({ scenarioId, history = [], userMessage }) {
     try {
       if (window.ai && typeof window.ai.chat === 'function') {
-        const result = await window.ai.chat({
-          scenarioId,
-          history,
-          userMessage,
-        });
+        const result = await withTimeout(
+          window.ai.chat({
+            scenarioId,
+            history,
+            userMessage,
+          }),
+          14000,
+          'AI chat timeout'
+        );
         if (result && !result.error) {
           return result;
         }
@@ -205,7 +203,8 @@ export const aiService = {
           'AI quiz gen timeout'
         );
 
-        if (Array.isArray(result) && result.length >= 3) {
+        const minRequired = Math.min(3, Math.max(1, Math.trunc(Number(count) || 8)));
+        if (Array.isArray(result) && result.length >= minRequired) {
           return result.map((q, idx) => ({
             ...q,
             instanceId: `${lesson.id}-ai-${idx}-${Date.now()}`,
@@ -248,27 +247,113 @@ export function generateFallbackAnalysis(input, targetLevel = 'N5') {
     };
   }
 
-  // Known particles
+  // Known particles with boundary-aware matching to avoid kana substring false positives
+  // (e.g. おはよう, かきます, ねこ, ともだち).
+  const nounPrev = '(?:[\\u4e00-\\u9fff\\u3400-\\u4dbf\\u3005\\u30a0-\\u30ff0-9A-Za-z]|これ|それ|あれ|どれ|ここ|そこ|あそこ|どこ|わたし|あなた|かれ|かのじょ|みんな|ともだち|がっこう|えき|うち|いえ|にほん|きょう|あした|きのう|まいにち|だれ|なに|いつ)';
   const particles = [
-    { p: 'は', romaji: 'wa', role: 'Topic Marker', desc: 'Identifies the overarching topic of the sentence.' },
-    { p: 'が', romaji: 'ga', role: 'Subject / Identifier Marker', desc: 'Emphasizes the specific subject or target of like/need.' },
-    { p: 'を', romaji: 'o', role: 'Direct Object Marker', desc: 'Marks the item directly receiving the action of the verb.' },
-    { p: 'に', romaji: 'ni', role: 'Target / Specific Time / Destination', desc: 'Indicates specific time, arrival point, or indirect object.' },
-    { p: 'で', romaji: 'de', role: 'Location of Action / Means / Tool', desc: 'Marks where an action occurs, or the method used.' },
-    { p: 'へ', romaji: 'e', role: 'Directional Marker', desc: 'Points in the direction of movement (towards a place).' },
-    { p: 'と', romaji: 'to', role: 'Accompaniment / Complete Listing ("and", "with")', desc: 'Connects nouns exhaustively or indicates accompaniment.' },
-    { p: 'も', romaji: 'mo', role: 'Inclusion ("also", "too")', desc: 'Replaces は or を to indicate similar inclusion.' },
-    { p: 'から', romaji: 'kara', role: 'Starting Point / Reason', desc: 'Marks the starting time/place or states a reason ("because").' },
-    { p: 'まで', romaji: 'made', role: 'Endpoint ("until", "up to")', desc: 'Marks the boundary time or destination limit.' },
-    { p: 'ので', romaji: 'node', role: 'Polite Reason / Cause ("because", "since")', desc: 'Gives an objective, polite explanation.' },
-    { p: 'か', romaji: 'ka', role: 'Question Marker', desc: 'Turns the statement into a polite inquiry at the end.' },
-    { p: 'ね', romaji: 'ne', role: 'Agreement Seeker ("isn\'t it?")', desc: 'Invites shared confirmation from the listener.' },
-    { p: 'よ', romaji: 'yo', role: 'Information Provider ("you know")', desc: 'Asserts new information emphatically.' },
+    {
+      p: 'は',
+      romaji: 'wa',
+      role: 'Topic Marker',
+      desc: 'Identifies the overarching topic of the sentence.',
+      pattern: new RegExp(`(?:${nounPrev}|に|で|と|も|から|まで)は(?![いよ])`),
+    },
+    {
+      p: 'が',
+      romaji: 'ga',
+      role: 'Subject / Identifier Marker',
+      desc: 'Emphasizes the specific subject or target of like/need.',
+      pattern: new RegExp(`${nounPrev}が`),
+    },
+    {
+      p: 'を',
+      romaji: 'o',
+      role: 'Direct Object Marker',
+      desc: 'Marks the item directly receiving the action of the verb.',
+      pattern: /を/,
+    },
+    {
+      p: 'に',
+      romaji: 'ni',
+      role: 'Target / Specific Time / Destination',
+      desc: 'Indicates specific time, arrival point, or indirect object.',
+      pattern: new RegExp(`${nounPrev}に(?![ほく])`),
+    },
+    {
+      p: 'で',
+      romaji: 'de',
+      role: 'Location of Action / Means / Tool',
+      desc: 'Marks where an action occurs, or the method used.',
+      pattern: new RegExp(`${nounPrev}で(?!す|した|しょう|は)`),
+    },
+    {
+      p: 'へ',
+      romaji: 'e',
+      role: 'Directional Marker',
+      desc: 'Points in the direction of movement (towards a place).',
+      pattern: new RegExp(`${nounPrev}へ`),
+    },
+    {
+      p: 'と',
+      romaji: 'to',
+      role: 'Accompaniment / Complete Listing ("and", "with")',
+      desc: 'Connects nouns exhaustively or indicates accompaniment.',
+      pattern: new RegExp(`${nounPrev}と(?!もだち)`),
+    },
+    {
+      p: 'も',
+      romaji: 'mo',
+      role: 'Inclusion ("also", "too")',
+      desc: 'Replaces は or を to indicate similar inclusion.',
+      pattern: new RegExp(`${nounPrev}も`),
+    },
+    {
+      p: 'から',
+      romaji: 'kara',
+      role: 'Starting Point / Reason',
+      desc: 'Marks the starting time/place or states a reason ("because").',
+      pattern: new RegExp(`(?:${nounPrev}|です|ます|だ|た|ない)から(?!だ)`),
+    },
+    {
+      p: 'まで',
+      romaji: 'made',
+      role: 'Endpoint ("until", "up to")',
+      desc: 'Marks the boundary time or destination limit.',
+      pattern: new RegExp(`${nounPrev}まで`),
+    },
+    {
+      p: 'ので',
+      romaji: 'node',
+      role: 'Polite Reason / Cause ("because", "since")',
+      desc: 'Gives an objective, polite explanation.',
+      pattern: /(?:です|ます|だ|た|ない|な|[ぁ-ん一-龯])ので/,
+    },
+    {
+      p: 'か',
+      romaji: 'ka',
+      role: 'Question Marker',
+      desc: 'Turns the statement into a polite inquiry at the end.',
+      pattern: /(?:(?:です|ます|でした|ました|ません|ませんでした|でしょう|ない|たい|だ)か(?:ね|よ)?|[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9fff]か[？?!]+)[。！？?!]*$/,
+    },
+    {
+      p: 'ね',
+      romaji: 'ne',
+      role: 'Agreement Seeker ("isn\'t it?")',
+      desc: 'Invites shared confirmation from the listener.',
+      pattern: /(?:です|ます|でした|ました|ません|ませんでした|でしょう|だ|ない|たい|いい|よい|よ|わ|そう)ね[。！？?!]*$/,
+    },
+    {
+      p: 'よ',
+      romaji: 'yo',
+      role: 'Information Provider ("you know")',
+      desc: 'Asserts new information emphatically.',
+      pattern: /(?:です|ます|でした|ました|ません|ませんでした|でしょう|だ|ない|たい|いい|よい|わ|の)よ(?:ね)?[。！？?!]*$/,
+    },
   ];
 
   const foundParticles = [];
   particles.forEach((item) => {
-    if (clean.includes(item.p)) {
+    if (item.pattern.test(clean)) {
       foundParticles.push({
         particle: item.p,
         romaji: item.romaji,

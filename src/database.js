@@ -14,6 +14,7 @@ const db = new Database(dbPath);
 // Set up pragmas for performance and enable foreign keys
 db.pragma('journal_mode = WAL');
 db.pragma('foreign_keys = ON');
+db.pragma('busy_timeout = 5000');
 
 // SRS interval definitions in days:
 // 0: New, 1: 4h (0.167d), 2: 8h (0.333d), 3: 1d, 4: 3d, 5: 7d, 6: 14d, 7: 30d, 8: 120d (Burned)
@@ -75,7 +76,7 @@ function initializeDatabase() {
         srs_stage INTEGER NOT NULL DEFAULT 0,
         interval_days REAL NOT NULL DEFAULT 0,
         ease_factor REAL NOT NULL DEFAULT 2.5,
-        next_review_at TEXT NOT NULL DEFAULT (datetime('now')),
+        next_review_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
         last_practiced_at TEXT,
         total_reviews INTEGER NOT NULL DEFAULT 0,
         correct_reviews INTEGER NOT NULL DEFAULT 0,
@@ -93,7 +94,7 @@ function initializeDatabase() {
         char TEXT NOT NULL,
         score REAL NOT NULL,
         is_correct INTEGER NOT NULL,
-        created_at TEXT NOT NULL DEFAULT (datetime('now')),
+        created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
         FOREIGN KEY (user_id) REFERENCES Users(id) ON DELETE CASCADE
       );
     `);
@@ -131,10 +132,26 @@ function initializeDatabase() {
         lesson_id TEXT NOT NULL,
         completed INTEGER NOT NULL DEFAULT 0,
         quiz_score REAL DEFAULT 0,
-        last_studied_at TEXT NOT NULL DEFAULT (datetime('now')),
+        last_studied_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
         PRIMARY KEY (user_id, lesson_id),
         FOREIGN KEY (user_id) REFERENCES Users(id) ON DELETE CASCADE
       );
+    `);
+
+    // Normalize any legacy space-separated SQLite datetime('now') strings to UTC ISO-8601
+    db.exec(`
+      UPDATE CharacterMastery
+      SET next_review_at = replace(next_review_at, ' ', 'T') || 'Z'
+      WHERE length(next_review_at) = 19 AND substr(next_review_at, 11, 1) = ' ';
+      UPDATE CharacterMastery
+      SET last_practiced_at = replace(last_practiced_at, ' ', 'T') || 'Z'
+      WHERE last_practiced_at IS NOT NULL AND length(last_practiced_at) = 19 AND substr(last_practiced_at, 11, 1) = ' ';
+      UPDATE PracticeLogs
+      SET created_at = replace(created_at, ' ', 'T') || 'Z'
+      WHERE length(created_at) = 19 AND substr(created_at, 11, 1) = ' ';
+      UPDATE LessonProgress
+      SET last_studied_at = replace(last_studied_at, ' ', 'T') || 'Z'
+      WHERE length(last_studied_at) = 19 AND substr(last_studied_at, 11, 1) = ' ';
     `);
 
     // Create index on next_review_at for fast SRS queue lookups
@@ -145,11 +162,7 @@ function initializeDatabase() {
     `);
 
     // Ensure default user exists
-    try {
-      db.prepare("INSERT OR IGNORE INTO Users (id, username) VALUES (1, 'default_user')").run();
-    } catch (error) {
-      // Ignore
-    }
+    db.prepare("INSERT OR IGNORE INTO Users (id, username) VALUES (1, 'default_user')").run();
   });
 
   try {
@@ -157,6 +170,7 @@ function initializeDatabase() {
     console.log('Database initialized successfully with SRS tables.');
   } catch (err) {
     console.error('Database initialization failed:', err);
+    throw err;
   }
 }
 
@@ -177,43 +191,6 @@ function recordReview(userId, script, char, score) {
   const getStmt = db.prepare(`
     SELECT * FROM CharacterMastery WHERE user_id = ? AND script = ? AND char = ?
   `);
-  const current = getStmt.get(userId, safeScript, char);
-
-  let newStage = isCorrect ? 1 : 0;
-  let newMastery = Math.round(safeScore);
-  let totalReviews = 1;
-  let correctReviews = isCorrect ? 1 : 0;
-  let intervalDays = SRS_INTERVALS[newStage] ?? 0;
-  let nextReviewDate = new Date(nowMs + intervalDays * 24 * 60 * 60 * 1000).toISOString();
-
-  if (current) {
-    totalReviews = current.total_reviews + 1;
-    correctReviews = current.correct_reviews + (isCorrect ? 1 : 0);
-
-    const existingNextMs = current.next_review_at
-      ? new Date(normalizeTimestamp(current.next_review_at)).getTime()
-      : 0;
-    const isDue = !existingNextMs || Number.isNaN(existingNextMs) || existingNextMs <= nowMs;
-
-    if (isCorrect) {
-      if (isDue) {
-        newStage = Math.min(8, (current.srs_stage || 0) + 1);
-        intervalDays = SRS_INTERVALS[newStage] || 1.0;
-        nextReviewDate = new Date(nowMs + intervalDays * 24 * 60 * 60 * 1000).toISOString();
-      } else {
-        // Early extra practice before scheduled review due time does not fast-forward SRS stage
-        newStage = current.srs_stage || 1;
-        intervalDays = current.interval_days || SRS_INTERVALS[newStage] || 1.0;
-        nextReviewDate = normalizeTimestamp(current.next_review_at) || new Date(existingNextMs).toISOString();
-      }
-      newMastery = Math.min(100, Math.max(current.mastery, Math.round(safeScore * 0.4 + (newStage / 8) * 60)));
-    } else {
-      newStage = Math.max(0, (current.srs_stage || 1) - 2);
-      newMastery = Math.max(0, current.mastery - 12);
-      intervalDays = SRS_INTERVALS[newStage] ?? 0;
-      nextReviewDate = new Date(nowMs + intervalDays * 24 * 60 * 60 * 1000).toISOString();
-    }
-  }
 
   const upsertMastery = db.prepare(`
     INSERT INTO CharacterMastery (
@@ -236,6 +213,44 @@ function recordReview(userId, script, char, score) {
   `);
 
   const transaction = db.transaction(() => {
+    const current = getStmt.get(userId, safeScript, char);
+
+    let newStage = isCorrect ? 1 : 0;
+    let newMastery = Math.round(safeScore);
+    let totalReviews = 1;
+    let correctReviews = isCorrect ? 1 : 0;
+    let intervalDays = SRS_INTERVALS[newStage] ?? 0;
+    let nextReviewDate = new Date(nowMs + intervalDays * 24 * 60 * 60 * 1000).toISOString();
+
+    if (current) {
+      totalReviews = current.total_reviews + 1;
+      correctReviews = current.correct_reviews + (isCorrect ? 1 : 0);
+
+      const existingNextMs = current.next_review_at
+        ? new Date(normalizeTimestamp(current.next_review_at)).getTime()
+        : 0;
+      const isDue = !existingNextMs || Number.isNaN(existingNextMs) || existingNextMs <= nowMs;
+
+      if (isCorrect) {
+        if (isDue) {
+          newStage = Math.min(8, (current.srs_stage || 0) + 1);
+          intervalDays = SRS_INTERVALS[newStage] || 1.0;
+          nextReviewDate = new Date(nowMs + intervalDays * 24 * 60 * 60 * 1000).toISOString();
+        } else {
+          // Early extra practice before scheduled review due time does not fast-forward SRS stage
+          newStage = current.srs_stage || 1;
+          intervalDays = current.interval_days || SRS_INTERVALS[newStage] || 1.0;
+          nextReviewDate = normalizeTimestamp(current.next_review_at) || new Date(existingNextMs).toISOString();
+        }
+        newMastery = Math.min(100, Math.max(current.mastery, Math.round(safeScore * 0.4 + (newStage / 8) * 60)));
+      } else {
+        newStage = Math.max(0, (current.srs_stage || 1) - 2);
+        newMastery = Math.max(0, current.mastery - 12);
+        intervalDays = SRS_INTERVALS[newStage] ?? 0;
+        nextReviewDate = new Date(nowMs + intervalDays * 24 * 60 * 60 * 1000).toISOString();
+      }
+    }
+
     upsertMastery.run(
       userId,
       safeScript,
@@ -257,33 +272,34 @@ function recordReview(userId, script, char, score) {
         ON CONFLICT(user_id, hiragana) DO UPDATE SET mastery = excluded.mastery
       `).run(userId, char, newMastery);
     }
+
+    return {
+      char,
+      script: safeScript,
+      score: safeScore,
+      isCorrect,
+      srsStage: newStage,
+      mastery: newMastery,
+      nextReviewAt: nextReviewDate,
+    };
   });
 
-  transaction();
-
-  return {
-    char,
-    script: safeScript,
-    score: safeScore,
-    isCorrect,
-    srsStage: newStage,
-    mastery: newMastery,
-    nextReviewAt: nextReviewDate,
-  };
+  return transaction.immediate();
 }
 
 /**
  * Retrieves the characters currently due for SRS review (next_review_at <= now).
  */
 function getSRSQueue(userId, limit = 20) {
+  const nowIso = new Date().toISOString();
   const stmt = db.prepare(`
     SELECT script, char, mastery, srs_stage, next_review_at, total_reviews
     FROM CharacterMastery
-    WHERE user_id = ? AND datetime(next_review_at) <= datetime('now')
+    WHERE user_id = ? AND next_review_at <= ?
     ORDER BY next_review_at ASC
     LIMIT ?
   `);
-  return stmt.all(userId, limit);
+  return stmt.all(userId, nowIso, limit);
 }
 
 /**
@@ -305,18 +321,19 @@ function getStats(userId) {
   `);
   const summary = summaryStmt.get(userId) || {};
 
+  const nowIso = new Date().toISOString();
   const dueStmt = db.prepare(`
     SELECT COUNT(*) as due_count
     FROM CharacterMastery
-    WHERE user_id = ? AND datetime(next_review_at) <= datetime('now')
+    WHERE user_id = ? AND next_review_at <= ?
   `);
-  const due = dueStmt.get(userId) || { due_count: 0 };
+  const due = dueStmt.get(userId, nowIso) || { due_count: 0 };
 
-  // Calculate streak in the user's local calendar timezone from PracticeLogs
+  // Calculate streak in the user's local calendar timezone from PracticeLogs (no artificial day cap)
   const streakStmt = db.prepare(`
     SELECT created_at
     FROM PracticeLogs
-    WHERE user_id = ? AND datetime(created_at) >= datetime('now', '-120 days')
+    WHERE user_id = ?
     ORDER BY created_at DESC
   `);
   const todayKey = toLocalDateKey(new Date());
@@ -370,15 +387,16 @@ function getStats(userId) {
  * Returns practice volume by date (last 180 days) for the activity heatmap.
  */
 function getStreakHistory(userId) {
+  const cutoffIso = new Date(Date.now() - 180 * 24 * 60 * 60 * 1000).toISOString();
   const stmt = db.prepare(`
     SELECT created_at, score
     FROM PracticeLogs
-    WHERE user_id = ? AND datetime(created_at) >= datetime('now', '-180 days')
+    WHERE user_id = ? AND created_at >= ?
     ORDER BY created_at ASC
   `);
   const todayKey = toLocalDateKey(new Date());
   const grouped = new Map();
-  for (const row of stmt.all(userId)) {
+  for (const row of stmt.all(userId, cutoffIso)) {
     const dateKey = toLocalDateKey(row.created_at);
     if (!dateKey || (todayKey && dateKey > todayKey)) continue;
     const entry = grouped.get(dateKey) || { date: dateKey, count: 0, totalScore: 0 };
@@ -426,7 +444,16 @@ function getSettings() {
 }
 
 function saveSetting(key, value) {
+  if (!key || typeof key !== 'string') {
+    throw new Error('Invalid setting key');
+  }
+  if (value === undefined) {
+    throw new Error('Setting value cannot be undefined');
+  }
   const valStr = JSON.stringify(value);
+  if (typeof valStr !== 'string' || Buffer.byteLength(valStr, 'utf8') > 512 * 1024) {
+    throw new Error('Setting value exceeds maximum allowed size');
+  }
   const stmt = db.prepare(`
     INSERT INTO UserSettings (key, value) VALUES (?, ?)
     ON CONFLICT(key) DO UPDATE SET value = excluded.value
@@ -519,37 +546,40 @@ function setCharLearned(userId = 1, script = 'hiragana', char, isLearned = true)
     throw new Error('Invalid character');
   }
   const safeScript = typeof script === 'string' && script.trim() ? script.trim() : 'hiragana';
-  const now = new Date().toISOString();
-  const futureReview = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+  const nowMs = Date.now();
+  const now = new Date(nowMs).toISOString();
+  const stageOneInterval = SRS_INTERVALS[1];
+  const futureReview = new Date(nowMs + stageOneInterval * 24 * 60 * 60 * 1000).toISOString();
 
-  if (isLearned) {
-    db.prepare(`
-      INSERT INTO CharacterMastery (
-        user_id, script, char, mastery, srs_stage, interval_days, ease_factor,
-        next_review_at, last_practiced_at, total_reviews, correct_reviews
-      ) VALUES (?, ?, ?, 100, 1, 1.0, 2.5, ?, ?, 0, 0)
-      ON CONFLICT(user_id, script, char) DO UPDATE SET
-        mastery = MAX(mastery, 100),
-        srs_stage = MAX(srs_stage, 1),
-        last_practiced_at = excluded.last_practiced_at
-    `).run(userId, safeScript, char, futureReview, now);
+  const txn = db.transaction(() => {
+    if (isLearned) {
+      db.prepare(`
+        INSERT INTO CharacterMastery (
+          user_id, script, char, mastery, srs_stage, interval_days, ease_factor,
+          next_review_at, last_practiced_at, total_reviews, correct_reviews
+        ) VALUES (?, ?, ?, 100, 1, ?, 2.5, ?, ?, 0, 0)
+        ON CONFLICT(user_id, script, char) DO UPDATE SET
+          mastery = MAX(mastery, 100),
+          srs_stage = MAX(srs_stage, 1),
+          interval_days = CASE WHEN srs_stage < 1 THEN excluded.interval_days ELSE interval_days END,
+          next_review_at = CASE WHEN next_review_at <= excluded.last_practiced_at THEN excluded.next_review_at ELSE next_review_at END,
+          last_practiced_at = excluded.last_practiced_at
+      `).run(userId, safeScript, char, stageOneInterval, futureReview, now);
 
-    if (safeScript === 'hiragana') {
-      try {
+      if (safeScript === 'hiragana') {
         db.prepare(`
           INSERT INTO WritingMastery (user_id, hiragana, mastery) VALUES (?, ?, 100)
           ON CONFLICT(user_id, hiragana) DO UPDATE SET mastery = MAX(mastery, 100)
         `).run(userId, char);
-      } catch (e) {}
-    }
-  } else {
-    db.prepare('DELETE FROM CharacterMastery WHERE user_id = ? AND script = ? AND char = ?').run(userId, safeScript, char);
-    if (safeScript === 'hiragana') {
-      try {
+      }
+    } else {
+      db.prepare('DELETE FROM CharacterMastery WHERE user_id = ? AND script = ? AND char = ?').run(userId, safeScript, char);
+      if (safeScript === 'hiragana') {
         db.prepare('DELETE FROM WritingMastery WHERE user_id = ? AND hiragana = ?').run(userId, char);
-      } catch (e) {}
+      }
     }
-  }
+  });
+  txn();
   return getScriptMastery(userId, safeScript);
 }
 
