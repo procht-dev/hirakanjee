@@ -4,6 +4,7 @@
   align-items: center;
   user-select: none;
   touch-action: none;
+  width: 100%;
   max-width: 360px;
   margin: 0 auto;
 }
@@ -49,9 +50,9 @@
 }
 
 .tool-btn.active {
-  background: #ea580c;
+  background: var(--brand-primary, #ea580c);
   color: white;
-  border-color: #ea580c;
+  border-color: var(--brand-primary, #ea580c);
 }
 
 .tool-btn:disabled {
@@ -80,8 +81,9 @@
 
 .canvas-container {
   position: relative;
-  width: 320px;
-  height: 320px;
+  width: min(320px, 100%);
+  max-width: 320px;
+  aspect-ratio: 1;
   background: white;
   border: 2px solid #2d3748;
   border-radius: 0 0 12px 12px;
@@ -266,18 +268,18 @@ body.theme-dark .stroke-num-text {
 }
 
 .grade-btn {
-  background: #ea580c;
+  background: var(--brand-primary, #ea580c);
   color: white;
   border: none;
-  box-shadow: 0 4px 0 #9a3412;
+  box-shadow: 0 4px 0 var(--accent-orange-shadow, #9a3412);
   border-radius: 14px;
   font-weight: 800;
   transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
 }
 
 .grade-btn:hover:not(:disabled) {
-  background: #f97316;
-  box-shadow: 0 4px 0 #9a3412;
+  background: var(--brand-primary-hover, #f97316);
+  box-shadow: 0 4px 0 var(--accent-orange-shadow, #9a3412);
   transform: none;
 }
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AiOutlineFire,
@@ -9,6 +9,7 @@ import {
 import ActivityHeatmap from '../components/analytics/ActivityHeatmap';
 import JlptDomainReadiness from '../components/analytics/JlptDomainReadiness';
 import { getMistakeBank } from '../utils/mistakeBank';
+import { getStoredProgression } from '../utils/progression';
 
 export default function DashboardPage() {
   const [stats, setStats] = useState({
@@ -27,13 +28,19 @@ export default function DashboardPage() {
   const [srsQueue, setSrsQueue] = useState([]);
   const [lessonProgress, setLessonProgress] = useState({});
   const [mistakes, setMistakes] = useState(() => getMistakeBank());
+  const [progVer, setProgVer] = useState(0);
+  const [loadError, setLoadError] = useState(false);
+
+  const progData = useMemo(() => getStoredProgression(), [progVer]);
 
   const loadDashboardData = () => {
+    setProgVer((v) => v + 1);
+    setLoadError(false);
     if (window.db) {
-      window.db.getStats().then(setStats).catch(() => {});
-      window.db.getStreakHistory().then(setHistory).catch(() => {});
-      window.db.getWeakCharacters(8).then(setWeakChars).catch(() => {});
-      window.db.getSRSQueue(5).then(setSrsQueue).catch(() => {});
+      window.db.getStats().then((s) => { if (s) setStats(s); }).catch(() => setLoadError(true));
+      window.db.getStreakHistory().then((h) => setHistory(h || [])).catch(() => {});
+      window.db.getWeakCharacters(8).then((w) => setWeakChars(w || [])).catch(() => {});
+      window.db.getSRSQueue(5).then((q) => setSrsQueue(q || [])).catch(() => {});
       if (window.db.getLessonProgress) {
         window.db.getLessonProgress().then((lp) => setLessonProgress(lp || {})).catch(() => {});
       }
@@ -59,9 +66,11 @@ export default function DashboardPage() {
 
   useEffect(() => {
     loadDashboardData();
+    window.addEventListener('progressionUpdated', loadDashboardData);
     window.addEventListener('hirakanjee_global_reset', loadDashboardData);
     window.addEventListener('hirakanjee_mistake_bank_updated', loadDashboardData);
     return () => {
+      window.removeEventListener('progressionUpdated', loadDashboardData);
       window.removeEventListener('hirakanjee_global_reset', loadDashboardData);
       window.removeEventListener('hirakanjee_mistake_bank_updated', loadDashboardData);
     };
@@ -113,6 +122,13 @@ export default function DashboardPage() {
       </div>
 
       {/* Ghost Reviews Card (Mistake Bank) */}
+      {loadError && (
+        <div className="dashboard-section-card" role="status" style={{ borderColor: 'rgba(239, 68, 68, 0.35)' }}>
+          <p style={{ margin: 0, color: 'var(--text-secondary)' }}>
+            Unable to load live SQLite database statistics right now. Local curriculum progress remains available.
+          </p>
+        </div>
+      )}
       {mistakes.length > 0 && (
         <div
           className="dashboard-section-card"
@@ -128,7 +144,7 @@ export default function DashboardPage() {
         >
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-              <AiOutlineThunderbolt size={20} style={{ color: '#ea580c' }} />
+              <AiOutlineThunderbolt size={20} style={{ color: 'var(--brand-primary, #ea580c)' }} />
               <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--text-primary)' }}>
                 Mistake Review Queue ({mistakes.length} Weak Points)
               </h3>
@@ -174,7 +190,12 @@ export default function DashboardPage() {
       </div>
 
       {/* Dynamic JLPT Domain Readiness Radar */}
-      <JlptDomainReadiness stats={stats} lessonProgress={lessonProgress} targetLevel="N5" />
+      <JlptDomainReadiness
+        stats={stats}
+        lessonProgress={lessonProgress}
+        progressionLessons={progData?.lessons || {}}
+        targetLevel="N5"
+      />
 
       {/* Practice Activity Heatmap */}
       <div className="dashboard-section-card">

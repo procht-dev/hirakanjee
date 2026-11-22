@@ -31,12 +31,29 @@ export default function AiQuizCoachModal({
   const [explanationData, setExplanationData] = useState(null);
   const [audioPlaying, setAudioPlaying] = useState(false);
   const audioTimerRef = React.useRef(null);
+  const closeBtnRef = React.useRef(null);
 
   useEffect(() => {
     return () => {
       if (audioTimerRef.current) clearTimeout(audioTimerRef.current);
     };
   }, []);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose?.();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    const focusTimer = setTimeout(() => closeBtnRef.current?.focus(), 20);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      clearTimeout(focusTimer);
+    };
+  }, [isOpen, onClose]);
 
   useEffect(() => {
     if (!isOpen || !question) return;
@@ -93,7 +110,13 @@ export default function AiQuizCoachModal({
 
   return (
     <div className="ai-coach-modal-backdrop" onClick={onClose}>
-      <div className="ai-coach-modal-card" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="ai-coach-modal-card"
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ai-coach-modal-title"
+      >
         {/* Header */}
         <div className="ai-coach-modal-header">
           <div className="ai-coach-title-group">
@@ -101,11 +124,18 @@ export default function AiQuizCoachModal({
               <AiOutlineThunderbolt size={18} />
             </div>
             <div>
-              <h3>Ask AI Coach</h3>
+              <h3 id="ai-coach-modal-title">Ask AI Coach</h3>
               <span className="ai-coach-tagline">Offline Grammar & Mistake Analysis</span>
             </div>
           </div>
-          <button className="ai-coach-close-btn" onClick={onClose} title="Close Coach">
+          <button
+            ref={closeBtnRef}
+            type="button"
+            className="ai-coach-close-btn"
+            onClick={onClose}
+            title="Close Coach"
+            aria-label="Close AI Coach modal"
+          >
             <AiOutlineClose size={18} />
           </button>
         </div>
@@ -123,6 +153,7 @@ export default function AiQuizCoachModal({
                   className={`mini-audio-btn ${audioPlaying ? 'active' : ''}`}
                   onClick={() => handlePlayAudio(question.audioText)}
                   title="Listen to question audio"
+                  aria-label="Listen to question audio"
                 >
                   <AiOutlineSound size={16} />
                 </button>

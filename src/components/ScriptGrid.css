@@ -29,7 +29,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #ea580c;
+  color: var(--brand-primary, #ea580c);
   margin-bottom: 4px;
 }
 
@@ -43,7 +43,7 @@
 .learned-number {
   font-size: 17px;
   font-weight: 900;
-  color: #ea580c;
+  color: var(--brand-primary, #ea580c);
 }
 
 .script-stats-bar-bg {
@@ -627,5 +627,12 @@
 }
 
 .theme-dark .modal-btn.practice-link:hover {
-  background: #f97316;
+  background: var(--brand-primary-hover, #f97316);
+}
+
+.char-block:focus-visible,
+.modal-close:focus-visible,
+.modal-btn:focus-visible {
+  outline: 2px solid var(--brand-primary, #ea580c);
+  outline-offset: 2px;
 }

@@ -124,8 +124,8 @@
 }
 
 .settings-switch.active {
-  background: #ea580c;
-  border-color: #ea580c;
+  background: var(--brand-primary, #ea580c);
+  border-color: var(--brand-primary, #ea580c);
 }
 
 .settings-switch-thumb {
@@ -216,8 +216,8 @@
 }
 
 .settings-action-btn:hover:not(:disabled) {
-  border-color: #ea580c;
-  color: #ea580c;
+  border-color: var(--brand-primary, #ea580c);
+  color: var(--brand-primary, #ea580c);
 }
 
 .settings-action-btn:focus-visible {

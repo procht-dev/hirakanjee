@@ -26,9 +26,9 @@ body.theme-dark .quiz-mode-pill.learning {
 }
 
 .quiz-mode-pill.practice {
-  background: rgba(234, 88, 12, 0.12);
-  border: 1px solid rgba(234, 88, 12, 0.35);
-  color: #ea580c;
+  background: var(--brand-subtle, rgba(234, 88, 12, 0.12));
+  border: 1px solid var(--brand-border, rgba(234, 88, 12, 0.35));
+  color: var(--brand-primary, #ea580c);
 }
 
 body.theme-dark .quiz-mode-pill.practice {
@@ -58,7 +58,7 @@ body.theme-dark .learning-stage-pill {
 .practice-session-container {
   max-width: 780px;
   margin: 0 auto;
-  padding: 20px 24px 140px 24px;
+  padding: 20px 24px 180px 24px;
   min-height: 85vh;
   display: flex;
   flex-direction: column;
@@ -68,6 +68,7 @@ body.theme-dark .learning-stage-pill {
 .practice-top-bar {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 16px;
   margin-bottom: 24px;
 }
@@ -579,7 +580,7 @@ body.theme-dark .review-notice-banner {
 /* 4. Options Grid */
 .exercise-options-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 14px;
 }
 
@@ -836,9 +837,9 @@ body.theme-dark .feedback-title.incorrect {
 }
 
 .exercise-action-btn.check {
-  background: #ea580c;
+  background: var(--brand-primary, #ea580c);
   color: #ffffff;
-  box-shadow: 0 4px 0 #9a3412;
+  box-shadow: 0 4px 0 var(--accent-orange-shadow, #9a3412);
 }
 
 .exercise-idle-actions {
@@ -867,7 +868,7 @@ body.theme-dark .feedback-title.incorrect {
 }
 
 .exercise-action-btn.check:hover:not(:disabled) {
-  background: #f97316;
+  background: var(--brand-primary-hover, #f97316);
 }
 
 .exercise-action-btn.check:disabled {
@@ -878,13 +879,13 @@ body.theme-dark .feedback-title.incorrect {
 }
 
 .exercise-action-btn.continue-correct {
-  background: #ea580c;
+  background: var(--brand-primary, #ea580c);
   color: #ffffff;
-  box-shadow: 0 4px 0 #9a3412;
+  box-shadow: 0 4px 0 var(--accent-orange-shadow, #9a3412);
 }
 
 .exercise-action-btn.continue-correct:hover {
-  background: #f97316;
+  background: var(--brand-primary-hover, #f97316);
 }
 
 .exercise-action-btn.continue-incorrect {
@@ -997,9 +998,9 @@ body.theme-dark .feedback-title.incorrect {
   gap: 8px;
   padding: 12px 24px;
   border-radius: 14px;
-  background: #ea580c;
+  background: var(--brand-primary, #ea580c);
   border: none;
-  box-shadow: 0 4px 0 #9a3412;
+  box-shadow: 0 4px 0 var(--accent-orange-shadow, #9a3412);
   color: #ffffff;
   font-weight: 800;
   font-size: 0.98rem;
@@ -1008,8 +1009,8 @@ body.theme-dark .feedback-title.incorrect {
 }
 
 .practice-btn-primary:hover {
-  background: #f97316;
-  box-shadow: 0 4px 0 #9a3412;
+  background: var(--brand-primary-hover, #f97316);
+  box-shadow: 0 4px 0 var(--accent-orange-shadow, #9a3412);
 }
 
 .practice-btn-primary:active {
@@ -1267,6 +1268,24 @@ body.theme-dark .feedback-title.incorrect {
 .practice-ai-coach-btn:hover {
   border-color: var(--brand-primary, #ea580c);
   background: var(--brand-subtle, rgba(234, 88, 12, 0.1));
+}
+
+.practice-exit-btn:focus-visible,
+.practice-notes-btn:focus-visible,
+.practice-settings-btn:focus-visible,
+.practice-audio-trigger:focus-visible,
+.placed-chip:focus-visible,
+.word-chip:focus-visible,
+.big-audio-replay-btn:focus-visible,
+.exercise-option-btn:focus-visible,
+.exercise-action-btn:focus-visible,
+.practice-btn-primary:focus-visible,
+.practice-btn-secondary:focus-visible,
+.practice-ai-coach-btn:focus-visible,
+.modal-close-btn:focus-visible,
+.quiz-toggle-switch:focus-visible {
+  outline: 2px solid var(--brand-primary, #ea580c);
+  outline-offset: 2px;
 }
 
 

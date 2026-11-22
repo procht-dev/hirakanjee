@@ -117,6 +117,7 @@ export default function SettingsPage({ settings = {}, onUpdateSetting, onResetPr
               type="button"
               role="switch"
               aria-checked={darkMode}
+              aria-label="Dark Mode"
               className={`settings-switch ${darkMode ? 'active' : ''}`}
               onClick={() => onUpdateSetting && onUpdateSetting('darkMode', !darkMode)}
             >
@@ -135,6 +136,7 @@ export default function SettingsPage({ settings = {}, onUpdateSetting, onResetPr
               type="button"
               role="switch"
               aria-checked={showRomaji}
+              aria-label="Show Romaji Subtitles"
               className={`settings-switch ${showRomaji ? 'active' : ''}`}
               onClick={() => onUpdateSetting && onUpdateSetting('showRomaji', !showRomaji)}
             >
@@ -150,6 +152,7 @@ export default function SettingsPage({ settings = {}, onUpdateSetting, onResetPr
               </span>
             </div>
             <select
+              aria-label="Theme Accent Color"
               value={accent}
               onChange={(e) => onUpdateSetting && onUpdateSetting('accent', e.target.value)}
               className="settings-select-input"
@@ -184,6 +187,7 @@ export default function SettingsPage({ settings = {}, onUpdateSetting, onResetPr
               </span>
             </div>
             <select
+              aria-label="Speech Synthesis Engine"
               value={voiceConfig.engine}
               onChange={(e) => updateVoiceSetting('engine', e.target.value)}
               className="settings-select-input"
@@ -203,6 +207,7 @@ export default function SettingsPage({ settings = {}, onUpdateSetting, onResetPr
                   </span>
                 </div>
                 <select
+                  aria-label="Voice Persona Preset"
                   value={voiceConfig.persona}
                   onChange={(e) => updateVoiceSetting('persona', e.target.value)}
                   className="settings-select-input"
@@ -223,6 +228,7 @@ export default function SettingsPage({ settings = {}, onUpdateSetting, onResetPr
                     </span>
                   </div>
                   <select
+                    aria-label="Installed Japanese System Voice"
                     value={voiceConfig.selectedWebVoice}
                     onChange={(e) => updateVoiceSetting('selectedWebVoice', e.target.value)}
                     className="settings-select-input"
@@ -248,6 +254,7 @@ export default function SettingsPage({ settings = {}, onUpdateSetting, onResetPr
                 </div>
                 <input
                   type="text"
+                  aria-label="Local Server Endpoint URL"
                   value={voiceConfig.voicevoxUrl}
                   onChange={(e) => updateVoiceSetting('voicevoxUrl', e.target.value)}
                   className="settings-text-input"
@@ -262,6 +269,7 @@ export default function SettingsPage({ settings = {}, onUpdateSetting, onResetPr
                   </span>
                 </div>
                 <select
+                  aria-label="Speaker Persona"
                   value={voiceConfig.voicevoxSpeaker}
                   onChange={(e) => updateVoiceSetting('voicevoxSpeaker', parseInt(e.target.value, 10))}
                   className="settings-select-input"
@@ -336,6 +344,7 @@ export default function SettingsPage({ settings = {}, onUpdateSetting, onResetPr
               </span>
             </div>
             <select
+              aria-label="Default Character Script"
               value={defaultPracticeMode}
               onChange={(e) => onUpdateSetting && onUpdateSetting('defaultPracticeMode', e.target.value)}
               className="settings-select-input"
@@ -357,6 +366,7 @@ export default function SettingsPage({ settings = {}, onUpdateSetting, onResetPr
               type="button"
               role="switch"
               aria-checked={unlockAllLessons}
+              aria-label="Unlock All Lessons and Levels"
               className={`settings-switch ${unlockAllLessons ? 'active' : ''}`}
               onClick={() => onUpdateSetting && onUpdateSetting('unlockAllLessons', !unlockAllLessons)}
             >
@@ -403,7 +413,7 @@ export default function SettingsPage({ settings = {}, onUpdateSetting, onResetPr
             </div>
           ) : (
             <div className="settings-confirm-box">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#dc2626', fontWeight: 700 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--danger-color, #dc2626)', fontWeight: 700 }}>
                 <AiOutlineWarning size={18} />
                 <span>Confirm Permanent Data Reset</span>
               </div>

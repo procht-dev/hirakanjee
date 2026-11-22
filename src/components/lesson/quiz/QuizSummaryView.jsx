@@ -29,6 +29,7 @@ export default function QuizSummaryView({
   onStartPractice,
   onStartLearning,
   onLearnAgain,
+  isGeneratingQuiz = false,
   navigate,
 }) {
   const initialTotal = questions.length;
@@ -175,8 +176,13 @@ export default function QuizSummaryView({
                 {hasNextLevelCurriculum ? `Go to JLPT ${nextUnlockedLevel}` : 'Return to Curriculum'}
               </button>
             ) : (
-              <button className="practice-btn-primary" onClick={onStartPractice}>
-                <AiOutlineReload size={16} /> Retake Exam
+              <button
+                type="button"
+                className="practice-btn-primary"
+                onClick={onStartPractice}
+                disabled={isGeneratingQuiz}
+              >
+                <AiOutlineReload size={16} /> {isGeneratingQuiz ? 'Preparing Quiz...' : 'Retake Exam'}
               </button>
             )}
             <button className="practice-btn-secondary" onClick={() => navigate('/learn')}>
@@ -187,20 +193,30 @@ export default function QuizSummaryView({
           <div className={`victory-actions ${quizMode === 'learning' ? 'learning-victory-actions' : ''}`}>
             {quizMode === 'learning' ? (
               <>
-                <button className="practice-btn-primary" onClick={onStartPractice}>
-                  <AiOutlineArrowRight size={16} /> Start Practice Quiz
+                <button
+                  type="button"
+                  className="practice-btn-primary"
+                  onClick={onStartPractice}
+                  disabled={isGeneratingQuiz}
+                >
+                  <AiOutlineArrowRight size={16} /> {isGeneratingQuiz ? 'Preparing Quiz...' : 'Start Practice Quiz'}
                 </button>
-                <button className="practice-btn-secondary" onClick={onStartLearning || onLearnAgain}>
+                <button type="button" className="practice-btn-secondary" onClick={onStartLearning || onLearnAgain} disabled={isGeneratingQuiz}>
                   <AiOutlineReload size={16} /> Learn Again
                 </button>
-                <button className="practice-btn-secondary" onClick={onReviewGuide || onExit}>
+                <button type="button" className="practice-btn-secondary" onClick={onReviewGuide || onExit}>
                   <AiOutlineArrowLeft size={16} /> Return
                 </button>
               </>
             ) : (
               <>
-                <button className="practice-btn-secondary" onClick={onStartPractice}>
-                  <AiOutlineReload size={16} /> Practice Again
+                <button
+                  type="button"
+                  className="practice-btn-secondary"
+                  onClick={onStartPractice}
+                  disabled={isGeneratingQuiz}
+                >
+                  <AiOutlineReload size={16} /> {isGeneratingQuiz ? 'Preparing Quiz...' : 'Practice Again'}
                 </button>
                 {!isUpperLevel && onStartLearning && (
                   <button className="practice-btn-secondary" onClick={onStartLearning}>

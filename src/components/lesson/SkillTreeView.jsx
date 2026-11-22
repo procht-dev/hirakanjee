@@ -18,7 +18,7 @@ import {
   AiOutlineSound,
 } from 'react-icons/ai';
 import { getTracksForLevel } from '../../utils/skillTreeData';
-import { isLessonUnlocked, isLessonCompleted } from '../../utils/progression';
+import { isLessonUnlocked, isLessonCompleted, isLevelUnlocked } from '../../utils/progression';
 import { allN5Lessons } from '../../data/n5/n5Curriculum';
 import {
   n4GrammarLessons,
@@ -205,7 +205,17 @@ export default function SkillTreeView({ level = 'N5', progData = {}, lessonProgr
 
                   const dbEntry =
                     lessonProgress[`${level}-${lessonId}`] || lessonProgress[lessonId];
-                  const bestScore = dbEntry?.bestScore || 0;
+                  const bestScore =
+                    dbEntry?.quizScore ??
+                    dbEntry?.bestScore ??
+                    progData.lessons?.[lessonId]?.quizScore ??
+                    progData.lessons?.[lessonId]?.bestScore ??
+                    0;
+                  const levelIsUnlocked = isLevelUnlocked(level, progData);
+                  const prevLessonId = nodeIdx > 0 ? track.lessonIds[nodeIdx - 1] : null;
+                  const prevLessonTitle = prevLessonId
+                    ? allLessonsMap[prevLessonId]?.shortTitle || allLessonsMap[prevLessonId]?.title
+                    : null;
 
                   const offsetPx = SERPENTINE_OFFSETS[nodeIdx % SERPENTINE_OFFSETS.length];
                   const isSelected = selectedNodeId === `${level}-${lessonId}`;
@@ -219,7 +229,7 @@ export default function SkillTreeView({ level = 'N5', progData = {}, lessonProgr
                     <div
                       key={lessonId}
                       className={`duo-node-wrapper${isSelected ? ' is-selected' : ''}`}
-                      style={{ transform: `translateX(${offsetPx}px)` }}
+                      style={{ '--node-offset': `${offsetPx}px` }}
                     >
                       {/* Connector line to next node */}
                       {nodeIdx < track.lessonIds.length - 1 && (
@@ -281,6 +291,7 @@ export default function SkillTreeView({ level = 'N5', progData = {}, lessonProgr
                                 className="duo-sample-audio-btn"
                                 onClick={() => speakJapanese(sampleJp)}
                                 title="Listen to sample"
+                                aria-label="Listen to sample sentence"
                               >
                                 <AiOutlineSound size={15} />
                               </button>
@@ -296,10 +307,30 @@ export default function SkillTreeView({ level = 'N5', progData = {}, lessonProgr
                                 <span>{completed ? 'Practice Again' : 'Start Lesson'}</span>
                                 <AiOutlineArrowRight size={16} />
                               </Link>
-                            ) : (
+                            ) : !levelIsUnlocked ? (
                               <div className="duo-popover-locked-msg">
                                 <AiOutlineLock size={15} />
-                                <span>Complete foundational lessons in Unit 1 to unlock</span>
+                                <span>
+                                  Pass the JLPT {level === 'N3' ? 'N4' : 'N5'} Capstone Exam (80%+) to unlock {level}.
+                                </span>
+                              </div>
+                            ) : (
+                              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                                <div className="duo-popover-locked-msg">
+                                  <AiOutlineLock size={15} />
+                                  <span>
+                                    {prevLessonTitle
+                                      ? `Complete "${prevLessonTitle}" (70%+) to unlock.`
+                                      : `Complete the prerequisite lesson in Unit ${unitIdx + 1} to unlock.`}
+                                  </span>
+                                </div>
+                                <Link
+                                  to={`/learn/${level.toLowerCase()}/${lessonId}?mode=skip`}
+                                  className="duo-popover-cta"
+                                >
+                                  <span>Take Skip Exam (80%+)</span>
+                                  <AiOutlineArrowRight size={16} />
+                                </Link>
                               </div>
                             )}
                           </div>

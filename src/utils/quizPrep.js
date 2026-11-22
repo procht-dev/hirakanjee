@@ -59,8 +59,11 @@ export function extractOptionDisplay(opt, romajiOpt) {
       : null;
 
   if (parenMatch) {
-    mainText = parenMatch[1].trim();
-    inlineRomaji = parenMatch[2].trim();
+    const candidateMain = parenMatch[1].trim();
+    if (/[\u3040-\u30ff\u4e00-\u9faf]/.test(candidateMain)) {
+      mainText = candidateMain;
+      inlineRomaji = parenMatch[2].trim();
+    }
   }
 
   const romajiText =

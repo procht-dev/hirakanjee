@@ -81,12 +81,18 @@ export default function KanjiMasteryChecklist({
           <AiOutlineSearch size={18} className="search-icon" />
           <input
             type="text"
+            aria-label="Search kanji, meaning, or reading"
             placeholder="Search kanji, meaning, or reading (e.g. 日, sun, にち)..."
             value={kanjiSearchQuery}
             onChange={(e) => setKanjiSearchQuery(e.target.value)}
           />
           {kanjiSearchQuery && (
-            <button className="clear-search-btn" onClick={() => setKanjiSearchQuery('')}>
+            <button
+              type="button"
+              className="clear-search-btn"
+              onClick={() => setKanjiSearchQuery('')}
+              aria-label="Clear kanji search"
+            >
               <AiOutlineClose size={14} />
             </button>
           )}
@@ -96,6 +102,7 @@ export default function KanjiMasteryChecklist({
           <div className="kanji-category-select-wrap">
             <AiOutlineFilter size={16} className="filter-icon" />
             <select
+              aria-label="Filter kanji by category"
               value={kanjiCategoryFilter}
               onChange={(e) => setKanjiCategoryFilter(e.target.value)}
               className="kanji-category-select"
@@ -234,11 +241,12 @@ export default function KanjiMasteryChecklist({
                       onPronounce(k.examples?.[0]?.word || k.kunyomi?.split(',')[0] || k.char)
                     }
                     title="Pronounce Kanji Word"
+                    aria-label={`Pronounce ${k.char}`}
                   >
                     <AiOutlineSound size={16} />
                   </button>
                   <Link
-                    to={`/learn/practice/kanji/${k.char}`}
+                    to={`/learn/practice/kanji/${encodeURIComponent(k.char)}`}
                     className="k-draw-practice-link"
                     title="Practice writing on canvas"
                   >

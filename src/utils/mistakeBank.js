@@ -114,18 +114,33 @@ export function recordMistakeReview(mistakeId, wasCorrect) {
 export function syncDbMistakeBank(dbBank) {
   if (!Array.isArray(dbBank)) return getMistakeBank();
   const current = getMistakeBank();
-  if (current.length === 0 && dbBank.length > 0) {
-    if (typeof localStorage !== 'undefined') {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(dbBank));
-        if (typeof window !== 'undefined' && window.dispatchEvent) {
-          window.dispatchEvent(new CustomEvent('hirakanjee_mistake_bank_updated', { detail: dbBank }));
-        }
-      } catch (e) {}
+  if (dbBank.length === 0) return current;
+
+  const byId = new Map();
+  current.forEach((item) => {
+    if (item && item.id) byId.set(item.id, item);
+  });
+
+  let changed = false;
+  dbBank.forEach((item) => {
+    if (item && item.id && !byId.has(item.id)) {
+      byId.set(item.id, item);
+      changed = true;
     }
-    return dbBank;
+  });
+
+  if (!changed) return current;
+
+  const merged = Array.from(byId.values());
+  if (typeof localStorage !== 'undefined') {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+      if (typeof window !== 'undefined' && window.dispatchEvent) {
+        window.dispatchEvent(new CustomEvent('hirakanjee_mistake_bank_updated', { detail: merged }));
+      }
+    } catch (e) {}
   }
-  return current;
+  return merged;
 }
 
 export function clearMistakeBank() {

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { AiOutlineSound, AiOutlineCheck, AiOutlineEdit } from 'react-icons/ai';
 import { speakJapanese } from '../utils/audio';
@@ -25,7 +25,12 @@ function CharBlock({ char, romaji, style, dataSpan, isLearned, onClick }) {
       role="button"
       tabIndex={0}
       onClick={onClick}
-      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') onClick && onClick(); }}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onClick && onClick();
+        }
+      }}
       title={isLearned ? `${char} (${romaji || ''}) • Learned` : `${char} (${romaji || ''}) • Click to inspect or practice`}
     >
       {isLearned && (
@@ -52,6 +57,23 @@ export default function ScriptGrid({ sections, scriptName = 'hiragana' }) {
   const [selected, setSelected] = useState(null);
   const [showStroke, setShowStroke] = useState(true);
   const [masteryMap, setMasteryMap] = useState({});
+  const modalCloseBtnRef = useRef(null);
+
+  useEffect(() => {
+    if (!selected) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setSelected(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    const focusTimer = setTimeout(() => modalCloseBtnRef.current?.focus(), 20);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      clearTimeout(focusTimer);
+    };
+  }, [selected]);
 
   const fetchMastery = useCallback(async () => {
     try {
@@ -194,10 +216,16 @@ export default function ScriptGrid({ sections, scriptName = 'hiragana' }) {
 
       {selected && (
         <div className="modal-overlay" onClick={() => setSelected(null)}>
-          <div className="modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
+          <div
+            className="modal"
+            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="script-char-modal-title"
+          >
             <div className="modal-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <h2 style={{ margin: 0 }}>
+                <h2 id="script-char-modal-title" style={{ margin: 0 }}>
                   {selected.char} {selected.romaji ? `(${selected.romaji})` : ''}
                 </h2>
                 {isSelectedLearned ? (
@@ -209,7 +237,15 @@ export default function ScriptGrid({ sections, scriptName = 'hiragana' }) {
                   <span className="modal-badge-unlearned">To Learn</span>
                 )}
               </div>
-              <button className="modal-close" onClick={() => setSelected(null)}>✕</button>
+              <button
+                ref={modalCloseBtnRef}
+                type="button"
+                className="modal-close"
+                onClick={() => setSelected(null)}
+                aria-label="Close character details"
+              >
+                ✕
+              </button>
             </div>
             <div className="modal-body">
               {showStroke ? (

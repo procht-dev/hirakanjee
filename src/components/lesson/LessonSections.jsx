@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   AiOutlineSound,
   AiOutlinePlayCircle,
   AiOutlineArrowRight,
+  AiOutlineWifi,
 } from 'react-icons/ai';
 import { speakJapanese } from '../../utils/audio';
 
@@ -18,6 +19,7 @@ import { speakJapanese } from '../../utils/audio';
  * @param {Object} [props.currentLesson]
  * @param {Function} [props.onPlayAudio]
  * @param {Function} [props.onStartPractice]
+ * @param {boolean} [props.isGeneratingQuiz]
  */
 export default function LessonSections({
   normalizedSections = [],
@@ -25,7 +27,23 @@ export default function LessonSections({
   currentLesson,
   onPlayAudio,
   onStartPractice,
+  isGeneratingQuiz = false,
 }) {
+  const [isOnline, setIsOnline] = useState(() =>
+    typeof navigator !== 'undefined' ? navigator.onLine !== false : true
+  );
+
+  useEffect(() => {
+    const handleOnline = () => setIsOnline(true);
+    const handleOffline = () => setIsOnline(false);
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, []);
+
   return (
     <>
       {/* YouTube Video Drill Section */}
@@ -43,13 +61,40 @@ export default function LessonSections({
             </div>
 
             <div className="lesson-video-player-wrap">
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${currentLesson.video.youtubeId}`}
-                title={currentLesson.video.title || currentLesson.title}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="lesson-video-iframe"
-              />
+              {isOnline ? (
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${currentLesson.video.youtubeId}`}
+                  title={currentLesson.video.title || currentLesson.title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="lesson-video-iframe"
+                />
+              ) : (
+                <div
+                  role="status"
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    padding: '40px 24px',
+                    textAlign: 'center',
+                    gap: '10px',
+                    background: 'var(--bg-card-subtle)',
+                    border: '1px dashed var(--border-color)',
+                    borderRadius: '12px',
+                    color: 'var(--text-secondary)',
+                  }}
+                >
+                  <AiOutlineWifi size={28} style={{ color: 'var(--brand-primary)' }} />
+                  <strong style={{ color: 'var(--text-primary)' }}>
+                    Video Embed Requires Internet Connection
+                  </strong>
+                  <p style={{ margin: 0, maxWidth: '460px', fontSize: '0.88rem', color: 'var(--text-muted)' }}>
+                    You appear to be offline. The embedded YouTube drill cannot stream right now, but the lesson notes and interactive quiz below work 100% offline.
+                  </p>
+                </div>
+              )}
             </div>
 
             <div className="lesson-video-footer">
@@ -125,7 +170,7 @@ export default function LessonSections({
                         targetText = jpCell ? String(jpCell) : (row[1] || row[0] || '');
                       }
                       const cleanText = targetText
-                        .replace(/\(.*?\)/g, '')
+                        .replace(/\(.*?\)|（.*?）|\[[^\]]*\]/g, '')
                         .replace(/[〜~]/g, '')
                         .trim() || targetText;
 
@@ -174,20 +219,26 @@ export default function LessonSections({
                 <h3 className="examples-header">Example Sentences & Pronunciation</h3>
                 <div className="examples-list">
                   {section.examples.map((ex, exIdx) => {
+                    const exampleJp = ex.jp || ex.ja || ex.japanese || '';
+                    const cleanExampleTts = exampleJp
+                      .replace(/\(.*?\)|（.*?）|\[[^\]]*\]/g, '')
+                      .replace(/[〜~]/g, '')
+                      .trim() || exampleJp;
                     return (
                       <div key={exIdx} className="example-card">
                         {onPlayAudio && (
                           <button
                             type="button"
                             className="audio-play-btn"
-                            onClick={() => onPlayAudio(ex.jp)}
+                            onClick={() => onPlayAudio(cleanExampleTts)}
                             title="Play Native Audio"
+                            aria-label={`Play native audio for ${exampleJp}`}
                           >
                             <AiOutlineSound size={20} />
                           </button>
                         )}
                         <div className="example-details">
-                          <div className="example-jp">{ex.jp}</div>
+                          <div className="example-jp">{exampleJp}</div>
                           {shouldShowRomaji && ex.romaji && (
                             <div className="example-romaji">{ex.romaji}</div>
                           )}
@@ -221,12 +272,20 @@ export default function LessonSections({
                     : 'Take the interactive practice session to test what you have learned and earn your mastery badge!'}
               </p>
             </div>
-            <button className="btn-primary lesson-cta-btn" onClick={onStartPractice}>
-              {currentLesson?.id === 'kanji-n5-mastery'
-                ? 'Start Random Quiz'
-                : currentLesson?.id === 'listening-n5-mastery'
-                  ? 'Start Listening Quiz'
-                  : 'Start Practice Session'}{' '}
+            <button
+              type="button"
+              className="btn-primary lesson-cta-btn"
+              onClick={onStartPractice}
+              disabled={isGeneratingQuiz}
+              aria-busy={isGeneratingQuiz}
+            >
+              {isGeneratingQuiz
+                ? 'Preparing Quiz...'
+                : currentLesson?.id === 'kanji-n5-mastery'
+                  ? 'Start Random Quiz'
+                  : currentLesson?.id === 'listening-n5-mastery'
+                    ? 'Start Listening Quiz'
+                    : 'Start Practice Session'}{' '}
               <AiOutlineArrowRight size={16} />
             </button>
           </div>

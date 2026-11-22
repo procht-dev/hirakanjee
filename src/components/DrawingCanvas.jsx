@@ -20,11 +20,14 @@ export default function DrawingCanvas({
   script = 'hiragana',
   onGradeComplete = null,
   autoRecordSRS = true,
+  disabled = false,
 }) {
   const canvasRef = useRef(null);
   const currentStrokeRef = useRef(null);
   const animIntervalRef = useRef(null);
   const animTimeoutRef = useRef(null);
+  const isMountedRef = useRef(true);
+  const gradeSeqRef = useRef(0);
   const [strokes, setStrokes] = useState([]);
   const [redoList, setRedoList] = useState([]);
   const [penSize, setPenSize] = useState(14);
@@ -38,11 +41,18 @@ export default function DrawingCanvas({
   const strokeGuide = overlayChar ? getStrokeDataForChar(overlayChar) : null;
 
   useEffect(() => {
+    isMountedRef.current = true;
     return () => {
+      isMountedRef.current = false;
+      gradeSeqRef.current += 1;
       if (animIntervalRef.current) clearInterval(animIntervalRef.current);
       if (animTimeoutRef.current) clearTimeout(animTimeoutRef.current);
     };
   }, []);
+
+  useEffect(() => {
+    gradeSeqRef.current += 1;
+  }, [targetChar, script]);
 
   const handlePlayStrokeOrder = useCallback(() => {
     if (!strokeGuide || !strokeGuide.strokes || isAnimatingOrder) return;
@@ -159,8 +169,12 @@ export default function DrawingCanvas({
   };
 
   const startDrawing = (e) => {
+    if (disabled || isGrading) return;
     e.preventDefault();
-    if (e.buttons !== 1) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    try {
+      e.currentTarget.setPointerCapture?.(e.pointerId);
+    } catch (_) {}
     const pt = getCanvasCoords(e);
     const newStroke = {
       points: [pt],
@@ -209,6 +223,11 @@ export default function DrawingCanvas({
   };
 
   const stopDrawing = (e) => {
+    try {
+      if (e?.currentTarget?.hasPointerCapture?.(e.pointerId)) {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      }
+    } catch (_) {}
     const current = currentStrokeRef.current;
     if (!current) return;
     currentStrokeRef.current = null;
@@ -218,6 +237,7 @@ export default function DrawingCanvas({
   };
 
   const handleClear = () => {
+    if (disabled || isGrading) return;
     setStrokes([]);
     setRedoList([]);
     currentStrokeRef.current = null;
@@ -227,8 +247,16 @@ export default function DrawingCanvas({
 
   const handleGrade = async () => {
     const canvas = canvasRef.current;
-    if (!canvas || !window.ai || strokes.length === 0) return;
+    if (!canvas || strokes.length === 0 || isGrading || disabled) return;
 
+    if (typeof window === 'undefined' || typeof window.ai?.gradeImage !== 'function') {
+      setFeedback({
+        error: 'Handwriting AI grader is unavailable in this environment. Launch the desktop backend to grade strokes.',
+      });
+      return;
+    }
+
+    const reqId = ++gradeSeqRef.current;
     setIsGrading(true);
     setFeedback(null);
 
@@ -238,13 +266,24 @@ export default function DrawingCanvas({
 
     try {
       const result = await window.ai.gradeImage(imageData, targetChar, script);
-      const score = result?.quality?.percent ?? 0;
+      if (!isMountedRef.current || gradeSeqRef.current !== reqId) return;
+
+      if (result?.error) {
+        if (!onGradeComplete) {
+          try { sfx?.playIncorrect?.(); } catch (_) {}
+        }
+        setFeedback({ error: result.error });
+        return;
+      }
+
+      const score = typeof result?.quality?.percent === 'number' ? result.quality.percent : 0;
       const isCorrect = result?.identity?.is_correct ?? (score >= 70);
 
       let srsInfo = null;
       if (autoRecordSRS && window.db?.recordReview) {
         try {
           srsInfo = await window.db.recordReview(script, targetChar, score);
+          if (!isMountedRef.current || gradeSeqRef.current !== reqId) return;
           try {
             const storageKey = `hirakanjee_${script}_mastery`;
             const current = JSON.parse(localStorage.getItem(storageKey) || '{}');
@@ -262,6 +301,8 @@ export default function DrawingCanvas({
           console.warn('Could not record SRS review:', dbErr);
         }
       }
+
+      if (!isMountedRef.current || gradeSeqRef.current !== reqId) return;
 
       // Check stroke count discrepancy
       let strokeWarning = null;
@@ -291,12 +332,15 @@ export default function DrawingCanvas({
         }
       }
     } catch (err) {
+      if (!isMountedRef.current || gradeSeqRef.current !== reqId) return;
       if (!onGradeComplete) {
-        sfx.playIncorrect();
+        try { sfx?.playIncorrect?.(); } catch (_) {}
       }
-      setFeedback({ error: err.message || 'AI recognition encountered an issue.' });
+      setFeedback({ error: err?.message || 'AI recognition encountered an issue.' });
     } finally {
-      setIsGrading(false);
+      if (isMountedRef.current && gradeSeqRef.current === reqId) {
+        setIsGrading(false);
+      }
     }
   };
 
@@ -311,38 +355,48 @@ export default function DrawingCanvas({
       <div className="canvas-toolbar">
         <div className="toolbar-group">
           <button
+            type="button"
             className={`tool-btn ${!isEraser ? 'active' : ''}`}
             onClick={() => setIsEraser(false)}
             title="Pen tool"
+            aria-label="Pen tool"
           >
             <BsPencil size={13} />
           </button>
           <button
+            type="button"
             className={`tool-btn ${isEraser ? 'active' : ''}`}
             onClick={() => setIsEraser(true)}
             title="Eraser tool"
+            aria-label="Eraser tool"
           >
             <BsEraser size={13} />
           </button>
 
           <button
+            type="button"
             className={`tool-btn ${penSize === 8 ? 'active' : ''}`}
             onClick={() => setPenSize(8)}
             title="Fine brush"
+            aria-label="Fine brush"
           >
             S
           </button>
           <button
+            type="button"
             className={`tool-btn ${penSize === 14 ? 'active' : ''}`}
             onClick={() => setPenSize(14)}
             title="Medium brush"
+            aria-label="Medium brush"
           >
             M
           </button>
           <button
+            type="button"
             className={`tool-btn ${penSize === 20 ? 'active' : ''}`}
             onClick={() => setPenSize(20)}
             title="Thick brush"
+            aria-label="Thick brush"
           >
             L
           </button>
@@ -350,28 +404,40 @@ export default function DrawingCanvas({
 
         <div className="toolbar-group">
           <button
+            type="button"
             className="tool-btn"
             onClick={handleUndo}
-            disabled={strokes.length === 0}
+            disabled={strokes.length === 0 || disabled || isGrading}
             title="Undo stroke (Ctrl+Z)"
+            aria-label="Undo stroke"
           >
             <AiOutlineUndo size={14} />
           </button>
           <button
+            type="button"
             className="tool-btn"
             onClick={handleRedo}
-            disabled={redoList.length === 0}
+            disabled={redoList.length === 0 || disabled || isGrading}
             title="Redo stroke (Ctrl+Y)"
+            aria-label="Redo stroke"
           >
             <AiOutlineRedo size={14} />
           </button>
-          <button className="tool-btn" onClick={cycleGrid} title="Toggle Grid Guide">
+          <button
+            type="button"
+            className="tool-btn"
+            onClick={cycleGrid}
+            title="Toggle Grid Guide"
+            aria-label="Toggle Grid Guide"
+          >
             <BsGrid3X3 size={13} />
           </button>
           <button
+            type="button"
             className="tool-btn"
             onClick={() => speakJapanese(targetChar)}
             title={`Pronounce ${targetChar}`}
+            aria-label={`Pronounce ${targetChar}`}
           >
             <AiOutlineSound size={14} />
           </button>
@@ -472,19 +538,26 @@ export default function DrawingCanvas({
           onPointerDown={startDrawing}
           onPointerMove={draw}
           onPointerUp={stopDrawing}
+          onPointerCancel={stopDrawing}
           onPointerLeave={stopDrawing}
         />
       </div>
 
       <div className="canvas-actions">
-        <button className="action-btn clear-btn" onClick={handleClear}>
+        <button
+          type="button"
+          className="action-btn clear-btn"
+          onClick={handleClear}
+          disabled={disabled || isGrading}
+        >
           <AiOutlineClear size={16} />
           Clear
         </button>
         <button
+          type="button"
           className="action-btn grade-btn"
           onClick={handleGrade}
-          disabled={isGrading || strokes.length === 0}
+          disabled={disabled || isGrading || strokes.length === 0}
         >
           <AiOutlineCheck size={16} />
           {isGrading ? 'Grading...' : 'Grade Writing'}
@@ -498,7 +571,7 @@ export default function DrawingCanvas({
           }`}
         >
           {feedback.error ? (
-            <p className="feedback-msg" style={{ color: '#dc2626' }}>
+            <p className="feedback-msg" style={{ color: 'var(--danger-color, #dc2626)' }}>
               {feedback.error}
             </p>
           ) : (

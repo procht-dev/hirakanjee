@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AiOutlineCheckCircle,
@@ -44,6 +44,17 @@ export default function LearnPage() {
   const [lessonProgress, setLessonProgress] = useState({});
   const [activeLevel, setActiveLevel] = useState('N5');
   const [progressionVer, setProgressionVer] = useState(0);
+  const [pendingScrollToExam, setPendingScrollToExam] = useState(false);
+  const examSectionRef = useRef(null);
+
+  useEffect(() => {
+    if (!pendingScrollToExam) return undefined;
+    const timer = setTimeout(() => {
+      examSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setPendingScrollToExam(false);
+    }, 60);
+    return () => clearTimeout(timer);
+  }, [activeLevel, pendingScrollToExam]);
 
   const progData = useMemo(() => getStoredProgression(), [progressionVer]);
   const lessonPreviewMap = useMemo(() => {
@@ -137,8 +148,6 @@ export default function LearnPage() {
         {lessons.map((lesson) => {
           const unlocked = isN4LevelUnlocked && isLessonUnlocked(lesson.id, 'N4', progData);
           const isCompleted = isLessonCompleted(lesson.id, progData);
-          const prog = lessonProgress[lesson.id];
-          const quizScore = prog?.quizScore ?? progData.lessons?.[lesson.id]?.quizScore ?? 0;
           const firstEx = lessonPreviewMap[lesson.id];
 
           return (
@@ -229,8 +238,6 @@ export default function LearnPage() {
         {lessons.map((lesson) => {
           const unlocked = isN3LevelUnlocked && isLessonUnlocked(lesson.id, 'N3', progData);
           const isCompleted = isLessonCompleted(lesson.id, progData);
-          const prog = lessonProgress[lesson.id];
-          const quizScore = prog?.quizScore ?? progData.lessons?.[lesson.id]?.quizScore ?? 0;
           const firstEx = lessonPreviewMap[lesson.id];
 
           return (
@@ -482,8 +489,6 @@ export default function LearnPage() {
                   {section.lessons.map((lesson) => {
                     const unlocked = isLessonUnlocked(lesson.id, 'N5', progData);
                     const isCompleted = isLessonCompleted(lesson.id, progData);
-                    const prog = lessonProgress[lesson.id];
-                    const quizScore = prog?.quizScore ?? progData.lessons?.[lesson.id]?.quizScore ?? 0;
 
                     const lessonPreviewEx = lessonPreviewMap[lesson.id];
 
@@ -559,7 +564,7 @@ export default function LearnPage() {
           })}
 
           {/* Capstone Level Exam Section: JLPT N5 */}
-          <section className="learn-section level-exam-section">
+          <section ref={examSectionRef} className="learn-section level-exam-section">
             <div className="level-exam-card">
               <div className="level-exam-header">
                 <div className="level-exam-badge">
@@ -623,7 +628,10 @@ export default function LearnPage() {
               <button
                 type="button"
                 className="btn-primary"
-                onClick={() => setActiveLevel('N5')}
+                onClick={() => {
+                  setActiveLevel('N5');
+                  setPendingScrollToExam(true);
+                }}
               >
                 Go to N5 Exam <AiOutlineArrowRight size={14} />
               </button>
@@ -767,7 +775,7 @@ export default function LearnPage() {
           </section>
 
           {/* Capstone Level Exam Section: JLPT N4 */}
-          <section className="learn-section level-exam-section">
+          <section ref={examSectionRef} className="learn-section level-exam-section">
             <div className="level-exam-card">
               <div className="level-exam-header">
                 <div className="level-exam-badge">
@@ -838,7 +846,10 @@ export default function LearnPage() {
               <button
                 type="button"
                 className="btn-primary"
-                onClick={() => setActiveLevel('N4')}
+                onClick={() => {
+                  setActiveLevel('N4');
+                  setPendingScrollToExam(true);
+                }}
               >
                 Go to N4 Exam <AiOutlineArrowRight size={14} />
               </button>
@@ -944,7 +955,7 @@ export default function LearnPage() {
           </section>
 
           {/* Capstone Level Exam Section: JLPT N3 */}
-          <section className="learn-section level-exam-section">
+          <section ref={examSectionRef} className="learn-section level-exam-section">
             <div className="level-exam-card">
               <div className="level-exam-header">
                 <div className="level-exam-badge">
