@@ -53,22 +53,22 @@ export const lesson = {
   ],
   "examples": [
     {
-      "ja": "なんじ まで はたらきます か？",
+      "jp": "なんじ まで はたらきます か？",
       "romaji": "nanji made hatarakimasu ka?",
       "en": "Until what time do you work?"
     },
     {
-      "ja": "あした までに レポート を だして ください。",
+      "jp": "あした までに レポート を だして ください。",
       "romaji": "ashita made ni repooto o dashite kudasai.",
       "en": "Please submit the report by tomorrow."
     },
     {
-      "ja": "きんようび まで にほん に います。",
+      "jp": "きんようび まで にほん に います。",
       "romaji": "kinyoubi made nihon ni imasu.",
       "en": "I will be in Japan until Friday."
     },
     {
-      "ja": "6じ までに うち に かえらなければ なりません。",
+      "jp": "6じ までに うち に かえらなければ なりません。",
       "romaji": "rokuji made ni uchi ni kaeranakereba narimasen.",
       "en": "I must return home by 6:00."
     }
@@ -107,14 +107,19 @@ export const lesson = {
     {
       "id": "part5-q3",
       "type": "word-bank",
-      "prompt": "Assemble: \"I must return home by 6:00.\"",
-      "targetEn": "I must return home by 6:00.",
+      "prompt": "Assemble: \"I will return home by 6:00.\"",
+      "targetEn": "I will return home by 6:00.",
       "chips": [
         "6じ までに",
         "うち に",
         "かえります",
         "6じ まで",
         "を"
+      ],
+      "correctOrder": [
+        "6じ までに",
+        "うち に",
+        "かえります"
       ],
       "correctAnswerSentence": "6じ までに うち に かえります",
       "explanation": "Returning home is a one-time arrival event before a deadline: 6じ までに."
@@ -144,10 +149,16 @@ export const lesson = {
       "prompt": "Which of the following verbs naturally pairs with \"までに\" (by)?",
       "question": "Which of the following verbs naturally pairs with \"までに\" (by)?",
       "options": [
-        "だします (submit / hand in)",
-        "ねます (sleep)",
-        "べんきょうします (study)",
-        "はたらきます (work)"
+        "だします — submit / hand in",
+        "ねます — sleep",
+        "べんきょうします — study",
+        "はたらきます — work"
+      ],
+      "romajiOptions": [
+        "dashimasu",
+        "nemasu",
+        "benkyoushimasu",
+        "hatarakimasu"
       ],
       "correctAnswer": 0,
       "explanation": "だします (submit) is a single event completed before a deadline."
@@ -176,6 +187,10 @@ export const lesson = {
         "まちます",
         "3じ までに",
         "いきます"
+      ],
+      "correctOrder": [
+        "3じ まで",
+        "まちます"
       ],
       "correctAnswerSentence": "3じ まで まちます",
       "explanation": "まちます (waiting) is continuous until the point in time: 3じ まで."

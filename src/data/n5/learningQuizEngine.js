@@ -13,7 +13,7 @@ function shuffle(array) {
 
 // =========================================================================
 // HANDCRAFTED COMPREHENSIVE LEARNING BANK: LESSON 1 (BASIC STRUCTURE ~は~です)
-// 38 Deep pedagogical questions covering formulas, pronunciation, writing,
+// 46 Deep pedagogical questions covering formulas, pronunciation, writing,
 // 4 polite tenses of desu, question particle ka, diverse sentences, & builders.
 // =========================================================================
 export const lesson1LearningBank = [
@@ -106,7 +106,7 @@ export const lesson1LearningBank = [
     prompt: "In the sentence 'これ は にほんご の ほん です', what is the role of the particle 'の' (no)?",
     question: "In the sentence 'これ は にほんご の ほん です', what is the role of the particle 'の' (no)?",
     options: [
-      "It connects two nouns, showing that the book pertains to the Japanese language ('Japanese book')",
+      "It connects two nouns, showing that the book pertains to the Japanese language — 'Japanese book'",
       "It marks the main topic of the sentence",
       "It turns the sentence into a polite question",
       "It expresses the past negative tense"
@@ -684,7 +684,7 @@ export const lesson1LearningBank = [
 export function generateLearningQuizFromLesson(lesson) {
   if (!lesson) return [];
 
-  // If Lesson 1, use the handcrafted 38-question bank
+  // If Lesson 1, use the handcrafted 46-question bank
   if (lesson.id === 'basic-structure') {
     return [...lesson1LearningBank];
   }
@@ -770,13 +770,7 @@ export function generateLearningQuizFromLesson(lesson) {
       const headers = (table.headers || []).map((h) => h.toLowerCase());
 
       const isNoteHeader = (h) =>
-        h.includes('note') ||
-        h.includes('remark') ||
-        h.includes('comment') ||
-        h.includes('irregular') ||
-        h.includes('status') ||
-        h.includes('type') ||
-        h.includes('sound');
+        /note|remark|comment|irregular|status|type|sound|group|category|target|tone|nuance|feature|requirement|predicate|position|formality/i.test(h);
 
       // Determine column indices by inspecting content to ensure Japanese is detected reliably
       let jpCol = -1;
@@ -858,6 +852,20 @@ export function generateLearningQuizFromLesson(lesson) {
           return;
         }
 
+        const normalizeChoice = (s) => String(s || '').replace(/\s*\([^)]*\)/g, '').trim().toLowerCase();
+        const pickDistinctDistractors = (rawCandidates, correctVal, maxCount = 3) => {
+          const seen = new Set([normalizeChoice(correctVal)]);
+          const picked = [];
+          for (const cand of shuffle(rawCandidates)) {
+            const key = normalizeChoice(cand);
+            if (!key || seen.has(key)) continue;
+            seen.add(key);
+            picked.push(cand);
+            if (picked.length === maxCount) break;
+          }
+          return picked;
+        };
+
         // Verify that enText is unique across rows so questions aren't ambiguous
         const duplicateEnCount = rows.filter((r) => cleanCellText(r[enCol]) === enText).length;
         if (duplicateEnCount > 1) {
@@ -865,9 +873,13 @@ export function generateLearningQuizFromLesson(lesson) {
         }
           // Generate JP -> EN Meaning Question
           const otherRows = rows.filter((_, idx) => idx !== rIdx && _[enCol]);
-          const distractors = shuffle(otherRows).slice(0, 3).map((r) => cleanCellText(r[enCol]));
+          const distractors = pickDistinctDistractors(
+            otherRows.map((r) => cleanCellText(r[enCol])),
+            enText,
+            3
+          );
 
-          if (distractors.length >= 2) {
+          if (distractors.length >= 3) {
             const options = [enText, ...distractors];
             generatedQuestions.push({
               id: `${lesson.id}-auto-t-m-${tIdx}-${rIdx}`,
@@ -883,8 +895,12 @@ export function generateLearningQuizFromLesson(lesson) {
           }
 
           // Generate EN -> JP Expression Question
-          const jpDistractors = shuffle(otherRows).slice(0, 3).map((r) => cleanCellText(r[jpCol]));
-          if (jpDistractors.length >= 2) {
+          const jpDistractors = pickDistinctDistractors(
+            otherRows.map((r) => cleanCellText(r[jpCol])),
+            jpText,
+            3
+          );
+          if (jpDistractors.length >= 3) {
             const options = [jpText, ...jpDistractors];
             generatedQuestions.push({
               id: `${lesson.id}-auto-t-jp-${tIdx}-${rIdx}`,
@@ -901,8 +917,12 @@ export function generateLearningQuizFromLesson(lesson) {
 
           // Generate Pronunciation Question if romaji available (do NOT attach romaji to question itself to avoid leaking answer)
           if (romText && romCol !== -1) {
-            const romDistractors = shuffle(otherRows).slice(0, 3).map((r) => cleanCellText(r[romCol])).filter(Boolean);
-            if (romDistractors.length >= 2) {
+            const romDistractors = pickDistinctDistractors(
+              otherRows.map((r) => cleanCellText(r[romCol])).filter(Boolean),
+              romText,
+              3
+            );
+            if (romDistractors.length >= 3) {
               generatedQuestions.push({
                 id: `${lesson.id}-auto-t-rom-${tIdx}-${rIdx}`,
                 category: 'writing-pronunciation',

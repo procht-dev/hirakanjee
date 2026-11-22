@@ -10,7 +10,7 @@ export const lesson = {
     {
       "title": "Forming the ~たい (Want to) Form",
       "formula": "Verb Stem (Masu stem) + たい です",
-      "explanation": "Take the polite ます form, drop ます, and attach たい です: たべます -> たべたい です (I want to eat). のみます -> のみたい です (I want to drink). いきます -> いきたい です (I want to go)."
+      "explanation": "Take the polite ます form, drop ます, and attach たい です: たべます -> たべたい です (I want to eat). のみます -> のみたい です (I want to drink). いきます -> いきたい です (I want to go). Note: ～たい です expresses 1st-person desire or direct questions (なん が たべたい です か); 3rd-person desire uses ～たがっています."
     },
     {
       "title": "Conjugating Like an い-Adjective",
@@ -74,22 +74,22 @@ export const lesson = {
   ],
   "examples": [
     {
-      "ja": "にほん に いきたい です。",
+      "jp": "にほん に いきたい です。",
       "romaji": "nihon ni ikitai desu.",
       "en": "I want to go to Japan."
     },
     {
-      "ja": "つめたい みず が のみたい です。",
+      "jp": "つめたい みず が のみたい です。",
       "romaji": "tsumetai mizu ga nomitai desu.",
       "en": "I want to drink cold water."
     },
     {
-      "ja": "きょう は なにも たべたくない です。",
+      "jp": "きょう は なにも たべたくない です。",
       "romaji": "kyou wa nanimo tabetakunai desu.",
       "en": "I don't want to eat anything today."
     },
     {
-      "ja": "きのう あの えいが が みたかった です。",
+      "jp": "きのう あの えいが が みたかった です。",
       "romaji": "kinou ano eiga ga mitakatta desu.",
       "en": "I wanted to watch that movie yesterday."
     }
@@ -121,6 +121,11 @@ export const lesson = {
         "です",
         "いきたくない",
         "いきます"
+      ],
+      "correctOrder": [
+        "にほん に",
+        "いきたい",
+        "です"
       ],
       "correctAnswerSentence": "にほん に いきたい です",
       "explanation": "Destination に + いきたい です."
@@ -198,6 +203,11 @@ export const lesson = {
         "です か？",
         "たべます",
         "の"
+      ],
+      "correctOrder": [
+        "なに を",
+        "たべたい",
+        "です か？"
       ],
       "correctAnswerSentence": "なに を たべたい です か？",
       "explanation": "なに を + たべたい です か？."

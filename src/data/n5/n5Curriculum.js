@@ -161,7 +161,7 @@ export const n5Curriculum = [
     id: 'kanji',
     number: 6,
     title: '6. Kanji for N5',
-    subtitle: 'Master 86 core N5 Kanji with randomized reading quizzes and an interactive progress checklist.',
+    subtitle: 'Master 96 core N5 Kanji with randomized reading quizzes and an interactive progress checklist.',
     description: 'Interactive checklist for every N5 Kanji with learned/in-progress/unlearned tracking and individual accuracy rates. Features randomized reading quizzes across all 10 kanji quiz banks.',
     lessons: [kanjiN5MasteryLesson],
   },

@@ -56,22 +56,22 @@ export const lesson = {
   ],
   "examples": [
     {
-      "ja": "わたし は たなかさん に プレゼント を あげました。",
+      "jp": "わたし は たなかさん に プレゼント を あげました。",
       "romaji": "watashi wa tanaka-san ni purezento o agemashita.",
       "en": "I gave a present to Mr. Tanaka."
     },
     {
-      "ja": "たんじょうび に ちち に とけい を もらいました。",
+      "jp": "たんじょうび に ちち に とけい を もらいました。",
       "romaji": "tanjoubi ni chichi ni tokei o moraimashita.",
       "en": "I received a watch from my father on my birthday."
     },
     {
-      "ja": "せんせい が わたし に じしょ を くれました。",
+      "jp": "せんせい が わたし に じしょ を くれました。",
       "romaji": "sensei ga watashi ni jisho o kuremashita.",
       "en": "The teacher gave me a dictionary."
     },
     {
-      "ja": "だれ に その かばん を もらいました か？",
+      "jp": "だれ に その かばん を もらいました か？",
       "romaji": "dare ni sono kaban o moraimashita ka?",
       "en": "From whom did you receive that bag?"
     }
@@ -104,6 +104,12 @@ export const lesson = {
         "あげました",
         "くれました",
         "もらいました"
+      ],
+      "correctOrder": [
+        "わたし は",
+        "はは に",
+        "はな を",
+        "あげました"
       ],
       "correctAnswerSentence": "わたし は はは に はな を あげました",
       "explanation": "Speaker giving to mother uses あげました."
@@ -147,10 +153,16 @@ export const lesson = {
       "prompt": "Which particle can replace \"に\" when receiving from someone with \"もらいます\"?",
       "question": "Which particle can replace \"に\" when receiving from someone with \"もらいます\"?",
       "options": [
-        "から (from)",
-        "で (by)",
-        "へ (to)",
-        "まで (until)"
+        "から — from",
+        "で — by",
+        "へ — to",
+        "まで — until"
+      ],
+      "romajiOptions": [
+        "kara",
+        "de",
+        "e",
+        "made"
       ],
       "correctAnswer": 0,
       "explanation": "With もらいます, the source can be marked by に or から (e.g. せんせい から もらいました)."
@@ -182,6 +194,12 @@ export const lesson = {
         "くれました",
         "あげました",
         "もらいました"
+      ],
+      "correctOrder": [
+        "ともだち が",
+        "わたし に",
+        "おみやげ を",
+        "くれました"
       ],
       "correctAnswerSentence": "ともだち が わたし に おみやげ を くれました",
       "explanation": "Giver is subject (ともだち が), recipient is わたし に, verb is くれました."

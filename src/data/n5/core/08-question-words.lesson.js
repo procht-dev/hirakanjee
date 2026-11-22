@@ -21,43 +21,43 @@ export const lesson = {
             "Who",
             "だれ",
             "dare",
-            "あの ひと は だれ です ka?(Who is that?)"
+            "あの ひと は だれ です か？ (Who is that?)"
           ],
           [
             "What",
             "なに / なん",
             "nani / nan",
-            "これ は なん です ka?(What is this?)"
+            "これ は なん です か？ (What is this?)"
           ],
           [
             "When",
             "いつ",
             "itsu",
-            "たんじょうび は いつ です ka?(When is your birthday?)"
+            "たんじょうび は いつ です か？ (When is your birthday?)"
           ],
           [
             "Where",
             "どこ",
             "doko",
-            "トイレ は どこ です ka?(Where is the restroom?)"
+            "トイレ は どこ です か？ (Where is the restroom?)"
           ],
           [
             "Why",
             "どうして / なぜ",
             "doushite / naze",
-            "どうして です ka?(Why is that?)"
+            "どうして です か？ (Why is that?)"
           ],
           [
             "How",
             "どう / いかが",
             "dou / ikaga",
-            "にほんご は どう です ka?(How is Japanese?)"
+            "にほんご は どう です か？ (How is Japanese?)"
           ],
           [
             "Which (of 3+)",
             "どれ / どの",
             "dore / dono",
-            "どれ が すき です ka?(Which do you like?)"
+            "どれ が すき です か？ (Which do you like?)"
           ]
         ]
       }
@@ -179,10 +179,9 @@ export const lesson = {
     },
     {
       "id": "l8-q6",
-      "type": "fill-blank",
-      "prompt": "What does だれ + か mean?",
-      "sentence": "だれ + か = ___。",
-      "blankWord": "Someone / Somebody",
+      "type": "multiple-choice",
+      "prompt": "What does the indefinite word 'だれか' (dare + か) mean?",
+      "question": "What does the indefinite word 'だれか' (dare + か) mean?",
       "options": [
         "Someone / Somebody",
         "Everyone",
@@ -190,8 +189,7 @@ export const lesson = {
         "Who is it?"
       ],
       "correctAnswer": 0,
-      "explanation": "Adding か to だれ forms 'someone / somebody'.",
-      "romaji": "dare + ka = [ ? ]."
+      "explanation": "Adding か to だれ forms 'someone / somebody'."
     },
     {
       "id": "l8-q7",
@@ -261,19 +259,17 @@ export const lesson = {
     },
     {
       "id": "l8-q10",
-      "type": "fill-blank",
-      "prompt": "What is the meaning of なにか?",
-      "sentence": "なにか の いみ は ___ です。",
-      "blankWord": "Something",
+      "type": "multiple-choice",
+      "prompt": "What is the meaning of 'なにか' (なに + か)?",
+      "question": "What is the meaning of 'なにか' (なに + か)?",
       "options": [
         "Something",
         "Nothing",
         "Everything",
-        "Anything"
+        "What time"
       ],
       "correctAnswer": 0,
-      "explanation": "なに + か = 'something'.",
-      "romaji": "nanika no imi wa \"[ ? ]\" desu."
+      "explanation": "なに + か = 'something'."
     }
   ]
 };

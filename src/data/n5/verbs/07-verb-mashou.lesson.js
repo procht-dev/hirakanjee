@@ -56,22 +56,22 @@ export const lesson = {
   ],
   "examples": [
     {
-      "ja": "すこし やすみましょう。",
+      "jp": "すこし やすみましょう。",
       "romaji": "sukoshi yasumimashou.",
       "en": "Let's rest a little."
     },
     {
-      "ja": "いっしょ に ひるごはん を たべましょうか？",
+      "jp": "いっしょ に ひるごはん を たべましょうか？",
       "romaji": "issho ni hirugohan o tabemashou ka?",
       "en": "Shall we eat lunch together?"
     },
     {
-      "ja": "にもつ を もちましょうか？",
+      "jp": "にもつ を もちましょうか？",
       "romaji": "nimotsu o mochimashou ka?",
       "en": "Shall I carry your luggage?"
     },
     {
-      "ja": "じかん です から、はじめましょう。",
+      "jp": "じかん です から、はじめましょう。",
       "romaji": "jikan desu kara, hajimemashou.",
       "en": "It is time, so let's begin."
     }
@@ -87,6 +87,10 @@ export const lesson = {
         "やすみましょう",
         "たべましょう",
         "いきます"
+      ],
+      "correctOrder": [
+        "ちょっと",
+        "やすみましょう"
       ],
       "correctAnswerSentence": "ちょっと やすみましょう",
       "explanation": "ちょっと (a bit) + やすみましょう (let's rest)."
@@ -145,10 +149,16 @@ export const lesson = {
       "prompt": "What is the natural response to \"おちゃ を のみましょうか\" (Shall we drink tea)?",
       "question": "What is the natural response to \"おちゃ を のみましょうか\" (Shall we drink tea)?",
       "options": [
-        "ええ、そう しましょう。(Yes, let's do so.)",
-        "いいえ、たべます。(No, eat.)",
-        "はい、そうです。(Yes, it is.)",
-        "ええ、いきません。(Yes, not go.)"
+        "ええ、そう しましょう。 — Yes, let's do so.",
+        "いいえ、たべます。 — No, eat.",
+        "はい、そうです。 — Yes, it is.",
+        "ええ、いきません。 — Yes, not go."
+      ],
+      "romajiOptions": [
+        "Ee, sou shimashou.",
+        "Iie, tabemasu.",
+        "Hai, sou desu.",
+        "Ee, ikimasen."
       ],
       "correctAnswer": 0,
       "explanation": "The natural agreement to ~ましょうか is \"ええ、そう しましょう\" (Yes, let's do that)."
@@ -179,6 +189,11 @@ export const lesson = {
         "とりましょう",
         "とります",
         "で"
+      ],
+      "correctOrder": [
+        "いっしょ に",
+        "しゃしん を",
+        "とりましょう"
       ],
       "correctAnswerSentence": "いっしょ に しゃしん を とりましょう",
       "explanation": "しゃしん を とりましょう (let's take a picture)."

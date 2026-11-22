@@ -6,9 +6,9 @@ export const kanjiN5MasteryLesson = {
   "number": 1,
   "section": "kanji",
   "title": "JLPT N5 Kanji Mastery & Checklist",
-  "shortTitle": "N5 Kanji (86 Characters)",
-  "shortDescription": "Interactive N5 Kanji checklist and randomized reading quiz covering all 86 JLPT N5 characters.",
-  "subtitle": "Master all 86 core JLPT N5 Kanji through randomized reading quizzes and an interactive checklist tracking individual character accuracy.",
+  "shortTitle": "N5 Kanji (96 Characters)",
+  "shortDescription": "Interactive N5 Kanji checklist and randomized reading quiz covering all 96 JLPT N5 characters.",
+  "subtitle": "Master all 96 core JLPT N5 Kanji through randomized reading quizzes and an interactive checklist tracking individual character accuracy.",
   "rules": [
     {
       "title": "Onyomi vs Kunyomi Basics",
@@ -38,7 +38,7 @@ export const kanjiN5MasteryLesson = {
         "Radical",
         "Japanese Name",
         "Meaning Category",
-        "N5 Examples"
+        "Examples (N5 & Core Kanji)"
       ],
       "rows": [
         [
@@ -171,22 +171,22 @@ export const kanjiN5MasteryLesson = {
   ],
   "examples": [
     {
-      "ja": "日曜日 に ともだち と あいます。",
+      "jp": "日曜日 に ともだち と あいます。",
       "romaji": "nichiyoubi ni tomodachi to aimasu.",
       "en": "I will meet a friend on Sunday."
     },
     {
-      "ja": "毎朝 しちじ に 電車 で 学校 へ 行きます。",
+      "jp": "毎朝 しちじ に 電車 で 学校 へ 行きます。",
       "romaji": "maiasa shichiji ni densha de gakkou e ikimasu.",
       "en": "Every morning at 7:00, I go to school by train."
     },
     {
-      "ja": "きょう は 雨 が ふって 寒いです。",
+      "jp": "きょう は 雨 が ふって 寒いです。",
       "romaji": "kyou wa ame ga futte samui desu.",
       "en": "Today it is raining and cold."
     },
     {
-      "ja": "つくえ の 上 に 新しい 本 が あります。",
+      "jp": "つくえ の 上 に 新しい 本 が あります。",
       "romaji": "tsukue no ue ni atarashii hon ga arimasu.",
       "en": "There is a new book on top of the desk."
     }

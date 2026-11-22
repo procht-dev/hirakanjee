@@ -59,12 +59,12 @@ export const lesson = {
         {
           "jp": "あまり おさけ を のみません。",
           "romaji": "Amari osake o nomimasen.",
-          "en": "I rarely drink alcohol."
+          "en": "I rarely drink alcohol (not very often)."
         },
         {
           "jp": "ぜんぜん わかりません。",
           "romaji": "Zenzen wakarimasen.",
-          "en": "I do not understand at all."
+          "en": "I do not understand at all (never / 0%)."
         }
       ]
     },

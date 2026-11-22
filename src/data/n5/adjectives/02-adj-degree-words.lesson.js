@@ -81,29 +81,29 @@ export const lesson = {
           "donokurai",
           "how much / how long",
           "Question (? か)",
-          "どのくらい かかります か (How long takes?)"
+          "どのくらい かかります か (How long does it take?)"
         ]
       ]
     }
   ],
   "examples": [
     {
-      "ja": "きょう は とても あつい です。",
+      "jp": "きょう は とても あつい です。",
       "romaji": "kyou wa totemo atsui desu.",
       "en": "Today is very hot."
     },
     {
-      "ja": "この へや は あまり ひろくない です。",
+      "jp": "この へや は あまり ひろくない です。",
       "romaji": "kono heya wa amari hirokunai desu.",
       "en": "This room is not very spacious."
     },
     {
-      "ja": "にほんご の べんきょう は ぜんぜん つまらなくない です。",
+      "jp": "にほんご の べんきょう は ぜんぜん つまらなくない です。",
       "romaji": "nihongo no benkyou wa zenzen tsumaranakunai desu.",
       "en": "Studying Japanese is not boring at all."
     },
     {
-      "ja": "いえ から えき まで どのくらい です か？",
+      "jp": "いえ から えき まで どのくらい です か？",
       "romaji": "ie kara eki made donokurai desu ka?",
       "en": "About how far is it from the house to the station?"
     }
@@ -120,7 +120,7 @@ export const lesson = {
         "あつくありませんでした"
       ],
       "correctAnswer": 0,
-      "explanation": "あまり requires an affirmative negative ending: あつくない です.",
+      "explanation": "あまり requires a negative ending: あつくない です.",
       "romaji": "kono suupu wa amari [ ? ] desu.",
       "romajiOptions": [
         "atsukunai",
@@ -144,6 +144,14 @@ export const lesson = {
         "です",
         "とても",
         "おもしろい"
+      ],
+      "correctOrder": [
+        "あの",
+        "えいが",
+        "は",
+        "ぜんぜん",
+        "おもしろくない",
+        "です"
       ],
       "correctAnswerSentence": "あの えいが は ぜんぜん おもしろくない です",
       "explanation": "ぜんぜん matches with the negative adjective form おもしろくない です."
@@ -237,6 +245,13 @@ export const lesson = {
         "きれいな",
         "です"
       ],
+      "correctOrder": [
+        "きょうと",
+        "は",
+        "とても",
+        "きれい",
+        "でした"
+      ],
       "correctAnswerSentence": "きょうと は とても きれい でした",
       "explanation": "In past predicate form, the な-adjective takes でした: きれい でした."
     },
@@ -246,10 +261,16 @@ export const lesson = {
       "prompt": "What is the opposite degree of とても (very)?",
       "question": "What is the opposite degree of とても (very)?",
       "options": [
-        "ぜんぜん ~ない (not at all)",
-        "すごく (super)",
-        "いつも (always)",
-        "たくさん (a lot)"
+        "ぜんぜん ～ない — not at all",
+        "すごく — super",
+        "いつも — always",
+        "たくさん — a lot"
+      ],
+      "romajiOptions": [
+        "zenzen ~nai — not at all",
+        "sugoku — super",
+        "itsumo — always",
+        "takusan — a lot"
       ],
       "correctAnswer": 0,
       "explanation": "ぜんぜん ~ない expresses 0% intensity (not at all), directly contrasting with とても (very)."

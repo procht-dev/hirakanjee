@@ -10,7 +10,7 @@ export const lesson = {
     {
       "title": "Group 1 (Godan) Te-Form Rules",
       "formula": "う, つ, る -> って | む, ぶ, ぬ -> んで | く -> いて | ぐ -> いで | す -> して | 行く -> 行って",
-      "explanation": "Group 1 conjugations change based on final syllable: かう -> かって, まつ -> まって, とる -> とって. のむ -> のんで, あそぶ -> あそんで, しぬ -> しんで. かく -> かいて, およぐ -> およいで. はなす -> はなして. Irregular exception: いく -> いって."
+      "explanation": "Group 1 conjugations change based on final syllable: かう -> かって, まつ -> まって, とる -> とって. のむ -> のんで, あそぶ -> あそんで, しぬ -> しんで. かく -> かいて, およぐ -> およいで. はなす -> はなして. Irregular exception: いく -> いって. Watch out for Group 1 verbs ending in -いる/-える (e.g., かえる -> かえって, はいる -> はいって, しる -> しって, きる 'cut' -> きって, はしる -> はしって) vs Group 2 (おきる -> おきて, みる -> みて, いる -> いて, かえる 'change' -> かえて)."
     },
     {
       "title": "Group 2 & Group 3 Te-Form Rules",
@@ -95,22 +95,22 @@ export const lesson = {
   ],
   "examples": [
     {
-      "ja": "ちょっと まって ください。",
+      "jp": "ちょっと まって ください。",
       "romaji": "chotto matte kudasai.",
       "en": "Please wait a moment."
     },
     {
-      "ja": "いま にほんご を べんきょうして います。",
+      "jp": "いま にほんご を べんきょうして います。",
       "romaji": "ima nihongo o benkyoushite imasu.",
       "en": "I am currently studying Japanese."
     },
     {
-      "ja": "しゃしん を とっても いい です か？",
+      "jp": "しゃしん を とっても いい です か？",
       "romaji": "shashin o tottemo ii desu ka?",
       "en": "May I take a photo?"
     },
     {
-      "ja": "ここで たばこ を すっては いけません。",
+      "jp": "ここで たばこ を すっては いけません。",
       "romaji": "kokode tabako o sutte wa ikemasen.",
       "en": "You must not smoke here."
     }
@@ -127,6 +127,11 @@ export const lesson = {
         "ください",
         "まちて",
         "まちます"
+      ],
+      "correctOrder": [
+        "ちょっと",
+        "まって",
+        "ください"
       ],
       "correctAnswerSentence": "ちょっと まって ください",
       "explanation": "まちます (まつ) ends with つ -> まって ください."
@@ -219,6 +224,11 @@ export const lesson = {
         "ください",
         "かきて",
         "を"
+      ],
+      "correctOrder": [
+        "にほんご で",
+        "かいて",
+        "ください"
       ],
       "correctAnswerSentence": "にほんご で かいて ください",
       "explanation": "かく ends in く -> かいて. かいて ください = please write."

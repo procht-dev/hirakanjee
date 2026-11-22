@@ -64,25 +64,25 @@ export const lesson = {
           "よく なる (improve / become good)"
         ],
         [
-          "しずか[な] (quiet)",
+          "しずか(な) (quiet)",
           "な-adj",
           "しずかで (quiet and...)",
           "しずかに する (be quiet)"
         ],
         [
-          "べんり[な] (convenient)",
+          "べんり(な) (convenient)",
           "な-adj",
           "べんりで (convenient and...)",
           "べんりに なる (become convenient)"
         ],
         [
-          "じょうず[な] (skillful)",
+          "じょうず(な) (skillful)",
           "な-adj",
           "じょうずで (skillful and...)",
           "じょうずに なる (become skillful)"
         ],
         [
-          "きれい[な] (clean/pretty)",
+          "きれい(な) (clean/pretty)",
           "な-adj",
           "きれいで (pretty and...)",
           "きれいに そうじする (clean neatly)"
@@ -92,22 +92,22 @@ export const lesson = {
   ],
   "examples": [
     {
-      "ja": "この カメラ は かるくて、べんり です。",
+      "jp": "この カメラ は かるくて、べんり です。",
       "romaji": "kono kamera wa karukute, benri desu.",
       "en": "This camera is light and convenient."
     },
     {
-      "ja": "たなかさん の へや は ひろくて、あかるい です。",
+      "jp": "たなかさん の へや は ひろくて、あかるい です。",
       "romaji": "tanaka-san no heya wa hirokute, akarui desu.",
       "en": "Mr. Tanaka's room is spacious and bright."
     },
     {
-      "ja": "にほんご が じょうずに なりました ね。",
-      "romaji": "nihongo ga jouzuni narimashita ne.",
+      "jp": "にほんご が じょうずに なりました ね。",
+      "romaji": "nihongo ga jouzu ni narimashita ne.",
       "en": "Your Japanese has become skillful, hasn't it?"
     },
     {
-      "ja": "あした は はやく おきます。",
+      "jp": "あした は はやく おきます。",
       "romaji": "ashita wa hayaku okimasu.",
       "en": "I will wake up early tomorrow."
     }
@@ -128,8 +128,16 @@ export const lesson = {
         "やすいで",
         "おいしくて"
       ],
+      "correctOrder": [
+        "この",
+        "レストラン",
+        "は",
+        "やすくて、",
+        "おいしい",
+        "です"
+      ],
       "correctAnswerSentence": "この レストラン は やすくて、 おいしい です",
-      "explanation": "やすいて drop い -> やすくて to connect with おいしい です."
+      "explanation": "やすい drops い -> やすくて to connect with おいしい です."
     },
     {
       "id": "adj4-q2",
@@ -177,7 +185,7 @@ export const lesson = {
       "romajiOptions": [
         "yokute",
         "ikute",
-        "iide",
+        "ii de",
         "iite"
       ]
     },
@@ -195,10 +203,10 @@ export const lesson = {
       "explanation": "きれい is a な-adjective; its adverbial form is きれいに.",
       "romaji": "[ ? ] kaite kudasai.",
       "romajiOptions": [
-        "kireini",
+        "kirei ni",
         "kireiku",
-        "kireina",
-        "kireide"
+        "kirei na",
+        "kirei de"
       ],
       "sentence": "[ ? ] かいて ください。"
     },
@@ -214,6 +222,12 @@ export const lesson = {
         "なりました",
         "さむに",
         "さむい"
+      ],
+      "correctOrder": [
+        "てんき",
+        "が",
+        "さむく",
+        "なりました"
       ],
       "correctAnswerSentence": "てんき が さむく なりました",
       "explanation": "さむい drops い and adds く before なりました (became cold)."
@@ -231,9 +245,9 @@ export const lesson = {
       "correctAnswer": 0,
       "explanation": "おいしい is an い-adjective; connecting it requires \"おいしくて\", NOT \"おいしいで\".",
       "romajiOptions": [
-        "kono ryouri wa oishiide, takai desu.",
+        "kono ryouri wa oishii de, takai desu.",
         "kono ryouri wa oishikute, takai desu.",
-        "heya wa shizukade, hiroi desu.",
+        "heya wa shizuka de, hiroi desu.",
         "kanojo wa wakakute, genki desu."
       ]
     },
@@ -251,10 +265,10 @@ export const lesson = {
       "correctAnswer": 0,
       "explanation": "しずかに して ください uses the adverb form of the な-adjective (しずかに + して).",
       "romajiOptions": [
-        "shizukani shite kudasai.",
+        "shizuka ni shite kudasai.",
         "shizukaku shite kudasai.",
-        "shizukade shite kudasai.",
-        "shizukana shite kudasai."
+        "shizuka de shite kudasai.",
+        "shizuka na shite kudasai."
       ]
     },
     {
@@ -286,10 +300,10 @@ export const lesson = {
       "explanation": "じょうず is a な-adjective; before なる (become), it takes に: じょうずに なりました.",
       "romaji": "kare no eigo wa [ ? ] narimashita.",
       "romajiOptions": [
-        "jouzuni",
+        "jouzu ni",
         "jouzuku",
-        "jouzude",
-        "jouzuna"
+        "jouzu de",
+        "jouzu na"
       ],
       "sentence": "かれ の えいご は [ ? ] なりました。"
     }

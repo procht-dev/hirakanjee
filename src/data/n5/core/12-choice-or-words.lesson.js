@@ -41,7 +41,7 @@ export const lesson = {
         },
         {
           "jp": "バス で いきます か？それとも、でんしゃ です か？",
-          "romaji": "Basu de ikimasu ka. Soretomo, densha desu ka.",
+          "romaji": "Basu de ikimasu ka? Soretomo, densha desu ka?",
           "en": "Will you go by bus? Or will you take the train?"
         }
       ]

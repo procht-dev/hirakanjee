@@ -70,7 +70,7 @@ export const lesson = {
     },
     {
       "title": "2. Recurring Cycles: Week, Month, Year",
-      "content": "Notice the pattern prefixes:\n  先 (せん, sen) = Last / Previous\n  今 (こん, kon) = This / Current\n  来 (らい, rai) = Next / Upcoming",
+      "content": "Notice the pattern prefixes:\n  先 (せん, sen) = Last / Previous\n  今 (こん, kon) = This / Current\n  来 (らい, rai) = Next / Upcoming\n\n*Irregular Year Readings: 去年 (きょねん, last year) and 今年 (ことし, this year) are irregular kanji readings — do not say せんねん or こんねん for these.",
       "table": {
         "headers": [
           "Cycle",

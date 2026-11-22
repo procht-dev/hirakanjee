@@ -61,24 +61,24 @@ export const lesson = {
   ],
   "examples": [
     {
-      "ja": "あした しぶや で ともだち と あいます。",
+      "jp": "あした しぶや で ともだち と あいます。",
       "romaji": "ashita shibuya de tomodachi to aimasu.",
       "en": "Tomorrow I will meet up with my friend in Shibuya (mutual rendezvous)."
     },
     {
-      "ja": "びょういん で いしゃ に あいました。",
+      "jp": "びょういん で いしゃ に あいました。",
       "romaji": "byouin de isha ni aimashita.",
       "en": "I saw the doctor at the hospital (consultation / visit)."
     },
     {
-      "ja": "えき の かいさつ で かれ と あいました。",
-      "romaji": "eki no kaisatsu de kare to aimashita.",
-      "en": "I met up with him at the station ticket gates."
+      "jp": "えき で ともだち に あいました。",
+      "romaji": "eki de tomodachi ni aimashita.",
+      "en": "I met / ran into my friend at the station (friend as target)."
     },
     {
-      "ja": "きょう せんせい に あいます。",
-      "romaji": "kyou sensei ni aimasu.",
-      "en": "I will see/meet the teacher today."
+      "jp": "ともだち と あって はなしました。",
+      "romaji": "tomodachi to atte hanashimashita.",
+      "en": "I met up with my friend and talked together (mutual)."
     }
   ],
   "quiz": [
@@ -127,6 +127,11 @@ export const lesson = {
         "あいました",
         "いしゃ へ",
         "と"
+      ],
+      "correctOrder": [
+        "びょういん で",
+        "いしゃ に",
+        "あいました"
       ],
       "correctAnswerSentence": "びょういん で いしゃ に あいました",
       "explanation": "Location of action uses で, professional consultation/target uses に."
@@ -185,6 +190,11 @@ export const lesson = {
         "あいます か？",
         "だれ へ",
         "と"
+      ],
+      "correctOrder": [
+        "あした",
+        "だれ に",
+        "あいます か？"
       ],
       "correctAnswerSentence": "あした だれ に あいます か？",
       "explanation": "だれ に あいます か？ = who will you meet?"

@@ -68,24 +68,29 @@ export const lesson = {
   ],
   "examples": [
     {
-      "ja": "あそこ に ぎんこう が あります。",
+      "jp": "あそこ に ぎんこう が あります。",
       "romaji": "asoko ni ginkou ga arimasu.",
       "en": "There is a bank over there."
     },
     {
-      "ja": "つくえ の した に ねこ が います。",
+      "jp": "つくえ の した に ねこ が います。",
       "romaji": "tsukue no shita ni neko ga imasu.",
       "en": "There is a cat under the desk."
     },
     {
-      "ja": "きょう は にほんご の クラス が あります。",
+      "jp": "きょう は にほんご の クラス が あります。",
       "romaji": "kyou wa nihongo no kurasu ga arimasu.",
       "en": "There is a Japanese class today."
     },
     {
-      "ja": "たなかさん は かいしゃ に います。",
+      "jp": "たなかさん は かいしゃ に います。",
       "romaji": "tanaka-san wa kaisha ni imasu.",
       "en": "Mr. Tanaka is at the company."
+    },
+    {
+      "jp": "こうえん に さくら の き が あります。",
+      "romaji": "kouen ni sakura no ki ga arimasu.",
+      "en": "There is a cherry tree in the park. (Plants and events use あります.)"
     }
   ],
   "quiz": [
@@ -122,6 +127,12 @@ export const lesson = {
         "あります",
         "います",
         "で"
+      ],
+      "correctOrder": [
+        "つくえ の",
+        "うえ に",
+        "ほん が",
+        "あります"
       ],
       "correctAnswerSentence": "つくえ の うえ に ほん が あります",
       "explanation": "ほん (book) is an inanimate object, requiring あります."
@@ -213,6 +224,11 @@ export const lesson = {
         "いません",
         "は",
         "で"
+      ],
+      "correctOrder": [
+        "おかね",
+        "が",
+        "ありません"
       ],
       "correctAnswerSentence": "おかね が ありません",
       "explanation": "Negative existence of inanimate objects is ありません."

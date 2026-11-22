@@ -160,7 +160,7 @@ export const listeningQuizBank = [
         "text": "男の人は 何人で レストランへ 行きますか？"
       }
     ],
-    "romaji": "otoko no hito wa nanin de resutoran e ikimasu ka?",
+    "romaji": "otoko no hito wa nannin de resutoran e ikimasu ka?",
     "options": [
       "4人 (よにん)",
       "2人 (ふたり)",
@@ -168,7 +168,7 @@ export const listeningQuizBank = [
       "7人 (ななにん)"
     ],
     "correctAnswer": 0,
-    "explanation": "電話で「7時に 4人でお願します」と予約しています。人数は「4人」です。"
+    "explanation": "電話で「7時に 4人で お願いします」と予約しています。人数は「4人」です。"
   },
   {
     "id": "lis-007",
@@ -272,7 +272,7 @@ export const listeningQuizBank = [
     "options": [
       "自転車 (じてんしゃ)",
       "電車 (でんしゃ)",
-      "バス (basu)",
+      "バス",
       "車 (くるま)"
     ],
     "correctAnswer": 0,
@@ -582,7 +582,7 @@ export const listeningQuizBank = [
         "text": "男の人は なぜ 遅れましたか？"
       }
     ],
-    "romaji": "otoko no hito wa naze okremashita ka?",
+    "romaji": "otoko no hito wa naze okuremashita ka?",
     "options": [
       "財布を忘れたから",
       "電車が遅れたから",
@@ -1510,7 +1510,7 @@ export const listeningQuizBank = [
     "track": 6,
     "trackName": "~te, ~te (Sequential Actions)",
     "type": "audio-listening",
-    "prompt": "女の人は 駅へ 行ってから 何を しますか？",
+    "prompt": "女の人は 駅へ 行ってから 最初に 何を しますか？",
     "audioText": "女「駅へ 行って、切符を 買って、電車に 乗ります。」女の人は 駅へ 行ってから 最初に 何を しますか？",
     "dialogue": [
       {
@@ -1519,10 +1519,10 @@ export const listeningQuizBank = [
       },
       {
         "speaker": "ナレーション",
-        "text": "女の人は 駅へ 行ってから 何を しますか？"
+        "text": "女の人は 駅へ 行ってから 最初に 何を しますか？"
       }
     ],
-    "romaji": "onna no hito wa eki e itte kara nani o shimasu ka?",
+    "romaji": "onna no hito wa eki e itte kara saisho ni nani o shimasu ka?",
     "options": [
       "切符を買う",
       "電車に乗る",
@@ -1564,8 +1564,8 @@ export const listeningQuizBank = [
     "track": 6,
     "trackName": "~te, ~te (Sequential Actions)",
     "type": "audio-listening",
-    "prompt": "男の人は 図書館へ 行った 後で どこへ 行きましたか？",
-    "audioText": "男「きのうは 図書館へ 行って 本を 返して、それから カフェへ 行って 勉強しました。」男の人は どこへ 行きましたか？",
+    "prompt": "男の人は 図書館の 後で どこへ 行きましたか？",
+    "audioText": "男「きのうは 図書館へ 行って 本を 返して、それから カフェへ 行って 勉強しました。」男の人は 図書館の 後で どこへ 行きましたか？",
     "dialogue": [
       {
         "speaker": "男",
@@ -1672,7 +1672,7 @@ export const listeningQuizBank = [
     "track": 6,
     "trackName": "~te, ~te (Sequential Actions)",
     "type": "audio-listening",
-    "prompt": "男の人は 手紙を 書いた 後で 何を しますか？",
+    "prompt": "切手を 貼る 前に 何を しますか？",
     "audioText": "男「手紙を 書いて、切手を 貼って、ポストに 入れます。」切手を 貼る 前に 何を しますか？",
     "dialogue": [
       {
@@ -1747,6 +1747,87 @@ export const listeningQuizBank = [
     ],
     "correctAnswer": 0,
     "explanation": "「午後から 友達と カフェで おしゃべりしました」と言っています。"
+  },
+  {
+    "id": "lis-061",
+    "track": 1,
+    "trackName": "Level 1: Daily Tasks & Numbers",
+    "type": "audio-listening",
+    "prompt": "男の人は 切手を 何枚 買いましたか？",
+    "audioText": "郵便局で 男の人が 話しています。「80円の 切手を 5枚と、はがきを 2枚 ください。」男の人は 切手を 何枚 買いましたか？",
+    "dialogue": [
+      {
+        "speaker": "男の人",
+        "text": "80円の 切手を 5枚と、はがきを 2枚 ください。"
+      },
+      {
+        "speaker": "ナレーション",
+        "text": "男の人は 切手を 何枚 買いましたか？"
+      }
+    ],
+    "romaji": "otoko no hito wa kitte o nanmai kaimashita ka?",
+    "options": [
+      "5枚 (ごまい)",
+      "2枚 (にまい)",
+      "7枚 (ななまい)",
+      "8枚 (はちまい)"
+    ],
+    "correctAnswer": 0,
+    "explanation": "「80円の 切手を 5枚」と言っているので、切手は5枚です（はがきは2枚）。"
+  },
+  {
+    "id": "lis-062",
+    "track": 1,
+    "trackName": "Level 1: Daily Tasks & Numbers",
+    "type": "audio-listening",
+    "prompt": "女の人は 何時間 日本語を 勉強しましたか？",
+    "audioText": "女の人が 話しています。「きのうは 7時から 9時まで 日本語を 勉強しました。」女の人は 何時間 勉強しましたか？",
+    "dialogue": [
+      {
+        "speaker": "女の人",
+        "text": "きのうは 7時から 9時まで 日本語を 勉強しました。"
+      },
+      {
+        "speaker": "ナレーション",
+        "text": "女の人は 何時間 勉強しましたか？"
+      }
+    ],
+    "romaji": "onna no hito wa nanjikan benkyoushimashita ka?",
+    "options": [
+      "2時間 (にじかん)",
+      "7時間 (しちじかん)",
+      "9時間 (くじかん)",
+      "3時間 (さんじかん)"
+    ],
+    "correctAnswer": 0,
+    "explanation": "7時から9時までは「2時間 (にじかん)」です。時刻 (～時) と時間 (～時間) を区別しましょう。"
+  },
+  {
+    "id": "lis-063",
+    "track": 1,
+    "trackName": "Level 1: Daily Tasks & Numbers",
+    "type": "audio-listening",
+    "prompt": "この カメラは いくらですか？",
+    "audioText": "店の 人「こちらの 新しい カメラは 3万8千円です。」この カメラは いくらですか？",
+    "dialogue": [
+      {
+        "speaker": "店員",
+        "text": "こちらの 新しい カメラは 3万8千円です。"
+      },
+      {
+        "speaker": "ナレーション",
+        "text": "この カメラは いくらですか？"
+      }
+    ],
+    "romaji": "kono kamera wa ikura desu ka?",
+    "options": [
+      "38,000円 (さんまん はっせんえん)",
+      "3,800円 (さんぜん はっぴゃくえん)",
+      "30,800円 (さんまん はっぴゃくえん)",
+      "83,000円 (はちまん さんぜんえん)"
+    ],
+    "correctAnswer": 0,
+    "explanation": "「3万8千円 (さんまん はっせんえん)」は 38,000円 です。"
   }
 ];
 
@@ -2017,17 +2098,17 @@ export const listeningN5MasteryLesson = {
   ],
   "examples": [
     {
-      "ja": "男「あしたは 8時半に 集まって、9時ちょうどに 出発します。」 -> 9時に 出発します。",
+      "jp": "男「あしたは 8時半に 集まって、9時ちょうどに 出発します。」 -> 9時に 出発します。",
       "romaji": "otoko: ashita wa hachijihan ni atsumatte, ku-ji choudo ni shuppatsushimasu.",
       "en": "Departure is at 9:00 sharp (assembly is at 8:30)."
     },
     {
-      "ja": "女「すみません、ここで 写真を 撮っても いいですか？」 -> フラッシュなしなら 撮れます。",
+      "jp": "女「すみません、ここで 写真を 撮っても いいですか？」 -> フラッシュなしなら 撮れます。",
       "romaji": "onna: sumimasen, koko de shashin o totte mo ii desu ka?",
       "en": "Asking for permission to take photos."
     },
     {
-      "ja": "毎朝 6時に 起きて、シャワーを 浴びて、朝ごはんを 食べます。",
+      "jp": "毎朝 6時に 起きて、シャワーを 浴びて、朝ごはんを 食べます。",
       "romaji": "maiasa rokuji ni okite, shawaa o abite, asagohan o tabemasu.",
       "en": "Chained sequential actions: wake up -> shower -> breakfast."
     }
@@ -2189,7 +2270,7 @@ export const listeningN5MasteryLesson = {
           "text": "男の人は 何人で レストランへ 行きますか？"
         }
       ],
-      "romaji": "otoko no hito wa nanin de resutoran e ikimasu ka?",
+      "romaji": "otoko no hito wa nannin de resutoran e ikimasu ka?",
       "options": [
         "4人 (よにん)",
         "2人 (ふたり)",
@@ -2197,7 +2278,7 @@ export const listeningN5MasteryLesson = {
         "7人 (ななにん)"
       ],
       "correctAnswer": 0,
-      "explanation": "電話で「7時に 4人でお願します」と予約しています。人数は「4人」です。"
+      "explanation": "電話で「7時に 4人で お願いします」と予約しています。人数は「4人」です。"
     },
     {
       "id": "lis-007",
@@ -2301,7 +2382,7 @@ export const listeningN5MasteryLesson = {
       "options": [
         "自転車 (じてんしゃ)",
         "電車 (でんしゃ)",
-        "バス (basu)",
+        "バス",
         "車 (くるま)"
       ],
       "correctAnswer": 0,

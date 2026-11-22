@@ -128,23 +128,23 @@ export const lesson = {
   ],
   "examples": [
     {
-      "ja": "あさ 7じ に おきて、パン と コーヒー を たべます。",
+      "jp": "あさ 7じ に おきて、パン と コーヒー を たべます。",
       "romaji": "asa shichiji ni okite, pan to koohii o tabemasu.",
       "en": "I wake up at 7:00 in the morning, and have bread and coffee."
     },
     {
-      "ja": "9じ から 5じ まで かいしゃ で はたらきます。",
+      "jp": "9じ から 5じ まで かいしゃ で はたらきます。",
       "romaji": "kuji kara goji made kaisha de hatarakimasu.",
       "en": "I work at the company from 9:00 until 5:00."
     },
     {
-      "ja": "これ は だれ の かさ です か？",
+      "jp": "これ は だれ の かさ です か？",
       "romaji": "kore wa dare no kasa desu ka?",
       "en": "Whose umbrella is this?"
     },
     {
-      "ja": "あした は テスト です よ。がんばりましょう ね。",
-      "romaji": "ashita wa tesuto desu yo. gambarimashou ne.",
+      "jp": "あした は テスト です よ。がんばりましょう ね。",
+      "romaji": "ashita wa tesuto desu yo. ganbarimashou ne.",
       "en": "Tomorrow is the test, you know! Let's do our best, right?"
     }
   ],
@@ -175,6 +175,11 @@ export const lesson = {
         "いきました",
         "ともだち で",
         "を"
+      ],
+      "correctOrder": [
+        "ともだち と",
+        "とうきょう に",
+        "いきました"
       ],
       "correctAnswerSentence": "ともだち と とうきょう に いきました",
       "explanation": "ともだち と = with a friend; とうきょう に = to Tokyo."
@@ -252,6 +257,11 @@ export const lesson = {
         "です",
         "わたし は",
         "が"
+      ],
+      "correctOrder": [
+        "わたし も",
+        "がくせい",
+        "です"
       ],
       "correctAnswerSentence": "わたし も がくせい です",
       "explanation": "も replaces は to mean \"also / too\"."

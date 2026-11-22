@@ -143,8 +143,7 @@ export const lesson = {
       "targetEn": "I studied. However, the test was difficult.",
       "chips": [
         "べんきょう",
-        "しました",
-        "。",
+        "しました。",
         "しかし",
         "テスト",
         "は",
@@ -153,8 +152,7 @@ export const lesson = {
       ],
       "correctOrder": [
         "べんきょう",
-        "しました",
-        "。",
+        "しました。",
         "しかし",
         "テスト",
         "は",
@@ -245,19 +243,17 @@ export const lesson = {
     },
     {
       "id": "l11-q10",
-      "type": "fill-blank",
-      "prompt": "Conjunction が links clauses within:",
-      "sentence": "せつぞくし 「が」 は ひとつの ぶん で ___ を つなぎます。",
-      "blankWord": "Single compound",
+      "type": "multiple-choice",
+      "prompt": "How do conjunctions 'が' and 'けれど' differ from 'でも'?",
+      "question": "How do conjunctions 'が' and 'けれど' differ from 'でも'?",
       "options": [
-        "Single compound",
-        "Past tense only",
-        "Question only",
-        "Imperative only"
+        "Use が/けれど to connect clauses in one sentence; use でも at the start of a new sentence.",
+        "Use でも mid-sentence and が only at the start of a sentence.",
+        "Both can only be used in the past tense.",
+        "They are both question particles."
       ],
       "correctAnswer": 0,
-      "explanation": "が acts as a conjunction joining two clauses into a single compound sentence.",
-      "romaji": "setsuzokushi 'ga' wa hitotsu no bun de [ ? ] o tsunagimasu."
+      "explanation": "が and けれど link contrasting clauses within a single sentence, while でも starts a new contrasting sentence."
     }
   ]
 };

@@ -16,6 +16,11 @@ export const lesson = {
       "title": "Natural Weather Verbs with が",
       "formula": "あめ が ふります (Rain falls) | ゆき が ふります (Snow falls) | かぜ が ふきます (Wind blows)",
       "explanation": "Weather phenomena are spontaneous events marked by が with special verbs: ふります (falls - for rain/snow) and ふきます (blows - for wind)."
+    },
+    {
+      "title": "Temperature Adjectives: Weather vs Touch",
+      "formula": "あたたかい (warm air) vs あつい (hot) | すずしい (cool, refreshing) vs さむい (cold weather) vs つめたい (cold to the touch/drinks)",
+      "explanation": "Use あたたかい (warm), すずしい (cool/refreshing), あつい (hot), and さむい (cold) for weather and air temperature; use つめたい for cold drinks or objects you touch."
     }
   ],
   "tables": [
@@ -111,17 +116,17 @@ export const lesson = {
   ],
   "examples": [
     {
-      "ja": "きょう は いい てんき です ね。",
+      "jp": "きょう は いい てんき です ね。",
       "romaji": "kyou wa ii tenki desu ne.",
       "en": "The weather is nice today, isn't it?"
     },
     {
-      "ja": "ふゆ は ゆき が ふります から、とても さむい です。",
+      "jp": "ふゆ は ゆき が ふります から、とても さむい です。",
       "romaji": "fuyu wa yuki ga furimasu kara, totemo samui desu.",
       "en": "In winter it snows, so it is very cold."
     },
     {
-      "ja": "きのう は いちにちじゅう あめ でした。",
+      "jp": "きのう は いちにちじゅう あめ でした。",
       "romaji": "kinou wa ichinichijuu ame deshita.",
       "en": "Yesterday it was rainy all day long."
     }
@@ -167,6 +172,11 @@ export const lesson = {
         "あつい です",
         "ふゆ は",
         "さむい です"
+      ],
+      "correctOrder": [
+        "なつ は",
+        "とても",
+        "あつい です"
       ],
       "correctAnswerSentence": "なつ は とても あつい です",
       "explanation": "なつ (summer) + とても あつい です (very hot)."
@@ -244,6 +254,11 @@ export const lesson = {
         "ふりました",
         "ふります",
         "ゆき"
+      ],
+      "correctOrder": [
+        "きのう は",
+        "あめ が",
+        "ふりました"
       ],
       "correctAnswerSentence": "きのう は あめ が ふりました",
       "explanation": "Past precipitation: あめ が ふりました."

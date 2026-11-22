@@ -40,42 +40,42 @@ export const lesson = {
       ],
       "rows": [
         [
-          "友だち [Core N5]",
+          "友だち (Core N5)",
           "ともだち",
           "tomodachi",
           "Friend",
           "Standard everyday N5 friend word"
         ],
         [
-          "親友 [Beyond N5]",
+          "親友 (Beyond N5)",
           "しんゆう",
           "shinyuu",
           "Best friend",
           "Deep, close, trusted friend (N3 enrichment)"
         ],
         [
-          "知り合い [Beyond N5]",
+          "知り合い (Beyond N5)",
           "しりあい",
           "shiriai",
           "Acquaintance",
           "Person you know, but not close (N4 enrichment)"
         ],
         [
-          "同僚 [Beyond N5]",
+          "同僚 (Beyond N5)",
           "どうりょう",
           "douryou",
           "Coworker / Colleague",
           "Work peer (N3 enrichment)"
         ],
         [
-          "先輩 [Beyond N5]",
+          "先輩 (Beyond N5)",
           "せんぱい",
           "senpai",
           "Senior member",
           "Older/senior school or club mentor (N4 enrichment)"
         ],
         [
-          "後輩 [Beyond N5]",
+          "後輩 (Beyond N5)",
           "こうはい",
           "kouhai",
           "Junior member",
@@ -86,22 +86,22 @@ export const lesson = {
   ],
   "examples": [
     {
-      "ja": "やまださん は とても しんせつ です。",
+      "jp": "やまださん は とても しんせつ です。",
       "romaji": "yamada-san wa totemo shinsetsu desu.",
       "en": "Mr. Yamada is very kind."
     },
     {
-      "ja": "かのじょ は わたし の 親友 です。",
+      "jp": "かのじょ は わたし の 親友 です。",
       "romaji": "kanojo wa watashi no shinyuu desu.",
       "en": "She is my best friend."
     },
     {
-      "ja": "さとう先生、しつもん が あります。",
+      "jp": "さとう先生、しつもん が あります。",
       "romaji": "satou-sensei, shitsumon ga arimasu.",
       "en": "Teacher Sato, I have a question."
     },
     {
-      "ja": "はじめまして、ジョン です。よろしく おねがいします。",
+      "jp": "はじめまして、ジョン です。よろしく おねがいします。",
       "romaji": "hajimemashite, jon desu. yoroshiku onegaishimasu.",
       "en": "Nice to meet you, I am John (no -san on oneself)."
     }
@@ -112,10 +112,16 @@ export const lesson = {
       "type": "multiple-choice",
       "prompt": "When introducing yourself, which is the correct Japanese etiquette?",
       "options": [
-        "わたし は たなか です。(No -san)",
+        "わたし は たなか です。 — No -san",
         "わたし は たなかさん です。",
         "わたし は たなかさま です。",
         "わたし は たなかちゃん です。"
+      ],
+      "romajiOptions": [
+        "watashi wa tanaka desu.",
+        "watashi wa tanaka-san desu.",
+        "watashi wa tanaka-sama desu.",
+        "watashi wa tanaka-chan desu."
       ],
       "correctAnswer": 0,
       "explanation": "Never use honorific suffixes like -san, -chan, or -sama on your own name!"
@@ -156,6 +162,10 @@ export const lesson = {
         "同僚 です",
         "親友 です",
         "知り合い です"
+      ],
+      "correctOrder": [
+        "たなかさん は",
+        "同僚 です"
       ],
       "correctAnswerSentence": "たなかさん は 同僚 です",
       "explanation": "同僚 (どうりょう) means coworker or colleague."
@@ -210,6 +220,11 @@ export const lesson = {
         "とても",
         "親切 です",
         "友だち です"
+      ],
+      "correctOrder": [
+        "やまだ先生 は",
+        "とても",
+        "親切 です"
       ],
       "correctAnswerSentence": "やまだ先生 は とても 親切 です",
       "explanation": "Address teachers with 先生: やまだ先生."

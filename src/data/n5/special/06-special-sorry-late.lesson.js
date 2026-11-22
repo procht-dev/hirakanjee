@@ -85,22 +85,22 @@ export const lesson = {
   ],
   "examples": [
     {
-      "ja": "遅くなって すみません。電車 が 遅れました。",
-      "romaji": "osoku natte sumimasen. densha ga okremashita.",
+      "jp": "遅くなって すみません。電車 が 遅れました。",
+      "romaji": "osoku natte sumimasen. densha ga okuremashita.",
       "en": "Sorry I'm late. The train was delayed."
     },
     {
-      "ja": "道 が こんで いて、遅れました。",
-      "romaji": "michi ga konde ite, okremashita.",
+      "jp": "道 が こんで いて、遅れました。",
+      "romaji": "michi ga konde ite, okuremashita.",
       "en": "Traffic was congested, so I was delayed."
     },
     {
-      "ja": "お待たせして すみません。",
+      "jp": "お待たせして すみません。",
       "romaji": "omataseshite sumimasen.",
       "en": "Sorry to have kept you waiting."
     },
     {
-      "ja": "バス が なかなか 来ませんでした。",
+      "jp": "バス が なかなか 来ませんでした。",
       "romaji": "basu ga nakanaka kimasen deshita.",
       "en": "The bus just wouldn't come."
     }
@@ -130,7 +130,7 @@ export const lesson = {
         "電車 が はしりました (でんしゃ が はしりました)"
       ],
       "correctAnswer": 0,
-      "explanation": "「電車 が 遅れました」(densha ga okremashita) means \"The train was delayed\"."
+      "explanation": "「電車 が 遅れました」(densha ga okuremashita) means \"The train was delayed\"."
     },
     {
       "id": "late-q3",
@@ -142,6 +142,11 @@ export const lesson = {
         "道 が",
         "こんで いました",
         "電車 が"
+      ],
+      "correctOrder": [
+        "遅くなって すみません。",
+        "道 が",
+        "こんで いました"
       ],
       "correctAnswerSentence": "遅くなって すみません。 道 が こんで いました",
       "explanation": "Combine the delay apology with the traffic reason."
@@ -192,13 +197,17 @@ export const lesson = {
       "prompt": "Assemble: \"The alarm didn't ring.\"",
       "targetEn": "The alarm didn't ring.",
       "chips": [
-        "目覚まし が",
-        "鳴りませんでした",
-        "鳴りました",
-        "時計 が"
+        "めざまし が",
+        "なりませんでした",
+        "なりました",
+        "とけい が"
       ],
-      "correctAnswerSentence": "目覚まし が 鳴りませんでした",
-      "explanation": "「目覚まし が 鳴りませんでした」(mezamashi ga narimasen deshita) means the alarm didn't ring."
+      "correctOrder": [
+        "めざまし が",
+        "なりませんでした"
+      ],
+      "correctAnswerSentence": "めざまし が なりません でした",
+      "explanation": "「めざまし が なりませんでした」(目覚ましが鳴りませんでした / mezamashi ga narimasen deshita) means the alarm didn't ring."
     },
     {
       "id": "late-q8",
@@ -224,7 +233,7 @@ export const lesson = {
         "早く なって すみません。遅れました。"
       ],
       "correctAnswer": 3,
-      "explanation": "Sentence D says「早く なって すみません」(Sorry for becoming early), which contradicts being late!"
+      "explanation": "「早く なって すみません。遅れました。」says \"Sorry for becoming early\", which contradicts being late!"
     },
     {
       "id": "late-q10",

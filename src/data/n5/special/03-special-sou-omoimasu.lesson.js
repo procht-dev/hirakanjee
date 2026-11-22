@@ -13,8 +13,8 @@ export const lesson = {
       "explanation": "Use「そう 思います」(そう おもいます) to agree with someone's opinion or view. Adding も (わたし も そう 思います) means \"I think so too\"."
     },
     {
-      "title": "Disagreeing Politely: そう 思わない (I don't think so)",
-      "formula": "いいえ、わたし は そう 思わない / そう 思いません。",
+      "title": "Disagreeing Politely: そう 思いません (I don't think so)",
+      "formula": "Polite: いいえ、わたし は そう 思いません。 | Casual: ううん、そう 思わない。",
       "explanation": "To disagree politely, say「わたし は そう 思いません」(I don't think so). In casual speech with friends, use the plain negative:「そう 思わない」(sou omowanai)."
     },
     {
@@ -84,22 +84,22 @@ export const lesson = {
   ],
   "examples": [
     {
-      "ja": "わたし も そう 思います。",
+      "jp": "わたし も そう 思います。",
       "romaji": "watashi mo sou omoimasu.",
       "en": "I think so too."
     },
     {
-      "ja": "にほんご は おもしろい と 思います。",
+      "jp": "にほんご は おもしろい と 思います。",
       "romaji": "nihongo wa omoshiroi to omoimasu.",
       "en": "I think Japanese is interesting."
     },
     {
-      "ja": "あした は あめ が ふる と 思います。",
+      "jp": "あした は あめ が ふる と 思います。",
       "romaji": "ashita wa ame ga furu to omoimasu.",
       "en": "I think it will rain tomorrow."
     },
     {
-      "ja": "たなかさん について どう 思いますか？",
+      "jp": "たなかさん について どう 思いますか？",
       "romaji": "tanaka-san ni tsuite dou omoimasu ka?",
       "en": "What do you think about Mr. Tanaka?"
     }
@@ -143,6 +143,11 @@ export const lesson = {
         "たのしい と",
         "思います",
         "たのしい です"
+      ],
+      "correctOrder": [
+        "にほんご は",
+        "たのしい と",
+        "思います"
       ],
       "correctAnswerSentence": "にほんご は たのしい と 思います",
       "explanation": "i-adjectives keep い before と思います: たのしい と 思います."
@@ -200,6 +205,11 @@ export const lesson = {
         "思いません",
         "そう です"
       ],
+      "correctOrder": [
+        "わたし は",
+        "そう",
+        "思いません"
+      ],
       "correctAnswerSentence": "わたし は そう 思いません",
       "explanation": "「わたし は そう 思いません」means \"I don't think so\"."
     },
@@ -227,7 +237,7 @@ export const lesson = {
         "たなかさん は きた と 思います。"
       ],
       "correctAnswer": 1,
-      "explanation": "Sentence B incorrectly uses the polite きます instead of plain form くる before と思います."
+      "explanation": "「たなかさん は きます と 思います。」incorrectly uses the polite きます instead of the plain form くる before と思います."
     },
     {
       "id": "omo-q10",

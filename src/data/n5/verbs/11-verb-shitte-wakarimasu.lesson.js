@@ -62,22 +62,22 @@ export const lesson = {
   ],
   "examples": [
     {
-      "ja": "たなかさん の メールアドレス を しっています か？",
+      "jp": "たなかさん の メールアドレス を しっています か？",
       "romaji": "tanaka-san no meeruadoresu o shitte imasu ka?",
       "en": "Do you know Mr. Tanaka's email address?"
     },
     {
-      "ja": "いいえ、しりません。",
+      "jp": "いいえ、しりません。",
       "romaji": "iie, shirimasen.",
-      "en": "No, I do not know."
+      "en": "No, I do not know. (Never say しっていません at N5.)"
     },
     {
-      "ja": "わたし は にほんご が すこし わかります。",
+      "jp": "わたし は にほんご が すこし わかります。",
       "romaji": "watashi wa nihongo ga sukoshi wakarimasu.",
       "en": "I understand Japanese a little."
     },
     {
-      "ja": "その ことば の いみ が わかりません。",
+      "jp": "その ことば の いみ が わかりません。",
       "romaji": "sono kotoba no imi ga wakarimasen.",
       "en": "I do not understand the meaning of that word."
     }
@@ -158,6 +158,11 @@ export const lesson = {
         "を",
         "しっています"
       ],
+      "correctOrder": [
+        "にほんご が",
+        "すこし",
+        "わかります"
+      ],
       "correctAnswerSentence": "にほんご が すこし わかります",
       "explanation": "にほんご が + すこし (a little) + わかります."
     },
@@ -220,6 +225,10 @@ export const lesson = {
         "しりません。",
         "しっていません。",
         "わかりません。"
+      ],
+      "correctOrder": [
+        "いいえ、",
+        "しりません。"
       ],
       "correctAnswerSentence": "いいえ、 しりません。",
       "explanation": "Natural response to \"Do you know?\": いいえ、 しりません。"

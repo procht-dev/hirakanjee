@@ -114,22 +114,22 @@ export const lesson = {
   ],
   "examples": [
     {
-      "ja": "ケーキ を 半分 ください。",
+      "jp": "ケーキ を 半分 ください。",
       "romaji": "keeki o hanbun kudasai.",
       "en": "Please give me half of the cake."
     },
     {
-      "ja": "しゅくだい の 3分の1 が おわりました。",
+      "jp": "しゅくだい の 3分の1 が おわりました。",
       "romaji": "shukudai no sanbun no ichi ga owarimashita.",
       "en": "One-third of my homework is finished."
     },
     {
-      "ja": "りんご の 3分の2 が あかい です。",
+      "jp": "りんご の 3分の2 が あかい です。",
       "romaji": "ringo no sanbun no ni ga akai desu.",
       "en": "Two-thirds of the apples are red."
     },
     {
-      "ja": "ピザ を 4分の1 たべました。",
+      "jp": "ピザ を 4分の1 たべました。",
       "romaji": "piza o yonbun no ichi tabemashita.",
       "en": "I ate one-quarter of the pizza."
     }
@@ -171,6 +171,11 @@ export const lesson = {
         "半分",
         "ください",
         "3分の1"
+      ],
+      "correctOrder": [
+        "ピザ を",
+        "半分",
+        "ください"
       ],
       "correctAnswerSentence": "ピザ を 半分 ください",
       "explanation": "Use 半分 (hanbun) directly before ください."
@@ -238,6 +243,11 @@ export const lesson = {
         "4分の1 は",
         "やすみ です",
         "半分 は"
+      ],
+      "correctOrder": [
+        "クラス の",
+        "4分の1 は",
+        "やすみ です"
       ],
       "correctAnswerSentence": "クラス の 4分の1 は やすみ です",
       "explanation": "1/4 is 4分の1 (よんぶんのいち)."

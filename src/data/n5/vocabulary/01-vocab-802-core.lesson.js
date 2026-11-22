@@ -182,17 +182,17 @@ export const lesson = {
   ],
   "examples": [
     {
-      "ja": "えき の ばいてん で きっぷ と しんぶん を かいました。",
+      "jp": "えき の ばいてん で きっぷ と しんぶん を かいました。",
       "romaji": "eki no baiten de kippu to shinbun o kaimashita.",
       "en": "I bought a ticket and a newspaper at the station kiosk."
     },
     {
-      "ja": "さいふ を いえ に わすれました。",
+      "jp": "さいふ を いえ に わすれました。",
       "romaji": "saifu o ie ni wasuremashita.",
       "en": "I forgot my wallet at home."
     },
     {
-      "ja": "じてんしゃ で えき まで いきます。",
+      "jp": "じてんしゃ で えき まで いきます。",
       "romaji": "jitensha de eki made ikimasu.",
       "en": "I go to the station by bicycle."
     }
@@ -258,6 +258,11 @@ export const lesson = {
         "わすれました",
         "みず を",
         "きっぷ"
+      ],
+      "correctOrder": [
+        "さいふ を",
+        "いえ に",
+        "わすれました"
       ],
       "correctAnswerSentence": "さいふ を いえ に わすれました",
       "explanation": "さいふ を (wallet) + いえ に (at home) + わすれました (forgot)."
@@ -336,6 +341,11 @@ export const lesson = {
         "たべました",
         "あつい"
       ],
+      "correctOrder": [
+        "つめたい",
+        "みず を",
+        "のみました"
+      ],
       "correctAnswerSentence": "つめたい みず を のみました",
       "explanation": "つめたい みず (cold water) + のみました (drank)."
     },
@@ -345,10 +355,16 @@ export const lesson = {
       "prompt": "What is the word for \"ticket kiosk / shop\"?",
       "question": "What is the word for \"ticket kiosk / shop\"?",
       "options": [
-        "みせ (shop) / ばいてん (kiosk)",
-        "えき (station)",
-        "としょかん (library)",
-        "ぎんこう (bank)"
+        "みせ — shop / ばいてん — kiosk",
+        "えき — station",
+        "としょかん — library",
+        "ぎんこう — bank"
+      ],
+      "romajiOptions": [
+        "mise / baiten",
+        "eki",
+        "toshokan",
+        "ginkou"
       ],
       "correctAnswer": 0,
       "explanation": "みせ is a general shop; ばいてん is a stand or kiosk."

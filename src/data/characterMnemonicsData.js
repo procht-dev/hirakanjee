@@ -70,9 +70,9 @@ export const HIRAGANA_MNEMONICS = {
   か: {
     mnemonic: "A blade of grass with a sharp droplet hanging off it, or a Karate fighter chopping down with force.",
     directions: [
-      "1. Left curved downward stroke with a small hook.",
-      "2. Slanted vertical stroke cutting across.",
-      "3. Small slash mark on the upper right.",
+      "1. Start horizontal left-to-right, turn downward, and finish with an inward hook.",
+      "2. Slanted diagonal stroke crossing down-left from top-center.",
+      "3. Short drop tick on the upper right.",
     ],
     useCases: [
       { word: "かわ", reading: "kawa", meaning: "River" },
@@ -133,8 +133,8 @@ export const HIRAGANA_MNEMONICS = {
   さ: {
     mnemonic: "A Samurai's sword cutting through a round bamboo target.",
     directions: [
-      "1. Top slanted horizontal line.",
-      "2. Diagonal line cutting down-left.",
+      "1. Top slanted horizontal line left-to-right.",
+      "2. Diagonal line slashing down-right through the bar.",
       "3. Bottom curved scoop stroke.",
     ],
     useCases: [
@@ -191,11 +191,12 @@ export const HIRAGANA_MNEMONICS = {
     ],
   },
   た: {
-    mnemonic: "Spells out the letters 't' and 'a': look at the crossbar T and the cursive 'a' on the right!",
+    mnemonic: "Spells out the letters 't' and 'a': look at the crossbar T and the cursive 'a' (こ) on the right!",
     directions: [
-      "1. Short horizontal line.",
-      "2. Slanted vertical slash.",
-      "3. Two small horizontal curves stacked on the right.",
+      "1. Short horizontal line left-to-right.",
+      "2. Diagonal vertical slash cutting down-left through stroke 1.",
+      "3. Top curved bar of こ on the right.",
+      "4. Bottom curved scoop of こ below stroke 3.",
     ],
     useCases: [
       { word: "たべる", reading: "taberu", meaning: "To eat" },
@@ -413,8 +414,8 @@ export const HIRAGANA_MNEMONICS = {
   め: {
     mnemonic: "An eye (Me in Japanese) with curly eyelashes.",
     directions: [
-      "1. Slanted diagonal stroke from top-right to bottom-left.",
-      "2. Sweeping curve from top-left wrapping around like an eye.",
+      "1. Left curved vertical stroke slanting gently down-right.",
+      "2. Start higher on the right, sweep down-left across stroke 1, then loop smoothly up and around like の.",
     ],
     useCases: [
       { word: "め", reading: "me", meaning: "Eye" },
@@ -546,11 +547,410 @@ export const HIRAGANA_MNEMONICS = {
   ん: {
     mnemonic: "Looks like the lowercase cursive letter 'n'!",
     directions: [
-      "1. Single upward-sweeping stroke: slant down-right, hook up, curve over, and kick up-right.",
+      "1. Single continuous stroke: slant down-left first, sweep back up into the right arch, and kick up-right at the tail.",
     ],
     useCases: [
       { word: "にほん", reading: "nihon", meaning: "Japan" },
       { word: "てんき", reading: "tenki", meaning: "Weather" },
+    ],
+  },
+  // Dakuten (Voiced) & Handakuten (Semi-voiced) Hiragana (25)
+  が: {
+    base: "か",
+    mnemonic: "か (ka) + dakuten (゛) voices K -> G: 'ga' like a gargoyle growing wings.",
+    directions: [
+      "1. Draw か (3 strokes: horizontal-down-hook, diagonal down-left, upper-right tick).",
+      "2. Add the 2 dakuten marks at the top right (5 strokes total).",
+    ],
+    useCases: [
+      { word: "がっこう", reading: "gakkou", meaning: "School" },
+      { word: "がくせい", reading: "gakusei", meaning: "Student" },
+    ],
+  },
+  ぎ: {
+    base: "き",
+    mnemonic: "き (ki) + dakuten (゛) voices K -> G: 'gi' as in a guitar key.",
+    directions: [
+      "1. Draw き (4 strokes).",
+      "2. Add the 2 dakuten marks at the top right (6 strokes total).",
+    ],
+    useCases: [
+      { word: "ぎんこう", reading: "ginkou", meaning: "Bank" },
+      { word: "かぎ", reading: "kagi", meaning: "Key" },
+    ],
+  },
+  ぐ: {
+    base: "く",
+    mnemonic: "く (ku) + dakuten (゛) voices K -> G: 'gu' like a goose beak.",
+    directions: [
+      "1. Draw く (1 angled stroke).",
+      "2. Add the 2 dakuten marks at the top right (3 strokes total).",
+    ],
+    useCases: [
+      { word: "ぐあい", reading: "guai", meaning: "Condition / Health" },
+      { word: "すぐ", reading: "sugu", meaning: "Right away / Soon" },
+    ],
+  },
+  げ: {
+    base: "け",
+    mnemonic: "け (ke) + dakuten (゛) voices K -> G: 'ge' as in get.",
+    directions: [
+      "1. Draw け (3 strokes).",
+      "2. Add the 2 dakuten marks at the top right (5 strokes total).",
+    ],
+    useCases: [
+      { word: "げんき", reading: "genki", meaning: "Healthy / Energetic" },
+      { word: "げつようび", reading: "getsuyoubi", meaning: "Monday" },
+    ],
+  },
+  ご: {
+    base: "こ",
+    mnemonic: "こ (ko) + dakuten (゛) voices K -> G: 'go' — two coins say GO!",
+    directions: [
+      "1. Draw こ (2 horizontal curves).",
+      "2. Add the 2 dakuten marks at the top right (4 strokes total).",
+    ],
+    useCases: [
+      { word: "ごはん", reading: "gohan", meaning: "Meal / Cooked rice" },
+      { word: "ごご", reading: "gogo", meaning: "Afternoon / PM" },
+    ],
+  },
+  ざ: {
+    base: "さ",
+    mnemonic: "さ (sa) + dakuten (゛) voices S -> Z: 'za' like pizza.",
+    directions: [
+      "1. Draw さ (3 strokes).",
+      "2. Add the 2 dakuten marks at the top right (5 strokes total).",
+    ],
+    useCases: [
+      { word: "ざっし", reading: "zasshi", meaning: "Magazine" },
+      { word: "ひざ", reading: "hiza", meaning: "Knee" },
+    ],
+  },
+  じ: {
+    base: "し",
+    mnemonic: "し (shi) + dakuten (゛) voices SH -> J: 'ji' like jeans.",
+    directions: [
+      "1. Draw し (1 curved hook stroke).",
+      "2. Add the 2 dakuten marks at the top right (3 strokes total).",
+    ],
+    useCases: [
+      { word: "じかん", reading: "jikan", meaning: "Time / Hour" },
+      { word: "じしょ", reading: "jisho", meaning: "Dictionary" },
+    ],
+  },
+  ず: {
+    base: "す",
+    mnemonic: "す (su) + dakuten (゛) voices S -> Z: 'zu' like a zoo loop.",
+    directions: [
+      "1. Draw す (2 strokes).",
+      "2. Add the 2 dakuten marks at the top right (4 strokes total).",
+    ],
+    useCases: [
+      { word: "ちず", reading: "chizu", meaning: "Map" },
+      { word: "すずしい", reading: "suzushii", meaning: "Cool (weather)" },
+    ],
+  },
+  ぜ: {
+    base: "せ",
+    mnemonic: "せ (se) + dakuten (゛) voices S -> Z: 'ze' as in zero.",
+    directions: [
+      "1. Draw せ (3 strokes).",
+      "2. Add the 2 dakuten marks at the top right (5 strokes total).",
+    ],
+    useCases: [
+      { word: "ぜんぜん", reading: "zenzen", meaning: "Not at all" },
+      { word: "かぜ", reading: "kaze", meaning: "Wind / Cold (illness)" },
+    ],
+  },
+  ぞ: {
+    base: "そ",
+    mnemonic: "そ (so) + dakuten (゛) voices S -> Z: 'zo' like Zorro zigzag.",
+    directions: [
+      "1. Draw そ (1 continuous zigzag-curve stroke).",
+      "2. Add the 2 dakuten marks at the top right (3 strokes total).",
+    ],
+    useCases: [
+      { word: "ぞう", reading: "zou", meaning: "Elephant" },
+      { word: "かぞく", reading: "kazoku", meaning: "Family" },
+    ],
+  },
+  だ: {
+    base: "た",
+    mnemonic: "た (ta) + dakuten (゛) voices T -> D: 'da' like dad.",
+    directions: [
+      "1. Draw た (4 strokes).",
+      "2. Add the 2 dakuten marks at the top right (6 strokes total).",
+    ],
+    useCases: [
+      { word: "だいがく", reading: "daigaku", meaning: "University" },
+      { word: "ともだち", reading: "tomodachi", meaning: "Friend" },
+    ],
+  },
+  ぢ: {
+    base: "ち",
+    mnemonic: "ち (chi) + dakuten (゛) voices to 'ji' (used in sequential voicing compounds like はなぢ).",
+    directions: [
+      "1. Draw ち (2 strokes).",
+      "2. Add the 2 dakuten marks at the top right (4 strokes total).",
+    ],
+    useCases: [
+      { word: "はなぢ", reading: "hanaji", meaning: "Nosebleed" },
+      { word: "ちぢむ", reading: "chijimu", meaning: "To shrink" },
+    ],
+  },
+  づ: {
+    base: "つ",
+    mnemonic: "つ (tsu) + dakuten (゛) voices to 'zu' (used in compounds like つづく).",
+    directions: [
+      "1. Draw つ (1 sweeping curve stroke).",
+      "2. Add the 2 dakuten marks at the top right (3 strokes total).",
+    ],
+    useCases: [
+      { word: "つづく", reading: "tsuzuku", meaning: "To continue" },
+      { word: "かたづける", reading: "katazukeru", meaning: "To tidy up" },
+    ],
+  },
+  で: {
+    base: "て",
+    mnemonic: "て (te) + dakuten (゛) voices T -> D: 'de' (location/means particle で!).",
+    directions: [
+      "1. Draw て (1 stroke).",
+      "2. Add the 2 dakuten marks at the top right (3 strokes total).",
+    ],
+    useCases: [
+      { word: "でんしゃ", reading: "densha", meaning: "Train" },
+      { word: "でんわ", reading: "denwa", meaning: "Telephone" },
+    ],
+  },
+  ど: {
+    base: "と",
+    mnemonic: "と (to) + dakuten (゛) voices T -> D: 'do' like a door.",
+    directions: [
+      "1. Draw と (2 strokes).",
+      "2. Add the 2 dakuten marks at the top right (4 strokes total).",
+    ],
+    useCases: [
+      { word: "どこ", reading: "doko", meaning: "Where" },
+      { word: "どようび", reading: "doyoubi", meaning: "Saturday" },
+    ],
+  },
+  ば: {
+    base: "は",
+    mnemonic: "は (ha) + dakuten (゛) voices H -> B: 'ba' like a bar.",
+    directions: [
+      "1. Draw は (3 strokes).",
+      "2. Add the 2 dakuten marks at the top right (5 strokes total).",
+    ],
+    useCases: [
+      { word: "ばんごはん", reading: "bangohan", meaning: "Dinner" },
+      { word: "かばん", reading: "kaban", meaning: "Bag" },
+    ],
+  },
+  び: {
+    base: "ひ",
+    mnemonic: "ひ (hi) + dakuten (゛) voices H -> B: 'bi' like a big smile.",
+    directions: [
+      "1. Draw ひ (1 stroke).",
+      "2. Add the 2 dakuten marks at the top right (3 strokes total).",
+    ],
+    useCases: [
+      { word: "びょういん", reading: "byouin", meaning: "Hospital" },
+      { word: "たんじょうび", reading: "tanjoubi", meaning: "Birthday" },
+    ],
+  },
+  ぶ: {
+    base: "ふ",
+    mnemonic: "ふ (fu) + dakuten (゛) voices F -> B: 'bu' like bubbles.",
+    directions: [
+      "1. Draw ふ (4 strokes).",
+      "2. Add the 2 dakuten marks at the top right (6 strokes total).",
+    ],
+    useCases: [
+      { word: "ぶたにく", reading: "butaniku", meaning: "Pork" },
+      { word: "あぶない", reading: "abunai", meaning: "Dangerous" },
+    ],
+  },
+  べ: {
+    base: "へ",
+    mnemonic: "へ (he) + dakuten (゛) voices H -> B: 'be' like a bell peak.",
+    directions: [
+      "1. Draw へ (1 stroke).",
+      "2. Add the 2 dakuten marks at the top right (3 strokes total).",
+    ],
+    useCases: [
+      { word: "べんきょう", reading: "benkyou", meaning: "Study" },
+      { word: "べんり", reading: "benri", meaning: "Convenient" },
+    ],
+  },
+  ぼ: {
+    base: "ほ",
+    mnemonic: "ほ (ho) + dakuten (゛) voices H -> B: 'bo' like a boat.",
+    directions: [
+      "1. Draw ほ (4 strokes).",
+      "2. Add the 2 dakuten marks at the top right (6 strokes total).",
+    ],
+    useCases: [
+      { word: "ぼうし", reading: "boushi", meaning: "Hat / Cap" },
+      { word: "おぼえる", reading: "oboeru", meaning: "To memorize" },
+    ],
+  },
+  ぱ: {
+    base: "は",
+    mnemonic: "は (ha) + handakuten (゜) pops H -> P: 'pa' like popcorn pop!",
+    directions: [
+      "1. Draw は (3 strokes).",
+      "2. Add 1 small circle (゜) at the top right (4 strokes total).",
+    ],
+    useCases: [
+      { word: "いっぱい", reading: "ippai", meaning: "Full / One cup" },
+      { word: "さんぱつ", reading: "sanpatsu", meaning: "Haircut" },
+    ],
+  },
+  ぴ: {
+    base: "ひ",
+    mnemonic: "ひ (hi) + handakuten (゜) pops H -> P: 'pi' like a pea.",
+    directions: [
+      "1. Draw ひ (1 stroke).",
+      "2. Add 1 small circle (゜) at the top right (2 strokes total).",
+    ],
+    useCases: [
+      { word: "えんぴつ", reading: "enpitsu", meaning: "Pencil" },
+      { word: "ぴかぴか", reading: "pikapika", meaning: "Sparkling clean" },
+    ],
+  },
+  ぷ: {
+    base: "ふ",
+    mnemonic: "ふ (fu) + handakuten (゜) pops F -> P: 'pu' like a puff.",
+    directions: [
+      "1. Draw ふ (4 strokes).",
+      "2. Add 1 small circle (゜) at the top right (5 strokes total).",
+    ],
+    useCases: [
+      { word: "きっぷ", reading: "kippu", meaning: "Ticket" },
+      { word: "いっぷん", reading: "ippun", meaning: "One minute" },
+    ],
+  },
+  ぺ: {
+    base: "へ",
+    mnemonic: "へ (he) + handakuten (゜) pops H -> P: 'pe' like a pebble.",
+    directions: [
+      "1. Draw へ (1 stroke).",
+      "2. Add 1 small circle (゜) at the top right (2 strokes total).",
+    ],
+    useCases: [
+      { word: "ぺらぺら", reading: "perapera", meaning: "Fluent (speaking)" },
+      { word: "ほっぺた", reading: "hoppeta", meaning: "Cheek" },
+    ],
+  },
+  ぽ: {
+    base: "ほ",
+    mnemonic: "ほ (ho) + handakuten (゜) pops H -> P: 'po' like a post.",
+    directions: [
+      "1. Draw ほ (4 strokes).",
+      "2. Add 1 small circle (゜) at the top right (5 strokes total).",
+    ],
+    useCases: [
+      { word: "さんぽ", reading: "sanpo", meaning: "Walk / Stroll" },
+      { word: "たんぽぽ", reading: "tanpopo", meaning: "Dandelion" },
+    ],
+  },
+  // Small Kana (9)
+  ぁ: {
+    base: "あ",
+    mnemonic: "Small ぁ glides onto a preceding vowel in interjections and phonetic combos.",
+    directions: [
+      "1. Follow the same 3 strokes as あ, written at ~60% size in the lower-left/center.",
+    ],
+    useCases: [
+      { word: "ふぁ", reading: "fa", meaning: "Phonetic glide 'fa'" },
+      { word: "ああぁ", reading: "aaa", meaning: "Trailing 'ah' exclamation" },
+    ],
+  },
+  ぃ: {
+    base: "い",
+    mnemonic: "Small ぃ modifies consonant-vowel glides (e.g., ふぃ = fi).",
+    directions: [
+      "1. Follow the same 2 strokes as い at ~60% size.",
+    ],
+    useCases: [
+      { word: "ふぃ", reading: "fi", meaning: "Phonetic glide 'fi'" },
+      { word: "うぃ", reading: "wi", meaning: "Phonetic glide 'wi'" },
+    ],
+  },
+  ぅ: {
+    base: "う",
+    mnemonic: "Small ぅ modifies vowel glides (e.g., とぅ = tu).",
+    directions: [
+      "1. Follow the same 2 strokes as う at ~60% size.",
+    ],
+    useCases: [
+      { word: "とぅ", reading: "tu", meaning: "Phonetic glide 'tu'" },
+    ],
+  },
+  ぇ: {
+    base: "え",
+    mnemonic: "Small ぇ forms 'e' glides (e.g., ちぇ = che, しぇ = she).",
+    directions: [
+      "1. Follow the same 2 strokes as え at ~60% size.",
+    ],
+    useCases: [
+      { word: "ちぇ", reading: "che", meaning: "Phonetic glide 'che'" },
+      { word: "しぇ", reading: "she", meaning: "Phonetic glide 'she'" },
+    ],
+  },
+  ぉ: {
+    base: "お",
+    mnemonic: "Small ぉ forms 'o' glides (e.g., ふぉ = fo).",
+    directions: [
+      "1. Follow the same 3 strokes as お at ~60% size.",
+    ],
+    useCases: [
+      { word: "ふぉ", reading: "fo", meaning: "Phonetic glide 'fo'" },
+    ],
+  },
+  ゃ: {
+    base: "や",
+    mnemonic: "Small ゃ combines with -i kana to make -ya combos (きゃ kya, しゃ sha, ちゃ cha).",
+    directions: [
+      "1. Follow the same 3 strokes as や at ~60% size.",
+    ],
+    useCases: [
+      { word: "しゃしん", reading: "shashin", meaning: "Photograph" },
+      { word: "おちゃ", reading: "ocha", meaning: "Green tea" },
+    ],
+  },
+  ゅ: {
+    base: "ゆ",
+    mnemonic: "Small ゅ combines with -i kana to make -yu combos (きゅ kyu, しゅ shu, ちゅ chu).",
+    directions: [
+      "1. Follow the same 2 strokes as ゆ at ~60% size.",
+    ],
+    useCases: [
+      { word: "しゅくだい", reading: "shukudai", meaning: "Homework" },
+      { word: "ぎゅうにゅう", reading: "gyuunyuu", meaning: "Milk" },
+    ],
+  },
+  ょ: {
+    base: "よ",
+    mnemonic: "Small ょ combines with -i kana to make -yo combos (きょ kyo, しょ sho, ちょ cho).",
+    directions: [
+      "1. Follow the same 2 strokes as よ at ~60% size.",
+    ],
+    useCases: [
+      { word: "きょう", reading: "kyou", meaning: "Today" },
+      { word: "びょういん", reading: "byouin", meaning: "Hospital" },
+    ],
+  },
+  っ: {
+    base: "つ",
+    mnemonic: "Small っ (sokuon) creates a crisp glottal pause, doubling the following consonant (きって kitte).",
+    directions: [
+      "1. Follow the same 1 curved stroke as つ at ~60% size.",
+    ],
+    useCases: [
+      { word: "きって", reading: "kitte", meaning: "Postage stamp" },
+      { word: "きっぷ", reading: "kippu", meaning: "Ticket" },
     ],
   },
 };
@@ -632,8 +1032,12 @@ export const KATAKANA_MNEMONICS = {
     useCases: [{ word: "ソフト", reading: "sofuto", meaning: "Software" }, { word: "ソファ", reading: "sofa", meaning: "Sofa" }],
   },
   タ: {
-    mnemonic: "A Titanic anchor or kite with a crossbar.",
-    directions: ["1. Slant down-left.", "2. Horizontal turning down-left.", "3. Crossing slash."],
+    mnemonic: "A Titanic anchor or kite with an inner dot.",
+    directions: [
+      "1. Short slant down-left.",
+      "2. Horizontal bar turning into a long down-left sweep.",
+      "3. Short inner dot/tick inside the curve (does not cross stroke 1).",
+    ],
     useCases: [{ word: "タクシー", reading: "takushii", meaning: "Taxi" }, { word: "タオル", reading: "taoru", meaning: "Towel" }],
   },
   チ: {
@@ -673,7 +1077,12 @@ export const KATAKANA_MNEMONICS = {
   },
   ネ: {
     mnemonic: "A Necktie neatly tied with a knot.",
-    directions: ["1. Top dot.", "2. Vertical stem.", "3. Diagonal slash.", "4. Right leg."],
+    directions: [
+      "1. Top short drop tick.",
+      "2. Horizontal bar turning into a down-left sweep.",
+      "3. Vertical stem straight down.",
+      "4. Short right-side dot/tick.",
+    ],
     useCases: [{ word: "ネクタイ", reading: "nekutai", meaning: "Necktie" }, { word: "ネット", reading: "netto", meaning: "Internet" }],
   },
   ノ: {
@@ -688,7 +1097,10 @@ export const KATAKANA_MNEMONICS = {
   },
   ヒ: {
     mnemonic: "He is doing a high kick with a bent heel.",
-    directions: ["1. Horizontal top line.", "2. L-shaped hook and horizontal base."],
+    directions: [
+      "1. Middle horizontal bar cutting across.",
+      "2. Vertical stem bending right into an L-hook at the bottom.",
+    ],
     useCases: [{ word: "ヒーロー", reading: "hiiroo", meaning: "Hero" }, { word: "ヒント", reading: "hinto", meaning: "Hint" }],
   },
   フ: {
@@ -718,7 +1130,10 @@ export const KATAKANA_MNEMONICS = {
   },
   ム: {
     mnemonic: "The triangular tip of a Moose's snout.",
-    directions: ["1. Acute angle down-right.", "2. Short horizontal tick."],
+    directions: [
+      "1. From the top peak, sweep down-left then angle right along the base (∠).",
+      "2. Short down-right tick closing the triangle.",
+    ],
     useCases: [{ word: "ムービー", reading: "muubii", meaning: "Movie" }],
   },
   メ: {
@@ -777,14 +1192,230 @@ export const KATAKANA_MNEMONICS = {
     useCases: [{ word: "ワイン", reading: "wain", meaning: "Wine" }],
   },
   ヲ: {
-    mnemonic: "An ancient tool with two shelves.",
-    directions: ["1. Top horizontal.", "2. Lower horizontal and curved sweep."],
+    mnemonic: "An ancient tool with two horizontal bars and a sweeping tail.",
+    directions: [
+      "1. Top horizontal bar left-to-right.",
+      "2. Middle horizontal bar left-to-right (separate stroke).",
+      "3. Long curved sweep from the upper right down-left.",
+    ],
     useCases: [{ word: "ヲ", reading: "wo", meaning: "Grammatical particle (rare in katakana)" }],
   },
   ン: {
     mnemonic: "A rocket launching Upwards into space (slash moves bottom-left to top-right).",
     directions: ["1. Upper dot.", "2. Long sweeping slash from bottom-left UP to top-right."],
     useCases: [{ word: "パン", reading: "pan", meaning: "Bread" }, { word: "ペン", reading: "pen", meaning: "Pen" }],
+  },
+  // Dakuten (Voiced), Handakuten (Semi-voiced), & Foreign Sound Katakana (26)
+  ガ: {
+    base: "カ",
+    mnemonic: "カ (ka) + dakuten (゛) voices K -> G: 'ga' as in gas.",
+    directions: ["1. Draw カ (2 strokes).", "2. Add 2 dakuten marks at top right (4 strokes total)."],
+    useCases: [{ word: "ガラス", reading: "garasu", meaning: "Glass" }, { word: "ガイド", reading: "gaido", meaning: "Guide" }],
+  },
+  ギ: {
+    base: "キ",
+    mnemonic: "キ (ki) + dakuten (゛) voices K -> G: 'gi' as in guitar.",
+    directions: ["1. Draw キ (3 strokes).", "2. Add 2 dakuten marks at top right (5 strokes total)."],
+    useCases: [{ word: "ギター", reading: "gitaa", meaning: "Guitar" }, { word: "ギフト", reading: "gifuto", meaning: "Gift" }],
+  },
+  グ: {
+    base: "ク",
+    mnemonic: "ク (ku) + dakuten (゛) voices K -> G: 'gu' as in group.",
+    directions: ["1. Draw ク (2 strokes).", "2. Add 2 dakuten marks at top right (4 strokes total)."],
+    useCases: [{ word: "グラス", reading: "gurasu", meaning: "Drinking glass" }, { word: "グループ", reading: "guruupu", meaning: "Group" }],
+  },
+  ゲ: {
+    base: "ケ",
+    mnemonic: "ケ (ke) + dakuten (゛) voices K -> G: 'ge' as in game.",
+    directions: ["1. Draw ケ (3 strokes).", "2. Add 2 dakuten marks at top right (5 strokes total)."],
+    useCases: [{ word: "ゲーム", reading: "geemu", meaning: "Game" }, { word: "ゲスト", reading: "gesuto", meaning: "Guest" }],
+  },
+  ゴ: {
+    base: "コ",
+    mnemonic: "コ (ko) + dakuten (゛) voices K -> G: 'go' as in goal.",
+    directions: ["1. Draw コ (2 strokes).", "2. Add 2 dakuten marks at top right (4 strokes total)."],
+    useCases: [{ word: "ゴミ", reading: "gomi", meaning: "Trash" }, { word: "ゴルフ", reading: "gorufu", meaning: "Golf" }],
+  },
+  ザ: {
+    base: "サ",
+    mnemonic: "サ (sa) + dakuten (゛) voices S -> Z: 'za' as in pizza.",
+    directions: ["1. Draw サ (3 strokes).", "2. Add 2 dakuten marks at top right (5 strokes total)."],
+    useCases: [{ word: "ピザ", reading: "piza", meaning: "Pizza" }, { word: "デザイン", reading: "dezain", meaning: "Design" }],
+  },
+  ジ: {
+    base: "シ",
+    mnemonic: "シ (shi) + dakuten (゛) voices SH -> J: 'ji' as in jeans.",
+    directions: ["1. Draw シ (3 strokes).", "2. Add 2 dakuten marks at top right (5 strokes total)."],
+    useCases: [{ word: "ジュース", reading: "juusu", meaning: "Juice" }, { word: "ジーンズ", reading: "jiinzu", meaning: "Jeans" }],
+  },
+  ズ: {
+    base: "ス",
+    mnemonic: "ス (su) + dakuten (゛) voices S -> Z: 'zu' as in zoo.",
+    directions: ["1. Draw ス (2 strokes).", "2. Add 2 dakuten marks at top right (4 strokes total)."],
+    useCases: [{ word: "ズボン", reading: "zubon", meaning: "Trousers / Pants" }, { word: "チーズ", reading: "chiizu", meaning: "Cheese" }],
+  },
+  ゼ: {
+    base: "セ",
+    mnemonic: "セ (se) + dakuten (゛) voices S -> Z: 'ze' as in zero.",
+    directions: ["1. Draw セ (2 strokes).", "2. Add 2 dakuten marks at top right (4 strokes total)."],
+    useCases: [{ word: "ゼロ", reading: "zero", meaning: "Zero" }, { word: "ゼリー", reading: "zerii", meaning: "Jelly" }],
+  },
+  ゾ: {
+    base: "ソ",
+    mnemonic: "ソ (so) + dakuten (゛) voices S -> Z: 'zo' as in zone.",
+    directions: ["1. Draw ソ (2 strokes).", "2. Add 2 dakuten marks at top right (4 strokes total)."],
+    useCases: [{ word: "ゾーン", reading: "zoon", meaning: "Zone" }, { word: "リゾート", reading: "rizooto", meaning: "Resort" }],
+  },
+  ダ: {
+    base: "タ",
+    mnemonic: "タ (ta) + dakuten (゛) voices T -> D: 'da' as in dance.",
+    directions: ["1. Draw タ (3 strokes).", "2. Add 2 dakuten marks at top right (5 strokes total)."],
+    useCases: [{ word: "ダンス", reading: "dansu", meaning: "Dance" }, { word: "サラダ", reading: "sarada", meaning: "Salad" }],
+  },
+  ヂ: {
+    base: "チ",
+    mnemonic: "チ (chi) + dakuten (゛) voices to 'ji' (rare in Katakana).",
+    directions: ["1. Draw チ (3 strokes).", "2. Add 2 dakuten marks at top right (5 strokes total)."],
+    useCases: [{ word: "ヂ", reading: "ji", meaning: "Voiced chi (rare)" }],
+  },
+  ヅ: {
+    base: "ツ",
+    mnemonic: "ツ (tsu) + dakuten (゛) voices to 'zu' (rare in Katakana).",
+    directions: ["1. Draw ツ (3 strokes).", "2. Add 2 dakuten marks at top right (5 strokes total)."],
+    useCases: [{ word: "ヅ", reading: "zu", meaning: "Voiced tsu (rare)" }],
+  },
+  デ: {
+    base: "テ",
+    mnemonic: "テ (te) + dakuten (゛) voices T -> D: 'de' as in department store.",
+    directions: ["1. Draw テ (3 strokes).", "2. Add 2 dakuten marks at top right (5 strokes total)."],
+    useCases: [{ word: "デパート", reading: "depaato", meaning: "Department store" }, { word: "データ", reading: "deeta", meaning: "Data" }],
+  },
+  ド: {
+    base: "ト",
+    mnemonic: "ト (to) + dakuten (゛) voices T -> D: 'do' as in door.",
+    directions: ["1. Draw ト (2 strokes).", "2. Add 2 dakuten marks at top right (4 strokes total)."],
+    useCases: [{ word: "ドア", reading: "doa", meaning: "Door" }, { word: "ドラマ", reading: "dorama", meaning: "Drama" }],
+  },
+  バ: {
+    base: "ハ",
+    mnemonic: "ハ (ha) + dakuten (゛) voices H -> B: 'ba' as in bus.",
+    directions: ["1. Draw ハ (2 strokes).", "2. Add 2 dakuten marks at top right (4 strokes total)."],
+    useCases: [{ word: "バス", reading: "basu", meaning: "Bus" }, { word: "バナナ", reading: "banana", meaning: "Banana" }],
+  },
+  ビ: {
+    base: "ヒ",
+    mnemonic: "ヒ (hi) + dakuten (゛) voices H -> B: 'bi' as in beer.",
+    directions: ["1. Draw ヒ (2 strokes).", "2. Add 2 dakuten marks at top right (4 strokes total)."],
+    useCases: [{ word: "ビール", reading: "biiru", meaning: "Beer" }, { word: "ビル", reading: "biru", meaning: "Building" }],
+  },
+  ブ: {
+    base: "フ",
+    mnemonic: "フ (fu) + dakuten (゛) voices F -> B: 'bu' as in blue.",
+    directions: ["1. Draw フ (1 stroke).", "2. Add 2 dakuten marks at top right (3 strokes total)."],
+    useCases: [{ word: "ブルー", reading: "buruu", meaning: "Blue" }, { word: "テーブル", reading: "teeburu", meaning: "Table" }],
+  },
+  ベ: {
+    base: "ヘ",
+    mnemonic: "ヘ (he) + dakuten (゛) voices H -> B: 'be' as in bed.",
+    directions: ["1. Draw ヘ (1 stroke).", "2. Add 2 dakuten marks at top right (3 strokes total)."],
+    useCases: [{ word: "ベッド", reading: "beddo", meaning: "Bed" }, { word: "ベルト", reading: "beruto", meaning: "Belt" }],
+  },
+  ボ: {
+    base: "ホ",
+    mnemonic: "ホ (ho) + dakuten (゛) voices H -> B: 'bo' as in ball.",
+    directions: ["1. Draw ホ (4 strokes).", "2. Add 2 dakuten marks at top right (6 strokes total)."],
+    useCases: [{ word: "ボール", reading: "booru", meaning: "Ball" }, { word: "ボタン", reading: "botan", meaning: "Button" }],
+  },
+  パ: {
+    base: "ハ",
+    mnemonic: "ハ (ha) + handakuten (゜) pops H -> P: 'pa' as in party.",
+    directions: ["1. Draw ハ (2 strokes).", "2. Add 1 small circle (゜) at top right (3 strokes total)."],
+    useCases: [{ word: "パン", reading: "pan", meaning: "Bread" }, { word: "パソコン", reading: "pasokon", meaning: "Personal computer" }],
+  },
+  ピ: {
+    base: "ヒ",
+    mnemonic: "ヒ (hi) + handakuten (゜) pops H -> P: 'pi' as in piano.",
+    directions: ["1. Draw ヒ (2 strokes).", "2. Add 1 small circle (゜) at top right (3 strokes total)."],
+    useCases: [{ word: "ピアノ", reading: "piano", meaning: "Piano" }, { word: "ピンク", reading: "pinku", meaning: "Pink" }],
+  },
+  プ: {
+    base: "フ",
+    mnemonic: "フ (fu) + handakuten (゜) pops F -> P: 'pu' as in pool.",
+    directions: ["1. Draw フ (1 stroke).", "2. Add 1 small circle (゜) at top right (2 strokes total)."],
+    useCases: [{ word: "プール", reading: "puuru", meaning: "Swimming pool" }, { word: "プレゼント", reading: "purezento", meaning: "Present / Gift" }],
+  },
+  ペ: {
+    base: "ヘ",
+    mnemonic: "ヘ (he) + handakuten (゜) pops H -> P: 'pe' as in pen.",
+    directions: ["1. Draw ヘ (1 stroke).", "2. Add 1 small circle (゜) at top right (2 strokes total)."],
+    useCases: [{ word: "ペン", reading: "pen", meaning: "Pen" }, { word: "ページ", reading: "peeji", meaning: "Page" }],
+  },
+  ポ: {
+    base: "ホ",
+    mnemonic: "ホ (ho) + handakuten (゜) pops H -> P: 'po' as in post.",
+    directions: ["1. Draw ホ (4 strokes).", "2. Add 1 small circle (゜) at top right (5 strokes total)."],
+    useCases: [{ word: "ポスト", reading: "posuto", meaning: "Mailbox" }, { word: "ポケット", reading: "poketto", meaning: "Pocket" }],
+  },
+  ヴ: {
+    base: "ウ",
+    mnemonic: "ウ (u) + dakuten (゛) represents the foreign 'v' sound (vu) in loanwords.",
+    directions: ["1. Draw ウ (3 strokes).", "2. Add 2 dakuten marks at top right (5 strokes total)."],
+    useCases: [{ word: "ヴァイオリン", reading: "vaiorin", meaning: "Violin" }, { word: "ヴィザ", reading: "viza", meaning: "Visa" }],
+  },
+  // Small Katakana (9)
+  ァ: {
+    base: "ア",
+    mnemonic: "Small ァ combines with consonants like フ to make 'fa' (ファ) in loanwords.",
+    directions: ["1. Follow the same 2 strokes as ア at ~60% size."],
+    useCases: [{ word: "ファイル", reading: "fairu", meaning: "File" }, { word: "ソファ", reading: "sofa", meaning: "Sofa" }],
+  },
+  ィ: {
+    base: "イ",
+    mnemonic: "Small ィ combines with テ/フ/ウ to form 'ti / fi / wi' sounds in loanwords.",
+    directions: ["1. Follow the same 2 strokes as イ at ~60% size."],
+    useCases: [{ word: "パーティー", reading: "paatii", meaning: "Party" }, { word: "オフィス", reading: "ofisu", meaning: "Office" }],
+  },
+  ゥ: {
+    base: "ウ",
+    mnemonic: "Small ゥ combines with ト/ド to form 'tu / du' sounds in loanwords.",
+    directions: ["1. Follow the same 3 strokes as ウ at ~60% size."],
+    useCases: [{ word: "トゥデイ", reading: "tudei", meaning: "Today (loanword)" }],
+  },
+  ェ: {
+    base: "エ",
+    mnemonic: "Small ェ combines with シ/チ/フ to form 'she / che / fe' sounds in loanwords.",
+    directions: ["1. Follow the same 3 strokes as エ at ~60% size."],
+    useCases: [{ word: "カフェ", reading: "kafe", meaning: "Cafe" }, { word: "チェック", reading: "chekku", meaning: "Check" }],
+  },
+  ォ: {
+    base: "オ",
+    mnemonic: "Small ォ combines with フ/ウ to form 'fo / wo' sounds in loanwords.",
+    directions: ["1. Follow the same 3 strokes as オ at ~60% size."],
+    useCases: [{ word: "フォーク", reading: "fooku", meaning: "Fork" }, { word: "スマートフォン", reading: "sumaatofon", meaning: "Smartphone" }],
+  },
+  ャ: {
+    base: "ヤ",
+    mnemonic: "Small ャ combines with -i katakana to form -ya sounds (キャ kya, シャ sha, チャ cha).",
+    directions: ["1. Follow the same 2 strokes as ヤ at ~60% size."],
+    useCases: [{ word: "シャツ", reading: "shatsu", meaning: "Shirt" }, { word: "キャンプ", reading: "kyanpu", meaning: "Camp" }],
+  },
+  ュ: {
+    base: "ユ",
+    mnemonic: "Small ュ combines with -i katakana to form -yu sounds (キュ kyu, シュ shu, チュ chu).",
+    directions: ["1. Follow the same 2 strokes as ユ at ~60% size."],
+    useCases: [{ word: "ニュース", reading: "nyuusu", meaning: "News" }, { word: "メニュー", reading: "menyuu", meaning: "Menu" }],
+  },
+  ョ: {
+    base: "ヨ",
+    mnemonic: "Small ョ combines with -i katakana to form -yo sounds (キョ kyo, ショ sho, チョ cho).",
+    directions: ["1. Follow the same 3 strokes as ヨ at ~60% size."],
+    useCases: [{ word: "マンション", reading: "manshon", meaning: "Apartment" }, { word: "チョコレート", reading: "chokoreeto", meaning: "Chocolate" }],
+  },
+  ッ: {
+    base: "ツ",
+    mnemonic: "Small ッ (sokuon) creates a crisp pause, doubling the next consonant (カップ kappu).",
+    directions: ["1. Follow the same 3 strokes as ツ at ~60% size."],
+    useCases: [{ word: "カップ", reading: "kappu", meaning: "Cup" }, { word: "ネット", reading: "netto", meaning: "Internet" }],
   },
 };
 

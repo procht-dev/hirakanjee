@@ -115,22 +115,22 @@ export const lesson = {
   ],
   "examples": [
     {
-      "ja": "わたし は よく にほんりょうり を たべます。",
+      "jp": "わたし は よく にほんりょうり を たべます。",
       "romaji": "watashi wa yoku nihonryouri o tabemasu.",
       "en": "I often eat Japanese food."
     },
     {
-      "ja": "やすみ の ひ は ときどき かいもの に いきます。",
+      "jp": "やすみ の ひ は ときどき かいもの に いきます。",
       "romaji": "yasumi no hi wa tokidoki kaimono ni ikimasu.",
       "en": "On days off, I sometimes go shopping."
     },
     {
-      "ja": "あまり テレビ を みません。",
+      "jp": "あまり テレビ を みません。",
       "romaji": "amari terebi o mimasen.",
       "en": "I rarely watch television."
     },
     {
-      "ja": "かれ は ぜんぜん にほんご を はなしません。",
+      "jp": "かれ は ぜんぜん にほんご を はなしません。",
       "romaji": "kare wa zenzen nihongo o hanashimasen.",
       "en": "He does not speak Japanese at all."
     }
@@ -163,6 +163,12 @@ export const lesson = {
         "いきます",
         "あまり",
         "ぜんぜん"
+      ],
+      "correctOrder": [
+        "たなかさん は",
+        "よく",
+        "としょかん に",
+        "いきます"
       ],
       "correctAnswerSentence": "たなかさん は よく としょかん に いきます",
       "explanation": "よく (often) placed before the destination and affirmative verb."
@@ -240,6 +246,11 @@ export const lesson = {
         "おきます",
         "ねます",
         "よく"
+      ],
+      "correctOrder": [
+        "いつも",
+        "6じ に",
+        "おきます"
       ],
       "correctAnswerSentence": "いつも 6じ に おきます",
       "explanation": "いつも (always) + 6じ に おきます (wake up at 6:00)."

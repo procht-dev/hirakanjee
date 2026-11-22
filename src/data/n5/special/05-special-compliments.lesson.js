@@ -41,42 +41,42 @@ export const lesson = {
       "rows": [
         [
           "いいね",
-          "ii ne",
+          "いいね (ii ne)",
           "Ideas / Situations",
           "Casual approval",
           "それ、いいね！ (That's nice!)"
         ],
         [
           "すごい",
-          "sugoi",
+          "すごい (sugoi)",
           "People / Feats",
           "Amazement",
           "ひとりで つくったの？すごい！"
         ],
         [
           "上手",
-          "じょうず",
+          "じょうず (jouzu)",
           "Others only",
           "Skill praise",
           "にほんご が じょうず ですね。"
         ],
         [
           "下手",
-          "へた",
+          "へた (heta)",
           "General",
           "Poor skill",
           "うた が へた です。 (I sing poorly)"
         ],
         [
           "得意",
-          "とくい",
+          "とくい (tokui)",
           "Self or Others",
           "Strong point",
           "すうがく が とくい です。"
         ],
         [
           "苦手",
-          "にがて",
+          "にがて (nigate)",
           "Self or Others",
           "Weak point",
           "からいもの が にがて です。"
@@ -86,22 +86,22 @@ export const lesson = {
   ],
   "examples": [
     {
-      "ja": "その シャツ、とても いいですね！",
+      "jp": "その シャツ、とても いいですね！",
       "romaji": "sono shatsu, totemo ii desu ne!",
       "en": "That shirt is very nice!"
     },
     {
-      "ja": "かんじ を たくさん おぼえました ね。すごい！",
+      "jp": "かんじ を たくさん おぼえました ね。すごい！",
       "romaji": "kanji o takusan oboemashita ne. sugoi!",
       "en": "You memorized a lot of kanji. Amazing!"
     },
     {
-      "ja": "A: にほんご が おじょうず ですね。 B: いいえ、まだまだ です。",
+      "jp": "A: にほんご が おじょうず ですね。 B: いいえ、まだまだ です。",
       "romaji": "A: nihongo ga ojouzu desu ne. B: iie, mada mada desu.",
       "en": "A: Your Japanese is very skillful! B: No, I still have a long way to go."
     },
     {
-      "ja": "わたし は りょうり が 得意 です。",
+      "jp": "わたし は りょうり が 得意 です。",
       "romaji": "watashi wa ryouri ga tokui desu.",
       "en": "I am good at cooking (subjective comfort)."
     }
@@ -143,6 +143,11 @@ export const lesson = {
         "とても",
         "上手 です ね",
         "下手 です ね"
+      ],
+      "correctOrder": [
+        "にほんご が",
+        "とても",
+        "上手 です ね"
       ],
       "correctAnswerSentence": "にほんご が とても 上手 です ね",
       "explanation": "「にほんご が とても 上手 です ね」is the classic compliment."
@@ -198,6 +203,11 @@ export const lesson = {
         "です",
         "上手 です"
       ],
+      "correctOrder": [
+        "いいえ、",
+        "まだまだ",
+        "です"
+      ],
       "correctAnswerSentence": "いいえ、 まだまだ です",
       "explanation": "「いいえ、まだまだ です」is the quintessential humble response."
     },
@@ -225,7 +235,7 @@ export const lesson = {
         "A:「いい ですね！」 B:「はい、そう しましょう。」"
       ],
       "correctAnswer": 0,
-      "explanation": "Reply A boasts「はい、わたし は じょうず です」which is unnatural and impolite in Japanese etiquette."
+      "explanation": "Boasting「はい、わたし は じょうず です。」is unnatural and impolite in Japanese etiquette; reply modestly with「いいえ、まだまだ です。」."
     },
     {
       "id": "comp-q10",

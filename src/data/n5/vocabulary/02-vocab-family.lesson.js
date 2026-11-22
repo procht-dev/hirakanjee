@@ -10,7 +10,7 @@ export const lesson = {
     {
       "title": "Uchi (In-Group) vs Soto (Out-Group)",
       "formula": "Own Family = Humble | Someone Else's Family = Respectful (~さん)",
-      "explanation": "Japanese etiquette strictly separates how you refer to your own family versus someone else's family. When speaking about your own father to an outsider, use the humble \"ちち\". When referring to someone else's father, use respectful \"おとうさん\"."
+      "explanation": "Japanese etiquette strictly separates how you refer to your own family versus someone else's family. Use humble terms (ちち, はは) when talking ABOUT your own family to outsiders. Use respectful terms (おとうさん, おかあさん) when addressing your own parents directly at home OR when talking about someone else's parents."
     },
     {
       "title": "Never Use \"さん\" on Your Own Family!",
@@ -87,22 +87,22 @@ export const lesson = {
   ],
   "examples": [
     {
-      "ja": "ちち は かいしゃいん です。",
+      "jp": "ちち は かいしゃいん です。",
       "romaji": "chichi wa kaishain desu.",
       "en": "My father is a company employee (speaking humbly to an outsider)."
     },
     {
-      "ja": "たなかさん の おかあさん は おげんき です か？",
+      "jp": "たなかさん の おかあさん は おげんき です か？",
       "romaji": "tanaka-san no okaasan wa ogenki desu ka?",
       "en": "Is Mr. Tanaka's mother doing well?"
     },
     {
-      "ja": "わたし の かぞく は 4にん です。",
+      "jp": "わたし の かぞく は 4にん です。",
       "romaji": "watashi no kazoku wa yonin desu.",
       "en": "My family has 4 people."
     },
     {
-      "ja": "ごしゅじん は どこ で はたらいて います か？",
+      "jp": "ごしゅじん は どこ で はたらいて います か？",
       "romaji": "goshujin wa doko de hataraite imasu ka?",
       "en": "Where does your husband work? (respectful)."
     }
@@ -148,6 +148,11 @@ export const lesson = {
         "です",
         "おにいさん は",
         "あね は"
+      ],
+      "correctOrder": [
+        "あに は",
+        "だいがくせい",
+        "です"
       ],
       "correctAnswerSentence": "あに は だいがくせい です",
       "explanation": "Humble term for one's own older brother is あに."
@@ -225,6 +230,11 @@ export const lesson = {
         "です か？",
         "かぞく は",
         "だれ"
+      ],
+      "correctOrder": [
+        "ごかぞく は",
+        "なんにん",
+        "です か？"
       ],
       "correctAnswerSentence": "ごかぞく は なんにん です か？",
       "explanation": "Asking respectfully about someone else's family uses ごかぞく."

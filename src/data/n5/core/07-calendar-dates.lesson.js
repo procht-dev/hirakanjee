@@ -8,6 +8,32 @@ export const lesson = {
   "description": "Learn the days of the week (～ようび), months (～がつ), and the famous irregular 1st to 10th, 14th, 20th, and 24th days of the month.",
   "sections": [
     {
+      "title": "0. Months of the Year (1月–12月)",
+      "content": "Months are formed by Number + 月 (がつ). Watch out for the three irregular months: April (しがつ), July (しちがつ), and September (くがつ).",
+      "table": {
+        "headers": [
+          "Month",
+          "Kanji",
+          "Reading",
+          "Watch Out"
+        ],
+        "rows": [
+          ["January", "一月", "いちがつ (ichigatsu)", "Regular"],
+          ["February", "二月", "にがつ (nigatsu)", "Regular"],
+          ["March", "三月", "さんがつ (sangatsu)", "Regular"],
+          ["April", "四月", "しがつ (shigatsu)", "Must use し (never よんがつ)"],
+          ["May", "五月", "ごがつ (gogatsu)", "Regular"],
+          ["June", "六月", "ろくがつ (rokugatsu)", "Regular"],
+          ["July", "七月", "しちがつ (shichigatsu)", "Must use しち (never なながつ)"],
+          ["August", "八月", "はちがつ (hachigatsu)", "Regular"],
+          ["September", "九月", "くがつ (kugatsu)", "Must use く (never きゅうがつ)"],
+          ["October", "十月", "じゅうがつ (juugatsu)", "Regular"],
+          ["November", "十一月", "じゅういちがつ (juuichigatsu)", "Regular"],
+          ["December", "十二月", "じゅうにがつ (juunigatsu)", "Question: 何月 = なんがつ"]
+        ]
+      }
+    },
+    {
       "title": "1. Days of the Week (～ようび)",
       "table": {
         "headers": [

@@ -2,14 +2,14 @@
 export const lesson = {
   "id": "basic-structure",
   "number": 1,
-  "title": "JLPT N5: Basic structure ～は～desu. ... wa ... desu.",
+  "title": "JLPT N5: Basic structure ～は～です. (... wa ... desu.)",
   "shortTitle": "Basic Structure (~は~です)",
   "subtitle": "Master the core topic-comment sentence pattern and polite copula.",
   "description": "The foundation of Japanese grammar: defining topics with the particle は (wa) and expressing equivalence, descriptions, and polite states with です (desu).",
   "sections": [
     {
-      "title": "1. Topic-Comment Pattern: [Topic] は [Description] desu.",
-      "content": "In Japanese, sentences follow a Topic-Comment pattern. The particle は (written with the hiragana 'ha' but pronounced 'wa') flags what the sentence is about.\n        \nStructure Formula:\n  A は B desu. (As for A, it is B / A is B.)",
+      "title": "1. Topic-Comment Pattern: [Topic] は [Description] です.",
+      "content": "In Japanese, sentences follow a Topic-Comment pattern. The particle は (written with the hiragana 'ha' but pronounced 'wa') flags what the sentence is about.\n        \nStructure Formula:\n  A は B です. (As for A, it is B / A is B.)",
       "table": {
         "headers": [
           "Role",
@@ -117,7 +117,7 @@ export const lesson = {
       "examples": [
         {
           "jp": "あなた は がくせい です か？",
-          "romaji": "Anata wa gakusei desu ka.",
+          "romaji": "Anata wa gakusei desu ka?",
           "en": "Are you a student?"
         },
         {
@@ -141,6 +141,7 @@ export const lesson = {
       "passMark": 70,
       "questions": [
         {
+          "id": "l1-qc-1",
           "type": "multiple-choice",
           "prompt": "How is the topic-marking particle 'は' pronounced when used after a topic?",
           "question": "How is the topic-marking particle 'は' pronounced when used after a topic?",
@@ -149,6 +150,7 @@ export const lesson = {
           "explanation": "Although written as 'は' (ha), as a topic marker it is pronounced 'wa'."
         },
         {
+          "id": "l1-qc-2",
           "type": "multiple-choice",
           "prompt": "What is the primary role of です (desu)?",
           "question": "What is the primary role of です (desu)?",
@@ -162,6 +164,7 @@ export const lesson = {
           "explanation": "です acts as the polite copula meaning 'is / am / are'."
         },
         {
+          "id": "l1-qc-3",
           "type": "fill-blank",
           "prompt": "Complete the topic-comment sentence: \"I am Tanaka.\"",
           "sentence": "わたし___たなかです。",
@@ -171,6 +174,7 @@ export const lesson = {
           "explanation": "わたしは flags 'as for me / speaking of me'."
         },
         {
+          "id": "l1-qc-4",
           "type": "multiple-choice",
           "prompt": "How do you turn a statement with です into a polite question?",
           "question": "How do you turn a statement into a question in polite Japanese?",
@@ -192,6 +196,7 @@ export const lesson = {
       "passMark": 70,
       "questions": [
         {
+          "id": "l1-qc-5",
           "type": "multiple-choice",
           "prompt": "What is the present negative polite form of です?",
           "question": "What is the present negative polite form of です?",
@@ -205,6 +210,7 @@ export const lesson = {
           "explanation": "じゃありません (or ではありません) is the polite present negative form."
         },
         {
+          "id": "l1-qc-6",
           "type": "fill-blank",
           "prompt": "Fill in the blank (\"Yesterday was Sunday\"): ",
           "sentence": "きのうはにちようび___。",
@@ -214,6 +220,7 @@ export const lesson = {
           "explanation": "でした is the polite past affirmative form of です."
         },
         {
+          "id": "l1-qc-7",
           "type": "fill-blank",
           "prompt": "Fill in the blank (\"No, I am not a teacher\"): ",
           "sentence": "いいえ、せんせい___。",
@@ -223,6 +230,7 @@ export const lesson = {
           "explanation": "じゃありません expresses polite present negative."
         },
         {
+          "id": "l1-qc-8",
           "type": "multiple-choice",
           "prompt": "Which form expresses past negative (\"was not\")?",
           "question": "Which form expresses past negative (\"was not\")?",
@@ -244,6 +252,7 @@ export const lesson = {
       "passMark": 70,
       "questions": [
         {
+          "id": "l1-qc-9",
           "type": "word-bank",
           "prompt": "Build the sentence: \"I am a student.\"",
           "chips": ["わたし", "は", "がくせい", "です"],
@@ -251,6 +260,7 @@ export const lesson = {
           "explanation": "Structure: [Topic は] [Noun] [です]."
         },
         {
+          "id": "l1-qc-10",
           "type": "word-bank",
           "prompt": "Build the question: \"Are you a teacher?\"",
           "chips": ["あなたは", "せんせい", "ですか"],
@@ -258,6 +268,7 @@ export const lesson = {
           "explanation": "Structure: [Topic は] [Noun] [ですか]."
         },
         {
+          "id": "l1-qc-11",
           "type": "word-bank",
           "prompt": "Build the past sentence: \"Yesterday was a holiday.\"",
           "chips": ["きのうは", "やすみ", "でした"],
@@ -265,6 +276,7 @@ export const lesson = {
           "explanation": "Structure: [Topic は] [Noun] [でした]."
         },
         {
+          "id": "l1-qc-12",
           "type": "fill-blank",
           "prompt": "Fill in the blank (\"This is a book\"): ",
           "sentence": "これ___ほんです。",

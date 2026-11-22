@@ -124,7 +124,7 @@ export const lesson = {
       "examples": [
         {
           "jp": "がくせい です か？",
-          "romaji": "Gakusei desu ka.",
+          "romaji": "Gakusei desu ka?",
           "en": "(Are you) a student?"
         },
         {
@@ -143,6 +143,7 @@ export const lesson = {
       "passMark": 70,
       "questions": [
         {
+          "id": "l2-qc-1",
           "type": "multiple-choice",
           "prompt": "Which pronoun means 'we / us'?",
           "question": "Which pronoun means 'we / us' in standard Japanese?",
@@ -151,6 +152,7 @@ export const lesson = {
           "explanation": "わたし + たち (plural suffix) creates わたしたち (we/us)."
         },
         {
+          "id": "l2-qc-2",
           "type": "fill-blank",
           "prompt": "Fill in the pronoun for 'he': ",
           "sentence": "___は田中さんの友達です。",
@@ -160,6 +162,7 @@ export const lesson = {
           "explanation": "かれ (彼) means 'he / him'."
         },
         {
+          "id": "l2-qc-3",
           "type": "fill-blank",
           "prompt": "Fill in the pronoun for 'she': ",
           "sentence": "___は日本語の先生です。",
@@ -169,6 +172,7 @@ export const lesson = {
           "explanation": "かのじょ (彼女) means 'she / her'."
         },
         {
+          "id": "l2-qc-4",
           "type": "multiple-choice",
           "prompt": "What suffix makes a pronoun or person plural?",
           "question": "What suffix makes a pronoun plural (e.g. we, you all)?",
@@ -185,6 +189,7 @@ export const lesson = {
       "passMark": 70,
       "questions": [
         {
+          "id": "l2-qc-5",
           "type": "multiple-choice",
           "prompt": "Why is 'あなた' avoided when speaking to a teacher or boss?",
           "question": "Why is 'あなた' avoided when speaking to a teacher or boss?",
@@ -198,6 +203,7 @@ export const lesson = {
           "explanation": "Addressing superiors with their name + さん or title (先生, 社長) is standard etiquette."
         },
         {
+          "id": "l2-qc-6",
           "type": "multiple-choice",
           "prompt": "How does natural Japanese handle subjects obvious from context?",
           "question": "How does natural spoken Japanese handle obvious pronouns?",
@@ -211,15 +217,17 @@ export const lesson = {
           "explanation": "Pronoun omission is a core hallmark of natural Japanese flow."
         },
         {
+          "id": "l2-qc-7",
           "type": "fill-blank",
           "prompt": "Polite way to ask \"Who is that person?\": ",
-          "sentence": "あの方は___ですか。",
+          "sentence": "あの方(あのかた)は___ですか。",
           "blankWord": "どなた",
           "options": ["どなた", "だれ", "どれ", "どこ"],
           "correctAnswer": 0,
           "explanation": "どなた is the respectful honorific equivalent of だれ (who)."
         },
         {
+          "id": "l2-qc-8",
           "type": "multiple-choice",
           "prompt": "Which is more polite than あのひと (that person)?",
           "question": "Which is more polite than あのひと (that person)?",
@@ -236,6 +244,7 @@ export const lesson = {
       "passMark": 70,
       "questions": [
         {
+          "id": "l2-qc-9",
           "type": "word-bank",
           "prompt": "Build: \"We are Japanese.\"",
           "chips": ["わたしたち", "は", "にほんじん", "です"],
@@ -243,6 +252,7 @@ export const lesson = {
           "explanation": "Structure: [わたしたち は] [にほんじん] [です]."
         },
         {
+          "id": "l2-qc-10",
           "type": "word-bank",
           "prompt": "Build: \"Who is that person (polite)?\"",
           "chips": ["あのかた", "は", "どなた", "ですか"],
@@ -250,6 +260,7 @@ export const lesson = {
           "explanation": "Structure: [あのかた は] [どなた] [ですか]."
         },
         {
+          "id": "l2-qc-11",
           "type": "word-bank",
           "prompt": "Build: \"He is a friend.\"",
           "chips": ["かれ", "は", "ともだち", "です"],
@@ -257,6 +268,7 @@ export const lesson = {
           "explanation": "Structure: [かれ は] [ともだち] [です]."
         },
         {
+          "id": "l2-qc-12",
           "type": "fill-blank",
           "prompt": "Fill in the blank (\"Speaking of us, we are students\"): ",
           "sentence": "わたしたち___がくせいです。",
