@@ -1,15 +1,45 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { AiOutlineClose } from 'react-icons/ai';
 
 export default function QuizNotesModal({ isOpen, onClose, lesson, sections = [] }) {
+  const closeBtnRef = useRef(null);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose?.();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    const focusTimer = setTimeout(() => closeBtnRef.current?.focus(), 20);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      clearTimeout(focusTimer);
+    };
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   return (
     <div className="practice-modal-backdrop" onClick={onClose}>
-      <div className="practice-notes-modal" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="practice-notes-modal"
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="quiz-notes-modal-title"
+      >
         <div className="notes-modal-header">
-          <h3>{lesson?.shortTitle || lesson?.title} - Notes</h3>
-          <button className="modal-close-btn" onClick={onClose}>
+          <h3 id="quiz-notes-modal-title">{lesson?.shortTitle || lesson?.title} - Notes</h3>
+          <button
+            ref={closeBtnRef}
+            type="button"
+            className="modal-close-btn"
+            onClick={onClose}
+            aria-label="Close notes modal"
+          >
             <AiOutlineClose size={18} />
           </button>
         </div>

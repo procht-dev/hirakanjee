@@ -81,20 +81,18 @@ const Sidebar = () => {
       </div>
 
       {/* Spotlight Search Trigger */}
-      <div
-        className="sidebar-search"
-        onClick={() => window.dispatchEvent(new CustomEvent('hirakanjee_open_spotlight'))}
-        title="Search lessons, kanji & grammar (Ctrl+K)"
-        style={{ cursor: 'pointer' }}
-      >
-        <AiOutlineSearch className="search-icon" />
-        <input
-          type="text"
-          placeholder="Search (Ctrl+K)"
-          readOnly
-          style={{ cursor: 'pointer' }}
-        />
-        <span className="search-shortcut-pill">Ctrl+K</span>
+      <div className="sidebar-search">
+        <button
+          type="button"
+          className="sidebar-search-trigger"
+          onClick={() => window.dispatchEvent(new CustomEvent('hirakanjee_open_spotlight'))}
+          title="Search lessons, kanji & grammar (Ctrl+K)"
+          aria-label="Open quick search (Ctrl+K)"
+        >
+          <AiOutlineSearch className="search-icon" />
+          <span className="search-placeholder-text">Search (Ctrl+K)</span>
+          <span className="search-shortcut-pill">Ctrl+K</span>
+        </button>
       </div>
 
       {/* Navigation Items */}
@@ -178,8 +176,8 @@ const Sidebar = () => {
 
       {/* Learner Profile */}
       <div className="sidebar-footer">
-        <div className="user-profile">
-          <div className="user-avatar" title="Learner">
+        <Link to="/dashboard" className="user-profile" title="Open Learning Dashboard">
+          <div className="user-avatar" aria-hidden="true">
             日
           </div>
           <div className="user-info">
@@ -196,7 +194,7 @@ const Sidebar = () => {
               {stats?.totalTracked ? `${stats.totalTracked} Characters Tracked` : 'Hirakanjee Study'}
             </p>
           </div>
-        </div>
+        </Link>
       </div>
     </aside>
   );

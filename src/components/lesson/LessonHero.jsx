@@ -37,6 +37,7 @@ export default function LessonHero({
   onStartSkipExam,
   onStartLearning,
   onStartChain,
+  isGeneratingQuiz = false,
   levelCode = 'N5',
   isUpperLevel = false,
   nextUnlockedLevel = 'N4',
@@ -149,7 +150,7 @@ export default function LessonHero({
                   <div style={{ marginTop: '14px' }}>
                     <button
                       type="button"
-                      disabled={!isChainUnlocked}
+                      disabled={!isChainUnlocked || isGeneratingQuiz}
                       onClick={() => onStartChain && onStartChain(chain)}
                       className={`quiz-chain-btn ${
                         isChainComplete
@@ -203,29 +204,36 @@ export default function LessonHero({
         <div className="hero-practice-actions">
           {!isUpperLevel && !currentLesson?.isExam && onStartLearning && (
             <button
+              type="button"
               className="hero-start-practice-btn hero-start-learning-btn"
               onClick={onStartLearning}
+              disabled={isGeneratingQuiz}
             >
               Start Learning <AiOutlineArrowRight size={18} />
             </button>
           )}
           <button
+            type="button"
             className={
               !isUpperLevel && !currentLesson?.isExam && onStartLearning
                 ? 'hero-secondary-practice-btn'
                 : 'hero-start-practice-btn'
             }
             onClick={onStartPractice}
+            disabled={isGeneratingQuiz}
+            aria-busy={isGeneratingQuiz}
           >
-            {currentLesson.isExam
-              ? 'Start Comprehensive Exam'
-              : currentLesson.id === 'kanji-n5-mastery'
-                ? 'Start Random Quiz'
-                : currentLesson.id === 'listening-n5-mastery'
-                  ? 'Start Listening Quiz'
-                  : isUpperLevel
-                    ? 'Start Practice'
-                    : 'Standard Practice'}{' '}
+            {isGeneratingQuiz
+              ? 'Preparing Quiz...'
+              : currentLesson.isExam
+                ? 'Start Comprehensive Exam'
+                : currentLesson.id === 'kanji-n5-mastery'
+                  ? 'Start Random Quiz'
+                  : currentLesson.id === 'listening-n5-mastery'
+                    ? 'Start Listening Quiz'
+                    : isUpperLevel
+                      ? 'Start Practice'
+                      : 'Standard Practice'}{' '}
             <AiOutlineArrowRight size={18} />
           </button>
         </div>

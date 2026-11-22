@@ -31,12 +31,29 @@ export default function AiConversationDrawer({ isOpen, onClose }) {
   const [audioPlayingId, setAudioPlayingId] = useState(null);
   const messagesEndRef = useRef(null);
   const audioTimerRef = useRef(null);
+  const closeBtnRef = useRef(null);
 
   useEffect(() => {
     return () => {
       if (audioTimerRef.current) clearTimeout(audioTimerRef.current);
     };
   }, []);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose?.();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    const focusTimer = setTimeout(() => closeBtnRef.current?.focus(), 20);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      clearTimeout(focusTimer);
+    };
+  }, [isOpen, onClose]);
 
   const currentScenario = AI_CONFIG.conversationScenarios.find((s) => s.id === selectedScenarioId) || AI_CONFIG.conversationScenarios[0];
 
@@ -124,7 +141,13 @@ export default function AiConversationDrawer({ isOpen, onClose }) {
 
   return (
     <div className="ai-drawer-backdrop" onClick={onClose}>
-      <aside className="ai-drawer-panel" onClick={(e) => e.stopPropagation()}>
+      <aside
+        className="ai-drawer-panel"
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ai-drawer-title"
+      >
         {/* Drawer Header */}
         <div className="ai-drawer-header">
           <div className="ai-drawer-title-row">
@@ -132,11 +155,18 @@ export default function AiConversationDrawer({ isOpen, onClose }) {
               <AiOutlineMessage size={20} />
             </div>
             <div>
-              <h3>Conversational Practice</h3>
+              <h3 id="ai-drawer-title">Conversational Practice</h3>
               <span className="drawer-subtitle">Offline AI Dialogue Partner</span>
             </div>
           </div>
-          <button className="drawer-close-btn" onClick={onClose} title="Close practice drawer">
+          <button
+            ref={closeBtnRef}
+            type="button"
+            className="drawer-close-btn"
+            onClick={onClose}
+            title="Close practice drawer"
+            aria-label="Close conversational practice drawer"
+          >
             <AiOutlineClose size={18} />
           </button>
         </div>
@@ -258,6 +288,7 @@ export default function AiConversationDrawer({ isOpen, onClose }) {
           <input
             type="text"
             className="drawer-message-input"
+            aria-label="Type your response in Japanese or Romaji"
             placeholder="Type your response in Japanese (or Romaji)..."
             value={inputMessage}
             onChange={(e) => setInputMessage(e.target.value)}
@@ -268,6 +299,7 @@ export default function AiConversationDrawer({ isOpen, onClose }) {
             className="drawer-send-btn"
             disabled={!inputMessage.trim() || isSending}
             title="Send message"
+            aria-label="Send message"
           >
             <AiOutlineSend size={16} />
           </button>

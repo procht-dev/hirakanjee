@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   AiOutlineLock,
@@ -13,7 +13,7 @@ import {
   listeningTracks,
   generateN5LevelExamQuestions,
 } from '../data/n5/n5Curriculum';
-import { allN4Lessons, n4Curriculum } from '../data/n4/n4Curriculum';
+import { allN4Lessons, n4Curriculum, getN4LessonById } from '../data/n4/n4Curriculum';
 import { generateN4LevelExamQuestions } from '../data/n4/n4LevelExam';
 import { allN3Lessons, n3Curriculum } from '../data/n3/n3Curriculum';
 import { generateN3LevelExamQuestions } from '../data/n3/n3LevelExam';
@@ -67,7 +67,15 @@ export default function N5LessonPage({ settings = {} }) {
     return () => window.removeEventListener('progressionUpdated', handleProgUpdate);
   }, []);
 
-  const lookup = lessonLookupMap.get(lessonId) || null;
+  const lookup = useMemo(() => {
+    const direct = lessonLookupMap.get(lessonId);
+    if (direct) return direct;
+    const aliasLesson = getN4LessonById(lessonId);
+    if (aliasLesson) {
+      return lessonLookupMap.get(aliasLesson.id) || { lesson: aliasLesson, index: -1 };
+    }
+    return null;
+  }, [lessonId]);
   const currentLesson = lookup?.lesson || null;
   const lessonIndex = lookup ? lookup.index : -1;
   const isN3 = Boolean(currentLesson && (currentLesson.id?.startsWith('n3-') || allN3Lessons.some((l) => l.id === currentLesson.id)));
@@ -165,6 +173,21 @@ export default function N5LessonPage({ settings = {} }) {
   const [activeChainId, setActiveChainId] = useState(null);
   const [activeChainTitle, setActiveChainTitle] = useState('');
   const [isPracticing, setIsPracticing] = useState(false);
+  const [isGeneratingQuiz, setIsGeneratingQuiz] = useState(false);
+  const [attemptNonce, setAttemptNonce] = useState(0);
+
+  const isMountedRef = useRef(true);
+  const quizRequestTokenRef = useRef(0);
+  const activeLessonIdRef = useRef(currentLesson?.id || lessonId);
+  activeLessonIdRef.current = currentLesson?.id || lessonId;
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      quizRequestTokenRef.current += 1;
+    };
+  }, []);
 
   // Kanji Checklist UI states
   const [kanjiSearchQuery, setKanjiSearchQuery] = useState('');
@@ -212,7 +235,7 @@ export default function N5LessonPage({ settings = {} }) {
         content: '',
         table: null,
         examples: currentLesson.examples.map((ex) => ({
-          jp: ex.jp || ex.japanese,
+          jp: ex.jp || ex.ja || ex.japanese,
           romaji: ex.romaji,
           en: ex.en,
         })),
@@ -313,23 +336,29 @@ export default function N5LessonPage({ settings = {} }) {
 
   // Start Skip Exam Session
   const handleStartSkipExam = useCallback(() => {
-    if (!currentLesson || !levelAllowed) return;
+    if (!currentLesson || !levelAllowed || isGeneratingQuiz) return;
+    quizRequestTokenRef.current += 1;
+    setIsGeneratingQuiz(false);
     let questionsToUse = [];
     if (currentLesson?.quiz && currentLesson.quiz.length > 0) {
       questionsToUse = [...currentLesson.quiz].sort(() => Math.random() - 0.5).slice(0, 8);
     } else {
       questionsToUse = getLearningQuizForLesson(currentLesson, 8);
     }
-    setActiveQuizQuestions(questionsToUse);
+    setActiveQuizQuestions([...questionsToUse]);
     setQuizMode('skip');
     setActiveChainId(null);
     setActiveChainTitle('');
+    setAttemptNonce((n) => n + 1);
     setIsPracticing(true);
     scrollToPageTop();
-  }, [currentLesson, levelAllowed, scrollToPageTop]);
+  }, [currentLesson, levelAllowed, isGeneratingQuiz, scrollToPageTop]);
 
   // Start Learning Quiz Session
   const handleStartLearning = useCallback(() => {
+    if (!currentLesson || !isUnlocked || isGeneratingQuiz) return;
+    quizRequestTokenRef.current += 1;
+    setIsGeneratingQuiz(false);
     let questionsToUse = [];
     if (currentLesson.id === 'kanji-n5-mastery') {
       questionsToUse = getRandomKanjiQuiz(10);
@@ -338,44 +367,80 @@ export default function N5LessonPage({ settings = {} }) {
     } else {
       questionsToUse = getLearningQuizForLesson(currentLesson);
     }
-    setActiveQuizQuestions(questionsToUse);
+    setActiveQuizQuestions([...questionsToUse]);
     setQuizMode('learning');
     setActiveChainId(null);
     setActiveChainTitle('');
+    setAttemptNonce((n) => n + 1);
     setIsPracticing(true);
     scrollToPageTop();
-  }, [currentLesson, scrollToPageTop]);
+  }, [currentLesson, isUnlocked, isGeneratingQuiz, scrollToPageTop]);
 
   // Start Practice Session
   const handleStartPractice = useCallback(async () => {
+    if (!currentLesson || !isUnlocked || isGeneratingQuiz) return;
+    const targetLesson = currentLesson;
+    const targetLessonId = targetLesson.id;
+    const requestToken = ++quizRequestTokenRef.current;
+
     let questionsToUse = [];
-    if (currentLesson?.id === 'n5-level-exam') {
+    if (targetLessonId === 'n5-level-exam') {
       questionsToUse = generateN5LevelExamQuestions(25);
-    } else if (currentLesson?.id === 'n4-level-exam') {
+    } else if (targetLessonId === 'n4-level-exam') {
       questionsToUse = generateN4LevelExamQuestions(25);
-    } else if (currentLesson?.id === 'n3-level-exam') {
+    } else if (targetLessonId === 'n3-level-exam') {
       questionsToUse = generateN3LevelExamQuestions(25);
-    } else if (currentLesson.id === 'kanji-n5-mastery') {
+    } else if (targetLessonId === 'kanji-n5-mastery') {
       questionsToUse = getRandomKanjiQuiz(10);
-    } else if (currentLesson.id === 'listening-n5-mastery') {
+    } else if (targetLessonId === 'listening-n5-mastery') {
       questionsToUse = getRandomListeningQuiz(10);
     } else {
-      questionsToUse = await aiService.generateLessonQuiz(currentLesson, 8);
+      setIsGeneratingQuiz(true);
+      try {
+        questionsToUse = await aiService.generateLessonQuiz(targetLesson, 8);
+      } catch (err) {
+        questionsToUse = [];
+      } finally {
+        if (isMountedRef.current && quizRequestTokenRef.current === requestToken) {
+          setIsGeneratingQuiz(false);
+        }
+      }
+
+      if (
+        !isMountedRef.current ||
+        quizRequestTokenRef.current !== requestToken ||
+        activeLessonIdRef.current !== targetLessonId
+      ) {
+        return;
+      }
+
       if (!questionsToUse || questionsToUse.length === 0) {
-        questionsToUse = currentLesson?.quiz || [];
+        questionsToUse = targetLesson?.quiz || [];
       }
     }
-    setActiveQuizQuestions(questionsToUse);
+
+    if (
+      !isMountedRef.current ||
+      quizRequestTokenRef.current !== requestToken ||
+      activeLessonIdRef.current !== targetLessonId
+    ) {
+      return;
+    }
+
+    setActiveQuizQuestions([...questionsToUse]);
     setQuizMode('practice');
     setActiveChainId(null);
     setActiveChainTitle('AI Practice Session');
+    setAttemptNonce((n) => n + 1);
     setIsPracticing(true);
     scrollToPageTop();
-  }, [currentLesson, scrollToPageTop]);
+  }, [currentLesson, isUnlocked, isGeneratingQuiz, scrollToPageTop]);
 
   // Start Quiz Chain Session
   const handleStartChain = useCallback((chain) => {
-    if (!chain) return;
+    if (!chain || !currentLesson || !isUnlocked || isGeneratingQuiz) return;
+    quizRequestTokenRef.current += 1;
+    setIsGeneratingQuiz(false);
     const allQuiz = currentLesson?.quiz || [];
     let chainQuestions = [];
     if (chain.questions && chain.questions.length > 0) {
@@ -388,13 +453,14 @@ export default function N5LessonPage({ settings = {} }) {
     if (chainQuestions.length === 0) {
       chainQuestions = allQuiz.slice(0, 3);
     }
-    setActiveQuizQuestions(chainQuestions);
+    setActiveQuizQuestions([...chainQuestions]);
     setQuizMode('chain');
     setActiveChainId(chain.id);
     setActiveChainTitle(chain.chainTitle || chain.title || 'Quiz Chain');
+    setAttemptNonce((n) => n + 1);
     setIsPracticing(true);
     scrollToPageTop();
-  }, [currentLesson, scrollToPageTop]);
+  }, [currentLesson, isUnlocked, isGeneratingQuiz, scrollToPageTop]);
 
   // Handle quiz/chain completion callback from QuizSession
   const handleQuizComplete = useCallback(({ totalScore, quizMode, chainId }) => {
@@ -442,6 +508,8 @@ export default function N5LessonPage({ settings = {} }) {
 
   // Reset when lessonId or modeParam changes
   useEffect(() => {
+    quizRequestTokenRef.current += 1;
+    setIsGeneratingQuiz(false);
     scrollToPageTop();
     if (modeParam === 'skip' && levelAllowed) {
       handleStartSkipExam();
@@ -453,7 +521,7 @@ export default function N5LessonPage({ settings = {} }) {
     setActiveQuizQuestions([]);
     setActiveChainId(null);
     setActiveChainTitle('');
-  }, [lessonId, modeParam, isUpperLevel, levelAllowed, scrollToPageTop, handleStartSkipExam]);
+  }, [lessonId, modeParam, isUpperLevel, levelAllowed, scrollToPageTop]);
 
   // Distinct categories for Kanji Checklist
   const kanjiCategories = useMemo(() => {
@@ -569,56 +637,10 @@ export default function N5LessonPage({ settings = {} }) {
   }
 
   // =========================================================
-  // VIEW: ACTIVE QUIZ OR PRACTICE SESSION
+  // VIEW: LOCKED LESSON SCREEN (GATED PROGRESSION BEFORE QUIZ)
   // =========================================================
-  if (isPracticing) {
-    return (
-      <QuizSession
-        key={`${quizMode}-${activeChainId || 'main'}-${activeQuizQuestions.length}`}
-        currentLesson={currentLesson}
-        questions={activeQuizQuestions}
-        quizMode={quizMode}
-        chainTitle={activeChainTitle}
-        chainId={activeChainId}
-        isUpperLevel={isUpperLevel}
-        levelCode={levelCode}
-        nextUnlockedLevel={nextUnlockedLevel}
-        nextLesson={nextLesson}
-        normalizedSections={normalizedSections}
-        shouldShowRomaji={shouldShowRomaji}
-        localShowRomaji={localShowRomaji}
-        toggleRomaji={toggleRomaji}
-        onExit={() => {
-          setIsPracticing(false);
-          scrollToPageTop();
-        }}
-        onComplete={handleQuizComplete}
-        onRecordKanjiReview={recordKanjiReview}
-        onLearnAgain={handleStartLearning}
-        onStartPractice={handleStartPractice}
-        onStartLearning={handleStartLearning}
-        onStartSkipExam={handleStartSkipExam}
-        onStartChain={handleStartChain}
-        onReviewGuide={() => {
-          setIsPracticing(false);
-          scrollToPageTop();
-        }}
-        onNextLesson={(next) => {
-          const nextLevel = allN3Lessons.some((l) => l.id === next.id)
-            ? 'n3'
-            : allN4Lessons.some((l) => l.id === next.id)
-              ? 'n4'
-              : 'n5';
-          navigate(`/learn/${nextLevel}/${next.id}`);
-        }}
-      />
-    );
-  }
-
-  // =========================================================
-  // VIEW: LOCKED LESSON SCREEN (GATED PROGRESSION)
-  // =========================================================
-  if (!isUnlocked && !isPracticing && !(modeParam === 'skip' && levelAllowed)) {
+  const isSkipSessionAllowed = (quizMode === 'skip' || modeParam === 'skip') && levelAllowed;
+  if (!isUnlocked && !isSkipSessionAllowed) {
     const requiredPrevExam = levelCode === 'N3' ? 'N4' : 'N5';
     return (
       <div className="n5-lesson-page">
@@ -660,6 +682,54 @@ export default function N5LessonPage({ settings = {} }) {
   }
 
   // =========================================================
+  // VIEW: ACTIVE QUIZ OR PRACTICE SESSION
+  // =========================================================
+  if (isPracticing && (isUnlocked || isSkipSessionAllowed)) {
+    return (
+      <QuizSession
+        key={`${currentLesson.id}-${quizMode}-${activeChainId || 'main'}-${attemptNonce}`}
+        currentLesson={currentLesson}
+        questions={activeQuizQuestions}
+        quizMode={quizMode}
+        chainTitle={activeChainTitle}
+        chainId={activeChainId}
+        isUpperLevel={isUpperLevel}
+        levelCode={levelCode}
+        nextUnlockedLevel={nextUnlockedLevel}
+        nextLesson={nextLesson}
+        normalizedSections={normalizedSections}
+        shouldShowRomaji={shouldShowRomaji}
+        localShowRomaji={localShowRomaji}
+        toggleRomaji={toggleRomaji}
+        isGeneratingQuiz={isGeneratingQuiz}
+        onExit={() => {
+          setIsPracticing(false);
+          scrollToPageTop();
+        }}
+        onComplete={handleQuizComplete}
+        onRecordKanjiReview={recordKanjiReview}
+        onLearnAgain={handleStartLearning}
+        onStartPractice={handleStartPractice}
+        onStartLearning={handleStartLearning}
+        onStartSkipExam={handleStartSkipExam}
+        onStartChain={handleStartChain}
+        onReviewGuide={() => {
+          setIsPracticing(false);
+          scrollToPageTop();
+        }}
+        onNextLesson={(next) => {
+          const nextLevel = allN3Lessons.some((l) => l.id === next.id)
+            ? 'n3'
+            : allN4Lessons.some((l) => l.id === next.id)
+              ? 'n4'
+              : 'n5';
+          navigate(`/learn/${nextLevel}/${next.id}`);
+        }}
+      />
+    );
+  }
+
+  // =========================================================
   // VIEW: DEFAULT LESSON GUIDE, LAB & CHECKLIST
   // =========================================================
   return (
@@ -684,6 +754,7 @@ export default function N5LessonPage({ settings = {} }) {
         onStartSkipExam={handleStartSkipExam}
         onStartLearning={handleStartLearning}
         onStartChain={handleStartChain}
+        isGeneratingQuiz={isGeneratingQuiz}
         levelCode={levelCode}
         isUpperLevel={isUpperLevel}
         nextUnlockedLevel={nextUnlockedLevel}
@@ -723,6 +794,7 @@ export default function N5LessonPage({ settings = {} }) {
         currentLesson={currentLesson}
         onPlayAudio={speakJapanese}
         onStartPractice={handleStartPractice}
+        isGeneratingQuiz={isGeneratingQuiz}
       />
     </div>
   );

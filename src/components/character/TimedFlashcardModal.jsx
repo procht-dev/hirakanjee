@@ -33,6 +33,7 @@ export default function TimedFlashcardModal({
 
   const timerRef = useRef(null);
   const advanceTimerRef = useRef(null);
+  const closeBtnRef = useRef(null);
 
   useEffect(() => {
     return () => {
@@ -40,6 +41,22 @@ export default function TimedFlashcardModal({
       if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
     };
   }, []);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose?.();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    const focusTimer = setTimeout(() => closeBtnRef.current?.focus(), 20);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      clearTimeout(focusTimer);
+    };
+  }, [isOpen, onClose]);
 
   useEffect(() => {
     if (!isOpen) {
@@ -154,6 +171,7 @@ export default function TimedFlashcardModal({
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
+        aria-labelledby="flashcard-modal-title"
       >
         {/* Header Bar */}
         <div className="flashcard-modal-header">
@@ -161,9 +179,15 @@ export default function TimedFlashcardModal({
             <span className="flashcard-badge">
               <AiOutlineThunderbolt size={14} /> Speed Blitz Drill
             </span>
-            <h3>{scriptName.toUpperCase()} Fast Flashcards</h3>
+            <h3 id="flashcard-modal-title">{scriptName.toUpperCase()} Fast Flashcards</h3>
           </div>
-          <button type="button" className="flashcard-close-btn" onClick={onClose}>
+          <button
+            ref={closeBtnRef}
+            type="button"
+            className="flashcard-close-btn"
+            onClick={onClose}
+            aria-label="Close flashcard drill"
+          >
             <AiOutlineClose size={20} />
           </button>
         </div>
@@ -252,6 +276,7 @@ export default function TimedFlashcardModal({
                 className="blitz-sound-btn"
                 onClick={() => speakJapanese(currentCard.char)}
                 title="Pronounce"
+                aria-label={`Pronounce ${currentCard.char}`}
               >
                 <AiOutlineSound size={20} />
               </button>

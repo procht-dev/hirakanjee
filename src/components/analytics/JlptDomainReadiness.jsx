@@ -174,7 +174,10 @@ export default function JlptDomainReadiness({
           ? `${totalChars} characters tracked, ${stats.burned || 0} burned`
           : `${completedKanjiLessons}/${kanjiLessonIds.length} ${targetLevel} kanji modules, ${totalChars} chars tracked`,
         recommendation: totalChars < blueprint.kanjiThreshold ? blueprint.kanjiRecLow : blueprint.kanjiRecHigh,
-        recLink: blueprint.kanjiLink,
+        recLink:
+          targetLevel === 'N5' && totalChars >= blueprint.kanjiThreshold
+            ? '/learn/kanji'
+            : blueprint.kanjiLink,
       },
       {
         id: 'particles',

@@ -27,17 +27,20 @@ export default function AiSentenceCoachPage() {
 
   const audioTimerRef = useRef(null);
   const copyTimerRef = useRef(null);
+  const isMountedRef = useRef(true);
+  const analyzeSeqRef = useRef(0);
 
   useEffect(() => {
-    let active = true;
+    isMountedRef.current = true;
     aiService.getStatus().then((status) => {
-      if (active) setEngineStatus(status);
+      if (isMountedRef.current) setEngineStatus(status);
     });
 
     handleAnalyze('わたしは まいあさ 7じに あさごはんを たべます。', 'N5');
 
     return () => {
-      active = false;
+      isMountedRef.current = false;
+      analyzeSeqRef.current += 1;
       if (audioTimerRef.current) clearTimeout(audioTimerRef.current);
       if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
     };
@@ -47,14 +50,19 @@ export default function AiSentenceCoachPage() {
     const text = textToAnalyze.trim();
     if (!text) return;
 
+    const seq = ++analyzeSeqRef.current;
     setIsAnalyzing(true);
     try {
       const result = await aiService.checkSentence(text, level);
+      if (!isMountedRef.current || analyzeSeqRef.current !== seq) return;
       setAnalysisResult(result);
     } catch (err) {
+      if (!isMountedRef.current || analyzeSeqRef.current !== seq) return;
       console.error('Analysis error:', err);
     } finally {
-      setIsAnalyzing(false);
+      if (isMountedRef.current && analyzeSeqRef.current === seq) {
+        setIsAnalyzing(false);
+      }
     }
   };
 
@@ -71,12 +79,21 @@ export default function AiSentenceCoachPage() {
     audioTimerRef.current = setTimeout(() => setAudioPlaying(false), 1400);
   };
 
-  const handleCopy = (text) => {
+  const handleCopy = async (text) => {
     if (!text) return;
     if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-    navigator.clipboard.writeText(text);
-    setCopied(true);
-    copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        if (!isMountedRef.current) return;
+        setCopied(true);
+        copyTimerRef.current = setTimeout(() => {
+          if (isMountedRef.current) setCopied(false);
+        }, 2000);
+      }
+    } catch (err) {
+      console.warn('Clipboard copy failed:', err);
+    }
   };
 
   const statusTone =
@@ -148,6 +165,7 @@ export default function AiSentenceCoachPage() {
               <span className="level-select-label">Target:</span>
               <select
                 className="coach-level-select"
+                aria-label="Target JLPT Level"
                 value={targetLevel}
                 onChange={(e) => setTargetLevel(e.target.value)}
               >
@@ -161,6 +179,7 @@ export default function AiSentenceCoachPage() {
           <div className="input-textarea-wrapper">
             <textarea
               className="coach-textarea"
+              aria-label="Japanese sentence input"
               rows={4}
               placeholder="Type your sentence here in Japanese (e.g. わたしは まいにち 日本語を 勉強します)..."
               value={inputText}
@@ -244,6 +263,7 @@ export default function AiSentenceCoachPage() {
                     className={`action-icon-btn ${audioPlaying ? 'playing' : ''}`}
                     onClick={() => handlePlayAudio(analysisResult.nativeAlternative || analysisResult.original)}
                     title="Play sentence audio"
+                    aria-label="Play sentence audio"
                   >
                     <AiOutlineSound size={18} />
                   </button>
@@ -252,6 +272,7 @@ export default function AiSentenceCoachPage() {
                     className="action-icon-btn"
                     onClick={() => handleCopy(analysisResult.nativeAlternative || analysisResult.original)}
                     title="Copy sentence"
+                    aria-label="Copy sentence"
                   >
                     {copied ? <AiOutlineCheck size={18} /> : <AiOutlineCopy size={18} />}
                   </button>

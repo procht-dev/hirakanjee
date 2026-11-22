@@ -141,6 +141,7 @@ export default function QuizSession({
   shouldShowRomaji = false,
   localShowRomaji = false,
   toggleRomaji,
+  isGeneratingQuiz = false,
   onExit,
   onComplete,
   onRecordKanjiReview,
@@ -156,6 +157,7 @@ export default function QuizSession({
 
   const [sessionNonce, setSessionNonce] = useState(0);
   const audioTimerRef = useRef(null);
+  const completedTriggeredRef = useRef(false);
 
   const preparedQuestions = useMemo(
     () => prepareQuizQuestions(questions),
@@ -172,6 +174,7 @@ export default function QuizSession({
 
   // Reset internal states whenever questions or chainId changes
   useEffect(() => {
+    completedTriggeredRef.current = false;
     setActiveQueue(preparedQuestions.map((_, i) => i));
     setQueueIdx(0);
     setMistakeQueue([]);
@@ -322,7 +325,7 @@ export default function QuizSession({
             ? getWordBankCorrectAnswer(currentQuestion).display
             : null;
         recordMistake({
-          id: `${currentLesson?.id || 'lesson'}-${currentQuestionIdx}`,
+          id: currentQuestion.id || undefined,
           type: currentQuestion.type || 'grammar',
           prompt: currentQuestion.prompt || currentQuestion.question,
           question: currentQuestion.question,
@@ -360,8 +363,12 @@ export default function QuizSession({
         setSelectedChips([]);
         setCheckStatus('idle');
       } else {
+        if (completedTriggeredRef.current) return;
+        completedTriggeredRef.current = true;
         setIsFinished(true);
-        sfx.playVictory();
+        try {
+          sfx.playVictory();
+        } catch (e) {}
 
         const initialTotal = preparedQuestions.length;
         const initialCorrect = initialTotal - firstPassMistakes.length;
@@ -475,6 +482,7 @@ export default function QuizSession({
         onStartPractice={onStartPractice}
         onStartLearning={onStartLearning}
         onLearnAgain={onLearnAgain}
+        isGeneratingQuiz={isGeneratingQuiz}
         navigate={navigate}
       />
     );
@@ -538,9 +546,11 @@ export default function QuizSession({
       {/* Top Header Bar */}
       <div className="practice-top-bar">
         <button
+          type="button"
           className="practice-exit-btn"
           onClick={() => setShowExitConfirm(true)}
           title="Exit practice session"
+          aria-label="Exit practice session"
         >
           <AiOutlineClose size={20} />
         </button>
@@ -608,7 +618,7 @@ export default function QuizSession({
           <div className="practice-q-type-badge">
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
               {currentQuestion.categoryLabel && (
-                <span className="learning-stage-pill">{currentQuestion.categoryLabel.replace(/^[\p{Emoji}\s]+/u, '')}</span>
+                <span className="learning-stage-pill">{currentQuestion.categoryLabel.replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, '')}</span>
               )}
               <span className="q-type-name">
                 {currentQuestion.type === 'word-bank' && 'SENTENCE BUILDER'}
@@ -629,6 +639,7 @@ export default function QuizSession({
                 className={`practice-audio-trigger ${audioPlaying ? 'active' : ''}`}
                 onClick={() => handlePlayPromptAudio(currentQuestion.audioText)}
                 title="Listen to sentence"
+                aria-label="Listen to sentence"
               >
                 <AiOutlineSound size={22} />
               </button>

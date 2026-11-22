@@ -276,14 +276,24 @@ body.theme-dark .k-progress-bar-wrap,
 
 .kanji-status-badge.learned {
   background: rgba(16, 185, 129, 0.15);
-  color: #10b981;
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #15803d;
+  border: 1px solid rgba(16, 185, 129, 0.35);
 }
 
 .kanji-status-badge.in-progress {
   background: rgba(245, 158, 11, 0.15);
-  color: #f59e0b;
-  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: #b45309;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+body.theme-dark .kanji-status-badge.learned,
+.theme-dark .kanji-status-badge.learned {
+  color: #4ade80;
+}
+
+body.theme-dark .kanji-status-badge.in-progress,
+.theme-dark .kanji-status-badge.in-progress {
+  color: #fbbf24;
 }
 
 .kanji-status-badge.unlearned {
@@ -379,7 +389,12 @@ body.theme-dark .k-progress-bar-wrap,
 }
 
 .tally-green {
-  color: #10b981;
+  color: #15803d;
+}
+
+body.theme-dark .tally-green,
+.theme-dark .tally-green {
+  color: #4ade80;
 }
 
 .tally-div {
@@ -387,7 +402,12 @@ body.theme-dark .k-progress-bar-wrap,
 }
 
 .tally-red {
-  color: #ef4444;
+  color: #dc2626;
+}
+
+body.theme-dark .tally-red,
+.theme-dark .tally-red {
+  color: #f87171;
 }
 
 .k-accuracy-pill {
@@ -399,12 +419,22 @@ body.theme-dark .k-progress-bar-wrap,
 
 .k-accuracy-pill.acc-high {
   background: rgba(16, 185, 129, 0.15);
-  color: #10b981;
+  color: #15803d;
 }
 
 .k-accuracy-pill.acc-med {
   background: rgba(245, 158, 11, 0.15);
-  color: #f59e0b;
+  color: #b45309;
+}
+
+body.theme-dark .k-accuracy-pill.acc-high,
+.theme-dark .k-accuracy-pill.acc-high {
+  color: #4ade80;
+}
+
+body.theme-dark .k-accuracy-pill.acc-med,
+.theme-dark .k-accuracy-pill.acc-med {
+  color: #fbbf24;
 }
 
 .k-accuracy-pill.acc-none {

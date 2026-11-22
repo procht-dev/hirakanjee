@@ -178,7 +178,7 @@ const buildCharacterLesson = (chars, targetChar, script) => {
       target: target.char,
       item: target,
       title: 'Step 3: Visual Discrimination Drill',
-      prompt: `Which character is '${target.char}' (${target.romaji})?`,
+      prompt: `Which ${scriptName} character represents '${target.romaji}'?`,
       options: shuffle([target, ...distractors]),
       pedData,
     },
@@ -235,6 +235,8 @@ export default function CharacterPracticePage() {
   const [stepScores, setStepScores] = useState({});
   const [finalFeedback, setFinalFeedback] = useState(null);
   const [latestSrsInfo, setLatestSrsInfo] = useState(null);
+  const [srsCreditStatus, setSrsCreditStatus] = useState(null); // 'credited' | 'skipped-all' | 'already-credited'
+  const [isStepTransitioning, setIsStepTransitioning] = useState(false);
   const [redirectCountdown, setRedirectCountdown] = useState(4);
   const [isRedirectPaused, setIsRedirectPaused] = useState(false);
   const [showExitConfirm, setShowExitConfirm] = useState(false);
@@ -260,23 +262,37 @@ export default function CharacterPracticePage() {
     return hiraganaChars;
   }, [script]);
 
+  const decodedTarget = useMemo(() => {
+    try {
+      const str = decodeURIComponent(char || '');
+      return { str, malformed: false };
+    } catch (e) {
+      return { str: '', malformed: true };
+    }
+  }, [char]);
+
   const targetCharObj = useMemo(() => {
-    const targetStr = decodeURIComponent(char || '');
+    if (decodedTarget.malformed || !decodedTarget.str) return null;
+    const targetStr = decodedTarget.str;
     const exactMatch = scriptCharList.find((item) => item.char === targetStr);
     if (exactMatch) return exactMatch;
-    if (targetStr && EXTRA_KANA_ROMAJI[targetStr]) {
+    if (EXTRA_KANA_ROMAJI[targetStr]) {
       return { char: targetStr, romaji: EXTRA_KANA_ROMAJI[targetStr], strokes: null };
     }
-    return scriptCharList[0];
-  }, [scriptCharList, char]);
+    return null;
+  }, [scriptCharList, decodedTarget]);
 
-  const currentIndex = scriptCharList.findIndex((item) => item.char === targetCharObj.char);
+  const currentIndex = targetCharObj
+    ? scriptCharList.findIndex((item) => item.char === targetCharObj.char)
+    : -1;
   const nextCharObj =
     currentIndex >= 0 && currentIndex + 1 < scriptCharList.length
       ? scriptCharList[currentIndex + 1]
       : null;
 
   const hasRecordedCompletionRef = useRef(false);
+  const gradedDrawStepsRef = useRef(new Set());
+  const isStepTransitioningRef = useRef(false);
   const advanceTimerRef = useRef(null);
 
   useEffect(() => {
@@ -290,6 +306,10 @@ export default function CharacterPracticePage() {
     if (!scriptCharList.length || !targetCharObj) return;
     if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
     hasRecordedCompletionRef.current = false;
+    gradedDrawStepsRef.current = new Set();
+    isStepTransitioningRef.current = false;
+    setIsStepTransitioning(false);
+    setSrsCreditStatus(null);
     const lessonSteps = buildCharacterLesson(scriptCharList, targetCharObj.char, script);
     setQuestions(lessonSteps);
     setCurrentQuestion(lessonSteps[0]);
@@ -302,57 +322,62 @@ export default function CharacterPracticePage() {
     setLatestSrsInfo(null);
     setRedirectCountdown(4);
     setIsRedirectPaused(false);
-  }, [targetCharObj.char, script]);
+  }, [targetCharObj?.char, script, scriptCharList]);
 
   // Audio prompt step auto-play
   useEffect(() => {
-    if (currentQuestion?.autoPlayAudio) {
+    if (currentQuestion?.autoPlayAudio && targetCharObj) {
       speakJapanese(targetCharObj.kunyomi?.split(',')[0] || targetCharObj.char);
     }
   }, [currentQuestion, targetCharObj]);
 
   // Auto-redirect to dashboard when completed if review originated from dashboard
   useEffect(() => {
-    if (!completed || !isFromDashboard || isRedirectPaused) return;
-
-    if (redirectCountdown <= 0) {
-      navigate('/dashboard');
-      return;
-    }
+    if (!completed || !isFromDashboard || isRedirectPaused) return undefined;
 
     const timer = setInterval(() => {
-      setRedirectCountdown((prev) => {
-        if (prev <= 1) {
-          clearInterval(timer);
-          navigate('/dashboard');
-          return 0;
-        }
-        return prev - 1;
-      });
+      setRedirectCountdown((prev) => (prev <= 1 ? 0 : prev - 1));
     }, 1000);
 
     return () => clearInterval(timer);
+  }, [completed, isFromDashboard, isRedirectPaused]);
+
+  useEffect(() => {
+    if (completed && isFromDashboard && !isRedirectPaused && redirectCountdown <= 0) {
+      navigate('/dashboard');
+    }
   }, [completed, isFromDashboard, isRedirectPaused, redirectCountdown, navigate]);
 
   // Calculate final score metrics
   const scoreVals = Object.values(stepScores);
   const calculatedAvg = scoreVals.length > 0
     ? Math.round(scoreVals.reduce((acc, curr) => acc + curr, 0) / scoreVals.length)
-    : 95;
-  const finalScore = finalFeedback?.score
+    : 0;
+  const hasFinalScore = typeof finalFeedback?.score === 'number' && Number.isFinite(finalFeedback.score);
+  const finalScore = hasFinalScore
     ? Math.round(finalFeedback.score * 0.6 + calculatedAvg * 0.4)
     : calculatedAvg;
 
-  // Record character mastery once on lesson completion
+  // Record character mastery once per visit when at least one drawing step was genuinely graded
   useEffect(() => {
-    if (!completed || !targetCharObj?.char || !script || hasRecordedCompletionRef.current) return;
+    if (!completed || !targetCharObj?.char || !script) return;
+    if (gradedDrawStepsRef.current.size === 0) {
+      setSrsCreditStatus('skipped-all');
+      return;
+    }
+    if (hasRecordedCompletionRef.current) {
+      setSrsCreditStatus('already-credited');
+      return;
+    }
     hasRecordedCompletionRef.current = true;
-    const char = targetCharObj.char;
-    const reviewScore = Number.isFinite(finalScore) ? Math.max(0, Math.min(100, finalScore)) : 85;
+    setSrsCreditStatus('credited');
+
+    const charVal = targetCharObj.char;
+    const reviewScore = Number.isFinite(finalScore) ? Math.max(0, Math.min(100, finalScore)) : 0;
     const passed = reviewScore >= 70;
 
     if (window.db?.recordReview) {
-      window.db.recordReview(script, char, reviewScore).catch((e) => {
+      window.db.recordReview(script, charVal, reviewScore).catch((e) => {
         console.warn('Error recording review to SQLite:', e);
       });
     }
@@ -360,12 +385,12 @@ export default function CharacterPracticePage() {
     try {
       const storageKey = `hirakanjee_${script}_mastery`;
       const current = JSON.parse(localStorage.getItem(storageKey) || '{}');
-      current[char] = {
+      current[charVal] = {
         mastery: reviewScore,
-        srsStage: passed ? Math.max(current[char]?.srsStage || 1, 1) : (current[char]?.srsStage || 0),
-        totalReviews: (current[char]?.totalReviews || 0) + 1,
-        correctReviews: (current[char]?.correctReviews || 0) + (passed ? 1 : 0),
-        learned: Boolean(current[char]?.learned || passed),
+        srsStage: passed ? Math.max(current[charVal]?.srsStage || 1, 1) : (current[charVal]?.srsStage || 0),
+        totalReviews: (current[charVal]?.totalReviews || 0) + 1,
+        correctReviews: (current[charVal]?.correctReviews || 0) + (passed ? 1 : 0),
+        learned: Boolean(current[charVal]?.learned || passed),
         lastPracticedAt: new Date().toISOString(),
       };
       localStorage.setItem(storageKey, JSON.stringify(current));
@@ -375,30 +400,37 @@ export default function CharacterPracticePage() {
   }, [completed, targetCharObj, script, finalScore]);
 
   const nextQuestion = () => {
-    const nextIdx = questionIndex + 1;
-    if (nextIdx >= questions.length) {
-      try {
-        if (typeof sfx?.playVictory === 'function') {
-          sfx.playVictory();
-        } else if (typeof sfx?.playLevelUp === 'function') {
-          sfx.playLevelUp();
+    isStepTransitioningRef.current = false;
+    setIsStepTransitioning(false);
+    setQuestionIndex((prevIdx) => {
+      const nextIdx = prevIdx + 1;
+      if (nextIdx >= questions.length) {
+        try {
+          if (typeof sfx?.playVictory === 'function') {
+            sfx.playVictory();
+          } else if (typeof sfx?.playLevelUp === 'function') {
+            sfx.playLevelUp();
+          }
+        } catch (err) {
+          console.warn('Audio feedback error on lesson completion:', err);
         }
-      } catch (err) {
-        console.warn('Audio feedback error on lesson completion:', err);
+        setCompleted(true);
+        return prevIdx;
       }
-      setCompleted(true);
-      return;
-    }
-    setQuestionIndex(nextIdx);
-    setCurrentQuestion(questions[nextIdx]);
-    setSelectedOption(null);
-    setChoiceFeedback(null);
-    setShowHint(false);
+      setCurrentQuestion(questions[nextIdx]);
+      setSelectedOption(null);
+      setChoiceFeedback(null);
+      setShowHint(false);
+      return nextIdx;
+    });
   };
 
   const handleChoiceSelect = (opt) => {
+    if (isStepTransitioningRef.current || !currentQuestion) return;
     setSelectedOption(opt.char);
     if (opt.char === currentQuestion.target) {
+      isStepTransitioningRef.current = true;
+      setIsStepTransitioning(true);
       try { sfx?.playCorrect?.(); } catch (e) {}
       setChoiceFeedback({ isCorrect: true, text: `Correct! '${opt.char}' is '${opt.romaji}'.` });
       const choiceScore = choiceFeedback ? 75 : 100;
@@ -412,14 +444,18 @@ export default function CharacterPracticePage() {
   };
 
   const handleGradeComplete = (gradeData) => {
-    const scoreVal = typeof gradeData.score === 'number' ? gradeData.score : (gradeData.isCorrect ? 100 : 65);
+    if (isStepTransitioningRef.current || !gradeData || gradeData.error) return;
+    const scoreVal = typeof gradeData.score === 'number' ? gradeData.score : (gradeData.isCorrect ? 100 : 0);
+    gradedDrawStepsRef.current.add(questionIndex);
     setStepScores((prev) => ({ ...prev, [questionIndex]: scoreVal }));
     setFinalFeedback(gradeData);
     if (gradeData.srsInfo) {
       setLatestSrsInfo(gradeData.srsInfo);
     }
 
-    if (gradeData.isCorrect || gradeData.score >= 70) {
+    if (gradeData.isCorrect || scoreVal >= 70) {
+      isStepTransitioningRef.current = true;
+      setIsStepTransitioning(true);
       try { sfx?.playCorrect?.(); } catch (e) {}
       if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
       advanceTimerRef.current = setTimeout(() => nextQuestion(), 850);
@@ -429,9 +465,10 @@ export default function CharacterPracticePage() {
   };
 
   const handleSkip = () => {
+    if (isStepTransitioningRef.current) return;
     setStepScores((prev) => {
       if (prev[questionIndex] === undefined) {
-        return { ...prev, [questionIndex]: 70 };
+        return { ...prev, [questionIndex]: 0 };
       }
       return prev;
     });
@@ -439,8 +476,12 @@ export default function CharacterPracticePage() {
   };
 
   const handleRestart = () => {
+    if (!targetCharObj) return;
     if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
-    hasRecordedCompletionRef.current = false;
+    isStepTransitioningRef.current = false;
+    setIsStepTransitioning(false);
+    gradedDrawStepsRef.current = new Set();
+    setSrsCreditStatus(null);
     const lessonSteps = buildCharacterLesson(scriptCharList, targetCharObj.char, script);
     setQuestions(lessonSteps);
     setCurrentQuestion(lessonSteps[0]);
@@ -486,6 +527,29 @@ export default function CharacterPracticePage() {
         <Link to="/learn/characters" className="btn-primary">
           Browse Character Scripts
         </Link>
+      </div>
+    );
+  }
+
+  if (!targetCharObj) {
+    return (
+      <div className="page-content practice-page">
+        <div className="practice-card" style={{ textAlign: 'center', padding: '56px 24px' }}>
+          <h2 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '12px' }}>
+            Character Not Found
+          </h2>
+          <p style={{ color: 'var(--text-secondary)', maxWidth: '480px', margin: '0 auto 24px', lineHeight: 1.6 }}>
+            The requested {labelForScript(script)} character could not be found or the URL parameter is invalid.
+          </p>
+          <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <Link to={`/learn/${script}`} className="btn btn-primary">
+              Back to {labelForScript(script)} Table
+            </Link>
+            <Link to="/learn/characters" className="btn btn-secondary">
+              Browse All Scripts
+            </Link>
+          </div>
+        </div>
       </div>
     );
   }
@@ -620,22 +684,36 @@ export default function CharacterPracticePage() {
                 <span className="summary-box-label">Evaluation Score</span>
                 <span className="summary-box-val">{finalScore}%</span>
                 <span className="summary-box-sub">
-                  {finalFeedback?.score ? `${finalFeedback.score.toFixed(1)}% final handwriting test` : 'High accuracy performance'}
+                  {hasFinalScore
+                    ? `${finalFeedback.score.toFixed(1)}% final handwriting test`
+                    : srsCreditStatus === 'skipped-all'
+                      ? 'Drawing steps skipped — no SRS credit'
+                      : 'Stage score average'}
                 </span>
               </div>
 
               <div className="results-summary-box">
                 <span className="summary-box-label">SRS Stage</span>
                 <span className={`summary-box-val ${srsData.cls}`}>
-                  {srsData.name} ({srsStageNumber}/8)
+                  {srsCreditStatus === 'skipped-all' ? 'Not Recorded' : `${srsData.name} (${srsStageNumber}/8)`}
                 </span>
-                <span className="summary-box-sub">{srsData.desc}</span>
+                <span className="summary-box-sub">
+                  {srsCreditStatus === 'skipped-all'
+                    ? 'Complete at least one graded handwriting step to earn SRS progress.'
+                    : srsCreditStatus === 'already-credited'
+                      ? 'SRS review already credited for this visit.'
+                      : srsData.desc}
+                </span>
               </div>
 
               <div className="results-summary-box">
                 <span className="summary-box-label">Curriculum Mastered</span>
-                <span className="summary-box-val">6 / 6 Stages</span>
-                <span className="summary-box-sub">All practice steps verified</span>
+                <span className="summary-box-val">
+                  {Object.values(stepScores).filter((s) => s > 0).length} / {questions.length} Stages
+                </span>
+                <span className="summary-box-sub">
+                  {srsCreditStatus === 'skipped-all' ? 'Skipped steps score 0%' : 'All completed steps verified'}
+                </span>
               </div>
             </div>
 
@@ -644,7 +722,7 @@ export default function CharacterPracticePage() {
               <h3>Lesson Stage Performance</h3>
               <div className="stages-breakdown-list">
                 {questions.map((q, idx) => {
-                  const stepSc = stepScores[idx] !== undefined ? Math.round(stepScores[idx]) : 100;
+                  const stepSc = stepScores[idx] !== undefined ? Math.round(stepScores[idx]) : 0;
                   return (
                     <div key={q.step} className="breakdown-step-row">
                       <div className="step-left">
@@ -718,24 +796,14 @@ export default function CharacterPracticePage() {
                 {labelForScript(script)}: {targetCharObj.char}
               </h1>
               <button
+                type="button"
+                className="practice-char-sound-btn"
                 onClick={() =>
                   speakJapanese(
                     targetCharObj.kunyomi?.split(',')[0] ||
                       targetCharObj.char
                   )
                 }
-                style={{
-                  background: 'rgba(234, 88, 12, 0.12)',
-                  border: 'none',
-                  cursor: 'pointer',
-                  color: '#ea580c',
-                  borderRadius: '50%',
-                  width: '38px',
-                  height: '38px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
                 title={`Pronounce ${targetCharObj.char}`}
                 aria-label={`Pronounce ${targetCharObj.char}`}
               >
@@ -874,15 +942,17 @@ export default function CharacterPracticePage() {
                 <div className="choice-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                   {currentQuestion.options.map((opt) => (
                     <button
+                      type="button"
                       key={opt.char}
                       className={`choice-option ${selectedOption === opt.char ? 'selected' : ''}`}
                       onClick={() => handleChoiceSelect(opt)}
+                      disabled={isStepTransitioning}
                       style={{
                         padding: '1.2rem 0.5rem',
                         borderRadius: '10px',
                         border: '2px solid var(--border-color, #e5e7eb)',
                         background: selectedOption === opt.char ? 'var(--choice-active-bg, #eff6ff)' : 'var(--bg-card, white)',
-                        cursor: 'pointer',
+                        cursor: isStepTransitioning ? 'default' : 'pointer',
                         display: 'flex',
                         flexDirection: 'column',
                         alignItems: 'center',
@@ -890,22 +960,16 @@ export default function CharacterPracticePage() {
                       }}
                     >
                       <span className="choice-char" style={{ fontSize: '2.4rem', fontWeight: 'bold', color: 'var(--text-primary, #1f2937)' }}>{opt.char}</span>
-                      <span className="choice-romaji" style={{ fontSize: '0.85rem', color: 'var(--text-muted, #6b7280)' }}>{opt.romaji}</span>
+                      {choiceFeedback?.isCorrect && (
+                        <span className="choice-romaji" style={{ fontSize: '0.85rem', color: 'var(--text-muted, #6b7280)' }}>{opt.romaji}</span>
+                      )}
                     </button>
                   ))}
                 </div>
 
                 {choiceFeedback && (
                   <div
-                    style={{
-                      marginTop: '1rem',
-                      padding: '0.75rem',
-                      borderRadius: '8px',
-                      background: choiceFeedback.isCorrect ? '#f0fdf4' : '#fef2f2',
-                      color: choiceFeedback.isCorrect ? '#15803d' : '#b91c1c',
-                      fontWeight: 500,
-                      textAlign: 'center',
-                    }}
+                    className={`choice-feedback-banner ${choiceFeedback.isCorrect ? 'is-correct' : 'is-incorrect'}`}
                   >
                     {choiceFeedback.text}
                   </div>
@@ -913,13 +977,16 @@ export default function CharacterPracticePage() {
 
                 <div style={{ marginTop: '1rem', textAlign: 'center' }}>
                   <button
+                    type="button"
                     onClick={handleSkip}
+                    disabled={isStepTransitioning}
                     style={{
                       background: 'none',
                       border: 'none',
                       color: 'var(--text-muted, #6b7280)',
                       textDecoration: 'underline',
-                      cursor: 'pointer',
+                      cursor: isStepTransitioning ? 'not-allowed' : 'pointer',
+                      opacity: isStepTransitioning ? 0.5 : 1,
                       fontSize: '0.85rem',
                     }}
                   >
@@ -972,17 +1039,21 @@ export default function CharacterPracticePage() {
                   script={script}
                   onGradeComplete={handleGradeComplete}
                   autoRecordSRS={false}
+                  disabled={isStepTransitioning}
                 />
 
                 <div style={{ marginTop: '1rem', textAlign: 'center' }}>
                   <button
+                    type="button"
                     onClick={handleSkip}
+                    disabled={isStepTransitioning}
                     style={{
                       background: 'none',
                       border: 'none',
                       color: 'var(--text-muted, #6b7280)',
                       textDecoration: 'underline',
-                      cursor: 'pointer',
+                      cursor: isStepTransitioning ? 'not-allowed' : 'pointer',
+                      opacity: isStepTransitioning ? 0.5 : 1,
                       fontSize: '0.85rem',
                     }}
                   >

@@ -93,6 +93,19 @@ async function loadCurriculumSearchIndex() {
       tags: [l.shortTitle, l.formula, l.category].filter(Boolean).join(' '),
     });
   });
+  if (n5Mod.n5LevelExamLesson && !(n5Mod.allN5Lessons || []).some((l) => l.id === n5Mod.n5LevelExamLesson.id)) {
+    const ex = n5Mod.n5LevelExamLesson;
+    items.push({
+      id: `n5-${ex.id}`,
+      category: 'JLPT Capstone Exams',
+      title: ex.title || 'JLPT N5 Comprehensive Level Exam',
+      subtitle: ex.subtitle || '25-question capstone certification exam',
+      path: `/learn/n5/${ex.id}`,
+      icon: AiOutlineThunderbolt,
+      badge: 'N5 Exam',
+      tags: 'n5 exam capstone certification test',
+    });
+  }
 
   const allN4 = [
     ...(n4Mod.n4GrammarLessons || []),
@@ -114,6 +127,19 @@ async function loadCurriculumSearchIndex() {
       tags: [l.shortTitle, l.formula, l.category].filter(Boolean).join(' '),
     });
   });
+  if (n4Mod.n4LevelExamLesson) {
+    const ex = n4Mod.n4LevelExamLesson;
+    items.push({
+      id: `n4-${ex.id}`,
+      category: 'JLPT Capstone Exams',
+      title: ex.title || 'JLPT N4 Comprehensive Level Exam',
+      subtitle: ex.subtitle || '25-question capstone certification exam',
+      path: `/learn/n4/${ex.id}`,
+      icon: AiOutlineThunderbolt,
+      badge: 'N4 Exam',
+      tags: 'n4 exam capstone certification test',
+    });
+  }
 
   const allN3 = [
     ...(n3Mod.n3GrammarLessons || []),
@@ -133,6 +159,19 @@ async function loadCurriculumSearchIndex() {
       tags: [l.shortTitle, l.formula, l.category].filter(Boolean).join(' '),
     });
   });
+  if (n3Mod.n3LevelExamLesson) {
+    const ex = n3Mod.n3LevelExamLesson;
+    items.push({
+      id: `n3-${ex.id}`,
+      category: 'JLPT Capstone Exams',
+      title: ex.title || 'JLPT N3 Comprehensive Level Exam',
+      subtitle: ex.subtitle || '25-question capstone certification exam',
+      path: `/learn/n3/${ex.id}`,
+      icon: AiOutlineThunderbolt,
+      badge: 'N3 Exam',
+      tags: 'n3 exam capstone certification test',
+    });
+  }
 
   cachedCurriculumItems = items;
   return items;
@@ -220,7 +259,13 @@ export default function SpotlightSearchModal({ isOpen, onClose }) {
 
   return (
     <div className="spotlight-backdrop" onClick={onClose}>
-      <div className="spotlight-modal" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="spotlight-modal"
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Quick curriculum search"
+      >
         {/* Search Bar Input */}
         <div className="spotlight-input-row">
           <AiOutlineSearch className="spotlight-search-icon" size={20} />
@@ -228,6 +273,7 @@ export default function SpotlightSearchModal({ isOpen, onClose }) {
             ref={inputRef}
             type="text"
             className="spotlight-input"
+            aria-label="Search lessons, grammar rules, kanji, particles"
             placeholder="Search lessons, grammar rules, kanji, particles... (e.g. 'verb', 'wa vs ga', 'te-form')"
             value={query}
             onChange={(e) => {
@@ -235,20 +281,28 @@ export default function SpotlightSearchModal({ isOpen, onClose }) {
               setSelectedIndex(0);
             }}
           />
-          <span className="spotlight-esc-pill" onClick={onClose}>
+          <button
+            type="button"
+            className="spotlight-esc-pill"
+            onClick={onClose}
+            aria-label="Close search"
+          >
             ESC
-          </span>
+          </button>
         </div>
 
         {/* Results List */}
-        <div className="spotlight-results-list">
+        <div className="spotlight-results-list" role="listbox" aria-label="Search results">
           {filteredResults.length > 0 ? (
             filteredResults.map((item, idx) => {
               const Icon = item.icon;
               const isSelected = idx === selectedIndex;
               return (
-                <div
+                <button
+                  type="button"
                   key={item.id}
+                  role="option"
+                  aria-selected={isSelected}
                   className={`spotlight-item ${isSelected ? 'selected' : ''}`}
                   onClick={() => {
                     navigate(item.path);
@@ -267,7 +321,7 @@ export default function SpotlightSearchModal({ isOpen, onClose }) {
                     {item.subtitle && <span className="item-sub">{item.subtitle}</span>}
                   </div>
                   <AiOutlineArrowRight className="spotlight-arrow" size={14} />
-                </div>
+                </button>
               );
             })
           ) : (

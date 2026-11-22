@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   AiOutlineClose,
   AiOutlineCheckCircle,
@@ -17,9 +17,27 @@ export default function UnifiedReviewModal({ isOpen, onClose }) {
   const [cards, setCards] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState(null);
+  const [isSelfCheckRevealed, setIsSelfCheckRevealed] = useState(false);
   const [isAnswered, setIsAnswered] = useState(false);
   const [scoreCount, setScoreCount] = useState(0);
   const [isFinished, setIsFinished] = useState(false);
+  const closeBtnRef = useRef(null);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose?.();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    const focusTimer = setTimeout(() => closeBtnRef.current?.focus(), 20);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      clearTimeout(focusTimer);
+    };
+  }, [isOpen, onClose]);
 
   // Load reviews on open
   useEffect(() => {
@@ -121,6 +139,7 @@ export default function UnifiedReviewModal({ isOpen, onClose }) {
     setCards(prepared);
     setCurrentIndex(0);
     setSelectedOption(null);
+    setIsSelfCheckRevealed(false);
     setIsAnswered(false);
     setScoreCount(0);
     setIsFinished(false);
@@ -169,20 +188,29 @@ export default function UnifiedReviewModal({ isOpen, onClose }) {
     if (currentIndex + 1 < cards.length) {
       setCurrentIndex((i) => i + 1);
       setSelectedOption(null);
+      setIsSelfCheckRevealed(false);
       setIsAnswered(false);
     } else {
       setIsFinished(true);
-      sfx.playComplete();
+      try {
+        sfx?.playVictory?.();
+      } catch (e) {}
     }
   };
 
   return (
-    <div className="unified-review-overlay">
-      <div className="unified-review-modal">
+    <div className="unified-review-overlay" onClick={onClose}>
+      <div
+        className="unified-review-modal"
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="unified-review-title"
+      >
         {/* Header */}
         <div className="unified-review-header">
           <div className="review-header-left">
-            <span className="review-badge-pill">
+            <span id="unified-review-title" className="review-badge-pill">
               <AiOutlineThunderbolt size={14} />
               <span>Multi-Modal SRS Review</span>
             </span>
@@ -192,7 +220,13 @@ export default function UnifiedReviewModal({ isOpen, onClose }) {
               </span>
             )}
           </div>
-          <button type="button" className="review-close-btn" onClick={onClose}>
+          <button
+            ref={closeBtnRef}
+            type="button"
+            className="review-close-btn"
+            onClick={onClose}
+            aria-label="Close review modal"
+          >
             <AiOutlineClose size={18} />
           </button>
         </div>
@@ -216,20 +250,38 @@ export default function UnifiedReviewModal({ isOpen, onClose }) {
                   className="review-sound-btn"
                   onClick={() => speakJapanese(currentCard.question.replace(/___/g, ''))}
                   title="Pronounce question"
+                  aria-label="Pronounce question"
                 >
                   <AiOutlineSound size={18} />
                 </button>
               </div>
             )}
 
-            {/* Options Grid or Flashcard Self-Check */}
+            {/* Options Grid or Two-Step Flashcard Self-Check */}
             {currentCard.isSelfCheck ? (
               <div className="review-options-grid">
-                {!isAnswered ? (
+                {!isSelfCheckRevealed && !isAnswered ? (
                   <>
                     <div className="review-question-box">
                       <span className="review-question-text" style={{ fontSize: '0.98rem', color: 'var(--text-secondary)' }}>
-                        Recall the correct Japanese answer, then reveal and grade yourself.
+                        Recall the correct Japanese answer in your head, then reveal to check yourself.
+                      </span>
+                    </div>
+                    <div className="review-action-row" style={{ justifyContent: 'center' }}>
+                      <button
+                        type="button"
+                        className="btn-primary"
+                        onClick={() => setIsSelfCheckRevealed(true)}
+                      >
+                        Reveal Answer
+                      </button>
+                    </div>
+                  </>
+                ) : !isAnswered ? (
+                  <>
+                    <div className="review-question-box">
+                      <span className="review-question-text" style={{ fontSize: '1rem' }}>
+                        Correct Answer: <strong>{currentCard.correctAnswer}</strong>
                       </span>
                     </div>
                     <div className="review-action-row" style={{ gap: '10px', justifyContent: 'flex-start' }}>
@@ -239,7 +291,7 @@ export default function UnifiedReviewModal({ isOpen, onClose }) {
                         style={{ flex: 1, justifyContent: 'center', fontWeight: 700 }}
                         onClick={() => handleSelfCheckVerdict(true)}
                       >
-                        Recalled Correctly ({currentCard.correctAnswer})
+                        I Recalled It
                       </button>
                       <button
                         type="button"
@@ -247,7 +299,7 @@ export default function UnifiedReviewModal({ isOpen, onClose }) {
                         style={{ flex: 1, justifyContent: 'center' }}
                         onClick={() => handleSelfCheckVerdict(false)}
                       >
-                        Reveal Answer / Needs Review
+                        Needs Review
                       </button>
                     </div>
                   </>

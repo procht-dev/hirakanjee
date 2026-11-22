@@ -48,9 +48,9 @@
 }
 
 .stat-pill-total {
-  background: rgba(234, 88, 12, 0.1);
-  color: #ea580c;
-  border: 1px solid rgba(234, 88, 12, 0.25);
+  background: var(--brand-subtle, rgba(234, 88, 12, 0.1));
+  color: var(--brand-primary, #ea580c);
+  border: 1px solid var(--brand-border, rgba(234, 88, 12, 0.25));
 }
 
 .stat-pill-breakdown {
@@ -94,7 +94,7 @@
 
 .level-tab-btn.active {
   background: var(--card-bg, #ffffff);
-  color: #ea580c;
+  color: var(--brand-primary, #ea580c);
   font-weight: 700;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
 }
@@ -109,8 +109,8 @@
 }
 
 .level-tab-btn.active .level-count-pill {
-  background: rgba(234, 88, 12, 0.12);
-  color: #ea580c;
+  background: var(--brand-subtle, rgba(234, 88, 12, 0.12));
+  color: var(--brand-primary, #ea580c);
 }
 
 /* Controls */
@@ -160,8 +160,8 @@
 }
 
 .kanji-search-input:focus {
-  border-color: #ea580c;
-  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
+  border-color: var(--brand-primary, #ea580c);
+  box-shadow: 0 0 0 3px var(--brand-subtle, rgba(234, 88, 12, 0.15));
 }
 
 .kanji-toggle-btn {
@@ -184,9 +184,9 @@
 }
 
 .kanji-toggle-btn.active {
-  background: #ea580c;
+  background: var(--brand-primary, #ea580c);
   color: white;
-  border-color: #ea580c;
+  border-color: var(--brand-primary, #ea580c);
 }
 
 /* Categories Area */
@@ -225,14 +225,14 @@
 }
 
 .category-tab:hover {
-  border-color: #ea580c;
-  color: #ea580c;
+  border-color: var(--brand-primary, #ea580c);
+  color: var(--brand-primary, #ea580c);
 }
 
 .category-tab.active {
-  background: #ea580c;
+  background: var(--brand-primary, #ea580c);
   color: white;
-  border-color: #ea580c;
+  border-color: var(--brand-primary, #ea580c);
   font-weight: 600;
 }
 
@@ -260,7 +260,7 @@
 .kanji-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-  border-color: #ea580c;
+  border-color: var(--brand-primary, #ea580c);
 }
 
 .kanji-card-top {
@@ -315,8 +315,8 @@
 }
 
 .audio-btn:hover {
-  color: #ea580c;
-  background-color: rgba(234, 88, 12, 0.1);
+  color: var(--brand-primary, #ea580c);
+  background-color: var(--brand-subtle, rgba(234, 88, 12, 0.1));
 }
 
 .kanji-character {
@@ -387,20 +387,20 @@
 .kanji-practice-btn {
   width: 100%;
   padding: 0.65rem;
-  background: #ea580c;
+  background: var(--brand-primary, #ea580c);
   color: white;
   border-radius: 10px;
   text-decoration: none;
   font-size: 0.85rem;
   font-weight: 700;
   display: inline-block;
-  box-shadow: 0 3px 0 #9a3412;
+  box-shadow: 0 3px 0 var(--accent-orange-shadow, #9a3412);
   transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
   text-align: center;
 }
 
 .kanji-practice-btn:hover {
-  background: #f97316;
+  background: var(--brand-primary-hover, #f97316);
 }
 
 .kanji-practice-btn:active {

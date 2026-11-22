@@ -142,6 +142,10 @@ class SoundEffectsPlayer {
   playLevelUp() {
     this.playVictory();
   }
+
+  playComplete() {
+    this.playVictory();
+  }
 }
 
 export const sfx = new SoundEffectsPlayer();

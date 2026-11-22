@@ -1,9 +1,10 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
-import { HashRouter as Router, Routes, Route, Navigate, Link, useLocation } from 'react-router-dom';
+import { HashRouter as Router, Routes, Route, Navigate, Link, useLocation, useNavigate } from 'react-router-dom';
 import Sidebar from './components/Sidebar';
 import AiConversationDrawer from './components/AiConversationDrawer';
 import SpotlightSearchModal from './components/SpotlightSearchModal';
 import UnifiedReviewModal from './components/srs/UnifiedReviewModal';
+import ErrorBoundary from './components/ErrorBoundary';
 import { resetProgression, syncDbLessonProgress, syncDbExamProgress } from './utils/progression';
 import { syncDbMistakeBank, clearMistakeBank } from './utils/mistakeBank';
 import './App.css';
@@ -126,6 +127,16 @@ function ScrollToTop() {
   return null;
 }
 
+function RouteErrorBoundary({ children }) {
+  const { pathname, search } = useLocation();
+  const navigate = useNavigate();
+  return (
+    <ErrorBoundary resetKey={`${pathname}${search}`} onGoHome={() => navigate('/')}>
+      {children}
+    </ErrorBoundary>
+  );
+}
+
 // Main App Router Component
 function App() {
   const [settings, setSettings] = useState(() => {
@@ -155,6 +166,15 @@ function App() {
         .getSettings()
         .then((saved) => {
           if (saved) {
+            let unlockChanged = false;
+            try {
+              const cachedUnlock = localStorage.getItem('hirakanjee_unlockAllLessons');
+              const prevUnlock = cachedUnlock !== null ? JSON.parse(cachedUnlock) : false;
+              if (saved.unlockAllLessons !== undefined && saved.unlockAllLessons !== prevUnlock) {
+                unlockChanged = true;
+              }
+            } catch (e) {}
+
             setSettings((prev) => {
               const next = { ...prev };
               if (typeof saved.darkMode === 'boolean') next.darkMode = saved.darkMode;
@@ -183,6 +203,13 @@ function App() {
 
               return next;
             });
+
+            if (unlockChanged) {
+              try {
+                localStorage.setItem('hirakanjee_unlockAllLessons', JSON.stringify(saved.unlockAllLessons));
+              } catch (e) {}
+              window.dispatchEvent(new CustomEvent('progressionUpdated'));
+            }
           }
         })
         .catch(() => {});
@@ -348,8 +375,9 @@ function App() {
       <div className="app-container">
         <Sidebar />
         <main className="app-main">
-          <Suspense fallback={<PageLoadingFallback />}>
-            <Routes>
+          <RouteErrorBoundary>
+            <Suspense fallback={<PageLoadingFallback />}>
+              <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/learn" element={<LearnPage />} />
               <Route path="/skill-tree" element={<SkillTreePage />} />
@@ -403,7 +431,8 @@ function App() {
                 }
               />
             </Routes>
-          </Suspense>
+            </Suspense>
+          </RouteErrorBoundary>
         </main>
         <AiConversationDrawer
           isOpen={isConversationDrawerOpen}
