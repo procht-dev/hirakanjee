@@ -1,14 +1,12 @@
 /**
  * AI Service Module
- * Handles communication with local llama-server via Electron IPC (window.ai)
- * or direct fallback parsing when server is starting up.
+ * Handles communication with local/cloud AI providers via Tauri IPC (window.ai)
+ * or direct fallback parsing when server is inactive or warming up.
  */
 
 import { AI_CONFIG } from '../config/aiConfig.js';
 import { getLearningQuizForLesson } from '../data/n5/learningQuizEngine.js';
-import aiJsonUtils from '../utils/aiJson.cjs';
-
-const { sanitizeAiField } = aiJsonUtils;
+import { sanitizeAiField } from '../utils/aiJson.js';
 
 function withTimeout(promise, timeoutMs, message) {
   let timerId = null;

@@ -1,10 +1,8 @@
-'use strict';
-
 /**
  * Extract the first balanced JSON object or array from raw LLM text output.
  * String-aware so braces/brackets inside JSON string literals never skew depth matching.
  */
-function extractJsonFromLLM(rawText, expectArray = false) {
+export function extractJsonFromLLM(rawText, expectArray = false) {
   if (typeof rawText !== 'string') {
     throw new Error('LLM returned non-string response');
   }
@@ -80,7 +78,7 @@ function extractJsonFromLLM(rawText, expectArray = false) {
 /**
  * Clean HTML entities, stray markup tags, and delimiter noise AFTER JSON parsing.
  */
-function sanitizeAiField(text) {
+export function sanitizeAiField(text) {
   if (typeof text !== 'string') return '';
   return text
     .replace(/<\/?[a-zA-Z][^>]*>/g, '')
@@ -98,7 +96,7 @@ function sanitizeAiField(text) {
 /**
  * Validate and normalize user-provided text bound for local AI IPC prompts.
  */
-function sanitizeUserText(value, maxLen = 500) {
+export function sanitizeUserText(value, maxLen = 500) {
   if (typeof value !== 'string') return '';
   return value
     .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '')
@@ -106,7 +104,7 @@ function sanitizeUserText(value, maxLen = 500) {
     .slice(0, maxLen);
 }
 
-module.exports = {
+export default {
   extractJsonFromLLM,
   sanitizeAiField,
   sanitizeUserText,

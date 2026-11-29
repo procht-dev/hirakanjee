@@ -7,6 +7,8 @@ dist-renderer/
 dist-electron/
 out/
 build/
+src-tauri/target/
+src-tauri/gen/schemas/
 
 # Local databases & state
 *.db*

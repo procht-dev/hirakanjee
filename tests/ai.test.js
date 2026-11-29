@@ -1,11 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createRequire } from 'node:module';
 
 import { generateFallbackAnalysis } from '../src/services/aiService.js';
-
-const require = createRequire(import.meta.url);
-const { extractJsonFromLLM, sanitizeAiField, sanitizeUserText } = require('../src/utils/aiJson.cjs');
+import { extractJsonFromLLM, sanitizeAiField, sanitizeUserText } from '../src/utils/aiJson.js';
 
 test('extractJsonFromLLM parses fenced JSON and ignores braces inside strings or trailing prose', () => {
   const raw = [

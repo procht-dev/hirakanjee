@@ -1,27 +1,17 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-
-function devCspPlugin() {
-  return {
-    name: 'hirakanjee-dev-csp',
-    apply: 'serve',
-    transformIndexHtml(html) {
-      return html.replace(
-        /<meta\b(?:[^>"']|"[^"]*"|'[^']*')*?http-equiv\s*=\s*["']Content-Security-Policy["'](?:[^>"']|"[^"]*"|'[^']*')*?>[ \t]*\r?\n?/gi,
-        ''
-      );
-    },
-  };
-}
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 
 // https://vitejs.dev/config/
-export default defineConfig(({ command }) => ({
-  plugins: [
-    react(),
-    ...(command === 'serve' ? [devCspPlugin()] : []),
-  ],
+export default defineConfig(() => ({
+  plugins: [react()],
+  clearScreen: false,
+  envPrefix: ['VITE_', 'TAURI_ENV_'],
   server: {
     port: 5173,
+    strictPort: true,
+    watch: {
+      ignored: ['**/src-tauri/**'],
+    },
   },
   build: {
     outDir: 'dist-renderer',
